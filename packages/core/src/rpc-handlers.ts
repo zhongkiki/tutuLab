@@ -818,8 +818,7 @@ export function createRpcHandlers(
       }, conversationId ? conversations.quickProvider(conversationId) : undefined)
       return { message: cleanCommitMessage(answer.text), model: answer.model }
     },
-    'pets.list': ({ refresh }) => petLibrary().list(refresh),
-    'pets.install': ({ id }) => petLibrary().install(id),
+    'pets.list': () => petLibrary().list(),
     'pets.cancel': ({ id }) => { petLibrary().cancel(id); return OK },
     'pets.remove': ({ id }) => petLibrary().remove(id),
     'pets.read': ({ id }) => petLibrary().read(id),

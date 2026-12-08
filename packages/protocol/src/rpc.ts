@@ -312,7 +312,6 @@ export const rpcMethods = {
   'pets.communityPreview': { params: z.object({ slug: z.string().min(1).max(128), spritesheetUrl: z.string().url().optional(), spriteVersion: z.union([z.literal(1), z.literal(2)]).optional(), thumbnail: z.boolean().optional() }), result: PetCommunityPreviewResult },
   'pets.communityInstall': { params: z.object({ slug: z.string().min(1).max(128), entry: PetCommunityEntry.optional(), conflict: PetConflictStrategy.optional() }), result: PetImportResult },
   'pets.list': { params: z.object({ refresh: z.boolean().optional() }), result: PetLibraryState },
-  'pets.install': { params: z.object({ id: PetId }), result: PetLibraryState },
   'pets.cancel': { params: z.object({ id: PetId }), result: Ok },
   'pets.remove': { params: z.object({ id: PetId }), result: PetLibraryState },
   'pets.read': { params: z.object({ id: PetId }), result: PetResourceData },

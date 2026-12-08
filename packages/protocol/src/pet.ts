@@ -68,16 +68,8 @@ export type PetManifest = z.infer<typeof PetManifest>
 export function petAssetFiles(manifest: PetManifest): Array<typeof PET_FILES[number] | typeof PET_TYPING_FILES[number]> {
   return manifest.rig.typing ? [...PET_FILES, ...PET_TYPING_FILES] : [...PET_FILES]
 }
-export const PetCatalogEntry = PetMetadata.extend({
-  size: z.number().int().positive().max(4 * 1024 * 1024), sha256: Digest,
-  url: z.string().url().startsWith('https://'),
-  preview: z.string().max(48_000).regex(/^data:image\/(?:webp|png);base64,[A-Za-z0-9+/]+=*$/)
-})
-export type PetCatalogEntry = z.infer<typeof PetCatalogEntry>
-export const PetCatalog = z.object({ format: z.literal(1), pets: z.array(PetCatalogEntry).max(100) }).refine((v) => new Set(v.pets.map((p) => p.id)).size === v.pets.length)
-export type PetCatalog = z.infer<typeof PetCatalog>
 export const PetLibraryState = z.object({
-  catalog: z.array(PetCatalogEntry), installed: z.array(PetMetadata),
+  installed: z.array(PetMetadata),
   downloads: z.array(z.object({ id: PetId, received: z.number().nonnegative(), total: z.number().nonnegative(), sourceSlug: z.string().optional() }))
 })
 export type PetLibraryState = z.infer<typeof PetLibraryState>

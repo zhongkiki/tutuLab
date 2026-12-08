@@ -45,8 +45,4 @@ Format 1 的动作和网格与现有引擎相同。资源包通过 JSON 提供�
 
 资源源目录在 `~/ai-projects/tutulab-pets`。`node scripts/build.mjs` 生成 ZIP、各宠物的 manifest 与根目录 catalog；ZIP 文件顺序、时间及摘要可复现，构建不需要 npm 依赖。相同版本发布后不替换内容。
 
-本地联调可显式设置 `TUTULAB_PET_DIRECTORY` 为该仓库的 `dist/`。此时 core 用本地目录和 ZIP 作为下载源，但仍经过同一套包校验、版本安装和 renderer 加载。普通用户不需要此变量。
-
 独立游乐场默认不连接 core，仅展示内置宠物；提供原有 `?port=&token=` 参数时连接轻量客户端模式，可检查完整的资源包流程。正常桌面开发版继续从 preload 获取 core 地址。
-
-资源仓库的 main 分支提供目录与源素材；正式下载还需要发布 URL 对应的 Release 附件。提交到 main 不会自动创建或发布 ZIP 附件。

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { create } from 'zustand'
 import {
   isCodexPetResource,
-  PetCatalog,
   PetManifest,
   type CodexPetGrid,
   type PetCommunityEntry,
@@ -14,7 +13,6 @@ import {
   type PetLocalScanCandidate,
   type RpcConnection
 } from '@tutulab/protocol'
-import catalog from '../../../../protocol/src/pet-catalog.json'
 import manifest from './assets/pets/clay-manifest.json'
 import atlas from './assets/pets/clay.webp'
 import walk from './assets/pets/clay-walk.webp'
@@ -33,7 +31,7 @@ export const BUILTIN_PET: TutuLabPetResource = {
   texture,
   typing: { image: typing, base: typingBase }
 }
-const initial: PetLibraryState = { catalog: PetCatalog.parse(catalog).pets, installed: [], downloads: [] }
+const initial: PetLibraryState = { installed: [], downloads: [] }
 export const usePetLibraryStore = create<{ state: PetLibraryState; ready: boolean }>(() => ({ state: initial, ready: false }))
 const followers = new WeakMap<RpcConnection, { count: number; stop(): void }>()
 function follow(rpc: RpcConnection): () => void {
@@ -64,12 +62,6 @@ function connection(feature: 'pets' | 'pets-ecosystem' = 'pets'): RpcConnection 
   return rpc
 }
 
-export async function refreshPets(): Promise<void> {
-  const state = await connection().call('pets.list', { refresh: true }); usePetLibraryStore.setState({ state, ready: true })
-}
-export async function installPet(id: string): Promise<void> {
-  const state = await connection().call('pets.install', { id }); usePetLibraryStore.setState({ state })
-}
 export async function cancelPet(id: string): Promise<void> { await connection().call('pets.cancel', { id }) }
 export function removePet(id: string): Promise<void> {
   return connection().call('pets.remove', { id }).then((state) => { usePetLibraryStore.setState({ state }) })

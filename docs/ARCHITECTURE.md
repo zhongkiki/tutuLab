@@ -790,9 +790,7 @@ Kiro CLI（`kiro`）使用官方 `kiro-cli acp --agent-engine=v3` 和通用 ACP 
 
 ### 桌面宠物资源
 
-内置软陶宠物的图片和配准随桌面端发布；MOSS、ZIP 等可选宠物由 `PetLibrary` 从资源目录下载到 `TUTULAB_HOME/pets/<id>/<version>/`，校验 ZIP、清单、每张图片的哈希和尺寸后才交给渲染进程。Format 1 的基础资源仍是 `poses.webp`、`walk.webp` 和 `face.webp`。工作打字姿势是向后兼容的可选扩展：清单同时声明 `rig.typing`、`typing.webp` 和 `typing-base.webp` 才会启用；两张图分别提供完整姿势和移除手臂后的底图，渲染器按资源里的裁切轮廓、肩部支点、抬手角度和周期让两只手交替落键。旧三图资源继续显示图集里的工作帧。
-
-新客户端读取 `tutulab-pets` 的 `catalog-v2.json`，旧客户端继续读取原 `catalog.json`，避免旧校验器拒绝新增图片。可选资源的更新仍走设置中的「更新并使用」；目录或下载失败时回退到随应用内置的旧目录，不影响已经安装的版本。本地联调用 `TUTULAB_PET_DIRECTORY=<资源仓库>/dist` 指向构建产物，不改正式数据。
+内置软陶宠物的图片和配准随桌面端发布；其他宠物通过 PetDex 社区安装或从本地目录、ZIP 导入，落在 `TUTULAB_HOME/pets/<id>/<version>/`，导入时校验清单、每张图片的哈希和尺寸后才交给渲染进程。Format 1 的基础资源仍是 `poses.webp`、`walk.webp` 和 `face.webp`。工作打字姿势是向后兼容的可选扩展：清单同时声明 `rig.typing`、`typing.webp` 和 `typing-base.webp` 才会启用；两张图分别提供完整姿势和移除手臂后的底图，渲染器按资源里的裁切轮廓、肩部支点、抬手角度和周期让两只手交替落键。旧三图资源继续显示图集里的工作帧。
 
 ### 任务弹幕
 

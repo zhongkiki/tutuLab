@@ -69,13 +69,7 @@ Resource packs must meet these requirements:
 
 ## 4. Preview in a development build
 
-You need an tutuLab source development environment. Run this from the main tutuLab repository, replacing the example path with your resource repository's actual `dist` path. In Windows PowerShell, set `$env:TUTULAB_HOME` and `$env:TUTULAB_PET_DIRECTORY` first, then run `pnpm dev`.
-
-```sh
-TUTULAB_HOME=~/.tutulab-demo TUTULAB_PET_DIRECTORY=/path/to/tutulab-pets/dist pnpm dev
-```
-
-Open **Settings → Pet** and select **Download & use** for your pet. In this development environment the button reads local build outputs and still performs full package validation. Test data stays in the separate demo directory.
+Open **Settings → Pet → My pets** and use **Local import** to pick the pet directory or ZIP from your build output; importing runs the same package validation as the desktop app. For test data, prefer the separate demo directory (`TUTULAB_HOME=~/.tutulab-demo pnpm dev`).
 
 Check idle, working, waiting, and failed states, then blinking, gaze, turning, walking, dragging, and peeking for smooth connections. Check transparent edges and static frames at the smallest and largest sizes, on light and dark backgrounds, and with reduced motion. After changes, increase the version, rebuild, then select **Update & use** in Settings.
 

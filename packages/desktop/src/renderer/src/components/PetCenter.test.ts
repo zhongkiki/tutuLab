@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { CodexPetManifest, PetCatalogEntry, PetCommunityEntry, PetMetadata } from '@tutulab/protocol'
+import { CodexPetManifest, PetCommunityEntry, PetMetadata } from '@tutulab/protocol'
 import { setLocale } from '../i18n'
 import * as petLibrary from '../pet-library'
 import { DEFAULT_PREFERENCES, usePreferences } from '../preferences'
@@ -40,7 +40,7 @@ describe('Pet Center and dual-format skin integration', () => {
   it('renders Pet Center tabs alongside Stage 1 settings without regressions', () => {
     vi.stubGlobal('window', { tutulab: { desktopPetSync: () => Promise.resolve() } })
     const html = renderToStaticMarkup(createElement(PetSettings))
-    expect(html).toContain('官方宠物')
+    expect(html).not.toContain('官方宠物')
     expect(html).toContain('我的宠物')
     expect(html).toContain('社区宠物')
     expect(html).toContain('创作与导入指南')
@@ -89,7 +89,7 @@ describe('Pet Center and dual-format skin integration', () => {
   ] as const)('renders the third-party notice and an external Petdex takedown link in %s', (locale, notice, takedown) => {
     setLocale(locale)
     const html = renderToStaticMarkup(createElement(PetCommunityBrowser, {
-      libraryState: { catalog: [], installed: [], downloads: [] },
+      libraryState: { installed: [], downloads: [] },
       selectedId: 'clay',
       ecosystemSupported: true,
       onPreview: () => {}
@@ -238,46 +238,7 @@ describe('Pet Center and dual-format skin integration', () => {
     expect(html).not.toContain('移除')
   })
 
-  it('falls back to catalog preview art when an installed official pet loses its installed record', () => {
-    const preview = 'data:image/png;base64,iVBORw0KGgo='
-    const officialCatalog = PetCatalogEntry.parse({
-      id: 'pixel-fox',
-      version: '1.0.0',
-      name: { zh: '像素狐狸', en: 'Pixel Fox' },
-      description: { zh: '官方宠物', en: 'Official pet' },
-      url: 'https://example.com/pixel-fox.zip',
-      sha256: 'b'.repeat(64),
-      size: 4096,
-      preview
-    })
-    const officialInstalled = PetMetadata.parse({
-      id: 'pixel-fox',
-      version: '1.0.0',
-      name: { zh: '像素狐狸', en: 'Pixel Fox' },
-      description: { zh: '官方宠物', en: 'Official pet' },
-      format: 'tutulab',
-      source: 'official'
-    })
-    const html = renderToStaticMarkup(
-      createElement(PetDetailModal, {
-        target: { kind: 'installed', entry: officialInstalled, catalog: officialCatalog },
-        selectedId: 'clay',
-        installedEntry: undefined,
-        download: undefined,
-        busy: false,
-        error: null,
-        onClose: () => {},
-        onUse: () => {},
-        onInstall: () => {},
-        onCancelDownload: () => {}
-      })
-    )
-    expect(html).toContain(`src="${preview}"`)
-    expect(html).not.toContain('安装并使用')
-    expect(html).not.toContain('正在加载社区预览')
-  })
-
-  it('closes installed pet modals after removing that pet while keeping catalog and community modals open', () => {
+  it('keeps community modals open after removing an installed pet elsewhere', () => {
     const installedPet = PetMetadata.parse({
       id: 'local-cat',
       version: '1.0.0',
@@ -286,16 +247,6 @@ describe('Pet Center and dual-format skin integration', () => {
       format: 'codex',
       source: 'local',
       spriteVersion: 1
-    })
-    const catalogPet = PetCatalogEntry.parse({
-      id: 'pixel-fox',
-      version: '1.0.0',
-      name: { zh: '像素狐狸', en: 'Pixel Fox' },
-      description: { zh: '官方宠物', en: 'Official pet' },
-      url: 'https://example.com/pixel-fox.zip',
-      sha256: 'b'.repeat(64),
-      size: 4096,
-      preview: 'data:image/png;base64,iVBORw0KGgo='
     })
     const communityPet = PetCommunityEntry.parse({
       slug: 'sakiko', id: 'sakiko', displayName: 'Sakiko', description: null, kind: null, vibes: [], tags: [],
@@ -306,7 +257,6 @@ describe('Pet Center and dual-format skin integration', () => {
 
     expect(nextPreviewAfterRemove({ kind: 'installed', entry: installedPet }, 'local-cat')).toBeNull()
     expect(nextPreviewAfterRemove({ kind: 'installed', entry: installedPet }, 'other-pet')).toEqual({ kind: 'installed', entry: installedPet })
-    expect(nextPreviewAfterRemove({ kind: 'catalog', entry: catalogPet }, 'pixel-fox')).toEqual({ kind: 'catalog', entry: catalogPet })
     expect(nextPreviewAfterRemove({ kind: 'community', entry: communityPet }, 'sakiko')).toEqual({ kind: 'community', entry: communityPet })
   })
 

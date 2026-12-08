@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { PetCatalogEntry, PetCommunityEntry, PetMetadata, PetPose } from '@tutulab/protocol'
+import type { PetCommunityEntry, PetMetadata, PetPose } from '@tutulab/protocol'
 import type { CodexAnimationState } from '../codex-pet-animation'
 import { t, useLocale } from '../i18n'
 import { BUILTIN_PET, useCommunityPreview, usePetResource } from '../pet-library'
@@ -9,8 +9,7 @@ import { CloseIcon, ExternalIcon } from './icons'
 import { PetSprite } from './PetSprite'
 
 export type PetPreviewTarget =
-  | { kind: 'installed'; entry: PetMetadata; catalog?: PetCatalogEntry }
-  | { kind: 'catalog'; entry: PetCatalogEntry }
+  | { kind: 'installed'; entry: PetMetadata }
   | { kind: 'community'; entry: PetCommunityEntry }
 
 const CODEX_STATES: Array<{ state: CodexAnimationState; label: () => string }> = [
@@ -104,11 +103,6 @@ export function PetDetailModal({
   const isBuiltin = target.kind !== 'community' && target.entry.id === 'clay'
   const isInstalled = isBuiltin || Boolean(installedEntry)
   const isActive = isBuiltin ? selectedId === 'clay' : Boolean(installedEntry && selectedId === installedEntry.id)
-  const catalogPreview = target.kind === 'catalog'
-    ? target.entry.preview
-    : target.kind === 'installed'
-      ? target.catalog?.preview
-      : undefined
 
   const loadedInstalled = usePetResource(
     id,
@@ -219,8 +213,6 @@ export function PetDetailModal({
                 size={152}
               />
             </span>
-          ) : !installedEntry && catalogPreview ? (
-            <img className="pet-modal-catalog-img" src={catalogPreview} alt={displayName} />
           ) : !installedEntry ? (
             null
           ) : loadedInstalled.format === 'codex' ? (

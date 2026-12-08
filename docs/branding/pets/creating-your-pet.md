@@ -69,13 +69,7 @@ node --test scripts/*.test.mjs
 
 ## 4. 在开发版里预览
 
-需要 tutuLab 源码开发环境。在 tutuLab 主仓库运行下面的命令，把示例路径替换成资源仓库实际的 `dist` 路径。Windows PowerShell 请先用 `$env:TUTULAB_HOME`、`$env:TUTULAB_PET_DIRECTORY` 设置同名变量，再运行 `pnpm dev`。
-
-```sh
-TUTULAB_HOME=~/.tutulab-demo TUTULAB_PET_DIRECTORY=/path/to/tutulab-pets/dist pnpm dev
-```
-
-进入 **设置 → Pet**，选择新宠物的「下载并使用」；虽然按钮这样命名，这个开发环境读取的是本地构建产物，仍会执行完整的包校验。测试数据保存在独立的 demo 目录。
+进入 **设置 → Pet → 我的宠物**，用「本地导入」选择构建产物里的宠物目录或 ZIP；导入与桌面端运行的是同一套包校验。测试数据建议保存在独立的 demo 目录（`TUTULAB_HOME=~/.tutulab-demo pnpm dev`）。
 
 逐一检查站姿、工作、等待和失败状态，观察眨眼、视线、转身、行走、拖拽与探头是否衔接自然；在最小与最大尺寸、浅色与深色背景、减少动态效果下检查透明边缘和静帧。调整后增加版本、重新构建，再在设置中「更新并使用」。
 

@@ -608,7 +608,6 @@ const plugins = new PluginService(path.join(paths.home, 'plugins'), packageJson.
   (plugins) => server?.broadcast('plugins.changed', { plugins }), browser)
 await plugins.load()
 const pets = new PetLibrary(path.join(paths.home, 'pets'), {
-  developmentDirectory: process.env.TUTULAB_PET_DIRECTORY,
   changed: (state) => server?.broadcast('pets.changed', state)
 })
 await pets.load()

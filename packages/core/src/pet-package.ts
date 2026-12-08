@@ -1,13 +1,11 @@
 import { createHash } from 'node:crypto'
 import { lstat, readFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
-import { fromBuffer } from 'yauzl'
 import { z } from 'zod'
-import { PET_FILES, PET_TYPING_FILES, petAssetFiles, PetManifest, CodexPetManifest, CodexPetGrid, PetId, PetVersion, type PetCatalogEntry } from '@tutulab/protocol'
+import { fromBuffer } from 'yauzl'
+import { petAssetFiles, PetManifest, CodexPetManifest, CodexPetGrid, PetId, PetVersion } from '@tutulab/protocol'
 import { Rejection } from './rejection'
 
-export const MAX_PET_PACKAGE_BYTES = 4 * 1024 * 1024
-const FILES = ['manifest.json', ...PET_FILES, ...PET_TYPING_FILES]
 export const petDigest = (data: Uint8Array): string => createHash('sha256').update(data).digest('hex')
 
 export function webpSize(data: Buffer): { width: number; height: number } {
@@ -34,48 +32,6 @@ export function validatePetFiles(manifest: PetManifest, files: ReadonlyMap<strin
     const [w, h] = name === 'poses.webp' ? [1024, 1024] : name === 'walk.webp' ? [1024, 768] : name === 'face.webp' ? [288, 80] : [512, 512]
     if (width !== w || height !== h) throw new Error('Pet atlas dimensions do not match format 1')
   }
-}
-
-export async function unpackPet(data: Buffer, entry: PetCatalogEntry): Promise<{ manifest: PetManifest; files: Map<string, Buffer> }> {
-  if (data.length > MAX_PET_PACKAGE_BYTES || data.length !== entry.size || petDigest(data) !== entry.sha256) throw new Error('Pet package checksum mismatch')
-  const files = await new Promise<Map<string, Buffer>>((resolve, reject) => {
-    fromBuffer(data, { lazyEntries: true, strictFileNames: true }, (error, zip) => {
-      if (error || !zip) { reject(error ?? new Error('Invalid pet ZIP')); return }
-      const files = new Map<string, Buffer>(); let total = 0
-      const fail = (error: unknown) => { zip.close(); reject(error) }
-      zip.on('error', fail)
-      zip.on('end', () => resolve(files))
-      zip.on('entry', (entry) => {
-        void (async () => {
-          const mode = (entry.externalFileAttributes >>> 16) & 0o170000
-          if (!FILES.some((name) => name === entry.fileName) || files.has(entry.fileName) || (mode && mode !== 0o100000)) throw new Error('Pet packages only accept the manifest and supported image files')
-          total += entry.uncompressedSize
-          if (total > MAX_PET_PACKAGE_BYTES || entry.uncompressedSize > (entry.fileName === 'manifest.json' ? 64 * 1024 : 2 * 1024 * 1024)) throw new Error('Pet package is too large')
-          const contents = await new Promise<Buffer>((done, failed) => {
-            zip.openReadStream(entry, (error, stream) => {
-              if (error || !stream) { failed(error ?? new Error('Cannot read pet ZIP')); return }
-              const chunks: Buffer[] = []; let size = 0
-              stream.on('data', (chunk: Buffer) => {
-                size += chunk.length
-                if (size > entry.uncompressedSize) stream.destroy(new Error('Pet file exceeds declared size'))
-                else chunks.push(chunk)
-              })
-              stream.on('error', failed)
-              stream.on('end', () => done(Buffer.concat(chunks)))
-            })
-          })
-          files.set(entry.fileName, contents); zip.readEntry()
-        })().catch(fail)
-      })
-      zip.readEntry()
-    })
-  })
-  const manifest = PetManifest.parse(JSON.parse(files.get('manifest.json')?.toString('utf8') ?? 'null'))
-  const expected = ['manifest.json', ...petAssetFiles(manifest)]
-  if (files.size !== expected.length || [...files.keys()].some((name) => !expected.includes(name))) throw new Error('Pet package is incomplete or contains undeclared images')
-  if (manifest.id !== entry.id || manifest.version !== entry.version) throw new Error('Pet package identity mismatch')
-  validatePetFiles(manifest, files)
-  return { manifest, files }
 }
 
 export const MAX_CODEX_ASSET_BYTES = 8 * 1024 * 1024

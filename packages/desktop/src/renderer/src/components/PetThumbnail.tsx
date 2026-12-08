@@ -1,19 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import type { PetCatalogEntry, PetCommunityEntry, PetMetadata } from '@tutulab/protocol'
+import type { PetCommunityEntry, PetMetadata } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { BUILTIN_PET, useCommunityPreview, usePetResource } from '../pet-library'
 import { useReducedMotion } from '../reduced-motion'
 import { CodexPetSprite } from './CodexPetSprite'
 
-export function InstalledPetThumb({ entry, catalog, size = 88 }: {
+export function InstalledPetThumb({ entry, size = 88 }: {
   entry: PetMetadata
-  catalog?: PetCatalogEntry
   size?: number
 }) {
   const reduced = useReducedMotion()
   const isBuiltin = entry.id === 'clay'
   const isCodex = entry.format === 'codex'
-  const resource = usePetResource(entry.id, isBuiltin || (!isCodex && Boolean(catalog)))
+  const resource = usePetResource(entry.id, isBuiltin)
 
   if (isBuiltin) {
     return (
@@ -23,9 +22,6 @@ export function InstalledPetThumb({ entry, catalog, size = 88 }: {
         aria-hidden="true"
       />
     )
-  }
-  if (!isCodex && catalog) {
-    return <img className="pet-style-art" src={catalog.preview} width={size} height={size} style={{ width: size, height: size }} alt="" />
   }
   if (resource.format === 'codex') {
     return (

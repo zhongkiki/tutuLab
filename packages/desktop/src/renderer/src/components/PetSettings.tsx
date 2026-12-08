@@ -1,6 +1,6 @@
 import { SupportActions } from './ContactAuthor'
 import { useEffect, useId, useState } from 'react'
-import { comparePetVersions, RpcError, type PetMetadata } from '@tutulab/protocol'
+import { RpcError, type PetMetadata } from '@tutulab/protocol'
 import type { PetMode } from '../../../shared/desktop-pet'
 import { canShowDesktopPet, resetDesktopPetPosition } from '../desktop-bridge'
 import { getLocale, t, useLocale } from '../i18n'
@@ -8,10 +8,8 @@ import {
   BUILTIN_PET,
   cancelPet,
   installCommunityPet,
-  installPet,
   isLatestPetSelectionIntent,
   nextPetSelectionIntent,
-  refreshPets,
   removePet,
   usePetLibrary,
   usePetLibraryStore
@@ -27,11 +25,11 @@ import { Resettable, Segmented, SettingsGroup, SettingsRow, Toggle } from './Set
 import { BellIcon, BoltIcon, MonitorIcon, SlidersIcon, SparkIcon } from './icons'
 import './pet-settings.css'
 
-type PetCenterTab = 'official' | 'mine' | 'community'
+type PetCenterTab = 'mine' | 'community'
 
 export function petName(id: string): string {
   const state = usePetLibraryStore.getState().state
-  const entry = id === 'clay' ? BUILTIN_PET.manifest : state.catalog.find((p) => p.id === id) ?? state.installed.find((p) => p.id === id)
+  const entry = id === 'clay' ? BUILTIN_PET.manifest : state.installed.find((p) => p.id === id)
   return entry?.name[getLocale() === 'zh-CN' ? 'zh' : 'en'] ?? id
 }
 
@@ -54,34 +52,21 @@ export function nextPreviewAfterRemove(preview: PetPreviewTarget | null, removed
 export function PetStylePicker({ labelId }: { labelId: string }) {
   const selected = usePreferences((s) => s.petStyle), locale = useLocale((s) => s.locale)
   const { state, ready, supported, ecosystemSupported } = usePetLibrary()
-  const [tab, setTab] = useState<PetCenterTab>('official')
+  const [tab, setTab] = useState<PetCenterTab>('mine')
   const [problem, setProblem] = useState<string | null>(null)
   const [preview, setPreview] = useState<PetPreviewTarget | null>(null)
   const [modalBusy, setModalBusy] = useState(false)
   const [modalError, setModalError] = useState<{ target: PetPreviewTarget; message: string } | null>(null)
 
-  useEffect(() => { if (supported) void refreshPets().catch(() => {}) }, [supported])
-
   const builtin = builtinEntry()
-  const officialEntries: PetMetadata[] = [
-    builtin,
-    ...state.catalog.map((item) => ({ ...item, format: item.format ?? ('tutulab' as const), source: item.source ?? ('official' as const) }))
-  ]
   const myEntries: PetMetadata[] = [
     builtin,
     ...state.installed.filter((p) => p.id !== 'clay')
   ]
 
-  const choose = async (id: string, update = false) => {
-    const request = nextPetSelectionIntent(); setProblem(null)
-    try {
-      if (id !== 'clay' && (update || !state.installed.some((p) => p.id === id))) await installPet(id)
-      if (isLatestPetSelectionIntent(request)) setPreference('petStyle', id)
-    } catch (error) {
-      if (error instanceof RpcError && error.reason === 'pet-cancelled') return
-      // Why it failed (which host, through which proxy, timed out or refused) is the part to act on.
-      setProblem(error instanceof RpcError && error.reason === 'pet-download-failed' && error.message ? t('Pet.downloadFailedBecause', { reason: error.message }) : t('Pet.downloadFailed'))
-    }
+  const choose = (id: string) => {
+    const request = nextPetSelectionIntent()
+    if (isLatestPetSelectionIntent(request)) setPreference('petStyle', id)
   }
 
   const remove = async (id: string, target?: PetPreviewTarget) => {
@@ -112,13 +97,8 @@ export function PetStylePicker({ labelId }: { labelId: string }) {
     const request = nextPetSelectionIntent()
     setModalBusy(true); setModalError(null)
     try {
-      if (preview.kind === 'community') {
-        const result = await installCommunityPet(preview.entry.slug, preview.entry, 'rename')
-        if (isLatestPetSelectionIntent(request)) setPreference('petStyle', result.pet.id)
-      } else {
-        await installPet(preview.entry.id)
-        if (isLatestPetSelectionIntent(request)) setPreference('petStyle', preview.entry.id)
-      }
+      const result = await installCommunityPet(preview.entry.slug, preview.entry, 'rename')
+      if (isLatestPetSelectionIntent(request)) setPreference('petStyle', result.pet.id)
     } catch (error) {
       if (error instanceof RpcError && error.reason === 'pet-cancelled') return
       const reason = error instanceof RpcError ? (error.message || error.reason) : (error instanceof Error ? error.message : String(error))
@@ -132,16 +112,11 @@ export function PetStylePicker({ labelId }: { labelId: string }) {
     const isBuiltin = entry.id === 'clay'
     const installedRecord = state.installed.find((p) => p.id === entry.id)
     const installed = isBuiltin || Boolean(installedRecord)
-    const download = state.downloads.find((d) => d.id === entry.id)
-    const catalog = state.catalog.find((p) => p.id === entry.id)
-    const installedVersion = installedRecord?.version
-    const update = Boolean(catalog && installedVersion && comparePetVersions(catalog.version, installedVersion) > 0)
     const active = selected === entry.id
     const format = installedRecord?.format ?? entry.format ?? 'tutulab'
     const spriteVersion = installedRecord?.spriteVersion ?? entry.spriteVersion
     const source = isBuiltin ? 'builtin' : (installedRecord?.source ?? entry.source ?? 'official')
     const author = installedRecord?.author ?? entry.author
-    const percent = download ? Math.floor(download.received / Math.max(1, download.total) * 100) : 0
 
     return (
       <div className={`pet-style-card${active ? ' active' : ''}`} key={entry.id}>
@@ -149,11 +124,11 @@ export function PetStylePicker({ labelId }: { labelId: string }) {
           type="button"
           role="radio"
           aria-checked={active}
-          disabled={Boolean(download) || (!isBuiltin && (!supported || !ready))}
+          disabled={!isBuiltin && (!supported || !ready)}
           className="pet-style-option"
           onClick={() => void choose(entry.id)}
         >
-          <InstalledPetThumb entry={installedRecord ?? entry} catalog={catalog} size={88} />
+          <InstalledPetThumb entry={installedRecord ?? entry} size={88} />
           <span className="pet-style-name">
             <span className="pet-card-title-text">{entry.name[locale === 'zh-CN' ? 'zh' : 'en']}</span>
             <span className="pet-style-check" aria-hidden="true">{active ? '✓' : ''}</span>
@@ -162,61 +137,32 @@ export function PetStylePicker({ labelId }: { labelId: string }) {
             <span className="pet-badge">{formatBadgeLabel(format, spriteVersion)}</span>
             {showSourceMeta && <span className="pet-badge">{sourceBadgeLabel(source)}</span>}
             {active && <span className="pet-badge pet-badge-active">{t('Pet.inUse')}</span>}
-            {update && <span className="pet-badge pet-badge-update">{t('Pet.updateAvailable')}</span>}
           </div>
           <span className="pet-style-description pet-card-clamp">{entry.description[locale === 'zh-CN' ? 'zh' : 'en']}</span>
           <span className="pet-style-status">
             {isBuiltin
               ? t('Pet.builtin')
-              : download
-                ? t('Pet.downloading', { percent })
-                : installed
-                  ? (author ? `${t('Pet.authorBy', { author })} · v${installedRecord?.version ?? entry.version}` : `${t('Pet.installed')} · v${installedRecord?.version ?? entry.version}`)
-                  : t('Pet.downloadAndUse', { size: Math.ceil((catalog?.size ?? 0) / 1024) })}
+              : (author ? `${t('Pet.authorBy', { author })} · v${installedRecord?.version ?? entry.version}` : `${t('Pet.installed')} · v${installedRecord?.version ?? entry.version}`)}
           </span>
         </button>
 
-        {download && (
-          <div className="pet-style-actions">
-            <progress value={download.received} max={download.total || 1} aria-label={t('Pet.downloadProgress')} />
-            <button
-              type="button"
-              className="button ghost"
-              onClick={() => { nextPetSelectionIntent(); void cancelPet(entry.id).catch(() => setProblem(t('Pet.downloadFailed'))) }}
-            >
-              {t('Pet.cancelDownload')}
+        <div className="pet-style-actions">
+          <button
+            type="button"
+            className="button ghost"
+            onClick={() => {
+              setModalError(null)
+              setPreview({ kind: 'installed', entry: installedRecord ?? entry })
+            }}
+          >
+            {t('Pet.previewAction')}
+          </button>
+          {!isBuiltin && installed && (
+            <button type="button" className="button ghost" onClick={() => void remove(entry.id)}>
+              {t('Pet.remove')}
             </button>
-          </div>
-        )}
-
-        {!download && (
-          <div className="pet-style-actions">
-            <button
-              type="button"
-              className="button ghost"
-              onClick={() => {
-                setModalError(null)
-                if (installed || isBuiltin) {
-                  setPreview({ kind: 'installed', entry: installedRecord ?? entry, catalog })
-                } else if (catalog) {
-                  setPreview({ kind: 'catalog', entry: catalog })
-                }
-              }}
-            >
-              {t('Pet.previewAction')}
-            </button>
-            {!isBuiltin && installed && update && (
-              <button type="button" className="button ghost" onClick={() => void choose(entry.id, true)}>
-                {t('Pet.updateAndUse')}
-              </button>
-            )}
-            {!isBuiltin && installed && (
-              <button type="button" className="button ghost" onClick={() => void remove(entry.id)}>
-                {t('Pet.remove')}
-              </button>
-            )}
-          </div>
-        )}
+          )}
+        </div>
       </div>
     )
   }
@@ -241,16 +187,6 @@ export function PetStylePicker({ labelId }: { labelId: string }) {
         <button
           type="button"
           role="tab"
-          aria-selected={tab === 'official'}
-          className={`pet-center-tab${tab === 'official' ? ' active' : ''}`}
-          onClick={() => setTab('official')}
-        >
-          {t('Pet.tabOfficial')}
-          <span className="pet-center-tab-count">{officialEntries.length}</span>
-        </button>
-        <button
-          type="button"
-          role="tab"
           aria-selected={tab === 'mine'}
           className={`pet-center-tab${tab === 'mine' ? ' active' : ''}`}
           onClick={() => setTab('mine')}
@@ -268,12 +204,6 @@ export function PetStylePicker({ labelId }: { labelId: string }) {
           {t('Pet.tabCommunity')}
         </button>
       </div>
-
-      {tab === 'official' && (
-        <div className="pet-style-picker" role="radiogroup" aria-labelledby={labelId}>
-          {officialEntries.map((entry) => renderCard(entry, false))}
-        </div>
-      )}
 
       {tab === 'mine' && (
         <div className="pet-mine-section">
