@@ -1,4 +1,4 @@
-import type { ChatContextUse } from '@antumi/protocol'
+import type { ChatContextUse } from '@tutulab/protocol'
 import { t } from '../i18n'
 
 function tokens(count: number): string {

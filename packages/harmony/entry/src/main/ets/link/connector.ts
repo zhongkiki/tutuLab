@@ -122,7 +122,7 @@ export class MobileConnection {
     try {
       this.onFrame(frame)
     } catch (error) {
-      console.error(`[antumi] a frame handler failed: ${String(error)}`)
+      console.error(`[tutulab] a frame handler failed: ${String(error)}`)
     }
   }
 }
@@ -284,7 +284,7 @@ async function secure(opened: Opened, options: ConnectOptions): Promise<MobileCo
   const unhook = options.cancel !== undefined ? options.cancel.onCancel(() => socket.close()) : (): void => {}
   try {
     if (incoming.isEnded) throw new MobileConnectError(`cannot reach ${opened.url}`, 'unreachable')
-    const opening: MobileOpening = { antumi: 'mobile', v: MOBILE_PROTOCOL_VERSION, mode: options.mode }
+    const opening: MobileOpening = { tutulab: 'mobile', v: MOBILE_PROTOCOL_VERSION, mode: options.mode }
     if (options.pairingId !== undefined) opening.pairing = options.pairingId
     socket.sendText(openingJson(opening))
     const handshake = new NoiseHandshake({

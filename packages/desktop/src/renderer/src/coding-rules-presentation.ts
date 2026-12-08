@@ -10,7 +10,7 @@ import {
   type ConversationStage,
   type InstructionDelivery,
   type StageRuleSnapshot
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { t } from './i18n'
 
 export function deliveryLabel(delivery: InstructionDelivery): string {

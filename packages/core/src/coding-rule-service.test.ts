@@ -7,7 +7,7 @@ import {
   CODING_RULES_OPEN,
   type Conversation,
   type ConversationStage
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { CodingRuleService } from './coding-rule-service'
 import { CodingRuleStore } from './coding-rule-store'
 import { ConversationStore } from './conversation-store'
@@ -26,9 +26,9 @@ afterEach(async () => {
 })
 
 async function setup() {
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-coding-rules-'))
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-coding-rules-'))
   dirs.push(dir)
-  const db = path.join(dir, 'antumi.db')
+  const db = path.join(dir, 'tutulab.db')
   // TaskStore runs all SQLite migrations, including coding_rules and conversation_rule_snapshots.
   const tasks = new TaskStore(db)
   tasks.close()
@@ -219,7 +219,7 @@ describe('CodingRuleStore and CodingRuleService', () => {
     })
     const claudeFlagIndex = claudeCmd.args.indexOf('--append-system-prompt')
     expect(claudeFlagIndex).toBeGreaterThan(-1)
-    expect(claudeCmd.args[claudeFlagIndex + 1]).toContain('<antumi_rules>')
+    expect(claudeCmd.args[claudeFlagIndex + 1]).toContain('<tutulab_rules>')
     expect(claudeCmd.args[claudeFlagIndex + 1]).toContain('Never log API keys.')
 
     // Tier 2: Codex -c developer_instructions=...
@@ -233,7 +233,7 @@ describe('CodingRuleStore and CodingRuleService', () => {
     })
     const codexArg = codexCmd.args.find((arg) => arg.startsWith('developer_instructions='))
     expect(codexArg).toBeDefined()
-    expect(codexArg).toContain('<antumi_rules>')
+    expect(codexArg).toContain('<tutulab_rules>')
     expect(codexArg).toContain('Never log API keys.')
 
     // Tier 3: ACP dual-track (wire carries rules, logged stays pure user text, slash commands skipped)
@@ -251,15 +251,15 @@ describe('CodingRuleStore and CodingRuleService', () => {
 
     const slashTurn = acp.send('/compact', [])
     acp.apply({ dir: 'out', at: 5, frame: slashTurn.logged })
-    expect(JSON.stringify(slashTurn.wire)).not.toContain('<antumi_rules>')
+    expect(JSON.stringify(slashTurn.wire)).not.toContain('<tutulab_rules>')
     acp.apply({ dir: 'in', at: 6, frame: { id: 'opencode-prompt-1', result: { stopReason: 'end_turn' } } })
 
     const firstTurn = acp.send('Refactor auth middleware', [])
-    expect(JSON.stringify(firstTurn.wire)).toContain('<antumi_rules>')
-    expect(JSON.stringify(firstTurn.logged)).not.toContain('<antumi_rules>')
+    expect(JSON.stringify(firstTurn.wire)).toContain('<tutulab_rules>')
+    expect(JSON.stringify(firstTurn.logged)).not.toContain('<tutulab_rules>')
     expect(JSON.stringify(firstTurn.logged)).toContain('Refactor auth middleware')
 
-    // Transcript import strips the leading <antumi_rules> block cleanly.
+    // Transcript import strips the leading <tutulab_rules> block cleanly.
     const wireText = `${note!}\n\nRefactor auth middleware`
     expect(withoutStartNote(wireText)).toBe('Refactor auth middleware')
   })

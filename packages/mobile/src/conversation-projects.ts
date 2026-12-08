@@ -1,4 +1,4 @@
-import { compareConversations, conversationProject, type Conversation, type ConversationSort, type Task } from '@antumi/protocol'
+import { compareConversations, conversationProject, type Conversation, type ConversationSort, type Task } from '@tutulab/protocol'
 import { folderName } from './labels'
 
 export type ConversationProject = { key: string; name: string; path: string | null; conversations: Conversation[] }

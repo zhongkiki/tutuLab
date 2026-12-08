@@ -3,8 +3,8 @@ import { Rejection } from './rejection'
 import { mkdtemp, readFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import type { AgentKind, ModelMetering } from '@antumi/protocol'
-import { agentDescriptor } from '@antumi/protocol'
+import type { AgentKind, ModelMetering } from '@tutulab/protocol'
+import { agentDescriptor } from '@tutulab/protocol'
 import type { AgentAccountStore } from './agent-accounts'
 import { adapterOf } from './agents'
 import type { QuickCommand } from './agents/agent-adapter'
@@ -32,7 +32,7 @@ export async function daemonQuick(host: SessionHost, command: QuickCommand, cwd:
     let proxy = agent ? applyActiveAgentProxy(agent, command.env, command.unsetEnv) : { env: command.env ?? {}, unsetEnv: [...(command.unsetEnv ?? [])] }
     if (proxy.unsetEnv.length && !(await host.request('info', {})).features?.includes('unset-env')) {
       proxy = blankProxyUnset(proxy)
-      if (proxy.unsetEnv.length) throw new Rejection('daemon-outdated', '当前运行的 Antumi 后台版本过旧，无法安全隔离环境变量，请重启后台后重试')
+      if (proxy.unsetEnv.length) throw new Rejection('daemon-outdated', '当前运行的 tutuLab 后台版本过旧，无法安全隔离环境变量，请重启后台后重试')
     }
     const created = await host.request('spawnPipe', { agent, command: command.command, args: command.args, cwd, ...proxy })
     session = created.sessionId
@@ -65,7 +65,7 @@ export async function warmAccount(host: SessionHost, accounts: Pick<AgentAccount
   if (!quick) throw new Error('该 Agent 不支持额度预热')
   const launch = await accounts.launch(agent, account)
   if (!launch) throw new Error('该 Agent 不支持按账号预热')
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-warmup-'))
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-warmup-'))
   try {
     const file = path.join(dir, 'answer.txt')
     const model = agentDescriptor(agent).quotaAutomation?.model

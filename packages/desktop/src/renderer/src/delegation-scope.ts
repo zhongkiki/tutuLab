@@ -1,4 +1,4 @@
-import type { AgentCall } from '@antumi/protocol'
+import type { AgentCall } from '@tutulab/protocol'
 
 // The directories a scoped member may edit, as the caller sees them: from its first project where
 // they lie in it, else whole. null for a member that may edit all the caller's.

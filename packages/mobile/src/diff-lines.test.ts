@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addedPatch, editPatch } from '@antumi/protocol'
+import { addedPatch, editPatch } from '@tutulab/protocol'
 import { parseDiffLines } from './diff-lines'
 
 describe('mobile diff line parsing', () => {

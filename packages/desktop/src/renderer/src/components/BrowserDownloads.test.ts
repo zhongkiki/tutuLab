@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { downloadSize } from './BrowserDownloads'
 
-vi.hoisted(() => { vi.stubGlobal('window', { antumi: undefined }) })
+vi.hoisted(() => { vi.stubGlobal('window', { tutulab: undefined }) })
 
 describe('downloadSize', () => {
   it('shows small files in bytes and keeps a decimal while the number is small', () => {

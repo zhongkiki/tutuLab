@@ -19,14 +19,14 @@ const provider = (wire: ProviderLaunch['endpoint']['wire'], baseUrl: string): Pr
 })
 
 let root: string
-beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'antumi-zcode-provider-')) })
+beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-zcode-provider-')) })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 describe('ZCode on a model provider', () => {
   it('offers the provider models under the provider ZCode is given', () => {
     expect(zcodeProviderModels(provider('openai-chat', 'https://x/v4'))).toEqual([
-      { id: 'antumi-zhipu-glm-coding/glm-5.3', label: 'GLM-5.3', description: null, efforts: ['low', 'high'], isDefault: true, autoMode: true },
-      { id: 'antumi-zhipu-glm-coding/glm-5.3-flash', label: 'glm-5.3-flash', description: null, efforts: [], isDefault: false, autoMode: true }
+      { id: 'tutulab-zhipu-glm-coding/glm-5.3', label: 'GLM-5.3', description: null, efforts: ['low', 'high'], isDefault: true, autoMode: true },
+      { id: 'tutulab-zhipu-glm-coding/glm-5.3-flash', label: 'glm-5.3-flash', description: null, efforts: [], isDefault: false, autoMode: true }
     ])
   })
 
@@ -39,13 +39,13 @@ describe('ZCode on a model provider', () => {
   it('names the API, address, models and efforts as ZCode reads them', () => {
     const chat = JSON.parse(zcodeProviderConfig(provider('openai-chat', 'https://open.bigmodel.cn/api/coding/paas/v4/')))
     expect(chat.config.providerConfigRules.providerRules[0]).toMatchObject({
-      providerId: 'antumi-zhipu-glm-coding',
+      providerId: 'tutulab-zhipu-glm-coding',
       config: { group: 'standard-personal', access: { type: 'api-key', apiKey: 'sk-test' }, api: { type: 'openai-chat-completions', baseUrl: 'https://open.bigmodel.cn/api/coding/paas/v4' }, personalModelIds: ['glm-5.3', 'glm-5.3-flash'] }
     })
-    expect(chat.config.defaultModelSelection).toEqual({ providerId: 'antumi-zhipu-glm-coding', modelId: 'glm-5.3' })
+    expect(chat.config.defaultModelSelection).toEqual({ providerId: 'tutulab-zhipu-glm-coding', modelId: 'glm-5.3' })
     expect(chat.config.modelConfigRules.providerModelRules).toEqual([
-      { providerId: 'antumi-zhipu-glm-coding', modelId: 'glm-5.3', config: { enabled: true, properties: { contextWindow: 1_000_000 }, optionSpecs: { maxOutputTokens: { max: 32_000 }, reasoningLevel: { values: ['low', 'high'], map: 'reasoningLevel == "disabled" ? {} : {"reasoning_effort": reasoningLevel}' } } } },
-      { providerId: 'antumi-zhipu-glm-coding', modelId: 'glm-5.3-flash', config: { enabled: true, optionSpecs: {} } }
+      { providerId: 'tutulab-zhipu-glm-coding', modelId: 'glm-5.3', config: { enabled: true, properties: { contextWindow: 1_000_000 }, optionSpecs: { maxOutputTokens: { max: 32_000 }, reasoningLevel: { values: ['low', 'high'], map: 'reasoningLevel == "disabled" ? {} : {"reasoning_effort": reasoningLevel}' } } } },
+      { providerId: 'tutulab-zhipu-glm-coding', modelId: 'glm-5.3-flash', config: { enabled: true, optionSpecs: {} } }
     ])
     const responses = JSON.parse(zcodeProviderConfig(provider('openai-responses', 'https://open.bigmodel.cn/api/v1')))
     expect(responses.config.providerConfigRules.providerRules[0].config.api).toEqual({ type: 'openai-responses', baseUrl: 'https://open.bigmodel.cn/api/v1', headers: {} })
@@ -64,7 +64,7 @@ describe('ZCode on a model provider', () => {
       ZCODE_DATA_BASE_DIR: dir,
       ZCODE_PERSONAL_PROVIDER_CONFIG_FILE: path.join(dir, '.zcode', 'v2', 'provider_config.json'),
       ZCODE_CLI_CREDENTIALS_FILE: path.join(dir, '.zcode', 'v2', 'credentials.json'),
-      ANTUMI_MODEL_PROVIDER: 'zhipu-glm-coding'
+      TUTULAB_MODEL_PROVIDER: 'zhipu-glm-coding'
     })
     expect(statSync(dir).mode & 0o777).toBe(0o700)
     expect(statSync(env.ZCODE_PERSONAL_PROVIDER_CONFIG_FILE!).mode & 0o777).toBe(0o600)

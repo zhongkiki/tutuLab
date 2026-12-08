@@ -1,4 +1,4 @@
-import { DANMAKU_TONES, MAX_DANMAKU_CORPUS_LINES, type DanmakuCorpusInfo, type DanmakuTone } from '@antumi/protocol'
+import { DANMAKU_TONES, MAX_DANMAKU_CORPUS_LINES, type DanmakuCorpusInfo, type DanmakuTone } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { SettingsGroup, SettingsRow } from './SettingsControls'
 

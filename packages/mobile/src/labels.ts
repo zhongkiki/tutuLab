@@ -1,4 +1,4 @@
-import { agentDescriptor, agentModeText, type AgentKind, type ChatPermissionMode, type Conversation, type Task } from '@antumi/protocol'
+import { agentDescriptor, agentModeText, type AgentKind, type ChatPermissionMode, type Conversation, type Task } from '@tutulab/protocol'
 import { locale, strings } from './i18n'
 
 export function agentName(agent: AgentKind): string {

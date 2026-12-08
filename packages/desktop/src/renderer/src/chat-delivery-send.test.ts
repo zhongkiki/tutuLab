@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createRpcClient, RpcRequest, type ChatItem, type Conversation, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, RpcRequest, type ChatItem, type Conversation, type RpcConnection } from '@tutulab/protocol'
 import { keepChatDelivery, restoredChatDeliveries, useChatDeliveries } from './chat-deliveries'
 import { sendChatDelivery, synchronizeChatDelivery } from './chat-delivery-send'
 import { useCore } from './core-store'

@@ -1,5 +1,5 @@
 import { getLocale } from './i18n'
-import { checkMove, shortTaskId, type AgentKind, type Task, type TaskStatus } from '@antumi/protocol'
+import { checkMove, shortTaskId, type AgentKind, type Task, type TaskStatus } from '@tutulab/protocol'
 import type { Preferences } from './preferences'
 
 export type TaskSort = Preferences['taskSort']

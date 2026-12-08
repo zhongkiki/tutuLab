@@ -55,7 +55,7 @@ export function replaceQuotes(conversationId: string, quotes: readonly ChatQuote
 }
 
 // The message form, shared with the phone, which shows quotes as the chat here does.
-export { composeMessage, parseQuotes, withoutQuoteMarkers } from '@antumi/protocol'
+export { composeMessage, parseQuotes, withoutQuoteMarkers } from '@tutulab/protocol'
 
 // The limit Claude's answer to a plan takes, and how much of each passage goes into it.
 export const FEEDBACK_LIMIT = 2000

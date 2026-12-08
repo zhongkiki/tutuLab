@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { PROTOCOL_VERSION, connectRpc, coreUrl, rpcSchemas, type RpcMethod } from '@antumi/protocol'
+import { PROTOCOL_VERSION, connectRpc, coreUrl, rpcSchemas, type RpcMethod } from '@tutulab/protocol'
 import { channelMcpHandler } from './mcp-channel-tools'
 import { OUTSIDE_AGENT_REFUSAL, processGate } from './mcp-process-gate'
 import { Rejection } from './rejection'
@@ -8,7 +8,7 @@ import { holdToChannelTools, ownsChannelTools, startRpcServer, type RpcHandlers,
 const OWN = '11111111-1111-4111-8111-111111111111'
 const OTHER = '22222222-2222-4222-8222-222222222222'
 
-// The connection Antumi's MCP server opens for a locked-down conversation, against core's real server.
+// The connection tutuLab's MCP server opens for a locked-down conversation, against core's real server.
 describe('a channel-tools connection', () => {
   let server: RpcServer
   let url: string

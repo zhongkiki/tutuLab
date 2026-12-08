@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SourceComment, type SourceUser } from '@antumi/protocol'
+import { SourceComment, type SourceUser } from '@tutulab/protocol'
 import { askable, postedQuestion, replies, wakes, type AskedQuestion, type ReplyPolicy } from './source-question'
 
 const me = { id: 'me', name: 'Me' }
@@ -18,7 +18,7 @@ describe('wakes', () => {
     ['a reporter not mentioned, as when none was known at first', reply(), { ...question, mentions: [] }, true],
     ['a passer-by', reply({ authorId: passer.id }), question, false],
     ['a bot, even as the reporter', reply({ bot: true }), question, false],
-    ['Antumi\'s own comment', reply({ id: 'c-own' }), question, false],
+    ['tutuLab\'s own comment', reply({ id: 'c-own' }), question, false],
     ['a comment from before the question', reply({ createdAt: 999 }), question, false],
     ['a comment in the same instant as the question', reply({ createdAt: 1000 }), question, false],
     ['a comment before the question as the tracker dates it', reply({ createdAt: 1500 }), { ...question, postedAt: 1600 }, false],

@@ -27,7 +27,7 @@ import {
   type CronPreview,
   type RoutineSummary,
   type ScheduledRun
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { adapterOf, checkUnattended } from './agents'
 import { turnReply } from './chat-items'
 import type { ConversationService } from './conversation-service'
@@ -242,7 +242,7 @@ export class RoutineService {
   }
 
   // Which agent an 'auto' routine's run spends now: the one best spent now (rankAgents), quota
-  // about to go unused ahead of quota that keeps. Only an agent whose metered windows Antumi reads
+  // about to go unused ahead of quota that keeps. Only an agent whose metered windows tutuLab reads
   // and can rank: one paid by whatever provider it is set up with (OpenCode) is picked by name,
   // never by chance, and a reading that is only a wallet (TRAE's) is shown but does not rank it.
   pickAgent(routine: Routine): AgentKind {
@@ -497,7 +497,7 @@ export class RoutineService {
       const schedule = RoutineSchedule.safeParse(JSON.parse(String(raw.schedule)))
       const target = RoutineTarget.safeParse(JSON.parse(String(raw.target)))
       if (!schedule.success || !target.success) {
-        console.error(`[antumi-core] routine ${String(raw.id)} cannot be read; skipping it`)
+        console.error(`[tutulab-core] routine ${String(raw.id)} cannot be read; skipping it`)
         return []
       }
       return [{

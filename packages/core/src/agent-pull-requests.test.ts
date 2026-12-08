@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { ChatDecision, PullRequestEligibility, PullRequestLink } from '@antumi/protocol'
+import type { ChatDecision, PullRequestEligibility, PullRequestLink } from '@tutulab/protocol'
 import { AgentPullRequests } from './agent-pull-requests'
 
-const link: PullRequestLink = { taskId: 'task', repoPath: '/repo', repo: { host: 'github', owner: 'o', name: 'r' }, number: 7, url: 'https://github.com/o/r/pull/7', headBranch: 'antumi/abc', base: 'main', status: null, problem: null, fetchedAt: null, refreshing: false }
-const ready: PullRequestEligibility = { repoPath: '/repo', repo: { host: 'github', owner: 'o', name: 'r' }, headBranch: 'antumi/abc', base: 'main', baseFallback: null, needsPush: true, blocker: null, existing: null }
+const link: PullRequestLink = { taskId: 'task', repoPath: '/repo', repo: { host: 'github', owner: 'o', name: 'r' }, number: 7, url: 'https://github.com/o/r/pull/7', headBranch: 'tutulab/abc', base: 'main', status: null, problem: null, fetchedAt: null, refreshing: false }
+const ready: PullRequestEligibility = { repoPath: '/repo', repo: { host: 'github', owner: 'o', name: 'r' }, headBranch: 'tutulab/abc', base: 'main', baseFallback: null, needsPush: true, blocker: null, existing: null }
 const fields = { title: 'Add PRs', body: 'Why.', draft: false }
 // Past the eligibility check and the ask, which take a few turns of the loop.
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0))
@@ -21,14 +21,14 @@ describe('AgentPullRequests', () => {
     const h = harness('claude')
     expect(await h.gate.run('c1', fields)).toEqual({ outcome: 'created', link })
     expect(h.ask).not.toHaveBeenCalled()
-    expect(h.create).toHaveBeenCalledWith({ taskId: 'task', repoPath: '/repo', base: 'main', title: 'Add PRs', body: 'Why.', draft: false, from: 'antumi/abc' }, { byAgent: true })
+    expect(h.create).toHaveBeenCalledWith({ taskId: 'task', repoPath: '/repo', base: 'main', title: 'Add PRs', body: 'Why.', draft: false, from: 'tutulab/abc' }, { byAgent: true })
   })
 
   it('asks in the chat for one that asks nothing, and opens once the user says yes', async () => {
     const h = harness('codex')
     const first = h.gate.run('c1', fields)
     await tick()
-    expect(h.ask).toHaveBeenCalledWith('c1', 'Add PRs', 'antumi/abc → main')
+    expect(h.ask).toHaveBeenCalledWith('c1', 'Add PRs', 'tutulab/abc → main')
     h.answer('allow')
     expect(await first).toEqual({ outcome: 'created', link })
     expect(h.create).toHaveBeenCalledTimes(1)
@@ -61,7 +61,7 @@ describe('AgentPullRequests', () => {
     expect(existing.ask).not.toHaveBeenCalled()
     const dirty = harness('claude', { ...ready, blocker: 'dirty' })
     await expect(dirty.gate.run('c1', fields)).rejects.toMatchObject({ reason: 'pull-request-dirty' })
-    const fallback = harness('claude', { ...ready, blocker: 'base-missing', base: 'antumi/dep', baseFallback: 'main' })
+    const fallback = harness('claude', { ...ready, blocker: 'base-missing', base: 'tutulab/dep', baseFallback: 'main' })
     await fallback.gate.run('c1', fields)
     expect(fallback.create).toHaveBeenCalledWith(expect.objectContaining({ base: 'main' }), { byAgent: true })
   })

@@ -7,12 +7,12 @@ import { harmonyNotifyId, harmonyPushSender, readHarmonyPushAccount, type Harmon
 
 const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 })
 const ACCOUNT = { project_id: '123456789012345678', key_id: 'key-1', sub_account: '1205', private_key: privateKey.export({ type: 'pkcs8', format: 'pem' }) }
-const NOTICE: HarmonyNotice = { title: 'Fix the export', body: '在等你确认或回答', open: 'antumi://chat?c=K&id=c1', replaces: 7 }
+const NOTICE: HarmonyNotice = { title: 'Fix the export', body: '在等你确认或回答', open: 'tutulab://chat?c=K&id=c1', replaces: 7 }
 
 describe('HarmonyOS push', () => {
   const dirs: string[] = []
   const accountFile = (fields: Record<string, unknown>): string => {
-    const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-harmony-push-'))
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-harmony-push-'))
     dirs.push(dir)
     const file = path.join(dir, 'harmony-push.json')
     writeFileSync(file, JSON.stringify(fields))
@@ -55,7 +55,7 @@ describe('HarmonyOS push', () => {
       payload: {
         notification: {
           category: 'MARKETING', title: 'Fix the export', body: '在等你确认或回答', notifyId: 7, foregroundShow: false,
-          clickAction: { actionType: 0, data: { open: 'antumi://chat?c=K&id=c1' } }
+          clickAction: { actionType: 0, data: { open: 'tutulab://chat?c=K&id=c1' } }
         }
       },
       target: { token: ['token-a'] },

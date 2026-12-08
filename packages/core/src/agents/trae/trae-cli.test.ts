@@ -2,19 +2,19 @@ import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSyn
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import type { Environment } from '@antumi/protocol'
+import type { Environment } from '@tutulab/protocol'
 import { latestCliVersion, resolveCliTarget, type CliTargetHost } from '../../agent-cli-target'
 import { detectTrae, traeCompatible, traeInstallation, traeQuickCommand, traeTrustArgs } from './trae-cli'
 import { trae } from './trae-adapter'
 
 let root: string
-beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'antumi-trae-cli-')) })
+beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-trae-cli-')) })
 afterEach(() => { rmSync(root, { recursive: true, force: true }) })
 // A stand-in traecli: --version prints what it is given, and login status exits as told.
 const executable = (version: string | null, signedIn: boolean) => writeFileSync(path.join(root, 'traecli'), `#!${process.execPath}\nconst [cmd, sub] = process.argv.slice(2)\nif (cmd === '--version') { ${version === null ? 'process.exit(1)' : `console.log(${JSON.stringify(version)})`} }\nelse if (cmd === 'login' && sub === 'status') { console.log(${JSON.stringify(signedIn ? 'Logged in' : 'Not logged in')}); process.exit(${signedIn ? 0 : 1}) }\n`, { mode: 0o755 })
 
 describe('TRAE CLI', () => {
-  it('requires TRAE CLI 2.0, whose ACP Antumi was verified against', () => {
+  it('requires TRAE CLI 2.0, whose ACP tutuLab was verified against', () => {
     for (const version of [null, '0.1.0', '0.216.9']) expect(traeCompatible(version)).toBe(false)
     for (const version of ['0.217.0', '0.218.1', '1.0.0']) expect(traeCompatible(version)).toBe(true)
   })

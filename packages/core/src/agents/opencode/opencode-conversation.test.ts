@@ -9,13 +9,13 @@ import { ConversationStore } from '../../conversation-store'
 import { fakeChatDaemon } from '../../fake-chat-agent'
 import { ProjectRegistry } from '../../project-registry'
 import { TaskStore } from '../../task-store'
-import { writePrivateJson } from '@antumi/protocol/node'
+import { writePrivateJson } from '@tutulab/protocol/node'
 import { NO_FILES_TO_REWIND } from '../../chat-driver'
 import { opencodeApi } from './opencode-cli'
 
 vi.mock('./opencode-cli', async (original) => ({ ...await original<object>(), requireOpenCode: vi.fn(async () => '/fake/opencode'), opencodeCatalog: vi.fn(async () => null), opencodeApi: vi.fn() }))
 const Frame = z.looseObject({ id: z.union([z.number(), z.string()]).optional(), method: z.string().optional(), params: z.unknown().optional() })
-const configOptions = [{ id: 'mode', name: 'Session Mode', category: 'mode', type: 'select', currentValue: 'build', options: [{ value: 'build', name: 'Build' }, { value: 'antumi-auto', name: 'antumi-auto' }, { value: 'plan', name: 'Plan' }, { value: 'antumi-readonly', name: 'antumi-readonly' }] }]
+const configOptions = [{ id: 'mode', name: 'Session Mode', category: 'mode', type: 'select', currentValue: 'build', options: [{ value: 'build', name: 'Build' }, { value: 'tutulab-auto', name: 'tutulab-auto' }, { value: 'plan', name: 'Plan' }, { value: 'tutulab-readonly', name: 'tutulab-readonly' }] }]
 let root: string
 let tasks: TaskStore
 let store: ConversationStore
@@ -33,8 +33,8 @@ const id = (n: number) => `msg_${String(n).padStart(3, '0')}`
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0))
 
 beforeEach(() => {
-  root = mkdtempSync(path.join(os.tmpdir(), 'antumi-opencode-conversation-'))
-  const database = path.join(root, 'antumi.db')
+  root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-opencode-conversation-'))
+  const database = path.join(root, 'tutulab.db')
   tasks = new TaskStore(database); store = new ConversationStore(database); projects = new ProjectRegistry(database)
   mkdirSync(path.join(root, 'attachments'))
   sessions = 0
@@ -66,11 +66,11 @@ beforeEach(() => {
   const request = daemon.request
   daemon.request = async (method, params) => {
     const result = await request(method, params)
-    // OpenCode loads Antumi's MCP server from its config, which reports once it has the tools.
+    // OpenCode loads tutuLab's MCP server from its config, which reports once it has the tools.
     if (method === 'spawnPipe') {
       const { env } = z.object({ env: z.record(z.string(), z.string()) }).parse(params)
-      const config = z.object({ mcp: z.object({ servers: z.object({ antumi: z.object({ command: z.array(z.string()) }) }) }) }).parse(JSON.parse(env.OPENCODE_CONFIG_CONTENT ?? '{}'))
-      const command = config.mcp.servers.antumi.command
+      const config = z.object({ mcp: z.object({ servers: z.object({ tutulab: z.object({ command: z.array(z.string()) }) }) }) }).parse(JSON.parse(env.OPENCODE_CONFIG_CONTENT ?? '{}'))
+      const command = config.mcp.servers.tutulab.command
       await writePrivateJson(command[command.indexOf('--ready-file') + 1]!, { ready: true })
     }
     if (method !== 'write') return result
@@ -131,22 +131,22 @@ async function twoTurns(): Promise<string> {
   return created.id
 }
 
-it('starts OpenCode with the agents Antumi adds and its MCP server, reporting once listed, in its environment', async () => {
+it('starts OpenCode with the agents tutuLab adds and its MCP server, reporting once listed, in its environment', async () => {
   await service.create('opencode', [])
   const env = z.object({ env: z.record(z.string(), z.string()) }).parse(daemon.spawns[0]).env
   const config = JSON.parse(env.OPENCODE_CONFIG_CONTENT ?? '{}')
-  expect(config.agents).toHaveProperty('antumi-readonly')
-  expect(config.mcp.servers.antumi).toMatchObject({ codemode: false, command: expect.arrayContaining(['--ready-on-list']) })
+  expect(config.agents).toHaveProperty('tutulab-readonly')
+  expect(config.mcp.servers.tutulab).toMatchObject({ codemode: false, command: expect.arrayContaining(['--ready-on-list']) })
 })
 
-it('names Antumi\'s tools in its start note as OpenCode lists them, server name first', async () => {
+it('names tutuLab\'s tools in its start note as OpenCode lists them, server name first', async () => {
   service.setDelegationAvailable(() => true)
   const created = await service.create('opencode', [])
   await service.send(created.id, 'who can help?'); await settle()
   const note = kept.get('ses_1')![0]!.text
-  for (const tool of ['antumi_agent_list', 'antumi_agent_dispatch', 'antumi_agent_status', 'antumi_team_list', 'antumi_team_dispatch']) {
-    expect(note).toContain(`antumi_${tool}`)
-    expect(note).not.toMatch(new RegExp(`(?<!antumi_)${tool}`))
+  for (const tool of ['tutulab_agent_list', 'tutulab_agent_dispatch', 'tutulab_agent_status', 'tutulab_team_list', 'tutulab_team_dispatch']) {
+    expect(note).toContain(`tutulab_${tool}`)
+    expect(note).not.toMatch(new RegExp(`(?<!tutulab_)${tool}`))
   }
 })
 
@@ -204,7 +204,7 @@ it('edits a message where it is: its session taken back with the files once its 
   expect(store.list()).toHaveLength(1)
 })
 
-it('edits the first message, sent with Antumi\'s note ahead of it, and the session alone where the files are left', async () => {
+it('edits the first message, sent with tutuLab\'s note ahead of it, and the session alone where the files are left', async () => {
   const source = await twoTurns()
   const first = userItem(source, 'first')
   expect(kept.get('ses_1')?.[0]?.text).toMatch(/\n\nfirst$/)

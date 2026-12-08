@@ -1,4 +1,4 @@
-import { isHelper, type Conversation } from '@antumi/protocol'
+import { isHelper, type Conversation } from '@tutulab/protocol'
 
 // Two conversations side by side, left then right. The one in front is the selected conversation;
 // these rules say what selecting, opening beside and closing do to the pair, kept apart from the

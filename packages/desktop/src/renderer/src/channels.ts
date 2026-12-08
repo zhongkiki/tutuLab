@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { create } from 'zustand'
-import type { Channel, ChannelReadiness, ChannelTaskFeedback, ChannelTaskReport } from '@antumi/protocol'
+import type { Channel, ChannelReadiness, ChannelTaskFeedback, ChannelTaskReport } from '@tutulab/protocol'
 import { perform, useCore } from './core-store'
 
 // Agents' channels on chat platforms (docs/CHANNELS.md), as core holds them: read once per

@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { AGENT_KINDS, type AgentKind, type ModelProvider, type ProviderPlanUsage } from '@antumi/protocol'
+import { AGENT_KINDS, type AgentKind, type ModelProvider, type ProviderPlanUsage } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { refreshUsage, setChatSettings, setSettingsOpen, useAccountsSupported, useCore } from '../core-store'
 import { setPreference, usePreferences } from '../preferences'
@@ -94,7 +94,7 @@ export function UsageSettings() {
             {plans.map(({ provider, plan }) => <QuotaProviderRow key={provider.id} provider={provider} usage={plan} disabled={!showUsage} />)}
           </div>
         ) :
-          <SettingsEmptyState icon={<GaugeIcon />} title={t('AgentAccounts.noUsage')} actions={accountsSupported ? <button type="button" className="button" onClick={() => setSettingsOpen(true, 'accounts')}>{t('AgentAccounts.manage')}</button> : undefined}>{connected ? t('SettingsPage.quotaEmptyHint') : t('ChatCommandSettings.connectToAntumiCoreToView')}</SettingsEmptyState>}
+          <SettingsEmptyState icon={<GaugeIcon />} title={t('AgentAccounts.noUsage')} actions={accountsSupported ? <button type="button" className="button" onClick={() => setSettingsOpen(true, 'accounts')}>{t('AgentAccounts.manage')}</button> : undefined}>{connected ? t('SettingsPage.quotaEmptyHint') : t('ChatCommandSettings.connectToTutuLabCoreToView')}</SettingsEmptyState>}
       </section>
       <details className="settings-disclosure">
         <summary>{t('SettingsPage.quotaAdviceAndAlerts')}</summary>

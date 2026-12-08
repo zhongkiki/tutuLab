@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from 'vitest'
-import { createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type RpcConnection } from '@tutulab/protocol'
 import { useConfirmDialog } from './confirm-dialog'
 import { useCore } from './core-store'
 import { t } from './i18n'

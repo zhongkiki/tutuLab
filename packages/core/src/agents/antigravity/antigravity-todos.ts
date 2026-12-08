@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { ChatTodo } from '@antumi/protocol'
+import type { ChatTodo } from '@tutulab/protocol'
 import type { AcpTodos } from '../acp/acp-dialect'
 
 const Tool = z.looseObject({ toolCallId: z.string(), name: z.string().optional(), title: z.string().optional(), rawInput: z.unknown().optional() })

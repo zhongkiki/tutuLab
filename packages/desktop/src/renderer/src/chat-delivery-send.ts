@@ -7,12 +7,12 @@ import { t } from './i18n'
 export function sendChatDelivery(id: string, ref: string, prepareSend: (stopped: boolean) => Promise<boolean>): Promise<void> {
   return deliverChatMessage(id, ref, async (message, submitting) => {
     const connected = useCore.getState().rpc
-    if (!connected) throw new Error(t('coreStore.notConnectedToAntumiCore'))
+    if (!connected) throw new Error(t('coreStore.notConnectedToTutuLabCore'))
     if (!connected.features.includes('deferred-conversation-start')) throw new Error(t('ChatDelivery.requiresNewerCore'))
     const stopped = !useCore.getState().conversations[id]?.sessionId
     if (!await prepareSend(stopped)) throw new Error(useCore.getState().error ?? t('ChatDelivery.notSent'))
     const { rpc, conversations } = useCore.getState()
-    if (!rpc) throw new Error(t('coreStore.notConnectedToAntumiCore'))
+    if (!rpc) throw new Error(t('coreStore.notConnectedToTutuLabCore'))
     if (!rpc.features.includes('deferred-conversation-start')) throw new Error(t('ChatDelivery.requiresNewerCore'))
     const conversation = conversations[id]
     const working = conversation?.chat && !conversation.chat.betweenTurns && (conversation.chat.turn === 'running' || conversation.chat.turn === 'awaiting')

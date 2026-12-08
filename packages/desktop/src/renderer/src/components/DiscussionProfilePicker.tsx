@@ -1,4 +1,4 @@
-import { checkDiscussionProfile, type AgentProfile } from '@antumi/protocol'
+import { checkDiscussionProfile, type AgentProfile } from '@tutulab/protocol'
 import { withGroupSections } from '../agent-groups'
 import { useCore } from '../core-store'
 import { t } from '../i18n'

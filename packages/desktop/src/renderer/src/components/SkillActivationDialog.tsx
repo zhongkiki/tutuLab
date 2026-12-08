@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { AGENT_KINDS, activatedSkillNames, agentDescriptor, skillNameConflicts, type AgentKind, type SkillActivation, type SkillRef, type SkillRepo } from '@antumi/protocol'
+import { AGENT_KINDS, activatedSkillNames, agentDescriptor, skillNameConflicts, type AgentKind, type SkillActivation, type SkillRef, type SkillRepo } from '@tutulab/protocol'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { perform } from '../core-store'
 import { t } from '../i18n'

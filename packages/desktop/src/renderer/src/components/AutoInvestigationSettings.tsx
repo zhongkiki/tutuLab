@@ -1,6 +1,6 @@
 import { SupportActions } from './ContactAuthor'
 import { useEffect, useId, useRef, useState } from 'react'
-import { AgentKind, AutoInvestigationConfig, ChatPermissionMode, DEFAULT_INVESTIGATION_PROMPT, SOURCE_RUN_AWAITING_REPLY, SOURCE_RUN_STOPPED, agentDescriptor, agentSupportsReadOnly, checkHubProfile, type AgentProfile, type AutoInvestigationInfo, type AutoInvestigationRun } from '@antumi/protocol'
+import { AgentKind, AutoInvestigationConfig, ChatPermissionMode, DEFAULT_INVESTIGATION_PROMPT, SOURCE_RUN_AWAITING_REPLY, SOURCE_RUN_STOPPED, agentDescriptor, agentSupportsReadOnly, checkHubProfile, type AgentProfile, type AutoInvestigationInfo, type AutoInvestigationRun } from '@tutulab/protocol'
 import { t, getLocale } from '../i18n'
 import { perform, selectConversation, useCore } from '../core-store'
 import { useInstalledAgents } from '../installed-agents'

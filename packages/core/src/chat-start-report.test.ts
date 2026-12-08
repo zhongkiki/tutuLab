@@ -16,15 +16,15 @@ function failure(overrides: Partial<ChatStartFailure> = {}): ChatStartFailure {
     message: 'the agent did not start in time',
     spawnedAt: 1_000,
     command: { command: `${HOME}/.local/bin/agy`, args: ['acp', '--api-key', 'abc123', '--cwd', `${HOME}/work/repo`, '--', 'secret prompt text'] },
-    env: { ANTUMI_TOKEN: 'tok-value-1234', HTTPS_PROXY: 'http://user:pass@127.0.0.1:7890', NODE_OPTIONS: '' },
+    env: { TUTULAB_TOKEN: 'tok-value-1234', HTTPS_PROXY: 'http://user:pass@127.0.0.1:7890', NODE_OPTIONS: '' },
     unsetEnv: ['ALL_PROXY'],
     snapshot: {
       at: 361_000,
       stderr: '\u001b[33mW1207\u001b[0m credential_manager.py:529] Access token expired. Refreshing silently...\n',
       records: [
-        { dir: 'out', at: 1_010, frame: { jsonrpc: '2.0', id: 'antumi-init', method: 'initialize', params: { protocolVersion: 1 } } },
-        { dir: 'in', at: 1_200, frame: { jsonrpc: '2.0', id: 'antumi-init', result: { authMethods: [{ id: 'oauth' }] } } },
-        { dir: 'out', at: 1_300, frame: { jsonrpc: '2.0', id: 'antumi-session', method: 'session/new', params: { cwd: `${HOME}/work/repo`, mcpServers: [{ name: 'antumi', command: 'node', env: [{ name: 'ANTUMI_TOKEN', value: 'mcp-secret-value' }] }] } } },
+        { dir: 'out', at: 1_010, frame: { jsonrpc: '2.0', id: 'tutulab-init', method: 'initialize', params: { protocolVersion: 1 } } },
+        { dir: 'in', at: 1_200, frame: { jsonrpc: '2.0', id: 'tutulab-init', result: { authMethods: [{ id: 'oauth' }] } } },
+        { dir: 'out', at: 1_300, frame: { jsonrpc: '2.0', id: 'tutulab-session', method: 'session/new', params: { cwd: `${HOME}/work/repo`, mcpServers: [{ name: 'tutulab', command: 'node', env: [{ name: 'TUTULAB_TOKEN', value: 'mcp-secret-value' }] }] } } },
         { dir: 'out', at: 1_400, ref: 'r1', frame: { jsonrpc: '2.0', id: 3, method: 'session/prompt', params: { prompt: [{ type: 'text', text: 'my private question' }] } } },
         { dir: 'in', at: 1_500, frame: { jsonrpc: '2.0', id: 9, error: { code: -32603, message: 'boom' } } }
       ]
@@ -37,7 +37,7 @@ describe('a chat start report', () => {
   const text = redactReport(startReport(failure()), HOME)
 
   it('says what failed, where and on what', () => {
-    expect(text).toContain('Antumi: 0.23.0')
+    expect(text).toContain('tutuLab: 0.23.0')
     expect(text).toContain(`OS: ${process.platform} ${process.arch}`)
     expect(text).toContain('Agent: Antigravity (antigravity)')
     expect(text).toContain('Backend: managed')
@@ -56,16 +56,16 @@ describe('a chat start report', () => {
   it('shows the command up to the prompt and the environment by name only', () => {
     expect(text).toContain('Command: ~/.local/bin/agy acp --api-key [redacted] --cwd ~/work/repo -- [prompt omitted]')
     expect(text).not.toContain('secret prompt text')
-    expect(text).toContain('Environment set by Antumi (names only): ANTUMI_TOKEN, HTTPS_PROXY, NODE_OPTIONS')
+    expect(text).toContain('Environment set by tutuLab (names only): HTTPS_PROXY, NODE_OPTIONS, TUTULAB_TOKEN')
     expect(text).not.toContain('tok-value-1234')
     expect(text).toContain('Environment removed: ALL_PROXY')
-    expect(text).toContain('Proxy set by Antumi: http://127.0.0.1:7890')
+    expect(text).toContain('Proxy set by tutuLab: http://127.0.0.1:7890')
     expect(text).not.toContain('user:pass')
   })
 
   it('lists the protocol frames with their timing but never a user\'s message', () => {
-    expect(text).toContain('+0.010s → id="antumi-init" initialize params={"protocolVersion":1}')
-    expect(text).toContain('+0.200s ← id="antumi-init" result=')
+    expect(text).toContain('+0.010s → id="tutulab-init" initialize params={"protocolVersion":1}')
+    expect(text).toContain('+0.200s ← id="tutulab-init" result=')
     expect(text).toContain('+0.400s → id=3 session/prompt [user message omitted]')
     expect(text).not.toContain('my private question')
     expect(text).toContain('error={"code":-32603,"message":"boom"}')
@@ -81,7 +81,7 @@ describe('a chat start report', () => {
   it('says so when the agent was never started', () => {
     const early = startReport(failure({ spawnedAt: null, snapshot: null, env: null, reason: 'daemon-outdated' }))
     expect(early).toContain('Elapsed since spawn: not spawned')
-    expect(early).toContain('Environment set by Antumi (names only): unknown')
+    expect(early).toContain('Environment set by tutuLab (names only): unknown')
     expect(early).toContain('(none)')
   })
 })

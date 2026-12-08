@@ -1,4 +1,4 @@
-import type { ChatReferenceTarget } from '@antumi/protocol'
+import type { ChatReferenceTarget } from '@tutulab/protocol'
 import { useSyncExternalStore, type MouseEventHandler, type ReactNode } from 'react'
 import { isDarkTheme, onThemeChange } from '../appearance'
 import { isHeldPaste, mentionLabel } from '../chat-mentions'

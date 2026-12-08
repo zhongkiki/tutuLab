@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useState } from 'react'
-import type { ProjectHead } from '@antumi/protocol'
+import type { ProjectHead } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { BranchStatusDetails, type BranchTarget } from './BranchStatus'
 import { ChatPicker } from './ChatPicker'

@@ -1,4 +1,4 @@
-import type { Conversation } from '@antumi/protocol'
+import type { Conversation } from '@tutulab/protocol'
 
 export function canManageConversation(conversation: Conversation): boolean {
   return !conversation.taskId && !conversation.parentConversationId && !conversation.squadRunId && !conversation.discussionId && !conversation.helperOf

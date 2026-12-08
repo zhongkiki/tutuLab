@@ -9,7 +9,7 @@ type Ui = { select: (title: string, options: string[]) => Promise<string | undef
 type Handler = (event: { toolName: string; input: Record<string, unknown> }, ctx: { ui: Ui }) => Promise<{ block: true; reason: string } | undefined>
 type Command = { handler: (args: string) => Promise<void> }
 
-const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-omp-extension-'))
+const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-omp-extension-'))
 afterAll(() => rmSync(dir, { recursive: true, force: true }))
 let loads = 0
 
@@ -19,7 +19,7 @@ async function load(config: Partial<OmpExtensionConfig>, answer: (title: string,
   const file = path.join(dir, `extension-${++loads}.mjs`)
   writeFileSync(file, OMP_EXTENSION_SOURCE)
   const readyFile = path.join(dir, `ready-${loads}`)
-  process.env[OMP_CONFIG_ENV] = JSON.stringify({ mode: 'ask', noEdit: [], workDirs: [], readTools: ['mcp__antumi_show_preview'], readyFile, ...config })
+  process.env[OMP_CONFIG_ENV] = JSON.stringify({ mode: 'ask', noEdit: [], workDirs: [], readTools: ['mcp__tutulab_show_preview'], readyFile, ...config })
   const extension: { default: (pi: unknown) => void } = await import(pathToFileURL(file).href)
   const commands = new Map<string, Command>()
   const asked: string[] = []
@@ -35,20 +35,20 @@ async function load(config: Partial<OmpExtensionConfig>, answer: (title: string,
 
 const cwd = process.cwd()
 
-describe('Antumi extension for omp', () => {
+describe('tutuLab extension for omp', () => {
   it('says it is loaded and switches mode on its command', async () => {
     const { commands, blocked, ready } = await load({ mode: 'readOnly' })
     expect(ready).toBe(true)
     expect(await blocked('write', { path: 'a.txt', content: '' })).toContain('只读模式')
-    await commands.get('antumi-mode')?.handler('bypass')
+    await commands.get('tutulab-mode')?.handler('bypass')
     expect(await blocked('write', { path: 'a.txt', content: '' })).toBeNull()
-    await expect(commands.get('antumi-mode')?.handler('nonsense')).rejects.toThrow('unknown mode')
+    await expect(commands.get('tutulab-mode')?.handler('nonsense')).rejects.toThrow('unknown mode')
   })
 
   it('lets plan and readOnly read, search and run read-only commands, and refuses the rest', async () => {
     for (const mode of ['plan', 'readOnly'] as const) {
       const { blocked } = await load({ mode })
-      for (const tool of ['read', 'grep', 'glob', 'ast_grep', 'ask', 'todo', 'mcp__antumi_show_preview']) expect(await blocked(tool, { path: 'a.txt' })).toBeNull()
+      for (const tool of ['read', 'grep', 'glob', 'ast_grep', 'ask', 'todo', 'mcp__tutulab_show_preview']) expect(await blocked(tool, { path: 'a.txt' })).toBeNull()
       for (const command of [
         'git diff HEAD', 'git status', 'ls -la', 'rg TODO src', 'find . -name "*.ts"',
         'rg -n "alpha|beta" README.md', 'grep -nE "(a|b)" "file name"', 'rg -in -e "a|b" src',
@@ -62,14 +62,14 @@ describe('Antumi extension for omp', () => {
         'rg "a|$HOME"', 'rg "a|$(echo beta)"', 'rg "unterminated|pattern', 'rg "a|b" \\',
         'rg "a|b"' + '\n' + 'echo hello', 'rg "a|b"' + '\r' + 'echo hello', 'rg "a|b" --help',
       ]) expect(await blocked('bash', { command })).toContain('只读命令')
-      for (const tool of ['write', 'edit', 'ast_edit', 'eval', 'task', 'mcp__antumi_terminal_run', 'mcp__echo_echo']) expect(await blocked(tool, { path: 'a.txt' })).toContain(mode === 'plan' ? '规划模式' : '只读模式')
+      for (const tool of ['write', 'edit', 'ast_edit', 'eval', 'task', 'mcp__tutulab_terminal_run', 'mcp__echo_echo']) expect(await blocked(tool, { path: 'a.txt' })).toContain(mode === 'plan' ? '规划模式' : '只读模式')
       // A session's scratch file is no project's.
       expect(await blocked('write', { path: 'local://notes.md', content: '' })).toBeNull()
     }
   })
 
   it('refuses edits outside the project in acceptEdits, and edits it cannot place', async () => {
-    const other = path.join(os.tmpdir(), 'antumi-other-project')
+    const other = path.join(os.tmpdir(), 'tutulab-other-project')
     const { blocked } = await load({ mode: 'acceptEdits', workDirs: [other] })
     expect(await blocked('write', { path: 'src/a.ts', content: '' })).toBeNull()
     expect(await blocked('write', { path: '..notes.ts', content: '' })).toBeNull()

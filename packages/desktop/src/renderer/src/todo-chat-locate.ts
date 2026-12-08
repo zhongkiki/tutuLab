@@ -1,4 +1,4 @@
-import { todoGroupMarker, todoItemMarker, todoToolKind, type ChatItem } from '@antumi/protocol'
+import { todoGroupMarker, todoItemMarker, todoToolKind, type ChatItem } from '@tutulab/protocol'
 
 export type TodoToolItem = Extract<ChatItem, { kind: 'tool' }>
 

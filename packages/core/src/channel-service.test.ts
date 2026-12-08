@@ -4,7 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AgentProfile, MAX_CHANNEL_ANSWER_CHARS, conversationAlert, isLocked, waitingCount, type Channel, type ChatItem, type Conversation } from '@antumi/protocol'
+import { AgentProfile, MAX_CHANNEL_ANSWER_CHARS, conversationAlert, isLocked, waitingCount, type Channel, type ChatItem, type Conversation } from '@tutulab/protocol'
 import { AttachmentStore } from './attachment-store'
 import type { ChannelAction, ChannelEvent, ChannelGatewayToCore, CoreToChannelGateway } from './channel-gateway-ipc'
 import { ChannelService, type ChannelServiceOptions } from './channel-service'
@@ -89,14 +89,14 @@ describe('ChannelService', () => {
   }
 
   beforeEach(async () => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-channel-service-')))
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-channel-service-')))
     repo = path.join(root, 'app')
     mkdirSync(path.join(repo, 'src'), { recursive: true })
     writeFileSync(path.join(repo, 'src', 'auth.ts'), 'export function login() {}\n')
     execFileSync('git', ['init', '-q'], { cwd: repo })
     execFileSync('git', ['add', '.'], { cwd: repo })
     execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '-m', 'init'], { cwd: repo })
-    const database = path.join(root, 'antumi.db')
+    const database = path.join(root, 'tutulab.db')
     tasks = new TaskStore(database)
     conversationStore = new ConversationStore(database)
     projects = new ProjectRegistry(database)
@@ -387,11 +387,11 @@ describe('ChannelService', () => {
       expect(conversations.list(true, true, true).map((each) => each.id)).toEqual([conversation.id])
       // The projects are its own to read: of the registry's tools it has none, and no server for them.
       expect(channels.toolNames(conversation.id)).toEqual([])
-      expect(JSON.stringify(daemon.spawns[0]!.args)).not.toContain('antumiChannel')
+      expect(JSON.stringify(daemon.spawns[0]!.args)).not.toContain('tutulabChannel')
       expect(await channels.callTool(conversation.id, 'project_read', { project: 'app', path: 'src/auth.ts' })).toEqual({ text: '主人没有开放这个工具。', isError: true })
     })
 
-    it('collects tasks where its channel lets it, on a server beside Antumi\'s, started again when that changes', async () => {
+    it('collects tasks where its channel lets it, on a server beside tutuLab\'s, started again when that changes', async () => {
       profiles = [developer]
       const first = await ask()
       const conversation = await answered()
@@ -401,7 +401,7 @@ describe('ChannelService', () => {
       await ask({ thread: first.messageId, text: '建个任务' })
       expect((await answered()).id).toBe(conversation.id)
       expect(daemon.spawns).toHaveLength(2)
-      expect(JSON.stringify(daemon.spawns[1]!.args)).toContain('antumiChannel')
+      expect(JSON.stringify(daemon.spawns[1]!.args)).toContain('tutulabChannel')
       const prompt = daemon.spawns[1]!.args[daemon.spawns[1]!.args.indexOf('--append-system-prompt') + 1]
       expect(prompt).toContain('task_create')
     })
@@ -461,7 +461,7 @@ describe('ChannelService', () => {
     const questionTimers = (spy: { mock: { calls: unknown[][] } }) => spy.mock.calls.filter((call) => String(call[0]).includes('timedOut'))
     const timers = (spy: { mock: { calls: unknown[][] } }) => questionTimers(spy).map((call) => call[1])
 
-    it('tells the asker once that a step waits on the owner, and goes on and answers once the owner allows it in Antumi', async () => {
+    it('tells the asker once that a step waits on the owner, and goes on and answers once the owner allows it in tutuLab', async () => {
       profiles = [asking]
       const echo = daemon.reply
       asksFirst()
@@ -482,7 +482,7 @@ describe('ChannelService', () => {
       const states = changes.filter((each) => each.id === waiting.id)
       expect(states.some((each, index) => index > 0 && conversationAlert(states[index - 1], each, () => false) === 'waiting')).toBe(true)
       expect(waitingCount([now])).toBe(1)
-      // Allowed in Antumi: the turn goes on, and its reply is the answer.
+      // Allowed in tutuLab: the turn goes on, and its reply is the answer.
       conversations.userAnswers(waiting.id, 'ask-1')
       await conversations.respond(waiting.id, 'ask-1', { decision: 'allow' })
       echo(now.sessionId!, '已推送')
@@ -492,7 +492,7 @@ describe('ChannelService', () => {
       expect(posts().filter((text) => text === OWNER_WAITS)).toHaveLength(1)
     })
 
-    it('says nothing of a step Antumi answers itself', async () => {
+    it('says nothing of a step tutuLab answers itself', async () => {
       profiles = [developer]
       asksFirst()
       await ask()
@@ -909,7 +909,7 @@ describe('ChannelService', () => {
     vi.spyOn(conversations, 'create').mockRejectedValueOnce(new Error('pi lists no model glm-5.2; sk-123456789012345678901234'))
     await ask()
     await deliverAll()
-    const reader = new ChannelStore(path.join(root, 'antumi.db'))
+    const reader = new ChannelStore(path.join(root, 'tutulab.db'))
     try {
       expect(reader.requests(channel.id, null, 1)[0]).toMatchObject({
         state: 'failed', conversationId: null, startedAt: null, error: 'pi lists no model glm-5.2; [已隐藏]'
@@ -992,7 +992,7 @@ describe('ChannelService', () => {
   })
 
   it('posts a task report as it does an answer, naming the asker on its first piece, and says when its posts are done', async () => {
-    const task = tasks.create('加导出', { repos: [{ path: repo, worktreePath: path.join(root, 'worktrees', 'app'), branch: 'antumi/x', startRef: null, start: null }] })
+    const task = tasks.create('加导出', { repos: [{ path: repo, worktreePath: path.join(root, 'worktrees', 'app'), branch: 'tutulab/x', startRef: null, start: null }] })
     const reportId = '55555555-5555-4555-8555-555555555555'
     const text = `已提交验收：#1 加导出\n\n改在 ${path.join(root, 'worktrees', 'app', 'src', 'export.ts')}，有问题找 owner@example.com。\n\n${'长'.repeat(4000)}`
     expect(await channels.postReport({ channelId: channel.id, reportId, place: 'C1', thread: '1.2', text, mention: 'U1', task })).toBe(true)
@@ -1297,7 +1297,7 @@ describe('ChannelService', () => {
         return { send: (message) => toGateway.push(message), stop: () => {} }
       }
     })
-    const lock = new DatabaseSync(path.join(root, 'antumi.db'))
+    const lock = new DatabaseSync(path.join(root, 'tutulab.db'))
     try {
       lock.exec('BEGIN IMMEDIATE')
       channels.start()

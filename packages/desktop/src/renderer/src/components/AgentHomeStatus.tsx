@@ -1,4 +1,4 @@
-import type { AgentProfile } from '@antumi/protocol'
+import type { AgentProfile } from '@tutulab/protocol'
 import { agentHome, openAgentHome } from '../agent-home'
 import { conversationGlyph, conversationState, timeAgo } from '../conversation-state'
 import { useCore } from '../core-store'

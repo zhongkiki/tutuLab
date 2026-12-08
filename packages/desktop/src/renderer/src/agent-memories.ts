@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect } from 'react'
-import { RpcError, memoryCapacity, memoryUse, type AgentCall, type AgentMemory, type ChatItem, type Conversation, type MemoryScope, type RpcConnection } from '@antumi/protocol'
+import { RpcError, memoryCapacity, memoryUse, type AgentCall, type AgentMemory, type ChatItem, type Conversation, type MemoryScope, type RpcConnection } from '@tutulab/protocol'
 import { changeAgentMemories, useAgentMemorySupported, useCore, watchAgentMemories, type AgentMemoryList } from './core-store'
 import { getLocale, t } from './i18n'
 import { reasonText } from './labels'
@@ -193,7 +193,7 @@ export function useHeldMemories<Call extends MemoryCall>(tools: readonly Call[])
 // would change it. One already accepted comes back as it is; one deleted since leaves the list
 // here too, and its row says so. Anything else core refused (its scope is full) is said in words.
 export async function acceptAgentMemory(rpc: RpcConnection | null, { profileId, id }: Pick<HeldMemory, 'profileId' | 'id'>): Promise<{ problem: string | null }> {
-  if (!rpc) return { problem: t('coreStore.notConnectedToAntumiCore') }
+  if (!rpc) return { problem: t('coreStore.notConnectedToTutuLabCore') }
   try {
     const accepted = await rpc.call('agentMemories.accept', { id })
     changeAgentMemories(profileId, (list) => {
@@ -216,7 +216,7 @@ export function memoryProblemText(error: unknown): string {
 // The user's own entry, new or the one named rewritten, shown at once where it was kept; else why
 // core refused it.
 export async function saveAgentMemory(rpc: RpcConnection | null, entry: { profileId: string; id?: string; text: string; project: string | null }): Promise<{ problem: string | null }> {
-  if (!rpc) return { problem: t('coreStore.notConnectedToAntumiCore') }
+  if (!rpc) return { problem: t('coreStore.notConnectedToTutuLabCore') }
   try {
     const saved = await rpc.call('agentMemories.save', entry)
     changeAgentMemories(entry.profileId, (list) => ({ ...list, memories: list.memories.some((each) => each.id === saved.id) ? list.memories.map((each) => (each.id === saved.id ? saved : each)) : [...list.memories, saved] }))

@@ -9,8 +9,8 @@ describe('guidePage', () => {
   })
 
   it('finds a heading in both bundled guides', () => {
-    expect(guideFor('zh-CN').title).toBe('Antumi 使用指南')
-    expect(guideFor('en').title).toBe('Antumi user guide')
+    expect(guideFor('zh-CN').title).toBe('tutuLab 使用指南')
+    expect(guideFor('en').title).toBe('tutuLab user guide')
   })
 
   it('bundles every screenshot the guides show', () => {
@@ -22,10 +22,10 @@ describe('guidePage', () => {
   })
 
   it('links configuration topics to its place in Settings, and only to sections that exist', () => {
-    expect(guideSettingsSection('antumi:settings/model-providers')).toBe('model-providers')
+    expect(guideSettingsSection('tutulab:settings/model-providers')).toBe('model-providers')
     expect(guideSettingsSection('https://example.com')).toBeNull()
     for (const locale of ['zh-CN', 'en'] as const) {
-      const sections = [...guideFor(locale).body.matchAll(/\]\((antumi:[^)]+)\)/g)].map((match) => guideSettingsSection(match[1] ?? ''))
+      const sections = [...guideFor(locale).body.matchAll(/\]\((tutulab:[^)]+)\)/g)].map((match) => guideSettingsSection(match[1] ?? ''))
       expect(sections).toEqual(['agents', 'model-providers', 'accounts', 'plugins', 'mobile', 'permissions', 'conversation'])
     }
   })

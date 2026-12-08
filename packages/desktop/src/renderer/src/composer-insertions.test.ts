@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ChatImage, ChatReference } from '@antumi/protocol'
+import type { ChatImage, ChatReference } from '@tutulab/protocol'
 import { appendComposerInsertion, insertIntoComposer, takeComposerInsertions } from './composer-insertions'
 
 const reference: ChatReference = { start: 0, end: 4, target: { kind: 'file', path: '/repo/a.ts', relative: 'a.ts' } }

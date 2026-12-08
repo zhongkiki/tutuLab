@@ -6,7 +6,7 @@ import { detectKimi, kimiCompatible, kimiInstallation } from './kimi-cli'
 import { kimi } from './kimi-adapter'
 
 let root: string
-beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'antumi-kimi-cli-')) })
+beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-kimi-cli-')) })
 afterEach(() => { rmSync(root, { recursive: true, force: true }) })
 const executable = (body: string) => writeFileSync(path.join(root, 'kimi'), `#!${process.execPath}\n${body}`, { mode: 0o755 })
 
@@ -31,7 +31,7 @@ describe('Kimi Code CLI', () => {
     expect(kimiInstallation('darwin').shell).toBe('bash')
     expect(kimiInstallation('linux').shell).toBe('bash')
     expect(kimi.command({ providerSessionId: null, resume: false, handoffPath: null, extraProjects: [] })).toEqual({ command: 'kimi', args: ['acp'] })
-    // Its native fork retains the source MCP servers; Antumi must create a scoped handoff instead.
+    // Its native fork retains the source MCP servers; tutuLab must create a scoped handoff instead.
     expect(kimi.session.nativeFork).toBe('none')
   })
 })

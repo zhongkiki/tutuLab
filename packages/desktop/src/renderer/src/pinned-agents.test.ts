@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { AgentProfile, Conversation } from '@antumi/protocol'
+import { AgentProfile, Conversation } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { usePreferences } from './preferences'
 import { agentConversation, newAgentConversation, openPinnedAgent, pinAgent, pinnedAgents } from './pinned-agents'

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
-import { AgentKind, AgentProfile, ChatContextUse, Conversation, ConversationChannel, ConversationMessage, ConversationStage, ProviderRoute, TaskSource } from '@antumi/protocol'
+import { AgentKind, AgentProfile, ChatContextUse, Conversation, ConversationChannel, ConversationMessage, ConversationStage, ProviderRoute, TaskSource } from '@tutulab/protocol'
 import { isSqliteBusy } from './sqlite-busy'
 
 const lastEnded = (column: string) => `(SELECT ${column} FROM conversation_stages
@@ -46,7 +46,7 @@ export type ChatOptions = z.infer<typeof ChatOptions>
 const CleanedWorktree = z.object({ dir: z.string(), repo: z.string(), branch: z.string().nullable(), head: z.string() })
 export type CleanedWorktree = z.infer<typeof CleanedWorktree>
 
-// A session an agent ran outside Antumi, as it was imported: through its record of this time, from
+// A session an agent ran outside tutuLab, as it was imported: through its record of this time, from
 // its file as it stood at the other.
 const SessionImport = z.object({ agent: AgentKind, sessionId: z.string(), conversationId: z.string(), importedThrough: z.number(), sourceModifiedAt: z.number() })
 export type SessionImport = z.infer<typeof SessionImport>
@@ -429,7 +429,7 @@ export class ConversationStore {
             this.retryChatOffsets()
             break
           }
-          console.error('[antumi-core] saving chat output progress failed:', error)
+          console.error('[tutulab-core] saving chat output progress failed:', error)
         }
         this.pendingChatOffsets.delete(id)
       }

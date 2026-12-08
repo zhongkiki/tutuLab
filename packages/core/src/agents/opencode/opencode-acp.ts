@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import type { ChatRecord, ChatStageOptions } from '../../chat-driver'
 import { AcpDriver } from '../acp/acp-driver'
 import { opencodeDialect } from './opencode-dialect'
@@ -8,7 +8,7 @@ export const OPENCODE_MODES = opencodeDialect.modes
 
 const PromptReply = z.looseObject({ result: z.looseObject({ stopReason: z.string().optional() }).optional() })
 
-const GOAL_NOTICE = '/goal 已交给 OpenCode 在后台执行，OpenCode 暂不把进度和状态传回 Antumi；可用 /goal pause 暂停、/goal resume 继续、/goal clear 清除。'
+const GOAL_NOTICE = '/goal 已交给 OpenCode 在后台执行，OpenCode 暂不把进度和状态传回 tutuLab；可用 /goal pause 暂停、/goal resume 继续、/goal clear 清除。'
 
 // OpenCode's own /goal (its GoalPlugin) takes an argument; a bare /goal only reports an error.
 export function isOpenCodeGoalCommand(text: string): boolean {

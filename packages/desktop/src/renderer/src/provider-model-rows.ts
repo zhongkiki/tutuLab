@@ -1,4 +1,4 @@
-import type { ProviderModel } from '@antumi/protocol'
+import type { ProviderModel } from '@tutulab/protocol'
 import { formatTokens, parseTokens, pickedIds } from './provider-model-limits'
 
 // One model as the provider form's table edits it: each cell as typed, and the model as known

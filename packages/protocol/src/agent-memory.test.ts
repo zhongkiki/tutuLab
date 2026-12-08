@@ -33,10 +33,10 @@ describe('an agent\'s memory', () => {
 
   it('names its tools as each agent calls them, and no other tool as one of them', () => {
     expect(memoryToolName('save')).toBe('memory_save')
-    expect(memoryToolKind('mcp__antumi__memory_save')).toBe('save')
-    expect(memoryToolKind('antumi.memory_forget')).toBe('forget')
+    expect(memoryToolKind('mcp__tutulab__memory_save')).toBe('save')
+    expect(memoryToolKind('tutulab.memory_forget')).toBe('forget')
     expect(memoryToolKind('mcp__other__memory_save')).toBeNull()
-    expect(memoryToolKind('mcp__antumi__user_todo_add')).toBeNull()
+    expect(memoryToolKind('mcp__tutulab__user_todo_add')).toBeNull()
   })
 
   it('tells an agent which words it dropped, for a client to read back', () => {

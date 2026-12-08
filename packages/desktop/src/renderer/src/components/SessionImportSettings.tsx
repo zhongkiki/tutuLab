@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState } from 'react'
-import { isAgentKind, type AgentKind, type Conversation, type ExternalSession } from '@antumi/protocol'
+import { isAgentKind, type AgentKind, type Conversation, type ExternalSession } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { perform, selectConversation, useCore } from '../core-store'
 import { agentLabel } from '../labels'
@@ -105,7 +105,7 @@ export function SessionImportSettings() {
     }
   }
 
-  if (!connected) return <p className="settings-empty">{t('ChatCommandSettings.connectToAntumiCoreToView')}</p>
+  if (!connected) return <p className="settings-empty">{t('ChatCommandSettings.connectToTutuLabCoreToView')}</p>
   return (
     <>
       <p className="settings-note">{t('SessionImportSettings.note')}</p>

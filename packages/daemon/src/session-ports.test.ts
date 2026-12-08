@@ -33,10 +33,10 @@ describe('listening process parsers', () => {
 
   it('reads the owner from the environment ps -E prints after the arguments', () => {
     const owner = 'conversation:11111111-1111-4111-8111-111111111111'
-    expect([...parseProcessOwners(`  120 node server.js PATH=/usr/bin ANTUMI_OWNER=${owner} HOME=/Users/me\n  200 node other.js PATH=/usr/bin\n  300 /bin/launchd`)])
+    expect([...parseProcessOwners(`  120 node server.js PATH=/usr/bin TUTULAB_OWNER=${owner} HOME=/Users/me\n  200 node other.js PATH=/usr/bin\n  300 /bin/launchd`)])
       .toEqual([[120, owner]])
     // The environment follows the arguments, so an argument that looks like it does not count.
-    expect(parseProcessOwners(`  120 node ANTUMI_OWNER=terminal:fake ANTUMI_OWNER=${owner}`).get(120)).toBe(owner)
+    expect(parseProcessOwners(`  120 node TUTULAB_OWNER=terminal:fake TUTULAB_OWNER=${owner}`).get(120)).toBe(owner)
   })
 
   it('preserves spaces in process working directories', () => {

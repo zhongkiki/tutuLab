@@ -4,7 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import type { ModelProviderInput } from '@antumi/protocol'
+import type { ModelProviderInput } from '@tutulab/protocol'
 import { AttachmentStore } from '../../attachment-store'
 import { ConversationService } from '../../conversation-service'
 import { ConversationStore } from '../../conversation-store'
@@ -77,9 +77,9 @@ function zcode(sessionId: string, text: string): void {
 }
 
 beforeEach(async () => {
-  root = mkdtempSync(path.join(os.tmpdir(), 'antumi-zcode-conversation-'))
+  root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-zcode-conversation-'))
   sessions = path.join(root, 'sessions')
-  const database = path.join(root, 'antumi.db')
+  const database = path.join(root, 'tutulab.db')
   tasks = new TaskStore(database); store = new ConversationStore(database); projects = new ProjectRegistry(database)
   mkdirSync(path.join(root, 'attachments'))
   daemon = fakeChatDaemon()
@@ -121,14 +121,14 @@ describe('ZCode on a model provider', () => {
     const { command, args, env } = spawn()
     expect(command).toBe(cli)
     expect(args).toEqual(['app-server', '--stdio'])
-    expect(env).toMatchObject({ ZCODE_DATA_BASE_DIR: dir, ZCODE_PERSONAL_PROVIDER_CONFIG_FILE: path.join(dir, '.zcode', 'v2', 'provider_config.json'), ANTUMI_MODEL_PROVIDER: providerId })
+    expect(env).toMatchObject({ ZCODE_DATA_BASE_DIR: dir, ZCODE_PERSONAL_PROVIDER_CONFIG_FILE: path.join(dir, '.zcode', 'v2', 'provider_config.json'), TUTULAB_MODEL_PROVIDER: providerId })
     // The key is in the file alone: not on the command line, not in the environment.
     expect([...args, ...Object.values(env)].join(' ')).not.toContain(KEY)
     const file = env.ZCODE_PERSONAL_PROVIDER_CONFIG_FILE!
     expect(statSync(dir).mode & 0o777).toBe(0o700)
     expect(statSync(file).mode & 0o777).toBe(0o600)
     expect(JSON.parse(readFileSync(file, 'utf8')).config.providerConfigRules.providerRules[0].config).toMatchObject({ access: { apiKey: KEY }, api: { type: 'anthropic-messages', baseUrl: 'http://127.0.0.1:4000/api/anthropic' } })
-    expect(daemon.written(created.sessionId!)).toContainEqual(expect.objectContaining({ params: expect.objectContaining({ type: 'switchModelConfig', payload: expect.objectContaining({ provider: `antumi-${providerId}`, model: 'glm-5.3' }) }) }))
+    expect(daemon.written(created.sessionId!)).toContainEqual(expect.objectContaining({ params: expect.objectContaining({ type: 'switchModelConfig', payload: expect.objectContaining({ provider: `tutulab-${providerId}`, model: 'glm-5.3' }) }) }))
     await service.send(created.id, 'hi')
     await settle()
     expect(service.chatPage(created.id).items.filter((item) => item.kind === 'assistant').map((item) => item.kind === 'assistant' && item.text)).toEqual(['hello from GLM'])

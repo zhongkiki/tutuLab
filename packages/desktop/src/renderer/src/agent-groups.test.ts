@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AgentGroup } from '@antumi/protocol'
+import type { AgentGroup } from '@tutulab/protocol'
 import { ALL_GROUPS, UNGROUPED, currentGroupFilter, groupCounts, groupOf, groupSections, inGroupFilter, withGroupSections } from './agent-groups'
 
 const group = (id: string, name: string): AgentGroup => ({ id, name, createdAt: 1, updatedAt: 1 })

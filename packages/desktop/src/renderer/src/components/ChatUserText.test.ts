@@ -1,13 +1,13 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { conversationReference, type ChatReference, type Conversation } from '@antumi/protocol'
+import { conversationReference, type ChatReference, type Conversation } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { ChatUserText } from './ChatUserText'
 import { ChatMarkdown } from './ChatMarkdown'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 
@@ -49,7 +49,7 @@ describe('conversation reference display', () => {
     expect(html).toContain(`data-conversation-id="${conversation.id}"`)
     expect(html).toContain('>鉴权方案</span>')
     expect(html).toContain('data-reference-kind="link" title="https://example.com"')
-    expect(html).not.toContain('antumi://')
+    expect(html).not.toContain('tutulab://')
     expect(html).not.toContain('disabled')
     expect(renderToStaticMarkup(createElement(ChatMarkdown, { text: reference, highlight: false }))).toContain(`data-conversation-id="${conversation.id}"`)
   })

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite'
 import { z } from 'zod'
 import { Rejection } from './rejection'
-import { SourceSnapshot, Task, TaskAttempt, TaskChannelSource, TaskImage, TaskLaunchOptions, TaskPlan, TaskSource, TaskStart, type TaskStatus } from '@antumi/protocol'
+import { SourceSnapshot, Task, TaskAttempt, TaskChannelSource, TaskImage, TaskLaunchOptions, TaskPlan, TaskSource, TaskStart, type TaskStatus } from '@tutulab/protocol'
 
 const TASK_AUTO_RUN_MIGRATION = 'ALTER TABLE tasks ADD COLUMN auto_run INTEGER NOT NULL DEFAULT 0;'
 
@@ -326,7 +326,7 @@ export const MIGRATIONS = [
   `ALTER TABLE conversations ADD COLUMN model_provider TEXT;
    ALTER TABLE conversation_stages ADD COLUMN provider_route TEXT;`,
   TASK_AUTO_RUN_MIGRATION,
-  // Sessions an agent ran outside Antumi, imported as conversations: how far each was taken in
+  // Sessions an agent ran outside tutuLab, imported as conversations: how far each was taken in
   // (its last record's time) and how its file stood then.
   `CREATE TABLE session_imports (
      agent TEXT NOT NULL, provider_session_id TEXT NOT NULL,
@@ -707,7 +707,7 @@ function parseColumn<T>(schema: z.ZodType<T>, raw: string | null, where: string)
   }
   const parsed = schema.safeParse(jsonOrUndefined(raw))
   if (!parsed.success) {
-    console.error(`[antumi-core] unreadable ${where}; treating it as empty`)
+    console.error(`[tutulab-core] unreadable ${where}; treating it as empty`)
     return null
   }
   return parsed.data

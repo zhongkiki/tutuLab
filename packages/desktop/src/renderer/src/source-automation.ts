@@ -1,4 +1,4 @@
-import { SOURCE_RUN_AWAITING_REPLY, type AutoInvestigationRun, type SourceFixInfo, type SourceFixSettled, type Task } from '@antumi/protocol'
+import { SOURCE_RUN_AWAITING_REPLY, type AutoInvestigationRun, type SourceFixInfo, type SourceFixSettled, type Task } from '@tutulab/protocol'
 import { t } from './i18n'
 
 // The inbox's view of automatic runs by where they stand (docs/SOURCE-AUTO-INVESTIGATION.md):

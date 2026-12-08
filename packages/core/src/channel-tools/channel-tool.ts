@@ -1,5 +1,5 @@
 import type { z } from 'zod'
-import type { TaskStatus } from '@antumi/protocol'
+import type { TaskStatus } from '@tutulab/protocol'
 
 // Only the projects and task collection capability core grants this call.
 export type ChannelTaskInput = { title: string; details: string; projects: string[] }

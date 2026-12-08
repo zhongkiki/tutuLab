@@ -114,7 +114,7 @@ it('redacts credentials when logging the Core system proxy', async () => {
   vi.useFakeTimers()
   try {
     await useSystemProxy({ platform: 'win32', env: { HTTPS_PROXY: 'http://user:secret@localhost:8080' }, run: async () => '' })
-    expect(log).toHaveBeenCalledWith('[antumi-core] proxy for its own requests: http://***@localhost:8080')
+    expect(log).toHaveBeenCalledWith('[tutulab-core] proxy for its own requests: http://***@localhost:8080')
     expect(JSON.stringify(log.mock.calls)).not.toContain('secret')
     await getGlobalDispatcher().close()
   } finally { setGlobalDispatcher(previous); vi.clearAllTimers(); vi.useRealTimers(); log.mockRestore() }

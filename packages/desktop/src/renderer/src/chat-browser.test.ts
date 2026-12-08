@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { describeBrowserPage, describeClosedTab, type ChatItem } from '@antumi/protocol'
+import { describeBrowserPage, describeClosedTab, type ChatItem } from '@tutulab/protocol'
 import { browserRunTabs } from './chat-browser'
 
 type ToolItem = Extract<ChatItem, { kind: 'tool' }>
@@ -7,10 +7,10 @@ const tabId = '10dbacd0-d598-495a-997a-498a87d1e70e'
 const otherId = '20dbacd0-d598-495a-997a-498a87d1e70e'
 const page = (url: string, id = tabId, closed = false) => ({ id, title: url, url, closed })
 const call = (id: string, url: string, changes: Partial<ToolItem> = {}): ToolItem => ({
-  id, stageId: 'stage', revision: 1, at: 0, kind: 'tool', name: 'antumi.browser_navigate',
+  id, stageId: 'stage', revision: 1, at: 0, kind: 'tool', name: 'tutulab.browser_navigate',
   title: url, input: null, output: describeBrowserPage(page(url), 'snapshot'), status: 'done', diffs: [], ...changes
 })
-const close = (id: string, tab: string): ToolItem => call(id, '', { name: 'antumi.browser_tabs', output: describeClosedTab(tab) })
+const close = (id: string, tab: string): ToolItem => call(id, '', { name: 'tutulab.browser_tabs', output: describeClosedTab(tab) })
 
 describe('browserRunTabs', () => {
   it('keeps a tab at its latest successful page, even across different URLs and refreshes', () => {
@@ -20,9 +20,9 @@ describe('browserRunTabs', () => {
   })
 
   it('uses snapshots and interactions to update a page reached without an explicit navigation', () => {
-    const tools = [call('a', 'http://localhost/', { name: 'antumi.browser_tabs' }),
-      call('b', 'http://localhost/next', { name: 'mcp__antumi__browser_click' }),
-      call('c', 'http://localhost/final', { name: 'antumi.browser_snapshot' })]
+    const tools = [call('a', 'http://localhost/', { name: 'tutulab.browser_tabs' }),
+      call('b', 'http://localhost/next', { name: 'mcp__tutulab__browser_click' }),
+      call('c', 'http://localhost/final', { name: 'tutulab.browser_snapshot' })]
     expect(browserRunTabs(tools).tabs).toEqual([page('http://localhost/final')])
   })
 

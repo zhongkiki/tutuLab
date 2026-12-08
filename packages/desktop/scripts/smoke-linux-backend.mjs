@@ -18,12 +18,12 @@ const manifest = JSON.parse(await readFile(archive.replace(/\.tar\.gz$/, '.json'
 const bytes = await readFile(archive)
 assert.equal(createHash('sha256').update(bytes).digest('hex'), manifest.sha256, 'Archive checksum')
 
-const home = await mkdtemp(path.join(tmpdir(), 'antumi-backend-smoke-'))
+const home = await mkdtemp(path.join(tmpdir(), 'tutulab-backend-smoke-'))
 // Where an install puts it (docs/WSL.md 安装和启动): unpacked into the home itself, the archive's
 // plugins folder would land in the one core keeps installed plugins in.
-const antumiHome = path.join(home, '.antumi')
-const backend = path.join(antumiHome, 'backend', `${manifest.version}-${manifest.sha256.slice(0, 12)}`)
-const env = { ...process.env, ANTUMI_HOME: antumiHome, HOME: home, XDG_CONFIG_HOME: path.join(home, 'config'), XDG_CACHE_HOME: path.join(home, 'cache') }
+const tutulabHome = path.join(home, '.tutulab')
+const backend = path.join(tutulabHome, 'backend', `${manifest.version}-${manifest.sha256.slice(0, 12)}`)
+const env = { ...process.env, TUTULAB_HOME: tutulabHome, HOME: home, XDG_CONFIG_HOME: path.join(home, 'config'), XDG_CACHE_HOME: path.join(home, 'cache') }
 const children = []
 let logs = ''
 try {
@@ -43,7 +43,7 @@ try {
     child.stderr.on('data', (chunk) => { logs += chunk })
     children.push(child)
   }
-  const endpoint = await waitForCore(antumiHome, children)
+  const endpoint = await waitForCore(tutulabHome, children)
   const hello = await askCore(endpoint)
   assert.equal(hello.serverVersion, manifest.version)
   assert.equal(hello.protocolVersion, endpoint.protocolVersion)

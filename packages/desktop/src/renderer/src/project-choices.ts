@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ProjectChoice, RpcConnection } from '@antumi/protocol'
+import type { ProjectChoice, RpcConnection } from '@tutulab/protocol'
 import { perform, useCore } from './core-store'
 
 export function plainProject(path: string): ProjectChoice {

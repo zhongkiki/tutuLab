@@ -1,14 +1,14 @@
 import { spawn } from 'node:child_process'
 import { dirname } from 'node:path'
-import { PLUGIN_PROTOCOL_VERSION, PluginMessage, pluginSchemas, type PluginManifest, type PluginMethod, type PluginParams, type PluginResult, type SourceUser } from '@antumi/protocol'
+import { PLUGIN_PROTOCOL_VERSION, PluginMessage, pluginSchemas, type PluginManifest, type PluginMethod, type PluginParams, type PluginResult, type SourceUser } from '@tutulab/protocol'
 import { SourceError } from './source-error'
 import type { LoginSession, SourceCredential, SourceProvider, SourceSettings } from './source-provider'
-import { PluginBrowserResult, type PluginBrowserRequest } from '@antumi/protocol'
+import { PluginBrowserResult, type PluginBrowserRequest } from '@tutulab/protocol'
 
 export type PluginBrowserCall = (request: PluginBrowserRequest, signal: AbortSignal) => Promise<PluginBrowserResult>
 
 const MAX_OUTPUT = 8 * 1024 * 1024
-const RESERVED_ENV = /^(?:NODE_|ELECTRON_|ANTUMI_HOME$|LD_|DYLD_)/
+const RESERVED_ENV = /^(?:NODE_|ELECTRON_|TUTULAB_HOME$|LD_|DYLD_)/
 // What a plugin writes to stderr goes to core's log, as far as a log can take it from one call.
 const LOGGED_LINES = 50
 const LOGGED_LINE_LENGTH = 500
@@ -55,7 +55,7 @@ export class PluginProcess {
     readonly manifest: PluginManifest,
     private readonly main: string,
     private readonly env: NodeJS.ProcessEnv = process.env,
-    private readonly log: (line: string) => void = (line) => console.error(`[antumi-core] plugin ${manifest.id}: ${line}`)
+    private readonly log: (line: string) => void = (line) => console.error(`[tutulab-core] plugin ${manifest.id}: ${line}`)
   ) {}
 
   stop(): void {
@@ -150,7 +150,7 @@ export class PluginProcess {
                 send({ type: 'browserResult', id: message.id, result: PluginBrowserResult.parse(result) })
               }, (error: unknown) => {
                 browsing = false
-                send({ type: 'browserResult', id: message.id, error: error instanceof Error ? error.message.slice(0, 2000) : '浏览器请求失败，请检查登录状态或重新打开 Antumi' })
+                send({ type: 'browserResult', id: message.id, error: error instanceof Error ? error.message.slice(0, 2000) : '浏览器请求失败，请检查登录状态或重新打开 tutuLab' })
               }).catch(() => fail('无效的浏览器响应'))
               continue
             }

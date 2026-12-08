@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { CoreEndpoint } from '@antumi/protocol'
+import type { CoreEndpoint } from '@tutulab/protocol'
 import type { SshHost } from '../ssh/ssh-command'
 import { SshSession, type SshSessionParts } from '../ssh/ssh-session'
 import { WslSession, type WslSessionParts } from '../wsl/wsl-session'

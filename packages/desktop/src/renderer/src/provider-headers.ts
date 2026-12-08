@@ -1,4 +1,4 @@
-import { PROVIDER_HEADER_LIMIT, providerHeaderProblem } from '@antumi/protocol'
+import { PROVIDER_HEADER_LIMIT, providerHeaderProblem } from '@tutulab/protocol'
 
 // A provider's extra request headers as typed, one `Name: value` a line. bad: the lines (from 1)
 // the form refuses, with why.

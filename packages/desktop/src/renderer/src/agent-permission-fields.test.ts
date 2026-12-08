@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AgentProfileFields } from '@antumi/protocol'
+import type { AgentProfileFields } from '@tutulab/protocol'
 import { channelAgentChoices, channelBlocker, newlyAllowed, openChannelRun, opensConnection, withMemory, withMode, withUnattendedDelegation } from './agent-permission-fields'
 
 const developer: Pick<AgentProfileFields, 'capability' | 'delegationMode' | 'permissions'> = { capability: 'develop' }

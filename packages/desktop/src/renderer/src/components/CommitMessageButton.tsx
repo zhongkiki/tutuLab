@@ -1,7 +1,7 @@
 import { SupportActions } from './ContactAuthor'
 import { t } from '../i18n'
 import { useState } from 'react'
-import { RpcError, type GitTarget } from '@antumi/protocol'
+import { RpcError, type GitTarget } from '@tutulab/protocol'
 import { useCommitMessageSupported, useCore } from '../core-store'
 import { reasonText } from '../labels'
 import { usePreferences } from '../preferences'

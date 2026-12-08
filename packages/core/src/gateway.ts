@@ -11,8 +11,8 @@ import {
   type MobileAccess,
   type MobileControl,
   type MobileHello as Hello
-} from '@antumi/protocol'
-import { MobileLink, NoiseError, NoiseHandshake, mobileDeviceId, pairingConfirmationCode, type NoiseKeyPair } from '@antumi/protocol/mobile'
+} from '@tutulab/protocol'
+import { MobileLink, NoiseError, NoiseHandshake, mobileDeviceId, pairingConfirmationCode, type NoiseKeyPair } from '@tutulab/protocol/mobile'
 import { BridgeLink, type BridgeLinkState } from './bridge-link'
 import { bridgePhoneUrl } from './bridge-protocol'
 

@@ -2,8 +2,8 @@ import type { SourceInvestigationService, InvestigationSnapshot } from './source
 import type { InvestigationRun } from './source-investigation-store'
 import { investigationRef } from './source-investigation-service'
 import { createHash } from 'node:crypto'
-import type { SourceUpdateTarget, SourceCommentImage, SourceCommentOptions, SourceUser } from '@antumi/protocol'
-import type { AgentProfile, ChatReference } from '@antumi/protocol'
+import type { SourceUpdateTarget, SourceCommentImage, SourceCommentOptions, SourceUser } from '@tutulab/protocol'
+import type { AgentProfile, ChatReference } from '@tutulab/protocol'
 import {
   agentDescriptor,
   DEFAULT_INSTANCE,
@@ -40,7 +40,7 @@ import {
   type Task,
   type TaskImage,
   type TaskSource
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import type { AttachmentStore } from './attachment-store'
 import type { CredentialStore } from './credential-store'
 import { automaticInstructions, investigationBrief } from './investigation-brief'
@@ -241,7 +241,7 @@ export class SourceService {
           check()
           return (await this.storeImages([{ name: raw.name || ref.name, bytes: raw.bytes }], 'store')).images[0] ?? null
         } catch (error) {
-          console.error(`[antumi-core] ${source.provider}/${source.instance}: an image of a comment on ${source.key} was not fetched:`, error instanceof Error ? error.message : error)
+          console.error(`[tutulab-core] ${source.provider}/${source.instance}: an image of a comment on ${source.key} was not fetched:`, error instanceof Error ? error.message : error)
           return null
         }
       },
@@ -445,7 +445,7 @@ export class SourceService {
         },
         (error: unknown) => {
           if (state.generation === generation) {
-            console.error(`[antumi-core] ${id}/${instance} refresh failed:`, error instanceof Error ? error.message : error)
+            console.error(`[tutulab-core] ${id}/${instance} refresh failed:`, error instanceof Error ? error.message : error)
             state.problem = sourceProblem(error)
           }
         }
@@ -699,7 +699,7 @@ export class SourceService {
       try {
         if (conversations.get(conversationId).preparing) conversations.setPreparing(conversationId, 'issue', { reason: rejection.reason, message: rejection.message })
       } catch { /* Deleted. */ }
-      console.error(`[antumi-core] ${source.provider}/${source.instance}: ${source.key} was not fetched for its conversation:`, rejection.message)
+      console.error(`[tutulab-core] ${source.provider}/${source.instance}: ${source.key} was not fetched for its conversation:`, rejection.message)
     } finally { this.automatic?.preparation(conversationId, false) }
   }
 
@@ -724,7 +724,7 @@ export class SourceService {
         `${source.name} ${source.key} 附件里的 ${snapshot.images.length} 张图片下载好了，请结合图片看看前面的判断是否需要修正。`,
         snapshot.images.map((image) => image.id))
     } catch (error) {
-      console.error(`[antumi-core] ${source.provider}/${source.instance}: the images of ${source.key} did not reach its conversation:`, error instanceof Error ? error.message : error)
+      console.error(`[tutulab-core] ${source.provider}/${source.instance}: the images of ${source.key} did not reach its conversation:`, error instanceof Error ? error.message : error)
     } finally { this.automatic?.images(conversationId, false); this.automatic?.changed() }
   }
 
@@ -806,7 +806,7 @@ export class SourceService {
           images.push({ id: info.id, name: imageName(image.name), width: info.width, height: info.height })
         }
       } catch (error) {
-        console.error('[antumi-core] an image from a source was not stored:', error instanceof Error ? error.message : error)
+        console.error('[tutulab-core] an image from a source was not stored:', error instanceof Error ? error.message : error)
         lost += 1
       }
     }
@@ -824,7 +824,7 @@ export class SourceService {
       return [issue]
     })
     if (accepted.length < issues.length) {
-      console.error(`[antumi-core] ${id}: dropped ${issues.length - accepted.length} malformed or repeated issues`)
+      console.error(`[tutulab-core] ${id}: dropped ${issues.length - accepted.length} malformed or repeated issues`)
     }
     return accepted.slice(0, MAX_ISSUES)
   }
@@ -961,7 +961,7 @@ export class SourceService {
     }
   }
 
-  async saveAutoInvestigation(id: string, instance: string, config: import('@antumi/protocol').AutoInvestigationConfig): Promise<SourceDescriptor> {
+  async saveAutoInvestigation(id: string, instance: string, config: import('@tutulab/protocol').AutoInvestigationConfig): Promise<SourceDescriptor> {
     this.provider(id)
     if (!this.automatic) throw new Rejection('source-investigate-unavailable')
     await this.automatic.save(id, instance, config)

@@ -3,7 +3,7 @@ import { mkdirSync, openSync } from 'node:fs'
 import { join } from 'node:path'
 import { app } from 'electron'
 import {
-  antumiPaths,
+  tutulabPaths,
   backendToStart,
   coreGone,
   daemonToStart,
@@ -11,7 +11,7 @@ import {
   stopBackendForInstall as stopBackendForInstallAt,
   type BackendStop,
   type InstallBlocker
-} from '@antumi/protocol/node'
+} from '@tutulab/protocol/node'
 import { loginShellPath } from './login-shell-path'
 
 const START_WAIT_MS = 15_000
@@ -27,7 +27,7 @@ export function stopBackendForInstall(confirmed?: readonly string[]): Promise<Ba
 }
 
 async function launch(names: ('daemon' | 'core')[]): Promise<void> {
-  const logs = join(antumiPaths().home, 'logs')
+  const logs = join(tutulabPaths().home, 'logs')
   mkdirSync(logs, { recursive: true, mode: 0o700 })
   const backend = join(process.resourcesPath, 'backend')
   const env = {
@@ -37,7 +37,7 @@ async function launch(names: ('daemon' | 'core')[]): Promise<void> {
     // The Electron binary doubles as the Node that runs them; each strips or scopes the flag
     // before anything of the user's inherits it.
     ELECTRON_RUN_AS_NODE: '1',
-    ANTUMI_MCP_JS: join(backend, 'mcp.mjs')
+    TUTULAB_MCP_JS: join(backend, 'mcp.mjs')
   }
   for (const name of names) {
     const log = openSync(join(logs, `${name}.log`), 'a')
@@ -53,7 +53,7 @@ async function launch(names: ('daemon' | 'core')[]): Promise<void> {
       child.once('exit', () => { launchedCore = null })
       child.once('error', (error) => {
         launchedCore = null
-        console.error('[antumi] could not launch core', error)
+        console.error('[tutulab] could not launch core', error)
       })
     }
     child.unref()
@@ -91,7 +91,7 @@ export function ensureBackend(): Promise<void> {
       if (await runningCore()) return
       await sleep(300)
     }
-    console.error(`[antumi] core did not come up; see ${join(antumiPaths().home, 'logs', 'core.log')}`)
+    console.error(`[tutulab] core did not come up; see ${join(tutulabPaths().home, 'logs', 'core.log')}`)
   })
 }
 
@@ -100,7 +100,7 @@ export function ensureBackend(): Promise<void> {
 // Brought back as at launch, once it is shown to be gone.
 export async function restoreCore(): Promise<void> {
   if (!app.isPackaged || launchedCore || !(await coreGone())) return
-  console.error('[antumi] core is gone; starting it again')
+  console.error('[tutulab] core is gone; starting it again')
   await ensureBackend()
 }
 

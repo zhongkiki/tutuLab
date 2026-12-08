@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createRpcClient, type Conversation, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type Conversation, type RpcConnection } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { forceInterruptedTurn, interruptFromComposer, interruptFeedback } from './composer-interrupt'
 

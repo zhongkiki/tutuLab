@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { Request, Response } from 'playwright-core'
-import type { BrowserNetworkDetail, BrowserNetworkRequest } from '@antumi/protocol'
+import type { BrowserNetworkDetail, BrowserNetworkRequest } from '@tutulab/protocol'
 import { HostError } from './host-error'
 
 const LIMIT = 100

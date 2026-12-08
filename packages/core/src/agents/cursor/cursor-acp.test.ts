@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { z } from 'zod'
-import { ChatItem } from '@antumi/protocol'
+import { ChatItem } from '@tutulab/protocol'
 import { CursorAcp } from './cursor-acp'
 import type { ChatRecord, ChatStageOptions } from '../../chat-driver'
 import { parseChatRecord } from '../../chat-log'
@@ -142,9 +142,9 @@ describe('Cursor ACP', () => {
       expect(items(driver, 'approval').find((approval) => approval.tool === 'cursor/create_plan')).toMatchObject({ resolution: 'allowed', mode: 'ask' })
       expect(items(driver, 'user').some((item) => item.text.includes('CURSOR_TERMINAL_OK'))).toBe(false)
     } else {
-      expect(items(driver, 'tool').find((tool) => tool.name === 'antumi.terminal_run')).toMatchObject({ status: 'done', input: '{"command":"printf CURSOR_TERMINAL_OK"}' })
+      expect(items(driver, 'tool').find((tool) => tool.name === 'tutulab.terminal_run')).toMatchObject({ status: 'done', input: '{"command":"printf CURSOR_TERMINAL_OK"}' })
       // The arguments Cursor fences into its request are the call's input, not why it asks.
-      expect(items(driver, 'approval').find((approval) => approval.tool === 'antumi.terminal_run')).toMatchObject({ detail: null })
+      expect(items(driver, 'approval').find((approval) => approval.tool === 'tutulab.terminal_run')).toMatchObject({ detail: null })
     }
     for (const item of driver.items.list()) expect(ChatItem.safeParse(item).success).toBe(true)
   })
@@ -195,15 +195,15 @@ describe('Cursor ACP', () => {
     const driver = new CursorAcp('stage', OPTIONS)
     expect(due(driver)).toMatchObject([{ method: 'initialize', params: { protocolVersion: 1, clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false } } }])
     receive(driver, { id: 'cursor-init', result: { protocolVersion: 1 } })
-    expect(due(driver)).toMatchObject([{ method: 'session/new', params: { cwd: '/work/repo', mcpServers: [{ name: 'antumi', command: 'node', args: OPTIONS.mcp?.args, env: [] }] } }])
+    expect(due(driver)).toMatchObject([{ method: 'session/new', params: { cwd: '/work/repo', mcpServers: [{ name: 'tutulab', command: 'node', args: OPTIONS.mcp?.args, env: [] }] } }])
   })
 
-  it('opens the session with the user\'s MCP servers beside Antumi\'s', () => {
+  it('opens the session with the user\'s MCP servers beside tutuLab\'s', () => {
     const driver = new CursorAcp('stage', { ...OPTIONS, userMcp: [{ name: 'github', type: 'stdio', command: 'node', args: ['mcp.mjs', '--run', 'github'] }, { name: 'docs', type: 'http', url: 'https://mcp.example.com/mcp' }] })
     due(driver)
     receive(driver, { id: 'cursor-init', result: { protocolVersion: 1 } })
     expect(due(driver)).toMatchObject([{ method: 'session/new', params: { mcpServers: [
-      { name: 'antumi' },
+      { name: 'tutulab' },
       { name: 'github', command: 'node', args: ['mcp.mjs', '--run', 'github'], env: [] },
       { type: 'http', name: 'docs', url: 'https://mcp.example.com/mcp', headers: [] }
     ] } }])

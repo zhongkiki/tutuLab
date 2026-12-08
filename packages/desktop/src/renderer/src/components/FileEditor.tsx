@@ -1,6 +1,6 @@
 import { localized, t, tr } from '../i18n'
 import { useEffect, useId, useMemo, useRef, useState, type RefObject } from 'react'
-import type { FileRead, ResolvedFile } from '@antumi/protocol'
+import type { FileRead, ResolvedFile } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { canOpenWith } from '../desktop-bridge'
 import { isImagePath, isMarkdownPath } from '../file-links'

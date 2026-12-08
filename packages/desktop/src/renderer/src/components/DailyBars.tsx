@@ -1,6 +1,6 @@
 import { localized, t, tr } from '../i18n'
 import { useState } from 'react'
-import type { DashboardDay } from '@antumi/protocol'
+import type { DashboardDay } from '@tutulab/protocol'
 import { dayLabel, labelledDay } from '../dashboard-model'
 import { compact } from '../stat-format'
 import { Segmented } from './SettingsControls'

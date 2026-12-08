@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { AgentKind } from '@antumi/protocol'
+import { AgentKind } from '@tutulab/protocol'
 
-// What main knows of a newer Antumi, as the renderer shows it.
+// What main knows of a newer tutuLab, as the renderer shows it.
 export const UpdateState = z.object({
   current: z.string(),
   status: z.enum(['idle', 'checking', 'none', 'available', 'ready', 'downloading', 'installing', 'error']),
@@ -25,5 +25,5 @@ export const UpdateState = z.object({
 })
 export type UpdateState = z.infer<typeof UpdateState>
 
-export { compareVersions, isVersion } from '@antumi/protocol'
+export { compareVersions, isVersion } from '@tutulab/protocol'
 

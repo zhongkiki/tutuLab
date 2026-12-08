@@ -69,29 +69,29 @@ describe('readServerFile', () => {
 })
 
 describe('putOnServer', () => {
-  it('sends a file as itself into a folder of its own under ~/.antumi/drops', async () => {
-    const folder = mkdtempSync(join(tmpdir(), 'antumi-drop-'))
+  it('sends a file as itself into a folder of its own under ~/.tutulab/drops', async () => {
+    const folder = mkdtempSync(join(tmpdir(), 'tutulab-drop-'))
     const file = join(folder, "it's notes.txt")
     writeFileSync(file, 'hello')
     const { host, calls } = server(() => ({ code: 0 }))
     const put = await putOnServer(host, 'box', '/home/dev', file)
-    expect(put).toMatchObject({ kind: 'ok', path: expect.stringMatching(/^\/home\/dev\/\.antumi\/drops\/[0-9a-f-]{36}\/it's notes\.txt$/) })
+    expect(put).toMatchObject({ kind: 'ok', path: expect.stringMatching(/^\/home\/dev\/\.tutulab\/drops\/[0-9a-f-]{36}\/it's notes\.txt$/) })
     expect(calls[0]?.input.toString()).toBe('hello')
     expect(calls[0]?.script.endsWith(` ${shellQuote("it's notes.txt")}`)).toBe(true)
   })
 
   it('sends a folder as a tar of it', async () => {
-    const folder = mkdtempSync(join(tmpdir(), 'antumi-drop-'))
+    const folder = mkdtempSync(join(tmpdir(), 'tutulab-drop-'))
     writeFileSync(join(folder, 'a.txt'), 'a')
     const { host, calls } = server(() => ({ code: 0 }))
     const put = await putOnServer(host, 'box', '/home/dev', folder)
     expect(put.kind).toBe('ok')
     // A tar's first header names its first member.
-    expect(calls[0]?.input.subarray(0, 100).toString()).toContain('antumi-drop-')
+    expect(calls[0]?.input.subarray(0, 100).toString()).toContain('tutulab-drop-')
   })
 
   it('says what the server said when it fails', async () => {
-    const folder = mkdtempSync(join(tmpdir(), 'antumi-drop-'))
+    const folder = mkdtempSync(join(tmpdir(), 'tutulab-drop-'))
     const file = join(folder, 'x')
     writeFileSync(file, 'x')
     expect(await putOnServer(server(() => ({ code: 1, stderr: 'No space left on device' })).host, 'box', '/home/dev', file)).toEqual({ kind: 'failed', detail: 'No space left on device' })

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { RpcError, type PetConflictStrategy, type PetImportResult, type PetLocalScanCandidate } from '@antumi/protocol'
+import { RpcError, type PetConflictStrategy, type PetImportResult, type PetLocalScanCandidate } from '@tutulab/protocol'
 import { canPickPet, pickPet } from '../desktop-bridge'
 import { getLocale, t } from '../i18n'
 import { importLocalPet, isLatestPetSelectionIntent, nextPetSelectionIntent, scanLocalPets } from '../pet-library'

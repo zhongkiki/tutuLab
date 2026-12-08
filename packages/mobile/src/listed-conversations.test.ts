@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Conversation } from '@antumi/protocol'
+import { Conversation } from '@tutulab/protocol'
 import { isListedMobileConversation } from './listed-conversations'
 
 const waitingChat = {

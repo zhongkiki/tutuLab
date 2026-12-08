@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { PetId } from '@antumi/protocol'
+import { PetId } from '@tutulab/protocol'
 import { PetMode, PetEdge, PetSavedPosition } from '../../shared/desktop-pet'
 
 export const PET_STYLES = ['clay', 'moss', 'zip'] as const

@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { RpcConnection } from '@antumi/protocol'
+import type { RpcConnection } from '@tutulab/protocol'
 import { DECLINED, perform, useCore } from './core-store'
 import { appVersion } from './desktop-bridge'
 import { getLocale } from './i18n'
@@ -49,7 +49,7 @@ export async function startReportText(conversationId: string, shown: string): Pr
   const version = await appVersion()
   // Core's report has the error, its own version and the system; the desktop adds what only it knows.
   if (report) return `Desktop: ${version ?? 'unknown'} · Language: ${getLocale()}\n\n${report.text}`
-  return supportReport(shown, version, window.antumi?.platform ?? navigator.platform, getLocale())
+  return supportReport(shown, version, window.tutulab?.platform ?? navigator.platform, getLocale())
 }
 
 // An error of several lines, such as an agent's stderr ending in a traceback, as its summary and

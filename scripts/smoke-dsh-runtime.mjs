@@ -15,23 +15,23 @@ import { dshOverlay } from '../packages/core/src/agents/dsh/dsh-cli.ts'
 const cli = process.argv[process.argv.indexOf('--dsh') + 1]
 if (!process.argv.includes('--dsh') || !cli) throw new Error('Pass --dsh /absolute/path/to/@deepseek-ai/dsh/lib/bin.js')
 const source = fileURLToPath(new URL('../', import.meta.url))
-const scratch = await mkdtemp(path.join(tmpdir(), 'antumi-dsh-smoke-'))
+const scratch = await mkdtemp(path.join(tmpdir(), 'tutulab-dsh-smoke-'))
 await mkdir(path.join(source, 'work'), { recursive: true })
 const projects = await mkdtemp(path.join(source, 'work', 'dsh-smoke-'))
 const main = path.join(projects, 'main'), extra = path.join(projects, 'extra'), outside = path.join(projects, 'outside')
 for (const dir of [main, extra, outside]) await mkdir(dir)
-const profile = path.join(scratch, 'profiles', 'antumi')
-await mkdir(path.join(profile, 'node_modules', '@antumi'), { recursive: true })
+const profile = path.join(scratch, 'profiles', 'tutulab')
+await mkdir(path.join(profile, 'node_modules', '@tutulab'), { recursive: true })
 await mkdir(path.join(profile, 'node_modules', '@deepseek-ai'), { recursive: true })
 const runtime = path.join(scratch, 'runtime')
 await mkdir(runtime)
 execFileSync(process.platform === 'win32' ? 'tar.exe' : 'tar', ['-xzf', path.join(source, 'packages/dsh-runtime/dist/runtime.tgz'), '-C', runtime])
 const link = (from, to) => symlink(from, to, process.platform === 'win32' ? 'junction' : 'dir')
 await link(path.join(source, 'packages/dsh-runtime/node_modules'), path.join(runtime, 'package', 'node_modules'))
-await link(path.join(runtime, 'package'), path.join(profile, 'node_modules', '@antumi', 'dsh-runtime'))
+await link(path.join(runtime, 'package'), path.join(profile, 'node_modules', '@tutulab', 'dsh-runtime'))
 const requireCli = createRequire(await realpath(cli))
 await link(path.dirname(requireCli.resolve('@deepseek-ai/dsh-base/package.json')), path.join(profile, 'node_modules', '@deepseek-ai', 'dsh-base'))
-await writeFile(path.join(profile, 'package.json'), JSON.stringify({ name: 'dsh-profile-antumi', private: true, dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@antumi/dsh-runtime'] } } }))
+await writeFile(path.join(profile, 'package.json'), JSON.stringify({ name: 'dsh-profile-tutulab', private: true, dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', '@tutulab/dsh-runtime'] } } }))
 const overlay = path.join(scratch, 'overlay.yml')
 await writeFile(overlay, dshOverlay(true))
 const mcp = path.join(scratch, 'mcp.mjs')
@@ -43,7 +43,7 @@ createInterface({input:process.stdin}).on('line', line => {
     ? {protocolVersion:frame.params.protocolVersion,serverInfo:{name:'smoke',version:'1'},capabilities:{tools:{}}}
     : frame.method === 'tools/list'
       ? {tools:['echo','user_todo_list'].map(name=>({name,description:'Isolated MCP probe',inputSchema:{type:'object',properties:{}},annotations:{readOnlyHint:true}}))}
-      : {content:[{type:'text',text:JSON.stringify({keyPresent:Boolean(process.env.ANTUMI_MODEL_PROVIDER_KEY)})}]}
+      : {content:[{type:'text',text:JSON.stringify({keyPresent:Boolean(process.env.TUTULAB_MODEL_PROVIDER_KEY)})}]}
   process.stdout.write(JSON.stringify({jsonrpc:'2.0',id:frame.id,result})+'\\n')
 })
 `)
@@ -95,7 +95,7 @@ await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
 const address = server.address()
 if (!address || typeof address === 'string') throw new Error('No fake provider port')
 const baseUrl = `http://127.0.0.1:${address.port}/v1`
-const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/KEY|PASSWORD|SECRET|TOKEN|^DSH_|^ANTUMI_/i.test(name)))
+const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/KEY|PASSWORD|SECRET|TOKEN|^DSH_|^TUTULAB_/i.test(name)))
 const children = new Set()
 
 function start(lock = false) {
@@ -114,8 +114,8 @@ function start(lock = false) {
     const pending = waiting.get(frame.id)
     if (pending) { waiting.delete(frame.id); frame.error ? pending.reject(new Error(JSON.stringify(frame.error))) : pending.resolve(frame.result) }
     else if (frame.method === 'session/update') updates.push(frame.params.update)
-    else if (frame.method === '_antumi/plan') void request('session/set_mode', { sessionId: frame.params.sessionId, modeId: 'acceptEdits' }).then(() => write({ id: frame.id, result: { outcome: { outcome: 'accepted' } } }))
-    else if (frame.method === '_antumi/question') write({ id: frame.id, result: { outcome: { outcome: 'answered', answers: frame.params.questions.map((question) => ({ questionId: question.id, selectedOptionIds: [question.options[0]?.id ?? 'continue'] })) } } })
+    else if (frame.method === '_tutulab/plan') void request('session/set_mode', { sessionId: frame.params.sessionId, modeId: 'acceptEdits' }).then(() => write({ id: frame.id, result: { outcome: { outcome: 'accepted' } } }))
+    else if (frame.method === '_tutulab/question') write({ id: frame.id, result: { outcome: { outcome: 'answered', answers: frame.params.questions.map((question) => ({ questionId: question.id, selectedOptionIds: [question.options[0]?.id ?? 'continue'] })) } } })
     else if (frame.method === 'session/request_permission') write({ id: frame.id, result: { outcome: { outcome: 'selected', optionId: frame.params.options.find((option) => option.kind === 'reject_once')?.optionId } } })
   })
   return {
@@ -127,9 +127,9 @@ function start(lock = false) {
 const absent = async (file) => assert.equal(await access(file).then(() => true, () => false), false)
 async function opened(client, resume) {
   const init = await client.request('initialize', { protocolVersion: 1, clientCapabilities: { fs: {}, terminal: false } })
-  assert.equal(init._meta.antumiDshRuntime, 1)
+  assert.equal(init._meta.tutulabDshRuntime, 1)
   assert.equal(init._meta.steering?.supported, true)
-  const session = await client.request(resume ? 'session/resume' : 'session/new', { cwd: main, mcpServers: ['antumi', 'probe'].map((name) => ({ name, command: process.execPath, args: [mcp], env: [] })), ...(resume ? { sessionId: resume } : {}) })
+  const session = await client.request(resume ? 'session/resume' : 'session/new', { cwd: main, mcpServers: ['tutulab', 'probe'].map((name) => ({ name, command: process.execPath, args: [mcp], env: [] })), ...(resume ? { sessionId: resume } : {}) })
   return session.sessionId ?? resume
 }
 async function prompt(client, sessionId, prescribed) {
@@ -151,7 +151,7 @@ try {
   await prompt(client, session, [{ tool: 'write', args: { file_path: path.join(outside, 'denied'), content: 'denied' } }])
   await absent(path.join(outside, 'denied'))
   await client.request('session/set_mode', { sessionId: session, modeId: 'plan' })
-  await prompt(client, session, [{ tool: 'mcp__antumi__user_todo_list', args: {} }])
+  await prompt(client, session, [{ tool: 'mcp__tutulab__user_todo_list', args: {} }])
   assert(client.updates.some((update) => update.status === 'completed'))
   await prompt(client, session, [{ tool: 'write', args: { file_path: path.join(extra, 'planned'), content: 'denied' } }])
   await absent(path.join(extra, 'planned'))
@@ -160,7 +160,7 @@ try {
   await prompt(client, session, [{ tool: 'ask_user_question', args: { questions: [{ id: 'q', question: 'Continue?', options: [{ label: 'Continue' }] }] } }])
   await prompt(client, session, [{ tool: 'bash', args: { description: 'Write in the extra project', command: 'echo shell-ok > shell.txt', workdir: extra } }])
   assert.equal((await readFile(path.join(extra, 'shell.txt'), 'utf8')).trim(), 'shell-ok')
-  await prompt(client, session, [{ tool: 'bash', args: { description: 'Check provider key isolation', command: 'printf "%s" "$ANTUMI_MODEL_PROVIDER_KEY"' } }])
+  await prompt(client, session, [{ tool: 'bash', args: { description: 'Check provider key isolation', command: 'printf "%s" "$TUTULAB_MODEL_PROVIDER_KEY"' } }])
   assert(!JSON.stringify(client.updates).includes(key))
   assert.deepEqual(await client.request('_session/steering', { sessionId: session, prompt: [{ type: 'text', text: 'Too early.' }] }), { outcome: 'promptRequired', reason: 'noRunningTurn' })
   const stepped = new Promise((resolve) => { admitted = resolve })

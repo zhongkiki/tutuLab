@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AGENT_KINDS, agentDescriptor } from '@antumi/protocol'
+import { AGENT_KINDS, agentDescriptor } from '@tutulab/protocol'
 import { adapterOf } from './index'
 import type { AgentLaunch } from './agent-adapter'
 

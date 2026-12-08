@@ -1,8 +1,8 @@
-import { PROJECT_COLORS, normalizeProjectColors, projectColorKey, sameProjectColors, type ProjectColor } from '@antumi/protocol'
+import { PROJECT_COLORS, normalizeProjectColors, projectColorKey, sameProjectColors, type ProjectColor } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { setPreference, usePreferences } from './preferences'
 
-export { PROJECT_COLORS, defaultProjectColor, normalizeProjectColors, projectColor, projectColorKey, sameProjectColors, type ProjectColor } from '@antumi/protocol'
+export { PROJECT_COLORS, defaultProjectColor, normalizeProjectColors, projectColor, projectColorKey, sameProjectColors, type ProjectColor } from '@tutulab/protocol'
 
 export function setProjectColor(path: string, value: ProjectColor | 'default' | string): void {
   const key = projectColorKey(path)

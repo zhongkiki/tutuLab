@@ -25,7 +25,7 @@ describe('the HarmonyOS app\'s byte helpers', () => {
   })
 
   it('writes and reads UTF-8 as Node does, and refuses a broken sequence', () => {
-    const text = 'Antumi 鸿蒙 😀 ü'
+    const text = 'tutuLab 鸿蒙 😀 ü'
     expect(Buffer.from(utf8Encode(text)).equals(Buffer.from(text, 'utf8'))).toBe(true)
     expect(utf8Decode(Buffer.from(text, 'utf8'))).toBe(text)
     expect(() => utf8Decode(Uint8Array.of(0xe4, 0xb8))).toThrow(Utf8Error)

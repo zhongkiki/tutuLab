@@ -1,4 +1,4 @@
-import { MAX_CHANNEL_ANSWER_CHARS, channelPlatform, type ChannelPlatform } from '@antumi/protocol'
+import { MAX_CHANNEL_ANSWER_CHARS, channelPlatform, type ChannelPlatform } from '@tutulab/protocol'
 
 // What an agent answered, made fit to post where a stranger reads it: nothing that looks like a
 // secret, no path that tells of the machine, nothing the platform would read as a mention or a

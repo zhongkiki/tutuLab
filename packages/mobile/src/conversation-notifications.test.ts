@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { Conversation } from '@antumi/protocol'
+import type { Conversation } from '@tutulab/protocol'
 import { LiveListUpdates, samePairing, routeNotification } from './conversation-notifications'
 
 function conversation(turn: 'idle' | 'running' | 'awaiting', requestId?: string): Conversation {

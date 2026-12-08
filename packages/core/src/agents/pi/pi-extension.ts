@@ -10,7 +10,7 @@ import type { PiProviderModel } from './pi-models'
 // An MCP server as Pi's registerMcpServer takes one: the shape of its mcp.json.
 export type PiMcpServer = { command: string; args: string[]; env?: Record<string, string> } | { url: string }
 
-// What the extension is told, through ANTUMI_PI in Pi's environment: one process's mode, servers
+// What the extension is told, through TUTULAB_PI in Pi's environment: one process's mode, servers
 // and fences, so the file itself is the same for every start.
 export type PiExtensionConfig = {
   lockdown?: boolean
@@ -30,12 +30,12 @@ export type PiExtensionConfig = {
 // as a bearer token over Anthropic's API, which sends it as x-api-key.
 export type PiProvider = { name: string; baseUrl: string; api: 'openai-completions' | 'openai-responses' | 'anthropic-messages'; bearer: boolean; headers: Record<string, string>; models: PiProviderModel[] }
 
-export const PI_CONFIG_ENV = 'ANTUMI_PI'
+export const PI_CONFIG_ENV = 'TUTULAB_PI'
 
 // Pi's tools that only read; tool_search only loads other tools' descriptions.
 const READ_TOOLS = ['read', 'grep', 'find', 'ls', 'tool_search']
 
-// Antumi's extension for Pi, which asks nothing itself: it brings Antumi's MCP servers in, as tools
+// tutuLab's extension for Pi, which asks nothing itself: it brings tutuLab's MCP servers in, as tools
 // the model sees (Pi's default, codemode, hides them), and refuses in plan and readOnly what would
 // change anything. Plain JavaScript Pi loads with --extension: no build step, no imports beyond
 // Node's own.
@@ -54,20 +54,20 @@ function inside(file, dir) {
 }
 
 function refusal(name, input) {
-  if (config.lockdown) return (config.readTools || []).includes(name) ? null : '聊天平台只能使用指定的项目工具（Antumi）'
+  if (config.lockdown) return (config.readTools || []).includes(name) ? null : '聊天平台只能使用指定的项目工具（tutuLab）'
   const file = typeof input.path === 'string' ? path.resolve(process.cwd(), input.path) : null
   if ((name === 'edit' || name === 'write') && file && (config.noEdit || []).some((dir) => inside(file, dir))) {
-    return input.path + ' 在只读文件夹里，不能修改（Antumi）'
+    return input.path + ' 在只读文件夹里，不能修改（tutuLab）'
   }
   if (mode === 'acceptEdits' && (name === 'edit' || name === 'write') && file && ![process.cwd(), ...(config.workDirs || [])].some((dir) => inside(file, dir))) {
-    return input.path + ' 在项目外，自动模式下不能修改（Antumi）'
+    return input.path + ' 在项目外，自动模式下不能修改（tutuLab）'
   }
   if (!FENCED.has(mode)) return null
   if (READ_TOOLS.has(name) || (config.readTools || []).includes(name)) return null
   if (name === 'bash' && readOnlyCommand(input.command)) return null
   const where = mode === 'plan' ? '规划模式' : '只读模式'
   const what = name === 'bash' ? '这条命令（只允许不带管道、重定向的只读命令）' : name
-  return where + '下不能运行' + what + '：只读代码、搜索文件，不要修改任何东西（Antumi）'
+  return where + '下不能运行' + what + '：只读代码、搜索文件，不要修改任何东西（tutuLab）'
 }
 
 // The provider's key goes to Pi's provider as it is, and out of the environment, so Pi's bash and
@@ -88,17 +88,17 @@ function registerProvider(pi, provider) {
   })
 }
 
-export default function antumi(pi) {
+export default function tutulab(pi) {
   if (config.provider) registerProvider(pi, config.provider)
   for (const [name, server] of Object.entries(config.servers || {})) {
     try {
       pi.registerMcpServer(name, { ...server, exposure: 'direct' })
     } catch (error) {
-      console.error('antumi: MCP server ' + name + ' not registered: ' + (error && error.message ? error.message : error))
+      console.error('tutulab: MCP server ' + name + ' not registered: ' + (error && error.message ? error.message : error))
     }
   }
   if (!config.lockdown) pi.registerCommand(${JSON.stringify(PI_MODE_COMMAND)}, {
-    description: 'Antumi: switch permission mode',
+    description: 'tutuLab: switch permission mode',
     handler: async (args) => {
       const next = String(args || '').trim()
       if (!MODES.has(next)) throw new Error('unknown mode: ' + next)
@@ -114,7 +114,7 @@ export default function antumi(pi) {
 
 // Where one stage's start puts the extension: the conversation's own folder, beside its MCP ready file.
 export function piExtensionFile(stage: Pick<AgentStage, 'sessionsRoot' | 'conversationId' | 'stageId'>): string {
-  return path.join(stage.sessionsRoot, stage.conversationId, 'pi', `antumi-extension-${stage.stageId}.mjs`)
+  return path.join(stage.sessionsRoot, stage.conversationId, 'pi', `tutulab-extension-${stage.stageId}.mjs`)
 }
 
 export async function writePiExtension(stage: Pick<AgentStage, 'sessionsRoot' | 'conversationId' | 'stageId'>): Promise<string> {

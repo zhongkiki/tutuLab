@@ -12,8 +12,8 @@ describe('BrowserSiteStore', () => {
   let store: BrowserSiteStore
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-browser-sites-'))
-    const database = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-browser-sites-'))
+    const database = path.join(root, 'tutulab.db')
     tasks = new TaskStore(database)
     clock = 1000
     store = new BrowserSiteStore(database, () => clock)

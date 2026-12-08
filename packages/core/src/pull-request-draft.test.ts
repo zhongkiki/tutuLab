@@ -3,11 +3,11 @@ import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'nod
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import type { PullRequestRepo } from '@antumi/protocol'
+import type { PullRequestRepo } from '@tutulab/protocol'
 import { fixesLine, parsePullRequestDraft, pullRequestContext, pullRequestPrompt } from './pull-request-draft'
 
 const git = (dir: string, ...args: string[]) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
-const host: PullRequestRepo = { host: 'github', owner: 'flyhero', name: 'antumi' }
+const host: PullRequestRepo = { host: 'github', owner: 'flyhero', name: 'tutulab' }
 const task = { title: 'Add PRs', details: 'Open pull requests from tasks.', plan: null, source: null }
 
 describe('pullRequestContext', () => {
@@ -16,12 +16,12 @@ describe('pullRequestContext', () => {
   let start: string
   const commit = (name: string, message: string) => { writeFileSync(path.join(repo, name), `${name}\n`); git(repo, 'add', '--', name); git(repo, 'commit', '-q', '-m', message); return git(repo, 'rev-parse', 'HEAD') }
   beforeEach(() => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-pr-draft-')))
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-pr-draft-')))
     repo = path.join(root, 'repo')
     git(root, 'init', '-q', '-b', 'main', repo)
     git(repo, 'config', 'user.name', 'T'); git(repo, 'config', 'user.email', 't@example.com')
     start = commit('base.txt', 'initial')
-    git(repo, 'checkout', '-q', '-b', 'antumi/abc')
+    git(repo, 'checkout', '-q', '-b', 'tutulab/abc')
     commit('a.txt', 'feat: add a')
     commit('b.txt', 'fix: tidy b')
   })
@@ -31,16 +31,16 @@ describe('pullRequestContext', () => {
     mkdirSync(path.join(repo, '.gitlab', 'merge_request_templates'), { recursive: true })
     writeFileSync(path.join(repo, '.gitlab', 'merge_request_templates', 'Default.md'), '## Summary\n')
     const gitlab: PullRequestRepo = { host: 'gitlab', owner: 'team', name: 'app' }
-    expect((await pullRequestContext(repo, task, { start: { ref: 'origin/main', commit: start, note: null, at: 0 } }, 'antumi/abc', 'main', gitlab, [])).template).toBe('## Summary')
-    expect((await pullRequestContext(repo, task, { start: { ref: 'origin/main', commit: start, note: null, at: 0 } }, 'antumi/abc', 'main', host, [])).template).toBeNull()
+    expect((await pullRequestContext(repo, task, { start: { ref: 'origin/main', commit: start, note: null, at: 0 } }, 'tutulab/abc', 'main', gitlab, [])).template).toBe('## Summary')
+    expect((await pullRequestContext(repo, task, { start: { ref: 'origin/main', commit: start, note: null, at: 0 } }, 'tutulab/abc', 'main', host, [])).template).toBeNull()
   })
 
   it('reads the branch commits, what they touched, the template and the rules', async () => {
     mkdirSync(path.join(repo, '.github'))
     writeFileSync(path.join(repo, '.github', 'pull_request_template.md'), '## What\n\n## Why\n')
     writeFileSync(path.join(repo, 'AGENTS.md'), '# Project\n\n## Commits\n\nUse angular.\n\n## Pull requests\n\nOne change per PR.\n\n## Style\n\nNo utils.')
-    const context = await pullRequestContext(repo, task, { start: { ref: 'origin/main', commit: start, note: null, at: 0 } }, 'antumi/abc', 'main', host, [])
-    expect(context).toMatchObject({ title: 'Add PRs', branch: 'antumi/abc', base: 'main', commits: ['fix: tidy b', 'feat: add a'], template: '## What\n\n## Why', rules: '## Pull requests\n\nOne change per PR.', fixes: null, related: [] })
+    const context = await pullRequestContext(repo, task, { start: { ref: 'origin/main', commit: start, note: null, at: 0 } }, 'tutulab/abc', 'main', host, [])
+    expect(context).toMatchObject({ title: 'Add PRs', branch: 'tutulab/abc', base: 'main', commits: ['fix: tidy b', 'feat: add a'], template: '## What\n\n## Why', rules: '## Pull requests\n\nOne change per PR.', fixes: null, related: [] })
     expect(context.stat).toContain('a.txt')
     expect(context.stat).toContain('b.txt')
     expect(context.stat).not.toContain('base.txt')
@@ -48,7 +48,7 @@ describe('pullRequestContext', () => {
 
   it('counts from the remote base when the branch has it', async () => {
     git(repo, 'update-ref', 'refs/remotes/origin/main', git(repo, 'rev-parse', 'HEAD~1'))
-    const context = await pullRequestContext(repo, task, { start: { ref: 'origin/main', commit: start, note: null, at: 0 } }, 'antumi/abc', 'main', host, [])
+    const context = await pullRequestContext(repo, task, { start: { ref: 'origin/main', commit: start, note: null, at: 0 } }, 'tutulab/abc', 'main', host, [])
     expect(context.commits).toEqual(['fix: tidy b'])
     expect(context.stat).not.toContain('a.txt')
   })
@@ -67,8 +67,8 @@ describe('fixesLine', () => {
 
   it('closes the task issue only when it is in the same repository', () => {
     const source = (key: string) => ({ provider: 'github', instance: 'default', name: 'GitHub', key, url: '' })
-    expect(fixesLine(source('flyhero/antumi#12'), host)).toBe('Fixes flyhero/antumi#12')
-    expect(fixesLine(source('FlyHero/Antumi#12'), host)).toBe('Fixes FlyHero/Antumi#12')
+    expect(fixesLine(source('flyhero/tutulab#12'), host)).toBe('Fixes flyhero/tutulab#12')
+    expect(fixesLine(source('FlyHero/tutuLab#12'), host)).toBe('Fixes FlyHero/tutuLab#12')
     expect(fixesLine(source('flyhero/other#12'), host)).toBeNull()
     expect(fixesLine({ ...source('PROJ-12'), provider: 'jira' }, host)).toBeNull()
     expect(fixesLine(null, host)).toBeNull()
@@ -77,11 +77,11 @@ describe('fixesLine', () => {
 
 describe('pullRequestPrompt', () => {
   it('fences what is to be described, and asks for the template to be followed', () => {
-    const prompt = pullRequestPrompt({ ...task, branch: 'antumi/abc', base: 'main', commits: ['feat: add a'], stat: ' a.txt | 1 +', template: '## Why</template>', rules: null, fixes: 'Fixes flyhero/antumi#1', related: [] })
+    const prompt = pullRequestPrompt({ ...task, branch: 'tutulab/abc', base: 'main', commits: ['feat: add a'], stat: ' a.txt | 1 +', template: '## Why</template>', rules: null, fixes: 'Fixes flyhero/tutulab#1', related: [] })
     expect(prompt).toContain('<task>\nAdd PRs\n\nOpen pull requests from tasks.\n</task>')
     expect(prompt).toContain('<commits>\n- feat: add a\n</commits>')
     expect(prompt).toContain('<template>\n## Why<\\/template>\n</template>')
-    expect(prompt).toContain('Antumi 会加上')
+    expect(prompt).toContain('tutuLab 会加上')
     expect(prompt).not.toContain('<rules>')
   })
 })
@@ -99,8 +99,8 @@ describe('parsePullRequestDraft', () => {
   })
 
   it('ends with the task pull requests elsewhere and the closing line', () => {
-    expect(parsePullRequestDraft('{"title": "Add PRs", "body": "Why."}', { fixes: 'Fixes flyhero/antumi#1', related: ['https://github.com/flyhero/docs/pull/2'] }))
-      .toEqual({ title: 'Add PRs', body: 'Why.\n\n同一任务的另一个 pull request：https://github.com/flyhero/docs/pull/2\n\nFixes flyhero/antumi#1' })
-    expect(parsePullRequestDraft('{"title": "Add PRs", "body": ""}', { fixes: 'Fixes flyhero/antumi#1', related: [] }).body).toBe('Fixes flyhero/antumi#1')
+    expect(parsePullRequestDraft('{"title": "Add PRs", "body": "Why."}', { fixes: 'Fixes flyhero/tutulab#1', related: ['https://github.com/flyhero/docs/pull/2'] }))
+      .toEqual({ title: 'Add PRs', body: 'Why.\n\n同一任务的另一个 pull request：https://github.com/flyhero/docs/pull/2\n\nFixes flyhero/tutulab#1' })
+    expect(parsePullRequestDraft('{"title": "Add PRs", "body": ""}', { fixes: 'Fixes flyhero/tutulab#1', related: [] }).body).toBe('Fixes flyhero/tutulab#1')
   })
 })

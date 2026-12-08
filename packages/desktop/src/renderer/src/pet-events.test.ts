@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Task, type Conversation } from '@antumi/protocol'
+import { Task, type Conversation } from '@tutulab/protocol'
 import type { CompanionSnapshot } from './pet-companion-state'
 import { DesktopPetTarget } from '../../shared/desktop-pet'
 import { PetEventTracker, type PetEventOptions } from './pet-events'

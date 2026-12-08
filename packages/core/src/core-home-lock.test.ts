@@ -5,8 +5,8 @@ import { expect, it } from 'vitest'
 import { claimCoreHome } from './core-home-lock'
 
 it('only grants one core the same home, even before an endpoint exists', () => {
-  const home = mkdtempSync(join(tmpdir(), 'antumi-core-lock-'))
-  const otherHome = mkdtempSync(join(tmpdir(), 'antumi-core-lock-'))
+  const home = mkdtempSync(join(tmpdir(), 'tutulab-core-lock-'))
+  const otherHome = mkdtempSync(join(tmpdir(), 'tutulab-core-lock-'))
   try {
     const owner = claimCoreHome(home)
     const otherOwner = claimCoreHome(otherHome)

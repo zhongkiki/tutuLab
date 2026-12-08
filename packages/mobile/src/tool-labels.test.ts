@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AGENT_CALL_TOOLS, MANAGEMENT_TOOLS, PULL_REQUEST_TOOLS, SQUAD_TOOL_NAMES, agentDescriptor, shouldShowTurnPerformance, type ChatItem } from '@antumi/protocol'
+import { AGENT_CALL_TOOLS, MANAGEMENT_TOOLS, PULL_REQUEST_TOOLS, SQUAD_TOOL_NAMES, agentDescriptor, shouldShowTurnPerformance, type ChatItem } from '@tutulab/protocol'
 import { readableNotice, turnMetricValues, turnPerformanceText, turnRequestLines, turnText, usageLimitText, workedFor } from './chat-text'
 import { fill, strings } from './i18n'
 import { runSummary, toolDetail, toolLabel } from './tool-labels'
@@ -7,14 +7,14 @@ import { runSummary, toolDetail, toolLabel } from './tool-labels'
 // In whichever language the test machine runs: the words come from strings, the logic is checked.
 
 describe('naming tool calls as the computer does', () => {
-  it('names the agents’ own tools, Antumi’s and the browser’s', () => {
+  it('names the agents’ own tools, tutuLab’s and the browser’s', () => {
     expect(toolLabel('Bash')).toBe(strings.toolNames.command)
     expect(toolLabel('fileChange')).toBe(strings.toolNames.modifyFiles)
-    expect(toolLabel(`mcp__antumi__${MANAGEMENT_TOOLS.profileList}`)).toBe(strings.antumiTools.profileList)
-    expect(toolLabel(`mcp__antumi__${AGENT_CALL_TOOLS.dispatch}`)).toBe(strings.antumiTools.agentDispatch)
-    expect(toolLabel(`mcp__antumi__${SQUAD_TOOL_NAMES.roster}`)).toBe(strings.antumiTools.squadRoster)
-    expect(toolLabel(`mcp__antumi__${PULL_REQUEST_TOOLS.create}`)).toBe(strings.antumiTools.pullRequestCreate)
-    expect(toolLabel('mcp__antumi__browser_navigate')).toBe(strings.browserTools.navigate)
+    expect(toolLabel(`mcp__tutulab__${MANAGEMENT_TOOLS.profileList}`)).toBe(strings.tutulabTools.profileList)
+    expect(toolLabel(`mcp__tutulab__${AGENT_CALL_TOOLS.dispatch}`)).toBe(strings.tutulabTools.agentDispatch)
+    expect(toolLabel(`mcp__tutulab__${SQUAD_TOOL_NAMES.roster}`)).toBe(strings.tutulabTools.squadRoster)
+    expect(toolLabel(`mcp__tutulab__${PULL_REQUEST_TOOLS.create}`)).toBe(strings.tutulabTools.pullRequestCreate)
+    expect(toolLabel('mcp__tutulab__browser_navigate')).toBe(strings.browserTools.navigate)
   })
 
   it('names another MCP server’s tool by the server and the tool, and leaves an unknown one as it is', () => {
@@ -117,7 +117,7 @@ describe('the chat’s own lines', () => {
 describe('what a call was given', () => {
   const id = 'fb17b355-1111-4111-8111-111111111111'
   const agents = [{ id, name: '审阅员' }]
-  const dispatch = `mcp__antumi__${AGENT_CALL_TOOLS.dispatch}`
+  const dispatch = `mcp__tutulab__${AGENT_CALL_TOOLS.dispatch}`
 
   it('names the agent a delegation went to as it is saved, whole or cut off, else by its id', () => {
     expect(toolDetail({ name: dispatch, title: id, description: null }, agents)).toBe('审阅员')

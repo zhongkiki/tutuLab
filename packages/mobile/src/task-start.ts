@@ -1,4 +1,4 @@
-import { checkStart, checkStartMode, type ChatPermissionMode, type StartBlocker, type Task } from '@antumi/protocol'
+import { checkStart, checkStartMode, type ChatPermissionMode, type StartBlocker, type Task } from '@tutulab/protocol'
 
 // Starting a task as the computer does from its details: in the mode the task keeps, planning when
 // it keeps none or while what it builds on is unfinished. The mode is not checked against the

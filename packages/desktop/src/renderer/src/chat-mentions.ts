@@ -1,12 +1,12 @@
 import { t } from './i18n'
-import { agentDescriptor, chatReferencesFor, conversationReference, type ChatReference, type ChatReferenceTarget, type AgentKind, type Conversation, type ProjectFileMatch } from '@antumi/protocol'
+import { agentDescriptor, chatReferencesFor, conversationReference, type ChatReference, type ChatReferenceTarget, type AgentKind, type Conversation, type ProjectFileMatch } from '@tutulab/protocol'
 
 const MAX_PROJECTS = 8
 // What a copy out of the input carries beside its text: the mentions in it.
-export const CLIPBOARD_TYPE = 'application/x-antumi-references'
+export const CLIPBOARD_TYPE = 'application/x-tutulab-references'
 
 // The stand-in path of a long paste a draft holds until its conversation exists to keep it.
-const HELD_PASTE = 'antumi-held-paste:'
+const HELD_PASTE = 'tutulab-held-paste:'
 export const heldPastePath = (id: string) => `${HELD_PASTE}${id}`
 export const isHeldPaste = (target: MentionTarget) => target.kind === 'file' && target.path.startsWith(HELD_PASTE)
 
@@ -45,7 +45,7 @@ export function pathTarget(path: string, kind: 'file' | 'directory', cwd: string
 export function mentionText(target: MentionTarget, agent: AgentKind): string {
   if (target.kind === 'conversation') return conversationReference(target.id, target.title)
   if (target.kind === 'agent') return `@${target.name}`
-  if (target.kind === 'squad') return conversationReference(target.id, `@${target.name}`).replace('antumi://conversation/', 'antumi://squad/')
+  if (target.kind === 'squad') return conversationReference(target.id, `@${target.name}`).replace('tutulab://conversation/', 'tutulab://squad/')
   const shown = target.relative ?? target.path
   const written = target.kind === 'directory' ? `${shown}/` : shown
   const spaced = /\s/.test(written)

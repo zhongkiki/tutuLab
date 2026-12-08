@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Task } from '@antumi/protocol'
+import type { Task } from '@tutulab/protocol'
 import { boardColumns, boardProjects, canDropOn, DONE_SHOWN, latestProjects, type BoardFilter } from './task-board'
 
 const task = (id: string, patch: Partial<Task> = {}): Task => ({

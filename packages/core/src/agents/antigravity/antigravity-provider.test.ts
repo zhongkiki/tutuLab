@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, expect, it } from 'vitest'
 import { z } from 'zod'
-import { startModes } from '@antumi/protocol'
+import { startModes } from '@tutulab/protocol'
 import { antigravity } from './antigravity-adapter'
 import { antigravityProviderCommand, antigravityProviderModels, antigravityProviderOptions, matchAntigravityProviderModel, prepareAntigravityProvider } from './antigravity-provider'
 import { GEMINI_RELAY_ENV } from './gemini-relay'
@@ -34,7 +34,7 @@ it('launches agy through the local Gemini relay with normalized upstream URL, au
     ...launch,
     provider: {
       ...provider,
-      headers: { 'User-Agent': 'custom/1', 'X-Team': 'antumi' },
+      headers: { 'User-Agent': 'custom/1', 'X-Team': 'tutulab' },
       endpoint: { wire: 'gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta/models/', anthropic: null, gemini: { baseUrl: 'https://generativelanguage.googleapis.com/v1beta/models/', auth: 'auth_token', proxy: 'direct' } }
     }
   })
@@ -47,7 +47,7 @@ it('launches agy through the local Gemini relay with normalized upstream URL, au
     [GEMINI_RELAY_ENV.upstreamUrl]: 'https://generativelanguage.googleapis.com/v1beta',
     [GEMINI_RELAY_ENV.auth]: 'auth_token',
     [GEMINI_RELAY_ENV.proxy]: 'direct',
-    [GEMINI_RELAY_ENV.headers]: JSON.stringify({ 'User-Agent': 'custom/1', 'X-Team': 'antumi' })
+    [GEMINI_RELAY_ENV.headers]: JSON.stringify({ 'User-Agent': 'custom/1', 'X-Team': 'tutulab' })
   })
   expect(command.unsetEnv).toContain('GEMINI_API_KEY')
   expect(await antigravity.resolveBackend?.(true)).toBe('agy-cli')
@@ -87,7 +87,7 @@ it('omits auto mode when running Antigravity on a model provider', () => {
 })
 
 it('passes bypass only with explicit permission, never for a read-only or planning session', async () => {
-  const root = await mkdtemp(path.join(os.tmpdir(), 'antumi-agy-bypass-'))
+  const root = await mkdtemp(path.join(os.tmpdir(), 'tutulab-agy-bypass-'))
   temporary.push(root)
   const stage = { sessionsRoot: root, conversationId: 'conversation', stageId: 'first', planOnly: false }
   const requireCli = async () => ({ path: '/local/agy', supportsBypass: true })
@@ -99,7 +99,7 @@ it('passes bypass only with explicit permission, never for a read-only or planni
 })
 
 it('keeps provider data stable across resumes and never changes normal OAuth settings', async () => {
-  const root = await mkdtemp(path.join(os.tmpdir(), 'antumi-agy-provider-'))
+  const root = await mkdtemp(path.join(os.tmpdir(), 'tutulab-agy-provider-'))
   temporary.push(root)
   const settings = path.join(root, 'settings.json')
   await writeFile(settings, '{"auth":{"type":"oauth-personal"}}')

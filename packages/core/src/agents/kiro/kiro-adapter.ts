@@ -1,6 +1,6 @@
 import os from 'node:os'
 import path from 'node:path'
-import { RESERVED_MCP_SERVER_NAME } from '@antumi/protocol'
+import { RESERVED_MCP_SERVER_NAME } from '@tutulab/protocol'
 import type { AgentAdapter } from '../agent-adapter'
 import { AcpDriver } from '../acp/acp-driver'
 import { detectKiroCli, kiroCatalog, kiroHome, kiroInstallation, kiroSignedIn, requireKiroCli } from './kiro-cli'
@@ -26,7 +26,7 @@ export const kiro: AgentAdapter = {
     }
   },
   // Kiro V3 opens new sessions with autopilot=on by default. Always pass a default permissionMode
-  // of 'ask' so Antumi switches autopilot to 'off' (Supervised) unless the user chose acceptEdits.
+  // of 'ask' so tutuLab switches autopilot to 'off' (Supervised) unless the user chose acceptEdits.
   createDriver: (stageId, options) => {
     const servers = [
       ...(options.mcp ? [RESERVED_MCP_SERVER_NAME] : []),
@@ -45,7 +45,7 @@ export const kiro: AgentAdapter = {
   // isolation until MCP scope on fork is verified.
   session: { preassignedId: false, folderBound: true, nativeFork: 'none' },
   startTimeoutMs: 60_000,
-  mcpApproval: 'antumi',
+  mcpApproval: 'tutulab',
   transcripts: kiroTranscripts(),
   catalog: (cwd) => kiroCatalog(cwd),
   detect: (pathEnv, platform) => detectKiroCli(pathEnv, platform),

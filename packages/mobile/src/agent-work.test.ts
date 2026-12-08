@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { AgentWork } from '@antumi/protocol'
-import { Conversation } from '@antumi/protocol'
+import { AgentWork } from '@tutulab/protocol'
+import { Conversation } from '@tutulab/protocol'
 import { handedOutKey, handedOutTarget, workEmpty, workGroups, workHandedOutText, workHandedOutWaits, workRunText, workRunWaits } from './agent-work'
 import { strings } from './i18n'
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { RpcError } from '@antumi/protocol'
+import { RpcError } from '@tutulab/protocol'
 import { z } from 'zod'
 import { t } from './i18n'
 import { requestFailure } from './request-failure'

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { VisualizationReference } from '@antumi/protocol'
+import type { VisualizationReference } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { getLocale, t } from '../i18n'
 import { askConfirm } from '../confirm-dialog'
@@ -29,8 +29,8 @@ export function ChatVisualization({ scope, reference }: { scope: VisualizationSc
   const [expanded, setExpanded] = useState(false)
   const [awake, setAwake] = useState(false)
   const bridge = useMemo(() => crypto.randomUUID(), [scope.conversationId, scope.stageId, reference.path, generation])
-  const key = `antumi.visualization:${scope.conversationId}:${scope.stageId}:${reference.path}`
-  const supported = Boolean(rpc?.features.includes('inline-visualizations') && window.antumi?.visualizationCreate)
+  const key = `tutulab.visualization:${scope.conversationId}:${scope.stageId}:${reference.path}`
+  const supported = Boolean(rpc?.features.includes('inline-visualizations') && window.tutulab?.visualizationCreate)
   const canAuthorize = rpc?.features.includes('scoped-agent-previews') ?? false
   const title = reference.title ?? reference.path.split(/[\\/]/).at(-1) ?? t('ChatVisualization.title')
   useEffect(() => {
@@ -45,9 +45,9 @@ export function ChatVisualization({ scope, reference }: { scope: VisualizationSc
       const { visualizationDocument, visualizationTheme } = await import('../visualization-document')
       if (canceled || !container.current) return
       const document = visualizationDocument(file.contents, bridge, visualizationTheme(container.current), restored(key))
-      const url = await window.antumi?.visualizationCreate?.(document)
-      if (typeof url !== 'string' || !/^antumi-visualization:\/\/document\/[a-f0-9-]+$/.test(url)) throw new Error('Visualization host unavailable')
-      if (canceled) { void window.antumi?.visualizationRemove?.(url); return }
+      const url = await window.tutulab?.visualizationCreate?.(document)
+      if (typeof url !== 'string' || !/^tutulab-visualization:\/\/document\/[a-f0-9-]+$/.test(url)) throw new Error('Visualization host unavailable')
+      if (canceled) { void window.tutulab?.visualizationRemove?.(url); return }
       pageUrl = url
       setSrc(url)
       timer = setTimeout(() => { if (!canceled) setError(t('ChatVisualization.timeout')) }, 30_000)
@@ -56,13 +56,13 @@ export function ChatVisualization({ scope, reference }: { scope: VisualizationSc
       if (canAuthorize && previewOutside(error)) setOutside(true)
       else setError(t('ChatVisualization.unavailable'))
     })
-    const post = (data: object) => frame.current?.contentWindow?.postMessage({ antumiVisualization: bridge, ...data }, '*')
+    const post = (data: object) => frame.current?.contentWindow?.postMessage({ tutulabVisualization: bridge, ...data }, '*')
     const onMessage = (event: MessageEvent<unknown>) => {
       if (event.source !== frame.current?.contentWindow) return
       // Bound untrusted state before the recursive JSON schema sees it.
       try { if (JSON.stringify(event.data).length > 32_768) return } catch { return }
       const parsed = VisualizationMessage.safeParse(event.data)
-      if (!parsed.success || parsed.data.antumiVisualization !== bridge) return
+      if (!parsed.success || parsed.data.tutulabVisualization !== bridge) return
       const message = parsed.data
       if (message.kind === 'ready') { clearTimeout(timer); return }
       if (message.kind === 'height') { setHeight(Math.max(120, Math.ceil(message.height))); return }
@@ -94,9 +94,9 @@ export function ChatVisualization({ scope, reference }: { scope: VisualizationSc
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette', 'style'] })
     const appearance = window.matchMedia('(prefers-color-scheme: dark)')
     appearance.addEventListener('change', updateTheme)
-    return () => { canceled = true; clearTimeout(timer); window.removeEventListener('message', onMessage); observer.disconnect(); appearance.removeEventListener('change', updateTheme); if (pageUrl) void window.antumi?.visualizationRemove?.(pageUrl) }
+    return () => { canceled = true; clearTimeout(timer); window.removeEventListener('message', onMessage); observer.disconnect(); appearance.removeEventListener('change', updateTheme); if (pageUrl) void window.tutulab?.visualizationRemove?.(pageUrl) }
   }, [rpc, supported, canAuthorize, scope.conversationId, scope.stageId, reference.path, generation, bridge, key, getLocale()])
-  const change = (panel: string, control: string, value: string | number | boolean) => frame.current?.contentWindow?.postMessage({ antumiVisualization: bridge, kind: 'control', panel, control, value }, '*')
+  const change = (panel: string, control: string, value: string | number | boolean) => frame.current?.contentWindow?.postMessage({ tutulabVisualization: bridge, kind: 'control', panel, control, value }, '*')
   return <div ref={container} className="chat-visualization" data-wide={reference.mode === 'wide' || undefined} data-expanded={expanded || undefined} onPointerEnter={() => setAwake(true)}>
     <div className="chat-preview-head">
       <span className="chat-preview-title">{title}</span>

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { QUOTA_STALE_MS, type AgentUsage, type QuotaAlert } from '@antumi/protocol'
+import { QUOTA_STALE_MS, type AgentUsage, type QuotaAlert } from '@tutulab/protocol'
 import { QuotaAlerts } from './quota-alerts'
 
 it('compares fresh readings per account, window and model, across failed polls and reconnects', () => {

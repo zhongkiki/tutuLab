@@ -1,5 +1,5 @@
 import { t } from '../i18n'
-import { blocksEverything, environmentProblems } from '@antumi/protocol'
+import { blocksEverything, environmentProblems } from '@tutulab/protocol'
 import { setSettingsOpen, useCore } from '../core-store'
 import { problemText } from '../environment-text'
 import { PulseIcon } from './icons'

@@ -7,7 +7,7 @@ import { gemini } from './gemini-adapter'
 
 let root: string
 beforeEach(async () => {
-  root = await mkdtemp(path.join(os.tmpdir(), 'antumi-gemini-cli-'))
+  root = await mkdtemp(path.join(os.tmpdir(), 'tutulab-gemini-cli-'))
   vi.stubEnv('GEMINI_CLI_HOME', root)
   for (const name of ['GEMINI_API_KEY', 'GOOGLE_API_KEY', 'GOOGLE_GENAI_USE_VERTEXAI', 'GOOGLE_APPLICATION_CREDENTIALS', 'GOOGLE_CLOUD_PROJECT', 'GOOGLE_CLOUD_LOCATION']) vi.stubEnv(name, '')
   await mkdir(geminiHome(), { recursive: true })
@@ -98,7 +98,7 @@ require('node:readline').createInterface({ input: process.stdin }).on('line', (l
   })
 
   it('runs a packaged MCP entry with Node instead of a flag Gemini strips from its environment', () => {
-    const server = gemini.launch!.mcp({ command: '/Applications/Antumi.app/Contents/MacOS/Antumi', args: ['/app/mcp.mjs'], env: { ELECTRON_RUN_AS_NODE: '1', SCOPE: 'chat' } }, { sessionsRoot: root, conversationId: 'c', stageId: 's', planOnly: true })
+    const server = gemini.launch!.mcp({ command: '/Applications/tutuLab.app/Contents/MacOS/tutuLab', args: ['/app/mcp.mjs'], env: { ELECTRON_RUN_AS_NODE: '1', SCOPE: 'chat' } }, { sessionsRoot: root, conversationId: 'c', stageId: 's', planOnly: true })
     expect(server).toMatchObject({ command: 'node', env: { SCOPE: 'chat' }, args: expect.arrayContaining(['/app/mcp.mjs', '--ready-on-list', '--plan-only']) })
     expect(server.env).not.toHaveProperty('ELECTRON_RUN_AS_NODE')
   })

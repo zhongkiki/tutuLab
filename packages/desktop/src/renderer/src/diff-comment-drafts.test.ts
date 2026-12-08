@@ -98,7 +98,7 @@ describe('diff comment drafts', () => {
       setItem: (key: string, value: string) => stored.set(key, value)
     })
     try {
-      localStorage.setItem('antumi.diff-comment-drafts', JSON.stringify({
+      localStorage.setItem('tutulab.diff-comment-drafts', JSON.stringify({
         [JSON.stringify(['conv-reload', 'src/app.ts'])]: { originId: 'n2:+const b = 3', reachId: 'n2:+const b = 3', rowIds: ['n2:+const b = 3'], note: '重载后仍在' },
         [JSON.stringify(['conv-empty', 'src/app.ts'])]: { originId: 'n2:+const b = 3', reachId: 'n2:+const b = 3', rowIds: ['n2:+const b = 3'], note: '' },
         bad: { originId: 123 }

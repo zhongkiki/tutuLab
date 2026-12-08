@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { initialAgentCliStatus } from '@antumi/protocol'
+import { initialAgentCliStatus } from '@tutulab/protocol'
 import { mergeCliStatuses } from './agent-cli-state'
 
 it('keeps a newer upgrade notification when an older all-agent check reply arrives', () => {

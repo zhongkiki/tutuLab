@@ -13,7 +13,7 @@ describe('project tools', () => {
   const call = (name: string, args: unknown) => runChannelTool(scope, name, args)
 
   beforeAll(() => {
-    base = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-channel-tools-')))
+    base = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-channel-tools-')))
     const app = path.join(base, 'app')
     const write = (file: string, text: string) => {
       mkdirSync(path.dirname(path.join(app, file)), { recursive: true })

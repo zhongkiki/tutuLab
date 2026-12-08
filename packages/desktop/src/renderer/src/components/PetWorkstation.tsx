@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import type { CSSProperties } from 'react'
-import type { PetTyping } from '@antumi/protocol'
+import type { PetTyping } from '@tutulab/protocol'
 import type { PetTypingImages } from '../pet-resource-cache'
 
 // The clean plate reveals the keys as each original arm lifts; feet and laptop stay fixed.

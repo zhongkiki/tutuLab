@@ -1,4 +1,4 @@
-import type { PullRequestHostKind, PullRequestLink, PullRequestStatus } from '@antumi/protocol'
+import type { PullRequestHostKind, PullRequestLink, PullRequestStatus } from '@tutulab/protocol'
 import { perform, useCore } from './core-store'
 
 const NONE: readonly PullRequestLink[] = []

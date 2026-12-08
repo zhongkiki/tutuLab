@@ -2,15 +2,15 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "Antumi for HarmonyOS NEXT"
+      "value": "tutuLab for HarmonyOS NEXT"
     },
     {
       "name": "EntryAbility_desc",
-      "value": "Antumi"
+      "value": "tutuLab"
     },
     {
       "name": "EntryAbility_label",
-      "value": "Antumi"
+      "value": "tutuLab"
     },
     {
       "name": "status_online",
@@ -34,7 +34,7 @@
     },
     {
       "name": "offline_hint",
-      "value": "确认电脑开着、Antumi 在运行。在家时手机和电脑连同一个 Wi‑Fi；在外面要用电脑上 设置 → 手机 → 连接方式 里设好的方式。电脑休眠时连不上。"
+      "value": "确认电脑开着、tutuLab 在运行。在家时手机和电脑连同一个 Wi‑Fi；在外面要用电脑上 设置 → 手机 → 连接方式 里设好的方式。电脑休眠时连不上。"
     },
     {
       "name": "revoked_hint",
@@ -78,7 +78,7 @@
     },
     {
       "name": "no_computer_body",
-      "value": "在电脑上打开 Antumi 的 设置 → 手机 → 添加手机，离开电脑也能跟进会话、回答确认。"
+      "value": "在电脑上打开 tutuLab 的 设置 → 手机 → 添加手机，离开电脑也能跟进会话、回答确认。"
     },
     {
       "name": "pair_computer",
@@ -102,7 +102,7 @@
     },
     {
       "name": "not_a_pairing_code",
-      "value": "这不是 Antumi 的配对码，或者版本不对。"
+      "value": "这不是 tutuLab 的配对码，或者版本不对。"
     },
     {
       "name": "clipboard_unreadable",
@@ -118,11 +118,11 @@
     },
     {
       "name": "pair_hint",
-      "value": "在电脑上打开 Antumi 的 设置 → 手机 → 添加手机，点「复制配对链接」，把链接发到这部手机上，再粘贴到下面。"
+      "value": "在电脑上打开 tutuLab 的 设置 → 手机 → 添加手机，点「复制配对链接」，把链接发到这部手机上，再粘贴到下面。"
     },
     {
       "name": "pair_placeholder",
-      "value": "粘贴配对链接（antumi://pair?p=…）"
+      "value": "粘贴配对链接（tutulab://pair?p=…）"
     },
     {
       "name": "pairing",
@@ -534,11 +534,11 @@
     },
     {
       "name": "tool_view_records",
-      "value": "查看 Antumi 记录"
+      "value": "查看 tutuLab 记录"
     },
     {
       "name": "tool_read_records",
-      "value": "读取 Antumi 记录"
+      "value": "读取 tutuLab 记录"
     },
     {
       "name": "tool_run_in_terminal",
@@ -1070,11 +1070,11 @@
     },
     {
       "name": "settings_footer",
-      "value": "Antumi 手机端只连你配对过的电脑。经你的服务器中转时，内容同样端到端加密，服务器看不到。"
+      "value": "tutuLab 手机端只连你配对过的电脑。经你的服务器中转时，内容同样端到端加密，服务器看不到。"
     },
     {
       "name": "unlock_reason",
-      "value": "解锁 Antumi"
+      "value": "解锁 tutuLab"
     },
     {
       "name": "unlock",
@@ -1430,7 +1430,7 @@
     },
     {
       "name": "scan_hint",
-      "value": "在电脑上打开 Antumi 的 设置 → 手机 → 添加手机，扫它显示的二维码。"
+      "value": "在电脑上打开 tutuLab 的 设置 → 手机 → 添加手机，扫它显示的二维码。"
     },
     {
       "name": "scan_to_pair",
@@ -1486,7 +1486,7 @@
     },
     {
       "name": "palette_terracotta_origin",
-      "value": "Antumi 的默认，中性灰阶配赤陶色"
+      "value": "tutuLab 的默认，中性灰阶配赤陶色"
     },
     {
       "name": "palette_indigo_origin",
@@ -1526,7 +1526,7 @@
     },
     {
       "name": "translate_unsupported",
-      "value": "这台电脑上的 Antumi 版本还不能给手机翻译，更新电脑上的 Antumi 后可用。"
+      "value": "这台电脑上的 tutuLab 版本还不能给手机翻译，更新电脑上的 tutuLab 后可用。"
     },
     {
       "name": "translate_view_only",
@@ -1622,19 +1622,19 @@
     },
     {
       "name": "backdrop_aurora_origin",
-      "value": "Antumi 内置渐变：极光般的紫蓝光晕"
+      "value": "tutuLab 内置渐变：极光般的紫蓝光晕"
     },
     {
       "name": "backdrop_sunset_origin",
-      "value": "Antumi 内置渐变：落日般的暖色余晖"
+      "value": "tutuLab 内置渐变：落日般的暖色余晖"
     },
     {
       "name": "backdrop_nebula_origin",
-      "value": "Antumi 内置渐变：静谧的星云色彩"
+      "value": "tutuLab 内置渐变：静谧的星云色彩"
     },
     {
       "name": "backdrop_forest_origin",
-      "value": "Antumi 内置渐变：深海与森林的微光"
+      "value": "tutuLab 内置渐变：深海与森林的微光"
     },
     {
       "name": "backdrop_replace",

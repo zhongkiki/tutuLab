@@ -18,7 +18,7 @@ describe('projectIcon', () => {
     writeFileSync(path.join(root, relative), content)
   }
   beforeEach(() => {
-    base = mkdtempSync(path.join(os.tmpdir(), 'antumi-project-icon-'))
+    base = mkdtempSync(path.join(os.tmpdir(), 'tutulab-project-icon-'))
     root = path.join(base, 'project')
     mkdirSync(root)
   })

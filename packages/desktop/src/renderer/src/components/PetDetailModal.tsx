@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { PetCatalogEntry, PetCommunityEntry, PetMetadata, PetPose } from '@antumi/protocol'
+import type { PetCatalogEntry, PetCommunityEntry, PetMetadata, PetPose } from '@tutulab/protocol'
 import type { CodexAnimationState } from '../codex-pet-animation'
 import { t, useLocale } from '../i18n'
 import { BUILTIN_PET, useCommunityPreview, usePetResource } from '../pet-library'
@@ -48,7 +48,7 @@ export function sourceBadgeLabel(source: PetMetadata['source'] | 'petdex' | 'off
   }
 }
 
-export function formatBadgeLabel(format: 'antumi' | 'codex' | undefined, spriteVersion?: 1 | 2): string {
+export function formatBadgeLabel(format: 'tutulab' | 'codex' | undefined, spriteVersion?: 1 | 2): string {
   if (format === 'codex') return spriteVersion === 2 ? t('Pet.formatCodexV2') : t('Pet.formatCodexV1')
   return t('Pet.formatNative')
 }
@@ -129,9 +129,9 @@ export function PetDetailModal({
   const description = target.kind === 'community'
     ? (target.entry.description ?? '')
     : target.entry.description[locale === 'zh-CN' ? 'zh' : 'en']
-  const format: 'antumi' | 'codex' = target.kind === 'community'
+  const format: 'tutulab' | 'codex' = target.kind === 'community'
     ? 'codex'
-    : (target.entry.format ?? 'antumi')
+    : (target.entry.format ?? 'tutulab')
   const spriteVersion = target.kind === 'community'
     ? (communityPreview.asset?.grid.spriteVersion ?? target.entry.spriteVersion)
     : target.entry.spriteVersion
@@ -154,7 +154,7 @@ export function PetDetailModal({
   const nativePreset = NATIVE_POSES[nativeIndex] ?? { pose: 'idle' as const, label: () => t('Pet.animIdle') }
 
   const handleStageMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!isCodexV2 && format !== 'antumi') return
+    if (!isCodexV2 && format !== 'tutulab') return
     const rect = event.currentTarget.getBoundingClientRect()
     const dx = (event.clientX - (rect.left + rect.width / 2)) / Math.max(40, rect.width / 2)
     const dy = ((rect.top + rect.height / 2) - event.clientY) / Math.max(40, rect.height / 2)
@@ -281,7 +281,7 @@ export function PetDetailModal({
           </div>
         )}
 
-        {format === 'antumi' && (isBuiltin || (installedEntry && loadedInstalled.manifest.id === id)) && (
+        {format === 'tutulab' && (isBuiltin || (installedEntry && loadedInstalled.manifest.id === id)) && (
           <div className="pet-modal-controls">
             <div className="pet-anim-chips" role="group">
               {NATIVE_POSES.map((item, index) => (

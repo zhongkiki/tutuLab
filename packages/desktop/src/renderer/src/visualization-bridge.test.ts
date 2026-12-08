@@ -3,9 +3,9 @@ import { VisualizationMessage, visualizationState } from './visualization-bridge
 
 describe('visualization bridge messages', () => {
   it('accepts only known bounded messages and controls', () => {
-    expect(VisualizationMessage.safeParse({ antumiVisualization: 'frame', kind: 'height', height: 200 }).success).toBe(true)
+    expect(VisualizationMessage.safeParse({ tutulabVisualization: 'frame', kind: 'height', height: 200 }).success).toBe(true)
     for (const data of [{ kind: 'height', height: Infinity }, { kind: 'height', height: 10_001 }, { kind: 'readFile', path: '/secret' }, { kind: 'controls', panels: [{ id: 'one', label: '', controls: [{ id: 'one', type: 'command', value: 'rm', label: 'Run' }] }] }]) {
-      expect(VisualizationMessage.safeParse({ antumiVisualization: 'frame', ...data }).success).toBe(false)
+      expect(VisualizationMessage.safeParse({ tutulabVisualization: 'frame', ...data }).success).toBe(false)
     }
   })
 

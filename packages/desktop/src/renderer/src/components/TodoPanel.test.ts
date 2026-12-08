@@ -2,13 +2,13 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StateCreator } from 'zustand'
-import { Task, type TodoGroup } from '@antumi/protocol'
+import { Task, type TodoGroup } from '@tutulab/protocol'
 import { receiveTodos } from '../conversation-todos'
 import { clearChatTodoReveal, revealChatTodo, selectConversation, useCore } from '../core-store'
 import { TodoPanel } from './TodoPanel'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), addEventListener() {}, removeEventListener() {} })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), addEventListener() {}, removeEventListener() {} })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 

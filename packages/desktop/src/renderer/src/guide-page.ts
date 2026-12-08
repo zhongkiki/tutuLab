@@ -1,4 +1,4 @@
-import type { UiLocale } from '@antumi/protocol'
+import type { UiLocale } from '@tutulab/protocol'
 import zh from '../../../../../docs/GETTING-STARTED.md?raw'
 import en from '../../../../../docs/GETTING-STARTED.en.md?raw'
 import { t } from './i18n'
@@ -21,8 +21,8 @@ export function guideFor(locale: UiLocale): { title: string; body: string } {
   return guidePage(locale === 'en' ? en : zh)
 }
 
-// `antumi:settings/<section>`: a place in Settings the guide names, opened by a click in the app.
+// `tutulab:settings/<section>`: a place in Settings the guide names, opened by a click in the app.
 // GitHub drops a link of an unknown scheme and shows its text, so the guide still reads there.
 export function guideSettingsSection(href: string): string | null {
-  return /^antumi:settings\/([a-z-]+)$/.exec(href)?.[1] ?? null
+  return /^tutulab:settings\/([a-z-]+)$/.exec(href)?.[1] ?? null
 }

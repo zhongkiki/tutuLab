@@ -24,7 +24,7 @@ describe('wireproxy', () => {
   const dirs: string[] = []
   const servers: Server[] = []
   const tempDir = () => {
-    const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-wireproxy-'))
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-wireproxy-'))
     dirs.push(dir)
     return dir
   }

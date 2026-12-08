@@ -6,7 +6,7 @@ export type Palette = (typeof PALETTES)[number]
 
 // Each palette's name, and where its colours come from, for the settings.
 export const PALETTE_LABEL: Record<Palette, { name: string; origin: string }> = localized(() => ({
-  terracotta: { name: t('palettes.terracotta'), origin: t('palettes.antumiDefaultNeutralGraysWithTerracotta') },
+  terracotta: { name: t('palettes.terracotta'), origin: t('palettes.tutulabDefaultNeutralGraysWithTerracotta') },
   indigo: { name: t('palettes.indigo'), origin: t('palettes.fromLinearCoolGraysWithIndigo') },
   nord: { name: t('palettes.nord'), origin: t('palettes.fromNordPolarBlueGraysAndFrost') },
   paper: { name: t('palettes.paper'), origin: t('palettes.warmPaperInspiredByNotionAndReadersWith') },

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { UsageWindow } from '@antumi/protocol'
+import type { UsageWindow } from '@tutulab/protocol'
 import { UsageFetchError } from '../usage-source'
 import { fetchPlanJson, planOrigin, type PlanUsageReader } from './plan-usage-reader'
 

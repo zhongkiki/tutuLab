@@ -1,7 +1,7 @@
 import { getLocale, useLocale, t } from '../i18n'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type JSX } from 'react'
 import { create } from 'zustand'
-import type { AgentKind, ChatItem, Conversation } from '@antumi/protocol'
+import type { AgentKind, ChatItem, Conversation } from '@tutulab/protocol'
 import { pathShortener } from '../chat-state'
 import { useWatchedChat } from '../chat-watch'
 import { dismissError, perform, useCore } from '../core-store'
@@ -266,7 +266,7 @@ export function RequestPopup() {
                   <button type="button" className="request-popup-step" aria-label={t('ChatRequestCards.next')} onClick={() => step(1)}><ChevronRightIcon /></button>
                 </span>
               )}
-              <button type="button" className="request-popup-open" aria-label={t('RequestPopup.openInAntumi')} title={t('RequestPopup.openInAntumi')} onClick={() => open(entry.target)}><PopInIcon /></button>
+              <button type="button" className="request-popup-open" aria-label={t('RequestPopup.openIntutuLab')} title={t('RequestPopup.openIntutuLab')} onClick={() => open(entry.target)}><PopInIcon /></button>
               <button type="button" className="request-popup-close" aria-label={t('RequestPopup.collapseShowAgainForNewRequests')} title={t('RequestPopup.collapseShowAgainForNewRequests')} onClick={close}><CloseIcon /></button>
             </header>
             {error && <p className="request-popup-error" role="alert">{error}</p>}
@@ -317,7 +317,7 @@ function Compact({ waiting, activity, agents }: { waiting: number; activity: rea
       </span>
   </>
   return idle
-    ? <button type="button" className="island-compact" data-idle aria-label={t('RequestPopup.openInAntumi')} title={t('RequestPopup.openInAntumi')} onClick={() => openFromRequestPopup()}>{ears}</button>
+    ? <button type="button" className="island-compact" data-idle aria-label={t('RequestPopup.openIntutuLab')} title={t('RequestPopup.openIntutuLab')} onClick={() => openFromRequestPopup()}>{ears}</button>
     : <div className="island-compact" data-idle={false}>{ears}</div>
 }
 

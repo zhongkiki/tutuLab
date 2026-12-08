@@ -1,9 +1,9 @@
 import { z } from 'zod'
-import { addedPatch, CHAT_PERMISSION_MODES, ChatPermissionMode, CONTEXT_COMPACTED, editPatch, RESERVED_MCP_SERVER_NAME, takeImageMarkers, type ChatModelRequest, type ChatReference, type ChatQueued, type ChatImage, type ChatItem, type ChatModel, type ChatOption, type ChatTurnActivity, type ChatTurnState } from '@antumi/protocol'
+import { addedPatch, CHAT_PERMISSION_MODES, ChatPermissionMode, CONTEXT_COMPACTED, editPatch, RESERVED_MCP_SERVER_NAME, takeImageMarkers, type ChatModelRequest, type ChatReference, type ChatQueued, type ChatImage, type ChatItem, type ChatModel, type ChatOption, type ChatTurnActivity, type ChatTurnState } from '@tutulab/protocol'
 import { ChatItems, clip } from '../../chat-items'
 import { StageState } from '../../chat-stage-state'
 import { ChatQueue } from '../../chat-queue'
-import { AntumiRequests } from '../../antumi-requests'
+import { TutuLabRequests } from '../../tutulab-requests'
 import { markKeptImages, keepImageBlocks, stripImageBytes } from '../../image-frames'
 import { isLiteralSlashPrompt, messageText, steerRefusedText, type ChatAnswer, type ChatDriver, type ChatImageFile, type ChatOutgoing, type ChatRecord, type ChatStageOptions, type StageMessage, type TurnSignal } from '../../chat-driver'
 import { Rejection } from '../../rejection'
@@ -77,7 +77,7 @@ function formFields(properties: z.infer<typeof FormQuestion>['requestedSchema'][
 const Prompt = z.looseObject({ sessionId: z.string(), prompt: z.array(Content) })
 const SteerParams = z.looseObject({ _meta: z.object({ [ACP_LITERAL_PROMPT]: z.boolean().optional() }).nullish() })
 // What a turn used, where the agent says (ACP's PromptResponse.usage): input apart from what the
-// cache served, so Antumi adds it back, and reasoning apart from the reply.
+// cache served, so tutuLab adds it back, and reasoning apart from the reply.
 const TurnTokens = z.looseObject({
   inputTokens: z.number().int().nonnegative(), outputTokens: z.number().int().nonnegative(),
   thoughtTokens: z.number().int().nonnegative().nullish(), cachedReadTokens: z.number().int().nonnegative().nullish(), cachedWriteTokens: z.number().int().nonnegative().nullish()
@@ -119,7 +119,7 @@ function writtenPaths(tool: z.infer<typeof Permission>['toolCall'], normalize?: 
 // A notification has no id to clear it by once sent, so it goes under this key.
 const READ_ONLY_CANCEL = 'read-only-cancel'
 const METHOD_NOT_FOUND = -32601
-// The steering extension an agent offers in initialize (_meta.steering.supported). Antumi asks it
+// The steering extension an agent offers in initialize (_meta.steering.supported). tutuLab asks it
 // never to start a turn of its own: a message that came after the turn is refused instead.
 const STEERING: AcpSteer = {
   method: '_session/steering',
@@ -167,7 +167,7 @@ function shownInput(name: string, input: unknown): string | null {
 export class AcpDriver implements ChatDriver {
   readonly items: ChatItems
   private readonly state: StageState
-  private readonly antumi: AntumiRequests
+  private readonly tutulab: TutuLabRequests
   private readonly queue = new ChatQueue()
   private readonly requests = new Map<string, Request>()
   private readonly optionErrors = new Map<string, string>()
@@ -260,7 +260,7 @@ export class AcpDriver implements ChatDriver {
   private sessionCost: number | null = null
   private turnCost: number | null = null
   private turnCostReported = false
-  // The mode Antumi's extension holds (AcpDialect.modeCommand); null until the session opens.
+  // The mode tutuLab's extension holds (AcpDialect.modeCommand); null until the session opens.
   private held: ChatPermissionMode | null = null
   // Mode commands sent and not yet answered, and the reply plan each carries out, if any.
   private readonly modeChanges = new Map<string, { mode: ChatPermissionMode; plan: string | null }>()
@@ -271,14 +271,14 @@ export class AcpDriver implements ChatDriver {
     this.todos = dialect.createTodos?.()
     this.items = new ChatItems(stageId)
     this.state = new StageState(this.items)
-    this.antumi = new AntumiRequests(this.items)
+    this.tutulab = new TutuLabRequests(this.items)
     // Without a model listing of its own, the session config is all there is to read.
     this.modelsRead = !dialect.models
   }
 
   private get name(): string { return this.dialect.name }
   private id(name: string): string { return `${this.dialect.idPrefix}-${name}` }
-  private antumiMode(mode: string): ChatPermissionMode | null { return CHAT_PERMISSION_MODES.find((antumi) => this.dialect.modes[antumi] === mode) ?? null }
+  private tutulabMode(mode: string): ChatPermissionMode | null { return CHAT_PERMISSION_MODES.find((tutulab) => this.dialect.modes[tutulab] === mode) ?? null }
   private nativeMode(mode: string): string {
     const known = ChatPermissionMode.safeParse(mode)
     return (known.success ? this.dialect.modes[known.data] : undefined) ?? mode
@@ -299,7 +299,7 @@ export class AcpDriver implements ChatDriver {
   private toolName(update: Pick<z.infer<typeof Update>, 'kind' | 'rawInput' | 'name' | 'title' | 'toolCallId'>, old: string | undefined): string {
     return this.dialect.toolName?.(update.rawInput, update.name, update.title, update.toolCallId, { previous: old, kind: update.kind }) ?? (update.kind === 'execute' ? 'commandExecution' : update.kind === 'edit' ? 'fileChange' : old ?? update.kind ?? 'tool')
   }
-  // The agent's own requests Antumi answers by asking the user.
+  // The agent's own requests tutuLab answers by asking the user.
   private asked(method: string | undefined): boolean {
     const requests = this.dialect.requests
     return method === 'session/request_permission' || (method !== undefined && (method === requests?.question || method === requests?.plan?.method)) || (method === FORM && (this.dialect.formQuestions === true || this.dialect.formApproval !== undefined))
@@ -342,8 +342,8 @@ export class AcpDriver implements ChatDriver {
         const req = this.ensureTurnRequest()
         if (req) req.hadToolCall = true
       }
-      this.antumi.apply(record)
-      if (record.dir === 'answer' && this.turn && !this.antumi.pending && this.pending.size === 0 && this.turn.activeTools.size === 0) {
+      this.tutulab.apply(record)
+      if (record.dir === 'answer' && this.turn && !this.tutulab.pending && this.pending.size === 0 && this.turn.activeTools.size === 0) {
         this.closeTurnRequest()
       }
     }
@@ -351,7 +351,7 @@ export class AcpDriver implements ChatDriver {
     else if (record.dir === 'requests') this.items.attachRequests(record.turn, record.requests, record.at)
     else if (record.dir === 'exit') {
       this.exited = true
-      this.antumi.cancelAll(record.at)
+      this.tutulab.cancelAll(record.at)
       this.cancelPending(record.at)
       for (const id of [...this.steering.keys()]) this.steered(id, `${this.name} 进程已退出`, record.at)
       for (const requestId of [...this.plans.keys()]) this.resolvePlan(requestId, 'cancelled', null, record.at)
@@ -365,7 +365,7 @@ export class AcpDriver implements ChatDriver {
     if (this.exited) return []
     const frames = [...this.owed.values()]
     if (this.startError) return frames
-    if (!this.initSent) return [...frames, rpc(this.id('init'), 'initialize', { protocolVersion: 1, clientInfo: { name: 'antumi', version: '1' }, clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false, ...(this.dialect.formQuestions || this.dialect.formApproval ? { elicitation: { form: {} } } : {}), ...(this.dialect.clientMeta ? { _meta: this.dialect.clientMeta } : {}) } })]
+    if (!this.initSent) return [...frames, rpc(this.id('init'), 'initialize', { protocolVersion: 1, clientInfo: { name: 'tutulab', version: '1' }, clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false, ...(this.dialect.formQuestions || this.dialect.formApproval ? { elicitation: { form: {} } } : {}), ...(this.dialect.clientMeta ? { _meta: this.dialect.clientMeta } : {}) } })]
     if (!this.initialized) return frames
     if (this.auth && !this.authenticated) return this.authSent ? frames : [...frames, rpc(this.id('auth'), 'authenticate', { methodId: this.dialect.authMethod })]
     const listing = this.dialect.models
@@ -425,7 +425,7 @@ export class AcpDriver implements ChatDriver {
   sessionLost(): boolean { return this.lost }
   activeTurnRef(): string | null { return this.turn?.ref ?? null }
 
-  activity(): ChatTurnActivity { return this.pending.size || this.antumi.pending || (!this.turn && this.plans.size) ? 'awaiting' : this.turn || this.changing() ? 'running' : 'idle' }
+  activity(): ChatTurnActivity { return this.pending.size || this.tutulab.pending || (!this.turn && this.plans.size) ? 'awaiting' : this.turn || this.changing() ? 'running' : 'idle' }
   waitingPlans(): string[] { return this.turn ? [] : [...this.plans.keys()] }
   providerSessionId(): string | null { return this.session }
   canSteer(): boolean { return Boolean(this.steerBy && this.session && this.turn && !this.stopping && !(this.steerBy.mode === 'takeover' && this.pending.size > 0)) }
@@ -757,7 +757,7 @@ export class AcpDriver implements ChatDriver {
 
   private finishPending(id: string): void {
     this.pending.delete(id)
-    if (this.turn && this.pending.size === 0 && this.turn.activeTools.size === 0 && !this.antumi.pending) {
+    if (this.turn && this.pending.size === 0 && this.turn.activeTools.size === 0 && !this.tutulab.pending) {
       this.closeTurnRequest()
     }
   }
@@ -1285,11 +1285,11 @@ export class AcpDriver implements ChatDriver {
     const model = this.config.find((entry) => entry.category === 'model')
     const effort = this.config.find((entry) => entry.category === 'thought_level')
     const readOnlyMode = this.readOnlyPermissionMode()
-    const mappedModes = mode ? valuesOf(mode).flatMap((entry) => { const mapped = this.antumiMode(entry.value); return mapped && (!this.options.planOnly || mapped === 'plan') && (this.options.planOnly || !this.options.readOnly || mapped === readOnlyMode) ? [mapped] : [] }) : []
+    const mappedModes = mode ? valuesOf(mode).flatMap((entry) => { const mapped = this.tutulabMode(entry.value); return mapped && (!this.options.planOnly || mapped === 'plan') && (this.options.planOnly || !this.options.readOnly || mapped === readOnlyMode) ? [mapped] : [] }) : []
     const permissionModes = this.allowProcessBypass() && !mappedModes.includes('bypass') ? [...mappedModes, 'bypass'] : mappedModes
     const commanded = Boolean(this.dialect.modeCommand)
     this.state.set({
-      permissionMode: commanded ? this.held : this.inProcessBypass() ? 'bypass' : (mode ? this.antumiMode(mode.currentValue) : null),
+      permissionMode: commanded ? this.held : this.inProcessBypass() ? 'bypass' : (mode ? this.tutulabMode(mode.currentValue) : null),
       permissionModes: commanded ? this.commandModes() : permissionModes,
       model: model?.currentValue ?? null,
       models: model ? this.offered(valuesOf(model)).map((entry) => {
@@ -1354,7 +1354,7 @@ export class AcpDriver implements ChatDriver {
       this.publishConfig(); return
     }
     if (update.sessionUpdate === 'available_commands_update') {
-      // The extension's mode command is Antumi's to send: picked by hand, the mode would change behind the chat's back.
+      // The extension's mode command is tutuLab's to send: picked by hand, the mode would change behind the chat's back.
       const own = (name: string) => CHAT_PERMISSION_MODES.some((mode) => { const value = this.dialect.modes[mode]; return value !== undefined && Boolean(this.dialect.modeCommand?.(value).startsWith(`/${name} `)) })
       this.state.set({ commands: (update.availableCommands ?? []).filter((command) => !own(command.name)).map((command) => ({ name: command.name, description: command.description, argumentHint: command.input?.hint ?? null, kind: command.kind === 'skill' ? 'skill' : 'command' })) }); return
     }
@@ -1434,7 +1434,7 @@ export class AcpDriver implements ChatDriver {
         this.turn.activeTools.delete(update.toolCallId)
         const req = this.ensureTurnRequest()
         if (req) req.hadToolCall = true
-        if (this.turn.activeTools.size === 0 && this.pending.size === 0 && !this.antumi.pending) {
+        if (this.turn.activeTools.size === 0 && this.pending.size === 0 && !this.tutulab.pending) {
           this.closeTurnRequest()
         }
       }
@@ -1538,7 +1538,7 @@ export class AcpDriver implements ChatDriver {
       this.owed.set(id, result(frame.id, {})); return
     }
     if (!this.asked(frame.method)) {
-      this.owed.set(id, { jsonrpc: '2.0', id: frame.id, error: { code: -32601, message: 'Antumi does not handle this request' } })
+      this.owed.set(id, { jsonrpc: '2.0', id: frame.id, error: { code: -32601, message: 'tutuLab does not handle this request' } })
       return
     }
     const scope = z.looseObject({ sessionId: z.string().optional() }).safeParse(frame.params).data?.sessionId
@@ -1562,7 +1562,7 @@ export class AcpDriver implements ChatDriver {
           this.items.put({ id: itemId, kind: 'question', requestId: id, questions: [{ id: 'question', header: '', question: prompt.text, options: request.data.options.filter((option) => option.kind === 'allow_once').map((option) => ({ id: option.optionId, label: option.name, description: null })), multiSelect: false, freeTextField: false }], answers: null, resolution: null }, at)
           return
         }
-        // A subagent's call reaches Antumi only as this request, never with its result: a card made
+        // A subagent's call reaches tutuLab only as this request, never with its result: a card made
         // from it would run until the turn ends. Its approval stands alone, as Claude's does.
         const announced = tool.toolCallId !== undefined && this.items.get(`tool:${tool.toolCallId}`)?.kind === 'tool'
         if (announced) this.tool({ ...tool, sessionUpdate: 'tool_call' }, null, at)
@@ -1591,7 +1591,7 @@ export class AcpDriver implements ChatDriver {
           const refusal = reject ?? request.data.options.find((option) => option.kind === 'reject_always')
           this.owed.set(id, result(frame.id, { outcome: refusal ? { outcome: 'selected', optionId: refusal.optionId } : { outcome: 'cancelled' } }))
           const target = writePaths[0]
-          this.items.put({ id: itemId, kind: 'approval', requestId: id, tool: name, title: toolTitle ?? tool.title ?? target ?? `${this.name} 文件修改`, detail: target ? `只读模式，Antumi 已拒绝修改 ${target}` : '只读模式，Antumi 已拒绝修改文件', toolItemId: tool.toolCallId ? `tool:${tool.toolCallId}` : null, decisions: ['allow', 'deny'], resolution: 'denied' }, at)
+          this.items.put({ id: itemId, kind: 'approval', requestId: id, tool: name, title: toolTitle ?? tool.title ?? target ?? `${this.name} 文件修改`, detail: target ? `只读模式，tutuLab 已拒绝修改 ${target}` : '只读模式，tutuLab 已拒绝修改文件', toolItemId: tool.toolCallId ? `tool:${tool.toolCallId}` : null, decisions: ['allow', 'deny'], resolution: 'denied' }, at)
           return
         }
         if (!this.options.planOnly && this.options.readOnly && this.dialect.readOnlyRefusal) {
@@ -1609,7 +1609,7 @@ export class AcpDriver implements ChatDriver {
         const fenced = referencePathIn(this.options.references ?? [], writePaths, this.options.cwd)
         if (fenced) {
           this.owed.set(id, result(frame.id, { outcome: reject ? { outcome: 'selected', optionId: reject.optionId } : { outcome: 'cancelled' } }))
-          this.items.put({ id: itemId, kind: 'approval', requestId: id, tool: name, title: toolTitle ?? tool.title ?? fenced, detail: `参考项目只读，Antumi 已拒绝修改 ${fenced}`, toolItemId: tool.toolCallId ? `tool:${tool.toolCallId}` : null, decisions: ['allow', 'deny'], resolution: 'denied' }, at)
+          this.items.put({ id: itemId, kind: 'approval', requestId: id, tool: name, title: toolTitle ?? tool.title ?? fenced, detail: `参考项目只读，tutuLab 已拒绝修改 ${fenced}`, toolItemId: tool.toolCallId ? `tool:${tool.toolCallId}` : null, decisions: ['allow', 'deny'], resolution: 'denied' }, at)
           return
         }
         this.pending.set(id, { rawId: frame.id, itemId, kind: 'permission', options: request.data.options, ...(prompt?.kind === 'plan' ? { planRunMode: prompt.runMode } : {}) })
@@ -1679,7 +1679,7 @@ export class AcpDriver implements ChatDriver {
         return
       }
     }
-    this.owed.set(id, { jsonrpc: '2.0', id: frame.id, error: { code: this.asked(frame.method) ? -32602 : -32601, message: 'Antumi does not handle this request or its parameters' } })
+    this.owed.set(id, { jsonrpc: '2.0', id: frame.id, error: { code: this.asked(frame.method) ? -32602 : -32601, message: 'tutuLab does not handle this request or its parameters' } })
   }
 
   private cancelPending(at: number): void {

@@ -67,7 +67,7 @@ export async function pickPhotos(max: number): Promise<PickedPhoto[]> {
     }
     return out;
   } catch (error) {
-    console.error(`[antumi] photo pick failed: ${(error as BusinessError).message}`);
+    console.error(`[tutulab] photo pick failed: ${(error as BusinessError).message}`);
     return [];
   }
 }
@@ -110,7 +110,7 @@ export async function pickBackdrop(dir: string): Promise<string | null> {
       source.release();
     }
   } catch (error) {
-    console.error(`[antumi] backdrop pick failed: ${(error as BusinessError).message}`);
+    console.error(`[tutulab] backdrop pick failed: ${(error as BusinessError).message}`);
     return null;
   }
 }
@@ -123,6 +123,6 @@ export function clearBackdrops(dir: string, keep: string): void {
       if (name.startsWith('backdrop-') && name.endsWith('.jpg') && path !== keep) fileIo.unlinkSync(path);
     }
   } catch (error) {
-    console.info(`[antumi] old backgrounds not cleared: ${(error as BusinessError).message}`);
+    console.info(`[tutulab] old backgrounds not cleared: ${(error as BusinessError).message}`);
   }
 }

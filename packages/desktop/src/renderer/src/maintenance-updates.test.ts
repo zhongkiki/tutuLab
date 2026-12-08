@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { initialAgentCliStatus, type AgentCliStatus } from '@antumi/protocol'
+import { initialAgentCliStatus, type AgentCliStatus } from '@tutulab/protocol'
 import type { BackendLocationState } from '../../shared/backend-location'
 
 const core = vi.hoisted(() => ({ getState: vi.fn(), setState: vi.fn(), receivePlugins: vi.fn() }))

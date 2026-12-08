@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { ExternalSession } from '@antumi/protocol'
+import type { ExternalSession } from '@tutulab/protocol'
 import { sessionImportGroups, SessionImportGroup } from './components/SessionImportSettings'
 import { ResumableSessionList } from './components/ResumableSessions'
 import { setLocale } from './i18n'

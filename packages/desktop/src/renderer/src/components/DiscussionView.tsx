@@ -2,7 +2,7 @@ import { useShortcutHint } from '../keyboard-shortcuts'
 import { localized, t, tr } from '../i18n'
 import { useChatTypeface } from '../chat-typeface'
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type SetStateAction } from 'react'
-import { checkDiscussionAction, checkDiscussionMention, checkEditDiscussionProjects, checkNewDiscussionTopic, checkRemoveDiscussionMember, currentTopic, MAX_DETAILS_LENGTH, memberLetter, researchRound, researchSteps, reviewRound, reviewSteps, stepwise, type ReviewStep, type Discussion, type DiscussionAction, type DiscussionMember, type DiscussionPost } from '@antumi/protocol'
+import { checkDiscussionAction, checkDiscussionMention, checkEditDiscussionProjects, checkNewDiscussionTopic, checkRemoveDiscussionMember, currentTopic, MAX_DETAILS_LENGTH, memberLetter, researchRound, researchSteps, reviewRound, reviewSteps, stepwise, type ReviewStep, type Discussion, type DiscussionAction, type DiscussionMember, type DiscussionPost } from '@tutulab/protocol'
 import { openDiscussionDraft, openDiscussionDraftWith, openOverview, openSaveDiscussionPreset, perform, selectDiscussion, selectTask, useCore, useDiscussionFormatsSupported, useDiscussionMembersSupported, useDiscussionPresetsSupported, useDiscussionProjectsSupported, useDiscussionTopicsSupported } from '../core-store'
 import { archiveDiscussion, controlDiscussion, discussionProgress, EVERYONE, loadDiscussionPosts, newDiscussionTopic, removeDiscussionMember, setDiscussionProjects, MEMBER_STATUS_LABEL, mentionedMembers, postToDiscussion, renameDiscussion, useDiscussionPosts } from '../discussions'
 import { discussionComposerDraft, EMPTY_DISCUSSION_DRAFT, saveDiscussionComposerDraft, sendDiscussionDraft, uploadDiscussionDraft, useDiscussionComposer, type DiscussionComposerDraft } from '../discussion-composer-drafts'
@@ -217,7 +217,7 @@ function PendingPost({ member }: { member: DiscussionMember | undefined }) {
 }
 
 // One post, as a chat app lays a group out: a member's on the left, its face beside a bubble under
-// its name; the user's on the right; Antumi's own notes in the middle; the summary as a card.
+// its name; the user's on the right; tutuLab's own notes in the middle; the summary as a card.
 function Post({ post, discussion, topic, question }: { post: DiscussionPost; discussion: Discussion; topic: Topic; question?: DiscussionPost }) {
   if (post.kind === 'notice') return <p className="discussion-system">{post.text}</p>
   if (post.kind === 'user') {

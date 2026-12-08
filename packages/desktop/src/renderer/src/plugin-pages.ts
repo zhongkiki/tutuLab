@@ -1,4 +1,4 @@
-import { translatedText, type PluginInfo, type PluginPage, type UiLocale } from '@antumi/protocol'
+import { translatedText, type PluginInfo, type PluginPage, type UiLocale } from '@tutulab/protocol'
 
 // A page a plugin ships, by its plugin's id and its own.
 export type PluginPageRef = { plugin: string; page: string }
@@ -18,7 +18,7 @@ export function pluginPageLabel(page: PluginPage, locale: UiLocale): string {
 
 // Where a page keeps what it asked to between visits, on this computer.
 export function pluginPageStateKey(ref: PluginPageRef): string {
-  return `antumi.pluginPage:${ref.plugin}:${ref.page}`
+  return `tutulab.pluginPage:${ref.plugin}:${ref.page}`
 }
 
 // A page left stays loaded, hidden, for a while: coming back within it finds the page as it was.

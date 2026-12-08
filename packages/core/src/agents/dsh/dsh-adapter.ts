@@ -1,7 +1,7 @@
 import os from 'node:os'
 import path from 'node:path'
 import { dshTranscripts } from './dsh-transcripts'
-import { DSH_MODES } from '@antumi/protocol'
+import { DSH_MODES } from '@tutulab/protocol'
 import type { AgentAdapter } from '../agent-adapter'
 import { AcpDriver } from '../acp/acp-driver'
 import { dshDialect } from './dsh-dialect'
@@ -19,7 +19,7 @@ export const dsh: AgentAdapter = {
   fallbackMode: 'ask',
   session: { preassignedId: false, folderBound: true, nativeFork: 'none' },
   startTimeoutMs: 60_000,
-  mcpApproval: 'antumi',
+  mcpApproval: 'tutulab',
   catalog: dshCatalog,
   detect: detectDsh,
   installation: dshInstallation,

@@ -10,10 +10,10 @@ describe('keptLeftovers', () => {
   const git = (...args: string[]) => execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { encoding: 'utf8' })
 
   beforeEach(() => {
-    repo = mkdtempSync(path.join(os.tmpdir(), 'antumi-leftovers-'))
+    repo = mkdtempSync(path.join(os.tmpdir(), 'tutulab-leftovers-'))
     git('init', '-q', '-b', 'main')
-    mkdirSync(path.join(repo, '.antumi'))
-    writeFileSync(path.join(repo, '.antumi', 'project.json'), JSON.stringify({ copy: ['.env', 'config/local/'] }))
+    mkdirSync(path.join(repo, '.tutulab'))
+    writeFileSync(path.join(repo, '.tutulab', 'project.json'), JSON.stringify({ copy: ['.env', 'config/local/'] }))
     writeFileSync(path.join(repo, '.gitignore'), '.env\nconfig/local/\nnode_modules/\n*.log\nnotes/\nscratch.db\n')
     git('add', '.')
     git('commit', '-q', '-m', 'init')
@@ -30,7 +30,7 @@ describe('keptLeftovers', () => {
   })
 
   it('cannot say outside git', async () => {
-    const plain = mkdtempSync(path.join(os.tmpdir(), 'antumi-plain-'))
+    const plain = mkdtempSync(path.join(os.tmpdir(), 'tutulab-plain-'))
     try {
       expect(await keptLeftovers(plain, null)).toBeNull()
     } finally {

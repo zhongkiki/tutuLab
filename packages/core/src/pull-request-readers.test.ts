@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { PullRequestEligibility, PullRequestLink } from '@antumi/protocol'
+import type { PullRequestEligibility, PullRequestLink } from '@tutulab/protocol'
 import { eligibilityFor, hostsRead, linkFor, linksFor } from './pull-request-readers'
 
 const link = (host: 'github' | 'gitlab', repoPath = `/${host}`): PullRequestLink => ({

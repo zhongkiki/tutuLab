@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { SQUAD_TOOL_NAMES, type RpcConnection, type SquadRun } from '@antumi/protocol'
+import { SQUAD_TOOL_NAMES, type RpcConnection, type SquadRun } from '@tutulab/protocol'
 
 const argumentsFor = {
   roster: z.object({}),

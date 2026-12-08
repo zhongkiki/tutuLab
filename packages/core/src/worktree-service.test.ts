@@ -3,7 +3,7 @@ import { existsSync, linkSync, mkdirSync, mkdtempSync, realpathSync, rmSync, sym
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { Task, type TaskStatus } from '@antumi/protocol'
+import { Task, type TaskStatus } from '@tutulab/protocol'
 import { WorktreeService, type WorktreeTasks } from './worktree-service'
 import { WorktreeRoots } from './worktree-roots'
 
@@ -17,17 +17,17 @@ describe('WorktreeService', () => {
   const git = (cwd: string, ...args: string[]) =>
     execFileSync('git', ['-C', cwd, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { encoding: 'utf8' }).trim()
   const id = (prefix: string) => `${prefix.padEnd(8, '0')}-0000-4000-8000-000000000000`
-  // A worktree where Antumi lays one out, on a branch or, for planning, at a commit with none.
+  // A worktree where tutuLab lays one out, on a branch or, for planning, at a commit with none.
   const worktree = (prefix: string, { planning = false } = {}) => {
     const at = planning ? path.join(root, id(prefix).slice(0, 8), '.planning', 'app') : path.join(root, id(prefix).slice(0, 8), 'app')
     if (planning) git(app, 'worktree', 'add', '-q', '--detach', at, 'origin/main')
-    else git(app, 'worktree', 'add', '-q', '--no-track', '-b', `antumi/${prefix}`, at, 'origin/main')
+    else git(app, 'worktree', 'add', '-q', '--no-track', '-b', `tutulab/${prefix}`, at, 'origin/main')
     return at
   }
   const task = (prefix: string, status: TaskStatus, worktreePath: string | null) => {
     const made = Task.parse({
       id: id(prefix), title: prefix, details: '', status, dependsOn: [], agent: 'claude', sessionId: null, createdAt: 0, updatedAt: 0,
-      repos: [{ path: app, worktreePath, branch: worktreePath ? `antumi/${prefix}` : null }]
+      repos: [{ path: app, worktreePath, branch: worktreePath ? `tutulab/${prefix}` : null }]
     })
     tasks.push(made)
     return made
@@ -51,7 +51,7 @@ describe('WorktreeService', () => {
   const service = () => counted().worktrees
 
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-worktrees-'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-worktrees-'))
     root = path.join(dir, 'worktrees')
     const origin = path.join(dir, 'origin.git')
     git(dir, 'init', '-q', '--bare', '-b', 'main', origin)
@@ -68,7 +68,7 @@ describe('WorktreeService', () => {
   })
   afterEach(() => rmSync(dir, { recursive: true, force: true }))
 
-  it('lists every worktree Antumi laid out, with its task and what git says of it', async () => {
+  it('lists every worktree tutuLab laid out, with its task and what git says of it', async () => {
     const done = worktree('d')
     git(done, 'commit', '-q', '--allow-empty', '-m', 'work')
     task('d', 'done', done)
@@ -88,11 +88,11 @@ describe('WorktreeService', () => {
     const listed = new Map((await service().list()).map((each) => [each.path, each]))
     expect([...listed.keys()].sort()).toEqual([done, review, orphan, planning, alone, locked].sort())
     expect(listed.get(done)).toMatchObject({
-      repo: realpathSync(app), branch: 'antumi/d', taskId: id('d'), planning: false, changes: 0,
+      repo: realpathSync(app), branch: 'tutulab/d', taskId: id('d'), planning: false, changes: 0,
       unmerged: { count: 1, into: 'origin/main' }, alone: false, locked: false, size: null
     })
     expect(listed.get(review)).toMatchObject({ taskId: id('r'), changes: 1, unmerged: { count: 0, into: 'origin/main' } })
-    expect(listed.get(orphan)).toMatchObject({ taskId: null, branch: 'antumi/e', changes: 0 })
+    expect(listed.get(orphan)).toMatchObject({ taskId: null, branch: 'tutulab/e', changes: 0 })
     expect(listed.get(planning)).toMatchObject({ taskId: id('p'), planning: true, branch: null, alone: false })
     expect(listed.get(alone)).toMatchObject({ taskId: null, planning: true, alone: true })
     expect(listed.get(locked)).toMatchObject({ locked: true, inUse: true })
@@ -174,7 +174,7 @@ describe('WorktreeService', () => {
     expect([dirty, review, alone, locked, outside].map(existsSync)).toEqual([true, true, true, true, true])
     // The task's folder went with its only worktree; the branch and its commit stay.
     expect(existsSync(path.dirname(done))).toBe(false)
-    expect(git(app, 'log', '-1', '--format=%s', 'antumi/d')).toBe('work')
+    expect(git(app, 'log', '-1', '--format=%s', 'tutulab/d')).toBe('work')
     expect(released).toEqual([id('d')])
     expect(forgotten).toEqual([done])
     expect(changes()).toBe(1)
@@ -240,8 +240,8 @@ describe('WorktreeService', () => {
     expect(await worktrees.clean([archived])).toEqual([{ path: archived, removed: false, reason: 'worktree-dirty' }])
     rmSync(path.join(archived, 'draft.txt'))
     expect(await worktrees.clean([archived])).toEqual([{ path: archived, removed: true, reason: null }])
-    expect(cleaned).toEqual([{ dir: real, repo: realpathSync(app), branch: 'antumi/c', head }])
-    expect(git(app, 'rev-parse', 'antumi/c')).toBe(head)
+    expect(cleaned).toEqual([{ dir: real, repo: realpathSync(app), branch: 'tutulab/c', head }])
+    expect(git(app, 'rev-parse', 'tutulab/c')).toBe(head)
   })
 
   it('finds what to clean on its own: archived long enough, or left behind, holding nothing at all', async () => {
@@ -297,7 +297,7 @@ describe('WorktreeService', () => {
     expect(await worktrees.clean([member])).toEqual([{ path: member, removed: true, reason: null }])
     expect(removed).toEqual(['call-m'])
     expect(existsSync(member)).toBe(false)
-    expect(git(app, 'branch', '--list', 'antumi/m')).toContain('antumi/m')
+    expect(git(app, 'branch', '--list', 'tutulab/m')).toContain('tutulab/m')
   })
 
   it('lists, cleans and finds idle the worktrees of every root, leaving each root and a worktree of the user\'s own', async () => {
@@ -311,7 +311,7 @@ describe('WorktreeService', () => {
     // Remembered once laid out under, as the setting moves on.
     await roots.forId(id('c'))
     const after = path.join(picked, id('c').slice(0, 8), 'app')
-    git(app, 'worktree', 'add', '-q', '--no-track', '-b', 'antumi/c', after, 'origin/main')
+    git(app, 'worktree', 'add', '-q', '--no-track', '-b', 'tutulab/c', after, 'origin/main')
     const mine = path.join(picked, 'mine', 'app')
     git(app, 'worktree', 'add', '-q', '-b', 'mine', mine, 'origin/main')
     current = unmounted

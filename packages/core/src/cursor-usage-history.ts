@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { UsageEvent } from '@antumi/protocol'
+import type { UsageEvent } from '@tutulab/protocol'
 import { readCursorAccessToken } from './agents/cursor/cursor-usage'
 import { fetchUsageJson } from './usage-source'
 import { fingerprint, usageEvent } from './usage-events'

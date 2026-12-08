@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite'
-import { SquadCall } from '@antumi/protocol'
+import { SquadCall } from '@tutulab/protocol'
 import type { TaskCreationLink } from './task-store'
 import { Rejection } from './rejection'
 

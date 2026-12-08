@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { writeFile } from 'node:fs/promises'
-import { daemonSchemas, type DaemonEvent, type DaemonParams } from '@antumi/protocol/node'
-import type { ModelMetering } from '@antumi/protocol'
+import { daemonSchemas, type DaemonEvent, type DaemonParams } from '@tutulab/protocol/node'
+import type { ModelMetering } from '@tutulab/protocol'
 import type { SessionHost } from './daemon-client'
 import { daemonQuick, warmAccount, WarmupUncertain } from './quota-warmup'
 

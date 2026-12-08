@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { chatCommand } from './conversation-command'
 
 describe('chatCommand', () => {
-  it('gives Codex Antumi\'s tools and hides the ChatGPT app\'s browser beside them', () => {
+  it('gives Codex tutuLab\'s tools and hides the ChatGPT app\'s browser beside them', () => {
     const mcp = { command: 'node', args: ['mcp.mjs', '--home', '/k'] }
     const args = chatCommand('codex', null, false, null, [], { mcp }).args
-    expect(args.slice(0, 5)).toEqual(['app-server', '-c', 'mcp_servers.antumi.command="node"', '-c', 'mcp_servers.antumi.args=["mcp.mjs","--home","/k"]'])
+    expect(args.slice(0, 5)).toEqual(['app-server', '-c', 'mcp_servers.tutulab.command="node"', '-c', 'mcp_servers.tutulab.args=["mcp.mjs","--home","/k"]'])
     expect(args).toEqual(expect.arrayContaining(['-c', 'mcp_servers.cua_repl={command="/usr/bin/true",enabled=false}']))
-    // Without Antumi's tools there is nothing to choose between, and nothing is hidden.
+    // Without tutuLab's tools there is nothing to choose between, and nothing is hidden.
     expect(chatCommand('codex', null, false, null, []).args).toEqual(['app-server'])
   })
 
@@ -23,7 +23,7 @@ describe('chatCommand', () => {
     expect(chatCommand('claude', 's', false, null, []).args).not.toContain('--permission-mode')
   })
 
-  it('gives each agent the user\'s MCP servers beside Antumi\'s, asking about their tools as for any other', () => {
+  it('gives each agent the user\'s MCP servers beside tutuLab\'s, asking about their tools as for any other', () => {
     const userMcp = [
       { name: 'github', type: 'stdio' as const, command: 'node', args: ['mcp.mjs', '--run', 'github'] },
       { name: 'docs', type: 'http' as const, url: 'https://mcp.example.com/mcp' }
@@ -31,13 +31,13 @@ describe('chatCommand', () => {
     const mcp = { command: 'node', args: ['mcp.mjs'] }
     const claude = chatCommand('claude', 's', false, null, [], { mcp, userMcp }).args
     expect(JSON.parse(claude[claude.indexOf('--mcp-config') + 1] ?? '{}')).toEqual({ mcpServers: {
-      antumi: { type: 'stdio', command: 'node', args: ['mcp.mjs'] },
+      tutulab: { type: 'stdio', command: 'node', args: ['mcp.mjs'] },
       github: { type: 'stdio', command: 'node', args: ['mcp.mjs', '--run', 'github'] },
       docs: { type: 'http', url: 'https://mcp.example.com/mcp' }
     } })
     expect(claude).not.toContain('--strict-mcp-config')
     expect(claude[claude.indexOf('--allowedTools') + 1]).not.toContain('github')
-    // Without Antumi's server the user's still go.
+    // Without tutuLab's server the user's still go.
     expect(chatCommand('claude', 's', false, null, [], { userMcp }).args).toContain('--mcp-config')
     expect(chatCommand('codex', null, false, null, [], { userMcp }).args).toEqual([
       'app-server',
@@ -48,23 +48,23 @@ describe('chatCommand', () => {
 
   it('starts the packaged MCP launcher with the env it needs, which no wrapper could add on Windows', () => {
     const env = { ELECTRON_RUN_AS_NODE: '1' }
-    const mcp = { command: 'Antumi.exe', args: ['mcp.mjs'], env }
-    const userMcp = [{ name: 'github', type: 'stdio' as const, command: 'Antumi.exe', args: ['mcp.mjs', '--run', 'github'], env }]
+    const mcp = { command: 'tutuLab.exe', args: ['mcp.mjs'], env }
+    const userMcp = [{ name: 'github', type: 'stdio' as const, command: 'tutuLab.exe', args: ['mcp.mjs', '--run', 'github'], env }]
     const claude = chatCommand('claude', 's', false, null, [], { mcp, userMcp }).args
-    expect(JSON.parse(claude[claude.indexOf('--mcp-config') + 1] ?? '{}')).toMatchObject({ mcpServers: { antumi: { env }, github: { env } } })
+    expect(JSON.parse(claude[claude.indexOf('--mcp-config') + 1] ?? '{}')).toMatchObject({ mcpServers: { tutulab: { env }, github: { env } } })
     expect(chatCommand('codex', null, false, null, [], { mcp, userMcp }).args).toEqual(expect.arrayContaining([
-      '-c', 'mcp_servers.antumi.env={"ELECTRON_RUN_AS_NODE"="1"}',
-      '-c', 'mcp_servers.github={command="Antumi.exe",args=["mcp.mjs","--run","github"],env={"ELECTRON_RUN_AS_NODE"="1"}}'
+      '-c', 'mcp_servers.tutulab.env={"ELECTRON_RUN_AS_NODE"="1"}',
+      '-c', 'mcp_servers.github={command="tutuLab.exe",args=["mcp.mjs","--run","github"],env={"ELECTRON_RUN_AS_NODE"="1"}}'
     ]))
   })
 
   it('lets Claude show a file, read its own terminals and the user\'s history without asking', () => {
     const args = chatCommand('claude', 's', false, null, [], { mcp: { command: 'node', args: ['mcp.mjs'] } }).args
     const allowed = args[args.indexOf('--allowedTools') + 1]?.split(',') ?? []
-    expect(allowed).toEqual(expect.arrayContaining(['mcp__antumi__show_preview', 'mcp__antumi__terminal_read', 'mcp__antumi__history_list', 'mcp__antumi__history_read']))
-    expect(allowed).not.toContain('mcp__antumi__terminal_run')
+    expect(allowed).toEqual(expect.arrayContaining(['mcp__tutulab__show_preview', 'mcp__tutulab__terminal_read', 'mcp__tutulab__history_list', 'mcp__tutulab__history_read']))
+    expect(allowed).not.toContain('mcp__tutulab__terminal_run')
     // Nor is it asked before it writes to its agent's memory, or leaves a note in another's.
-    expect(allowed).toEqual(expect.arrayContaining(['mcp__antumi__memory_save', 'mcp__antumi__memory_forget', 'mcp__antumi__antumi_agent_remember']))
+    expect(allowed).toEqual(expect.arrayContaining(['mcp__tutulab__memory_save', 'mcp__tutulab__memory_forget', 'mcp__tutulab__tutulab_agent_remember']))
   })
 
   it('gives Cursor each extra project as a workspace root before its ACP server', () => {
@@ -105,7 +105,7 @@ describe('chatCommand', () => {
     expect(chatCommand('claude', 's', false, null, []).args).not.toContain('--allowedTools')
   })
 
-  it('tells each agent with Antumi\'s tools when to note down what is left for the user, beside its vault', () => {
+  it('tells each agent with tutuLab\'s tools when to note down what is left for the user, beside its vault', () => {
     const mcp = { command: 'node', args: ['mcp.mjs'] }
     const vault = { path: '/notes/vault', write: true }
     const claude = chatCommand('claude', 's', false, null, [], { mcp, knowledgeBase: vault }).args
@@ -115,11 +115,11 @@ describe('chatCommand', () => {
     expect(note).toContain('/notes/vault')
     expect(note).toContain('step_progress')
     expect(note).toContain('user_todo_add')
-    expect(claude[claude.indexOf('--allowedTools') + 1]).toContain('mcp__antumi__step_progress')
-    expect(claude[claude.indexOf('--allowedTools') + 1]).toContain('mcp__antumi__user_todo_add')
+    expect(claude[claude.indexOf('--allowedTools') + 1]).toContain('mcp__tutulab__step_progress')
+    expect(claude[claude.indexOf('--allowedTools') + 1]).toContain('mcp__tutulab__user_todo_add')
     expect(chatCommand('codex', null, false, null, [], { mcp }).args).toContainEqual(expect.stringMatching(/^developer_instructions=".*user_todo_add.*"$/))
     expect(chatCommand('codex', null, false, null, [], { mcp }).args.join(' ')).not.toContain('step_progress')
-    // Without Antumi's tools there is nothing to note them down with.
+    // Without tutuLab's tools there is nothing to note them down with.
     expect(chatCommand('claude', 's', false, null, []).args).not.toContain('--append-system-prompt')
   })
 
@@ -129,7 +129,7 @@ describe('chatCommand', () => {
     const note = claude[claude.indexOf('--append-system-prompt') + 1]
     expect(note).toContain('step_progress')
     expect(note).not.toContain('user_todo')
-    expect(claude[claude.indexOf('--allowedTools') + 1]).toContain('mcp__antumi__step_progress')
+    expect(claude[claude.indexOf('--allowedTools') + 1]).toContain('mcp__tutulab__step_progress')
     expect(claude[claude.indexOf('--allowedTools') + 1]).not.toContain('user_todo')
     // A group chat panelist turns off stepProgress as well.
     const panelist = chatCommand('claude', 's', false, null, [], { mcp, todos: false, stepProgress: false }).args
@@ -139,11 +139,11 @@ describe('chatCommand', () => {
     expect(chatCommand('codex', null, false, null, [], { mcp, todos: false }).args.join(' ')).not.toContain('user_todo')
   })
 
-  it('hands Antumi\'s skills to the agents that load a folder of them, each its own way', () => {
-    const skills = { dir: '/antumi/skills/bundles/abc' }
-    expect(chatCommand('claude', 's', false, null, [], { skills }).args).toEqual(expect.arrayContaining(['--plugin-dir', '/antumi/skills/bundles/abc']))
+  it('hands tutuLab\'s skills to the agents that load a folder of them, each its own way', () => {
+    const skills = { dir: '/tutulab/skills/bundles/abc' }
+    expect(chatCommand('claude', 's', false, null, [], { skills }).args).toEqual(expect.arrayContaining(['--plugin-dir', '/tutulab/skills/bundles/abc']))
     expect(chatCommand('claude', 's', false, null, [], { skills }).args).not.toContain('--add-dir')
-    expect(chatCommand('cursor', null, false, null, ['/code/web'], { skills }).args).toEqual(['--add-dir', '/code/web', '--add-dir', '/antumi/skills/bundles/abc', 'acp'])
+    expect(chatCommand('cursor', null, false, null, ['/code/web'], { skills }).args).toEqual(['--add-dir', '/code/web', '--add-dir', '/tutulab/skills/bundles/abc', 'acp'])
     expect(chatCommand('codex', null, false, null, [], { skills }).args).toEqual(['app-server'])
     expect(chatCommand('claude', 's', false, null, []).args).not.toContain('--plugin-dir')
   })
@@ -194,12 +194,12 @@ describe('chatCommand', () => {
       preferred: { permissionMode: 'acceptEdits' },
       allowBypass: true,
       planOnly: { dirs: ['/code/app', '/code/web'] },
-      readable: ['/antumi/attachments/a.png']
+      readable: ['/tutulab/attachments/a.png']
     }).args
     expect(args).toEqual(expect.arrayContaining(['--permission-mode', 'plan', '--disallowedTools', 'Edit(//code/app/**),Edit(//code/web/**)']))
     expect(args).not.toContain('--allow-dangerously-skip-permissions')
     // One list of what it may read: its images and git history.
     expect(args.filter((arg) => arg === '--allowedTools')).toHaveLength(1)
-    expect(args[args.indexOf('--allowedTools') + 1]).toBe('Read(//antumi/attachments/a.png),Bash(git log:*),Bash(git diff:*),Bash(git show:*)')
+    expect(args[args.indexOf('--allowedTools') + 1]).toBe('Read(//tutulab/attachments/a.png),Bash(git log:*),Bash(git diff:*),Bash(git show:*)')
   })
 })

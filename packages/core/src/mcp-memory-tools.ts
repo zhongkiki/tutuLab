@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { MAX_MEMORY_CHARS, MemoryId, MemoryInput, MemoryScope, describeForgottenMemory, describeMemoryWrite, memoryToolName, type ConversationMemory, type MemoryToolKind, type MemoryWrite, type RpcConnection } from '@antumi/protocol'
+import { MAX_MEMORY_CHARS, MemoryId, MemoryInput, MemoryScope, describeForgottenMemory, describeMemoryWrite, memoryToolName, type ConversationMemory, type MemoryToolKind, type MemoryWrite, type RpcConnection } from '@tutulab/protocol'
 
 const argumentsFor = {
   save: z.object({ text: MemoryInput, scope: MemoryScope.optional(), replaces: MemoryId.optional() }),
@@ -102,7 +102,7 @@ export function memoryToolsOverCore(withCore: <T>(action: (rpc: RpcConnection) =
       title: kind === 'save' ? '记进记忆' : '删掉一条记忆',
       description: descriptions[kind],
       inputSchema: schemas[kind],
-      // Neither is marked destructive: like the to-dos they change what Antumi keeps, not the
+      // Neither is marked destructive: like the to-dos they change what tutuLab keeps, not the
       // checkout, and an agent that asks before a destructive tool would ask at every correction.
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: kind === 'save', openWorldHint: false }
     },

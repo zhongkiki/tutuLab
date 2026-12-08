@@ -1,6 +1,6 @@
 import path from 'node:path'
 import { realpath } from 'node:fs/promises'
-import { shortTaskId, type AgentCallWorktreeOutcome } from '@antumi/protocol'
+import { shortTaskId, type AgentCallWorktreeOutcome } from '@tutulab/protocol'
 import { execFileAsync } from './hidden-exec'
 import { Rejection } from './rejection'
 import { gitTopLevel, prepareConversationWorktrees } from './workspace'
@@ -71,7 +71,7 @@ export async function layOutDelegationWorktree(conversationId: string, source: s
   // A worktree found rather than made (a start tried again) started from where its branch and
   // the source last met, not from where the source is now.
   const base = made.created ? head : await git(dir, ['merge-base', 'HEAD', head]).catch(() => head)
-  return { source, topLevel, dir, branch: `antumi/${shortTaskId(conversationId)}`, base, created: made.created }
+  return { source, topLevel, dir, branch: `tutulab/${shortTaskId(conversationId)}`, base, created: made.created }
 }
 
 // What the member left: read from git rather than taken from its report. A field git could not

@@ -4,11 +4,11 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
 import { expect, it } from 'vitest'
-import { PluginManifest } from '@antumi/protocol'
+import { PluginManifest } from '@tutulab/protocol'
 import { PluginProcess } from './plugin-process'
 
 it('loads SDK plugins through the v1 host and completes login, list and fetch', async () => {
-  const directory = await mkdtemp(path.join(os.tmpdir(), 'antumi-sdk-host-'))
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'tutulab-sdk-host-'))
   const manifest = PluginManifest.parse({
     id: 'test.sdk', version: '0.1.0', engines: { antumi: '>=0.15.11 <1.0.0' },
     contributes: { sources: [{ id: 'demo', name: 'Demo', settings: [] }] },
@@ -63,7 +63,7 @@ runSourcePlugin({ manifest: ${JSON.stringify(manifest)}, sources: [{
 }, 20_000)
 
 it('writes back through an SDK plugin that declares it', async () => {
-  const directory = await mkdtemp(path.join(os.tmpdir(), 'antumi-sdk-writeback-'))
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'tutulab-sdk-writeback-'))
   const manifest = PluginManifest.parse({
     id: 'test.writeback', version: '0.1.0', engines: { antumi: '>=0.15.11 <1.0.0' },
     contributes: { sources: [{ id: 'demo', name: 'Demo', settings: [], writeback: 1 }] },
@@ -104,7 +104,7 @@ runSourcePlugin({ manifest: ${JSON.stringify(manifest)}, sources: [{
 }, 20_000)
 
 it('calls an SDK page in a fresh backend process and preserves handler errors', async () => {
-  const directory = await mkdtemp(path.join(os.tmpdir(), 'antumi-sdk-page-host-'))
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'tutulab-sdk-page-host-'))
   const manifest = PluginManifest.parse({
     id: 'test.pages', version: '1.0.0', engines: { antumi: '>=0.21.8 <1.0.0' },
     contributes: { pages: [{ id: 'dashboard', label: 'Dashboard', entry: 'page/index.html' }] },

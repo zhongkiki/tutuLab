@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import { bareCommand, keepsInView, limitAt, limitText, stoppedAtLimitText } from './background-work'
 
 type ToolItem = Extract<ChatItem, { kind: 'tool' }>
@@ -10,8 +10,8 @@ const tool = (changes: Partial<ToolItem> = {}): ToolItem => ({
 
 describe('background work', () => {
   it('reads a command without the env, variables and redirection it was started with', () => {
-    expect(bareCommand('env -u ANTUMI_MCP_JS ANTUMI_HOME=/Users/me/.antumi-demo pnpm --filter @antumi/desktop run dev --remoteDebuggingPort 9333 > /tmp/out.log 2>&1'))
-      .toBe('pnpm --filter @antumi/desktop run dev --remoteDebuggingPort 9333')
+    expect(bareCommand('env -u TUTULAB_MCP_JS TUTULAB_HOME=/Users/me/.tutulab-demo pnpm --filter @tutulab/desktop run dev --remoteDebuggingPort 9333 > /tmp/out.log 2>&1'))
+      .toBe('pnpm --filter @tutulab/desktop run dev --remoteDebuggingPort 9333')
     expect(bareCommand('PORT=3000 NODE_ENV="dev x" npm start >> log.txt &')).toBe('npm start')
     expect(bareCommand('sleep 90')).toBe('sleep 90')
     expect(bareCommand('environment-check --all')).toBe('environment-check --all')

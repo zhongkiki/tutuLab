@@ -1,6 +1,6 @@
 import { SupportActions } from './ContactAuthor'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { PullRequestEligibility, Task } from '@antumi/protocol'
+import type { PullRequestEligibility, Task } from '@tutulab/protocol'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { perform, useCore } from '../core-store'
 import { t } from '../i18n'

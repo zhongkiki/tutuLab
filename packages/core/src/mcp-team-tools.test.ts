@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type RpcConnection } from '@tutulab/protocol'
 import { teamToolsOverCore } from './mcp-team-tools'
 
 describe('team tools', () => {
@@ -18,12 +18,12 @@ describe('team tools', () => {
     const rpc: RpcConnection = { ...client, features: ['squad-calls'], close: () => {}, closed: new Promise(() => {}) }
     const tools = teamToolsOverCore(async (action) => action(rpc), parent)
     const run = (name: string, input: Record<string, unknown>) => tools.find((tool) => tool.spec.name === name)!.run(input)
-    expect((await run('antumi_team_list', {})).isError).toBe(false)
-    expect((await run('antumi_team_dispatch', { id: squad, squadId: squad, instruction: 'Do the work', ref: 'once', permissionMode: 'bypass', projectPaths: ['/private'] })).isError).toBe(true)
+    expect((await run('tutulab_team_list', {})).isError).toBe(false)
+    expect((await run('tutulab_team_dispatch', { id: squad, squadId: squad, instruction: 'Do the work', ref: 'once', permissionMode: 'bypass', projectPaths: ['/private'] })).isError).toBe(true)
     expect(sent.at(-1)).toEqual({ id: expect.any(Number), method: 'squadCalls.dispatch', params: { id: parent, squadId: squad, instruction: 'Do the work', ref: 'once' } })
-    await run('antumi_team_status', {})
+    await run('tutulab_team_status', {})
     expect(sent.at(-1)).toMatchObject({ method: 'squadCalls.list', params: { id: parent, read: true } })
-    await run('antumi_team_cancel', { id: squad, callId: squad })
+    await run('tutulab_team_cancel', { id: squad, callId: squad })
     expect(sent.at(-1)).toMatchObject({ method: 'squadCalls.cancel', params: { id: parent, callId: squad } })
   })
 })

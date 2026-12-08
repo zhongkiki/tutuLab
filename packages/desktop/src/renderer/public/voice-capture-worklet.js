@@ -3,7 +3,7 @@
 const TARGET_RATE = 16000
 const FRAME_SAMPLES = 512
 
-class AntumiVoiceCaptureProcessor extends AudioWorkletProcessor {
+class TutuLabVoiceCaptureProcessor extends AudioWorkletProcessor {
   constructor() {
     super()
     this.ratio = sampleRate / TARGET_RATE
@@ -67,4 +67,4 @@ class AntumiVoiceCaptureProcessor extends AudioWorkletProcessor {
   }
 }
 
-registerProcessor('antumi-voice-capture', AntumiVoiceCaptureProcessor)
+registerProcessor('tutulab-voice-capture', TutuLabVoiceCaptureProcessor)

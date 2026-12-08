@@ -3,7 +3,7 @@ import { launchInDistro, nodeWslHost, runInDistro, spawnInDistro, type WslHost }
 
 // The background program writes its own logs, from the distro's home rather than Windows' cwd.
 const LAUNCH_SCRIPT = [
-  'logs="$HOME/.antumi/logs"',
+  'logs="$HOME/.tutulab/logs"',
   'mkdir -p -m 700 "$logs"',
   'cd "$HOME"',
   'name=$1',

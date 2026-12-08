@@ -1,7 +1,7 @@
 import {
   agentQuestionCallIds, conversationAsking, conversationWaiting, deliveredQuestions, forChannels, isHome, openQuestion, taskCallsWaitingOnUser,
   type AgentCall, type AgentKind, type AgentProfile, type ChatItem, type Conversation, type TaskCall
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 
 // What a conversation handed out, as the phone answers for it in the caller's own chat: the
 // members and tasks waiting on the user, the questions they asked the caller, and the agents

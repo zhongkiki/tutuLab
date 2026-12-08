@@ -9,7 +9,7 @@ describe('connectionFailure', () => {
   })
 
   it('keeps the message of any other error', () => {
-    expect(connectionFailure(new Error('cannot connect to Antumi core'))).toBe('cannot connect to Antumi core')
+    expect(connectionFailure(new Error('cannot connect to tutuLab core'))).toBe('cannot connect to tutuLab core')
     expect(connectionFailure('closed')).toBe('closed')
   })
 })

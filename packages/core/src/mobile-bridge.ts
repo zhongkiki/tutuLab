@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { mkdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
-import type { MobileBridge as MobileBridgeStatus, MobileBridgeState } from '@antumi/protocol'
+import type { MobileBridge as MobileBridgeStatus, MobileBridgeState } from '@tutulab/protocol'
 import { bridgePhoneUrl } from './bridge-protocol'
 import type { GatewayBridge } from './gateway'
 

@@ -13,8 +13,8 @@ function write(file: string, text: unknown) {
 }
 
 beforeEach(() => {
-  home = mkdtempSync(path.join(os.tmpdir(), 'antumi-omp-home-'))
-  project = mkdtempSync(path.join(os.tmpdir(), 'antumi-omp-project-'))
+  home = mkdtempSync(path.join(os.tmpdir(), 'tutulab-omp-home-'))
+  project = mkdtempSync(path.join(os.tmpdir(), 'tutulab-omp-project-'))
 })
 afterEach(() => {
   rmSync(home, { recursive: true, force: true })

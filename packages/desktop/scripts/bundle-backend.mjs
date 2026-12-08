@@ -1,4 +1,4 @@
-// Bundles daemon, core, Antumi's MCP server and the phone and channel gateways into out/backend for a packaged app: one ESM file
+// Bundles daemon, core, tutuLab's MCP server and the phone and channel gateways into out/backend for a packaged app: one ESM file
 // each, run by Electron's binary as plain Node (ELECTRON_RUN_AS_NODE), so users need no Node
 // install. node-pty stays external: its prebuilt binding is copied beside the bundles.
 import { execFileSync } from 'node:child_process'
@@ -20,7 +20,7 @@ mkdirSync(path.join(out, 'plugins/dsh'), { recursive: true })
 cpSync(path.join(repo, 'packages/dsh-runtime/dist/runtime.tgz'), path.join(out, 'plugins/dsh/runtime.tgz'))
 
 // Some bundled CJS dependencies call require() at runtime; give the ESM output one.
-const banner = `import { createRequire as __antumiRequire } from 'node:module';\nconst require = __antumiRequire(import.meta.url);\n`
+const banner = `import { createRequire as __tutulabRequire } from 'node:module';\nconst require = __tutulabRequire(import.meta.url);\n`
 
 // With --linux-backend, the two programs only a backend on another Linux machine has, which the app
 // runs there (docs/WSL.md, docs/REMOTE.md): the tunnel helper, and what tells it which of daemon

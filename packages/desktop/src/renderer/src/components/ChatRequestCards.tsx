@@ -1,7 +1,7 @@
 import { localized, t, tr } from '../i18n'
 import { useContext, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
-import { ALLOW_SITE_ALWAYS, isHostApproval, isTerminalRunTool, terminalToolKind, type ChatDecision, type ChatItem, type ChatPermissionMode, type ChatQuestion } from '@antumi/protocol'
-import { antumiToolPresentation, antumiToolTitle, type SavedAgents } from '../antumi-tool-presentation'
+import { ALLOW_SITE_ALWAYS, isHostApproval, isTerminalRunTool, terminalToolKind, type ChatDecision, type ChatItem, type ChatPermissionMode, type ChatQuestion } from '@tutulab/protocol'
+import { tutulabToolPresentation, tutulabToolTitle, type SavedAgents } from '../tutulab-tool-presentation'
 import { choiceAction, choiceText, chosenText, isPlainDeny } from '../approval-choice-text'
 import { extractApprovalDocument, type ApprovalDocument } from '../approval-document'
 import { questionAnswers } from '../chat-state'
@@ -22,10 +22,10 @@ const DECISION_LABEL: Record<ChatDecision, string> = localized(() => ({ allow: t
 const HOST_DECISION_LABEL: Record<ChatDecision, string> = localized(() => ({ allow: t('ChatRequestCards.allowOnce'), allowForSession: t('ChatRequestCards.allowInThisConversation'), deny: t('approvalChoiceText.deny') }))
 // Its choices, by id, where core offers to allow the site in every conversation too.
 const HOST_CHOICE_LABEL: Record<string, string> = localized(() => ({ ...HOST_DECISION_LABEL, [ALLOW_SITE_ALWAYS]: t('ChatRequestCards.allowSiteAlways') }))
-// Antumi's own question before an agent's command runs in a terminal of its own.
+// tutuLab's own question before an agent's command runs in a terminal of its own.
 const TERMINAL_DECISION_LABEL: Record<ChatDecision, string> = localized(() => ({ allow: t('ChatRequestCards.runOnce'), allowForSession: t('ChatRequestCards.allowTerminalCommandsForThisConversation'), deny: t('approvalChoiceText.deny') }))
 
-// A request to run a command in a terminal of the agent's own: Antumi's (the command is its title)
+// A request to run a command in a terminal of the agent's own: tutuLab's (the command is its title)
 // or the agent's own permission prompt for the tool (the command is in the call's input).
 function terminalCommand(item: Extract<ChatItem, { kind: 'approval' }>, input: string | null | undefined): string | null {
   if (isTerminalRunTool(item.tool)) return item.title
@@ -38,14 +38,14 @@ function terminalCommand(item: Extract<ChatItem, { kind: 'approval' }>, input: s
   }
   return item.title
 }
-// Antumi's own tools go by what the timeline names their calls by (a delegation by its reference),
-// not by the title the agent gave its request (Cursor's "antumi-antumi_agent_dispatch: …"). A
+// tutuLab's own tools go by what the timeline names their calls by (a delegation by its reference),
+// not by the title the agent gave its request (Cursor's "tutulab-tutulab_agent_dispatch: …"). A
 // request may name only the kind of call, as Codex's `mcpToolCall` for any MCP tool: then the call
 // it is about says which tool it is.
-function antumiCall(item: ApprovalItem, tool: ToolItem | undefined, agents: SavedAgents): { name: string; title: string | null } | null {
+function tutulabCall(item: ApprovalItem, tool: ToolItem | undefined, agents: SavedAgents): { name: string; title: string | null } | null {
   if (!tool) return null
-  const name = antumiToolPresentation(item.tool) ? item.tool : antumiToolPresentation(tool.name) ? tool.name : null
-  return name ? { name, title: antumiToolTitle(tool, agents) } : null
+  const name = tutulabToolPresentation(item.tool) ? item.tool : tutulabToolPresentation(tool.name) ? tool.name : null
+  return name ? { name, title: tutulabToolTitle(tool, agents) } : null
 }
 function decisionLabel(item: ApprovalItem, decision: ChatDecision): string {
   return (isHostApproval(item) ? HOST_DECISION_LABEL : isTerminalRunTool(item.tool) ? TERMINAL_DECISION_LABEL : DECISION_LABEL)[decision]
@@ -79,11 +79,11 @@ export function ChatRequestLine({ item, tool }: { item: RequestItem; tool?: Tool
     if (item.resolution !== null) return <ChatQuestionReceipt item={item} />
     return <div className="chat-request-line" data-waiting>{tr('ChatRequestCards.agentAsksAnswerBelow', { value1: item.questions[0]?.question ?? '' })}</div>
   }
-  // A command is named by the program it runs; the card below has it in full. Antumi's own
+  // A command is named by the program it runs; the card below has it in full. tutuLab's own
   // question about a site names the site.
-  const antumi = antumiCall(item, tool, Object.values(agents))
-  const subject = antumi?.title ?? (isCommandTool(item.tool) ? commandKeyword(item.title) : isHostApproval(item) ? item.title : shorten(item.title))
-  const what = <>{toolLabel(antumi?.name ?? item.tool)}{subject && <> <span className="mono">{subject}</span></>}</>
+  const tutulab = tutulabCall(item, tool, Object.values(agents))
+  const subject = tutulab?.title ?? (isCommandTool(item.tool) ? commandKeyword(item.title) : isHostApproval(item) ? item.title : shorten(item.title))
+  const what = <>{toolLabel(tutulab?.name ?? item.tool)}{subject && <> <span className="mono">{subject}</span></>}</>
   return item.resolution === null
     ? <div className="chat-request-line" data-waiting>{tr('ChatRequestCards.approvalNeededRespondBelow', { what: what })}</div>
     : <div className="chat-request-line">{what} · {isHostApproval(item) ? (item.chosen === ALLOW_SITE_ALWAYS ? t('ChatRequestCards.allowedSiteAlways') : RESOLUTION_TEXT[item.resolution]) : chosenText(item) ?? RESOLUTION_TEXT[item.resolution]}</div>
@@ -184,14 +184,14 @@ export function ChatApprovalCard({ conversationId, item, tool, singleApproval = 
   const command = isCommandTool(item.tool)
   const host = isHostApproval(item)
   const terminal = terminalCommand(item, tool?.input)
-  const antumi = antumiCall(item, tool, Object.values(agents))
+  const tutulab = tutulabCall(item, tool, Object.values(agents))
   const documentCall = !host && terminal === null && !command
   // Clipped arguments take a few parses to read, so not again on every key the card handles.
   const toolDoc = useMemo(() => (documentCall ? extractApprovalDocument(tool?.input) : null), [documentCall, tool?.input])
   const detailDoc = useMemo(() => (documentCall ? extractApprovalDocument(item.detail) : null), [documentCall, item.detail])
   const approvalDoc = toolDoc ?? detailDoc
   const documentPath = approvalDoc?.path ? shorten(approvalDoc.path) : null
-  const title = antumi?.title ?? (command ? commandKeyword(item.title) : host ? item.title : shorten(item.title))
+  const title = tutulab?.title ?? (command ? commandKeyword(item.title) : host ? item.title : shorten(item.title))
   // Claude describes a file call by the file's name, which the title already has. A site's card
   // says the site in the headline and the whole address below. When detail is the serialized
   // write payload itself, DocumentBlock represents it so it cannot flood the title row.
@@ -200,7 +200,7 @@ export function ChatApprovalCard({ conversationId, item, tool, singleApproval = 
     ? <>{tr('ChatRequestCards.agentWantsToOpen', { value1: <span className="mono">{title}</span> })}</>
     : terminal !== null
       ? <>{tr('ChatRequestCards.agentWantsToRunInTheTerminal', { value1: <span className="mono">{commandKeyword(terminal)}</span> })}</>
-      : <>{toolLabel(antumi?.name ?? item.tool)}{title && <> <span className="mono">{title}</span></>}</>
+      : <>{toolLabel(tutulab?.name ?? item.tool)}{title && <> <span className="mono">{title}</span></>}</>
   const submit = () => {
     if (!current) return
     void respond(current.decision, {
@@ -240,7 +240,7 @@ export function ChatApprovalCard({ conversationId, item, tool, singleApproval = 
       {terminal !== null ? (
         <>
           <CommandBlock command={terminal} />
-          <p className="chat-request-detail muted">{tr('ChatRequestCards.runInATabInAntumiSTerminal', { value1: isTerminalRunTool(item.tool) && item.detail ? t('ChatRequestCards.directory', { value1: item.detail }) : '' })}</p>
+          <p className="chat-request-detail muted">{tr('ChatRequestCards.runInATabInTutuLabSTerminal', { value1: isTerminalRunTool(item.tool) && item.detail ? t('ChatRequestCards.directory', { value1: item.detail }) : '' })}</p>
         </>
       ) : command && !tool
         // A subagent's command has no call in this chat: its title is the command.

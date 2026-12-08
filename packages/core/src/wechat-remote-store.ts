@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
-import { WechatRemoteNotification, WechatRemoteNotifications } from '@antumi/protocol'
+import { WechatRemoteNotification, WechatRemoteNotifications } from '@tutulab/protocol'
 
 const BindingRow = z.object({
   credential: z.string(), version: z.string(), conversation: z.string().nullable(),

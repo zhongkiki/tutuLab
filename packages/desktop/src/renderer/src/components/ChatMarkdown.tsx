@@ -17,7 +17,7 @@ import { FILE_MANAGER, showChatFile, useFilePreviewSupported } from '../file-act
 import { useChatFiles } from './ChatContextMenu'
 import { ImageViewer, type ViewerImage } from './ImageViewer'
 import { ExternalIcon } from './icons'
-import { codexVisualizations, conversationReferenceId } from '@antumi/protocol'
+import { codexVisualizations, conversationReferenceId } from '@tutulab/protocol'
 import { ConversationReferenceLink } from './ConversationReferenceLink'
 import { usePreferences } from '../preferences'
 import { MarkdownSurface } from './MarkdownSurface'
@@ -176,7 +176,7 @@ function LinkedImages({ node }: { node: HastElement | undefined }) {
 }
 
 // react-markdown drops what it cannot tell is safe, a.ts:12 and file:// among it; a file is shown
-// by Antumi rather than followed, so its link is kept, as is a note's, which main opens in Obsidian.
+// by tutuLab rather than followed, so its link is kept, as is a note's, which main opens in Obsidian.
 function urlTransform(url: string, windowsPaths: boolean): string {
   if (conversationReferenceId(url)) return url
   const kind = linkTarget(url)?.kind
@@ -193,7 +193,7 @@ function languageOf(code: HastElement | undefined): string | null {
   return fence ? fence.slice('language-'.length) : null
 }
 
-// A web link goes to the browser; a file's link and image are Antumi's to show. A code block
+// A web link goes to the browser; a file's link and image are tutuLab's to show. A code block
 // carries its language and a copy button above it.
 const components: Components = {
   a: ({ node: _node, href, title, className, children }) => <ChatLink href={href} title={title} className={className}>{children}</ChatLink>,
@@ -245,7 +245,7 @@ function SettledDiagram({ source, code }: { source: string; code: ReactNode }) {
 export function ChatMarkdown({ text, highlight = true, runnable = false, visualization }: { text: string; highlight?: boolean; runnable?: boolean; visualization?: VisualizationScope }) {
   const theme = usePreferences((state) => state.markdownTheme)
   const packs = usePreferences((state) => state.markdownThemePacks)
-  const windowsPaths = useCore((state) => state.rpc?.home?.windows) ?? (globalThis.window?.antumi?.platform === 'win32')
+  const windowsPaths = useCore((state) => state.rpc?.home?.windows) ?? (globalThis.window?.tutulab?.platform === 'win32')
   return (
     <MarkdownSurface theme={theme} packs={packs}>
       <ChatRunnable.Provider value={runnable}>

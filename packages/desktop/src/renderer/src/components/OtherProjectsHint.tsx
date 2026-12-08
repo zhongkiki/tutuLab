@@ -1,4 +1,4 @@
-import { agentDescriptor, type AgentKind } from '@antumi/protocol'
+import { agentDescriptor, type AgentKind } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { agentLabel } from '../labels'
 import { InfoIcon } from './icons'

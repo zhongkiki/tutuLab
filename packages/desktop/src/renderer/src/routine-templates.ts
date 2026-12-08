@@ -1,5 +1,5 @@
 import { localized, t } from './i18n'
-import type { RoutineSchedule } from '@antumi/protocol'
+import type { RoutineSchedule } from '@tutulab/protocol'
 
 // A template is a routine written out for a common chore, to start from: the user picks one,
 // changes what they like in the editor, and creates it. The icon names one in icons.tsx; the

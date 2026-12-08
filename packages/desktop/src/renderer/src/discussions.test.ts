@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { AgentProfile, createRpcClient, DiscussionPreset, type DiscussionPost, type RpcConnection } from '@antumi/protocol'
+import { AgentProfile, createRpcClient, DiscussionPreset, type DiscussionPost, type RpcConnection } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import {
   deleteDiscussionPreset,

@@ -2,12 +2,12 @@ import { mkdtemp, open, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { MAX_BROWSER_UPLOAD_BYTES } from '@antumi/protocol'
+import { MAX_BROWSER_UPLOAD_BYTES } from '@tutulab/protocol'
 import { browserUploadFiles } from './browser-upload'
 
 describe('browser upload files', () => {
   let directory: string
-  beforeEach(async () => { directory = await mkdtemp(path.join(tmpdir(), 'antumi-upload-')) })
+  beforeEach(async () => { directory = await mkdtemp(path.join(tmpdir(), 'tutulab-upload-')) })
   afterEach(async () => { await rm(directory, { recursive: true, force: true }) })
 
   it('transfers binary bytes, names and MIME types without exposing filesystem paths to the host', async () => {

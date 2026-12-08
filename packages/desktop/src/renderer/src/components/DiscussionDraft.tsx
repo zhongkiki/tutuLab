@@ -1,7 +1,7 @@
 import { useDiscussionAttachments } from './DiscussionAttachments'
 import { t, tr } from '../i18n'
 import { useEffect, useRef, useState } from 'react'
-import { DEFAULT_DISCUSSION_REQUIREMENTS, MAX_DISCUSSION_MEMBERS, MIN_DISCUSSION_MEMBERS, type AgentKind, type Discussion, type DiscussionFormat, type DiscussionPreset } from '@antumi/protocol'
+import { DEFAULT_DISCUSSION_REQUIREMENTS, MAX_DISCUSSION_MEMBERS, MIN_DISCUSSION_MEMBERS, type AgentKind, type Discussion, type DiscussionFormat, type DiscussionPreset } from '@tutulab/protocol'
 import { closeConversationDraft, openDiscussionPresets, selectDiscussion, useCore, useDiscussionFormatsSupported, useDiscussionMemberModesSupported, useDiscussionModelProvidersSupported, useDiscussionPresetsSupported, useDiscussionProfilesSupported, useDiscussionRequirementsSupported, type DraftCarry } from '../core-store'
 import { composerDraft } from '../composer-drafts'
 import { createDiscussion, defaultMemberName, discussionPresetDraftSettings, loadDiscussionPosts, memberAsJoining, memberProfileUnavailable, type DiscussionDraftSettings, type DiscussionMemberDraft } from '../discussions'

@@ -3,7 +3,7 @@ import { DatabaseSync } from 'node:sqlite'
 import os from 'node:os'
 import path from 'node:path'
 import { z } from 'zod'
-import { CONTEXT_COMPACTED } from '@antumi/protocol'
+import { CONTEXT_COMPACTED } from '@tutulab/protocol'
 import { clip, type ChatItemBody } from '../../chat-items'
 import { titleOf, type Transcript, type TranscriptEntry, type TranscriptMessage, type TranscriptSource, type TranscriptSummary } from '../../agent-transcripts'
 import { describeClaudeTool, inputDiffs, inputText } from '../claude/claude-stream'
@@ -106,7 +106,7 @@ function toolItem(id: string, part: z.infer<typeof PartData>): ChatItemBody | nu
   }
 }
 
-// A ZCode session as Antumi's chat shows one: each turn's message, what the model said and did,
+// A ZCode session as tutuLab's chat shows one: each turn's message, what the model said and did,
 // and how the turn ended.
 export function zcodeTranscript(file: string, sessionId: string): Transcript {
   const db = open(file)

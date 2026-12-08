@@ -3,7 +3,7 @@ import { mergeComposerImages } from '../browser-context'
 import { useShortcutLabel } from '../keyboard-shortcuts'
 import { getLocale, t, tr } from '../i18n'
 import { useEffect, useMemo, useState } from 'react'
-import { agentDescriptor, agentSupportsReadOnly, ChatPermissionMode, heldMode, needsCatalogForMode, resolveDefaultPermissionMode, type AgentKind, type AgentProfile, type ChatCatalog, type ConversationConfiguration } from '@antumi/protocol'
+import { agentDescriptor, agentSupportsReadOnly, ChatPermissionMode, heldMode, needsCatalogForMode, resolveDefaultPermissionMode, type AgentKind, type AgentProfile, type ChatCatalog, type ConversationConfiguration } from '@tutulab/protocol'
 import { closeConversationDraft, perform, useReadsByInstruction, reusableAgentAccount, reusableAgentProfile, selectConversation, switchDraftMode, type DraftCarry, useChatImagesSupported, useChatOptionsSupported, useCodingRulesEnabled, useConversationWorktreesSupported, useCore, useDiscussionModelProvidersSupported, useDiscussionsSupported, useFileMentionsSupported, usePastedTextSupported, useSourceInvestigateSupported, useStartBranchSupported } from '../core-store'
 import { DraftRulesControl, type DraftCodingRulesSelection } from './DraftRulesControl'
 import { keepHeldPastes, lostPastes, useComposerFiles } from '../composer-files'
@@ -12,7 +12,7 @@ import { ConversationTip } from './ConversationTip'
 import { defaultAgent } from '../default-agent'
 import { useInstalledAgents } from '../installed-agents'
 import { agentLabel } from '../labels'
-import { agentEntries, antumiEntries, commandQuery } from '../chat-commands'
+import { agentEntries, tutulabEntries, commandQuery } from '../chat-commands'
 import { useAgentCommands } from '../agent-command-catalog'
 import { AgentQuotaHint, confirmQuota, modelText, RecommendedMark, useRecommendation } from './AgentQuota'
 import { setPreference, usePreferences } from '../preferences'
@@ -287,7 +287,7 @@ export function ConversationDraft() {
     ...(providerId ? { modelProvider: providerId } : {}),
     ...(pickedAccount ? { account: pickedAccount } : {})
   } : null, commandQuery(text, mentionMenu.caret, value.mentions) !== null)
-  const commandEntries = useMemo(() => [...antumiEntries(chatCommands, projectPaths), ...agentEntries(discoveredCommands.commands ?? [])], [chatCommands, projectPaths, discoveredCommands.commands, getLocale()])
+  const commandEntries = useMemo(() => [...tutulabEntries(chatCommands, projectPaths), ...agentEntries(discoveredCommands.commands ?? [])], [chatCommands, projectPaths, discoveredCommands.commands, getLocale()])
   const commandMenu = useChatCommandMenu({ text, caret: mentionMenu.caret, mentions: value.mentions, entries: commandEntries, agentLabel: agent ? agentLabel(agent) : '', input: mentionMenu.inputProps.input, completeOnly: true, loading: discoveredCommands.loading, sendCommand: () => {} })
   // An issue's note goes with the conversation's start, so a long paste in it stays text.
   const files = useComposerFiles({

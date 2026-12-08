@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AgentKind, EnvironmentCheck, ModelProvider } from '@antumi/protocol'
+import type { AgentKind, EnvironmentCheck, ModelProvider } from '@tutulab/protocol'
 import { DanmakuRoutes, type DanmakuRouteDeps } from './danmaku-route'
 import type { QuickProvider } from './quick-request'
 import { Rejection } from './rejection'

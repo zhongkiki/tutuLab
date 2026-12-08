@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DSH_CONFIG_ENV, DSH_PROVIDER_KEY_ENV } from '@antumi/protocol'
+import { DSH_CONFIG_ENV, DSH_PROVIDER_KEY_ENV } from '@tutulab/protocol'
 import type { AgentLaunch } from '../agent-adapter'
 import type { ProviderLaunch } from '../../provider-launch'
 import { dshCommand, dshProvider, dshProviderModels, dshRuntimeConfig, DSH_PROVIDER_ENV } from './dsh-command'
@@ -17,20 +17,20 @@ const provider: ProviderLaunch = {
 describe('DSH launch configuration', () => {
   it('keeps the provider key out of argv and configuration, with stable opaque model ids', () => {
     const command = dshCommand({ ...launch, provider })
-    expect(command.args).toEqual(['--profile', 'antumi'])
+    expect(command.args).toEqual(['--profile', 'tutulab'])
     expect(command.env?.[DSH_PROVIDER_KEY_ENV]).toBe(provider.apiKey)
     expect(command.env?.[DSH_CONFIG_ENV]).not.toContain(provider.apiKey)
     expect(command.env?.[DSH_PROVIDER_ENV]).not.toContain(provider.apiKey)
     expect(JSON.stringify(command.args)).not.toContain(provider.apiKey)
-    expect(dshProviderModels(provider)).toEqual([{ id: '["antumi-test","model"]', label: 'Test model', description: null, efforts: ['high'], isDefault: true }])
-    expect(dshProvider(provider)).toMatchObject({ 'antumi-test': { api: 'openai-completions', apiKeyEnv: DSH_PROVIDER_KEY_ENV, models: [{ reasoningEfforts: { high: 'high' } }] } })
+    expect(dshProviderModels(provider)).toEqual([{ id: '["tutulab-test","model"]', label: 'Test model', description: null, efforts: ['high'], isDefault: true }])
+    expect(dshProvider(provider)).toMatchObject({ 'tutulab-test': { api: 'openai-completions', apiKeyEnv: DSH_PROVIDER_KEY_ENV, models: [{ reasoningEfforts: { high: 'high' } }] } })
   })
 
   it('selects the DSH adapter and endpoint for all three provider wires', () => {
-    expect(dshProvider(provider)).toMatchObject({ 'antumi-test': { baseURL: 'https://provider.example/v1', api: 'openai-completions' } })
-    expect(dshProvider({ ...provider, endpoint: { ...provider.endpoint, wire: 'openai-responses' } })).toMatchObject({ 'antumi-test': { api: 'openai-responses' } })
+    expect(dshProvider(provider)).toMatchObject({ 'tutulab-test': { baseURL: 'https://provider.example/v1', api: 'openai-completions' } })
+    expect(dshProvider({ ...provider, endpoint: { ...provider.endpoint, wire: 'openai-responses' } })).toMatchObject({ 'tutulab-test': { api: 'openai-responses' } })
     const anthropic = dshProvider({ ...provider, endpoint: { wire: 'anthropic', baseUrl: 'https://provider.example/v1', anthropic: { baseUrl: 'https://provider.example/v1', auth: 'auth_token', env: {} } } })
-    expect(anthropic).toMatchObject({ 'antumi-test': { api: 'anthropic-messages', baseURL: 'https://provider.example', headers: { authorization: 'Bearer ${ANTUMI_MODEL_PROVIDER_KEY}' } } })
+    expect(anthropic).toMatchObject({ 'tutulab-test': { api: 'anthropic-messages', baseURL: 'https://provider.example', headers: { authorization: 'Bearer ${TUTULAB_MODEL_PROVIDER_KEY}' } } })
     expect(JSON.stringify(anthropic)).not.toContain(provider.apiKey)
   })
 

@@ -1,14 +1,14 @@
 # Codex Pet Import & Specification Guide
 
-Alongside Antumi's native pet format, Antumi can import and run **Codex Pet V1 / V2** spritesheet pets locally and browse, preview, and install community pets from **Petdex**. Antumi's native format, rigging, dynamic eyes, and official catalog remain intact and separate.
+Alongside tutuLab's native pet format, tutuLab can import and run **Codex Pet V1 / V2** spritesheet pets locally and browse, preview, and install community pets from **Petdex**. tutuLab's native format, rigging, dynamic eyes, and official catalog remain intact and separate.
 
 ## 1. Ways to import pets
 
 Open **Settings → Pet → My Pets** to import resources:
 
-- **Import ZIP**: Pick a ZIP containing `pet.json` and `spritesheet.webp` (either flat at the archive root or inside one top-level folder), or a valid Antumi native Format 1 ZIP.
-- **Import folder**: Pick a local folder containing `pet.json` and `spritesheet.webp` (or Antumi native `manifest.json` + atlases).
-- **Scan local Codex pets**: Read-only scan of `CODEX_HOME/pets`, `~/.codex/pets`, and standard local install paths. Importing copies only the validated pet assets into Antumi's own pet directory without modifying or deleting the original Codex files.
+- **Import ZIP**: Pick a ZIP containing `pet.json` and `spritesheet.webp` (either flat at the archive root or inside one top-level folder), or a valid tutuLab native Format 1 ZIP.
+- **Import folder**: Pick a local folder containing `pet.json` and `spritesheet.webp` (or tutuLab native `manifest.json` + atlases).
+- **Scan local Codex pets**: Read-only scan of `CODEX_HOME/pets`, `~/.codex/pets`, and standard local install paths. Importing copies only the validated pet assets into tutuLab's own pet directory without modifying or deleting the original Codex files.
 - **Community (Petdex)**: Browse, search, filter by kind and vibe, preview animations, and install with one click in the **Community** tab. Installed pets are stored locally and continue working offline.
 
 ## 2. Codex Pet V1 / V2 specification
@@ -34,7 +34,7 @@ Each Codex pet package provides a static transparent RGBA WebP (`spritesheet.web
 
 Row mapping (leave unused trailing cells transparent):
 
-| Row | State | Frames | Usage in Antumi |
+| Row | State | Frames | Usage in tutuLab |
 |---|---|---|---|
 | 0 | `idle` | 6 | Idle, plus calm fallback for sitting and napping |
 | 1 | `running-right` | 8 | Walking / sprinting right |
@@ -49,6 +49,6 @@ Row mapping (leave unused trailing cells transparent):
 
 ## 3. Security & licensing
 
-- Imported packages are treated strictly as static data: Antumi validates and copies only the manifest and static WebP spritesheet, and never executes scripts or binaries from a package.
+- Imported packages are treated strictly as static data: tutuLab validates and copies only the manifest and static WebP spritesheet, and never executes scripts or binaries from a package.
 - Single Codex spritesheets are capped at 8 MiB and local ZIPs at 12 MiB. Corrupted images, invalid ZIPs, unsafe paths, or missing files are rejected cleanly without affecting the active pet.
-- Community assets remain under their respective authors' and community terms. Antumi never fabricates missing author or license metadata and does not bundle third-party community art.
+- Community assets remain under their respective authors' and community terms. tutuLab never fabricates missing author or license metadata and does not bundle third-party community art.

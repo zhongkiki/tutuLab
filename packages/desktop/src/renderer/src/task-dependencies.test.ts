@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { boardColumns, DONE_SHOWN } from './task-board'
 import { dependencyLines, type DependencyCard } from './task-dependencies'
-import { Task } from '@antumi/protocol'
+import { Task } from '@tutulab/protocol'
 
 function card(index: number, top = 60): DependencyCard {
   const left = index * 260

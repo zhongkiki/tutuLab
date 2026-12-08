@@ -1,4 +1,4 @@
-import type { AgentKind, ChatPermissionMode } from '@antumi/protocol'
+import type { AgentKind, ChatPermissionMode } from '@tutulab/protocol'
 
 // What was last picked for an agent (or agent + provider) on the new conversation page.
 export type DraftChoice = { mode?: ChatPermissionMode | undefined; model?: string | undefined; effort?: string | undefined }

@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { ProjectConfigInfo } from '@antumi/protocol'
+import type { ProjectConfigInfo } from '@tutulab/protocol'
 
 // The project whose setup and check the user is asked to allow, and where their answer goes.
 type Asking = { info: ProjectConfigInfo; canSkip: boolean; answer(allowed: boolean | 'skip'): void }

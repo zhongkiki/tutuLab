@@ -1,8 +1,8 @@
 import { t } from './i18n'
-import { isHelper } from '@antumi/protocol'
-import { PLAN_TOOLS, type Conversation, type ConversationRequest } from '@antumi/protocol'
+import { isHelper } from '@tutulab/protocol'
+import { PLAN_TOOLS, type Conversation, type ConversationRequest } from '@tutulab/protocol'
 import { actionableItems, named, squadMemberName, waiting, working, type ActionableTarget, type Snapshot } from './attention'
-import type { AgentKind } from '@antumi/protocol'
+import type { AgentKind } from '@tutulab/protocol'
 
 // One conversation on the card of waiting requests, under its task's name when it has one.
 export type PopupEntry = { conversationId: string; title: string; target: ActionableTarget; request: ConversationRequest }

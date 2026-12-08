@@ -3,14 +3,14 @@ import os from 'node:os'
 import path from 'node:path'
 import { DAEMON_PROTOCOL_VERSION } from './daemon-protocol'
 
-export function antumiHome(env: NodeJS.ProcessEnv = process.env, homedir: string = os.homedir()): string {
-  return env.ANTUMI_HOME ? path.resolve(env.ANTUMI_HOME) : path.join(homedir, '.antumi')
+export function tutulabHome(env: NodeJS.ProcessEnv = process.env, homedir: string = os.homedir()): string {
+  return env.TUTULAB_HOME ? path.resolve(env.TUTULAB_HOME) : path.join(homedir, '.tutulab')
 }
 
 // sun_path is 104 bytes on macOS and 108 on Linux; leave headroom.
 const MAX_SOCKET_PATH_BYTES = 100
 
-export type AntumiPaths = {
+export type TutuLabPaths = {
   home: string
   database: string
   coreEndpoint: string
@@ -35,7 +35,7 @@ export type AntumiPaths = {
   // connect to. Earlier versions kept a Chromium download and profile here too.
   browser: string
   browserHostFile: string
-  // Agent Skills Antumi installed: their repositories, the lock that pins them, and the bundles
+  // Agent Skills tutuLab installed: their repositories, the lock that pins them, and the bundles
   // built from them for agents.
   skills: string
   // The user's MCP servers; their secrets are in credentials.
@@ -50,10 +50,10 @@ export type AntumiPaths = {
   workbuddyPlugins: string
 }
 
-export function antumiPaths(home: string = antumiHome()): AntumiPaths {
+export function tutulabPaths(home: string = tutulabHome()): TutuLabPaths {
   return {
     home,
-    database: path.join(home, 'antumi.db'),
+    database: path.join(home, 'tutulab.db'),
     coreEndpoint: path.join(home, 'core.json'),
     worktrees: path.join(home, 'worktrees'),
     worktreeRoots: path.join(home, 'worktree-roots.json'),
@@ -82,10 +82,10 @@ function daemonSocketPath(home: string): string {
   const name = `daemon-v${DAEMON_PROTOCOL_VERSION}`
   const suffix = createHash('sha256').update(home).digest('hex').slice(0, 12)
   if (process.platform === 'win32') {
-    return `\\\\.\\pipe\\antumi-${name}-${suffix}`
+    return `\\\\.\\pipe\\tutulab-${name}-${suffix}`
   }
   const inHome = path.join(home, `${name}.sock`)
   return Buffer.byteLength(inHome) <= MAX_SOCKET_PATH_BYTES
     ? inHome
-    : path.join(os.tmpdir(), `antumi-${name}-${suffix}.sock`)
+    : path.join(os.tmpdir(), `tutulab-${name}-${suffix}.sock`)
 }

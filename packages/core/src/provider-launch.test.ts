@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AGENT_KINDS, agentDescriptor, MODEL_PROVIDER_PRESETS, providerEndpoint, type AgentKind, type ProviderModel } from '@antumi/protocol'
+import { AGENT_KINDS, agentDescriptor, MODEL_PROVIDER_PRESETS, providerEndpoint, type AgentKind, type ProviderModel } from '@tutulab/protocol'
 import { adapterOf } from './agents'
 import { PROVIDER_KEY_ENV, PROVIDER_MARK_ENV, type ProviderLaunch } from './provider-launch'
 
@@ -118,12 +118,12 @@ describe('starting an agent on a model provider', () => {
   it('gives Codex a model provider of its own that reads the key from its environment', () => {
     const command = start('codex', launchOn('codex', 'volcengine-agent-plan'), 'glm-5.3-air')
     expect(command.args).toEqual(expect.arrayContaining([
-      'model_provider="antumi-glm-1"',
-      'model_providers.antumi-glm-1={name="antumi-glm-1",base_url="https://ark.cn-beijing.volces.com/api/plan/v3",env_key="ANTUMI_MODEL_PROVIDER_KEY",wire_api="responses",requires_openai_auth=false}',
+      'model_provider="tutulab-glm-1"',
+      'model_providers.tutulab-glm-1={name="tutulab-glm-1",base_url="https://ark.cn-beijing.volces.com/api/plan/v3",env_key="TUTULAB_MODEL_PROVIDER_KEY",wire_api="responses",requires_openai_auth=false}',
       'model="glm-5.3-air"',
       'model_context_window=128000',
       // Its shell commands would see the key otherwise.
-      'shell_environment_policy.set.ANTUMI_MODEL_PROVIDER_KEY=""'
+      'shell_environment_policy.set.TUTULAB_MODEL_PROVIDER_KEY=""'
     ]))
     expect(command.env?.[PROVIDER_KEY_ENV]).toBe(KEY)
     expect(command.args).not.toContain('model_reasoning_summary="none"')
@@ -135,42 +135,42 @@ describe('starting an agent on a model provider', () => {
     const command = start('opencode', launchOn('opencode'))
     const config = JSON.parse(command.env?.OPENCODE_CONFIG_CONTENT ?? '{}')
     expect(config).toMatchObject({
-      model: 'antumi-glm-1/glm-5.3', small_model: 'antumi-glm-1/glm-5.3-flash',
-      provider: { 'antumi-glm-1': {
+      model: 'tutulab-glm-1/glm-5.3', small_model: 'tutulab-glm-1/glm-5.3-flash',
+      provider: { 'tutulab-glm-1': {
         npm: '@ai-sdk/openai-compatible',
-        options: { baseURL: 'https://open.bigmodel.cn/api/coding/paas/v4', apiKey: '{env:ANTUMI_MODEL_PROVIDER_KEY}' },
+        options: { baseURL: 'https://open.bigmodel.cn/api/coding/paas/v4', apiKey: '{env:TUTULAB_MODEL_PROVIDER_KEY}' },
         models: { 'glm-5.3': { name: 'GLM-5.3', limit: { context: 1_000_000, output: 128_000 }, reasoning: true }, 'glm-5.3-flash': { name: 'glm-5.3-flash' } }
       } }
     })
     // A known context with no known output still limits it, on the output pi and dsh assume.
-    expect(config.provider['antumi-glm-1'].models['glm-5.3-flash'].limit).toEqual({ context: 200_000, output: 16_384 })
+    expect(config.provider['tutulab-glm-1'].models['glm-5.3-flash'].limit).toEqual({ context: 200_000, output: 16_384 })
     const unknown = { ...launchOn('opencode'), models: [{ ...models[0]!, contextWindow: null }] }
-    expect(JSON.parse(start('opencode', unknown).env?.OPENCODE_CONFIG_CONTENT ?? '{}').provider['antumi-glm-1'].models['glm-5.3']).not.toHaveProperty('limit')
+    expect(JSON.parse(start('opencode', unknown).env?.OPENCODE_CONFIG_CONTENT ?? '{}').provider['tutulab-glm-1'].models['glm-5.3']).not.toHaveProperty('limit')
     const anthropic = JSON.parse(start('opencode', launchOn('opencode', 'minimax')).env?.OPENCODE_CONFIG_CONTENT ?? '{}')
-    expect(anthropic.provider['antumi-glm-1']).toMatchObject({
+    expect(anthropic.provider['tutulab-glm-1']).toMatchObject({
       npm: '@ai-sdk/anthropic',
-      options: { baseURL: 'https://api.minimax.io/anthropic/v1', apiKey: '{env:ANTUMI_MODEL_PROVIDER_KEY}', headers: { authorization: 'Bearer {env:ANTUMI_MODEL_PROVIDER_KEY}' } }
+      options: { baseURL: 'https://api.minimax.io/anthropic/v1', apiKey: '{env:TUTULAB_MODEL_PROVIDER_KEY}', headers: { authorization: 'Bearer {env:TUTULAB_MODEL_PROVIDER_KEY}' } }
     })
-    expect(adapterOf('opencode').providerModels?.(launchOn('opencode')).map((model) => model.id)).toEqual(['antumi-glm-1/glm-5.3', 'antumi-glm-1/glm-5.3-air', 'antumi-glm-1/glm-5.3-flash'])
+    expect(adapterOf('opencode').providerModels?.(launchOn('opencode')).map((model) => model.id)).toEqual(['tutulab-glm-1/glm-5.3', 'tutulab-glm-1/glm-5.3-air', 'tutulab-glm-1/glm-5.3-flash'])
   })
 
   it('tells the agents that must be told which models read images', () => {
     const seeing = { ...launchOn('opencode'), models: [{ ...models[0]!, images: true }, models[1]!] }
-    const opencode = JSON.parse(start('opencode', seeing).env?.OPENCODE_CONFIG_CONTENT ?? '{}').provider['antumi-glm-1'].models
+    const opencode = JSON.parse(start('opencode', seeing).env?.OPENCODE_CONFIG_CONTENT ?? '{}').provider['tutulab-glm-1'].models
     expect(opencode['glm-5.3'].modalities).toEqual({ input: ['text', 'image'], output: ['text'] })
     expect(opencode['glm-5.3-air']).not.toHaveProperty('modalities')
   })
 
   it('sends the provider\'s own headers from every agent that can run on it', () => {
-    const headers = { 'User-Agent': 'proxy-client/1', 'X-Team': 'antumi' }
+    const headers = { 'User-Agent': 'proxy-client/1', 'X-Team': 'tutulab' }
     const on = (agent: AgentKind, preset: keyof typeof MODEL_PROVIDER_PRESETS = 'zhipu-glm-coding') => ({ ...launchOn(agent, preset), headers })
-    expect(start('claude', on('claude')).env?.ANTHROPIC_CUSTOM_HEADERS).toBe('User-Agent: proxy-client/1\nX-Team: antumi')
+    expect(start('claude', on('claude')).env?.ANTHROPIC_CUSTOM_HEADERS).toBe('User-Agent: proxy-client/1\nX-Team: tutulab')
     expect(start('claude', launchOn('claude')).env?.ANTHROPIC_CUSTOM_HEADERS).toBe('')
-    expect(start('codex', on('codex', 'volcengine-agent-plan')).args.join(' ')).toContain('http_headers={"User-Agent"="proxy-client/1","X-Team"="antumi"}')
+    expect(start('codex', on('codex', 'volcengine-agent-plan')).args.join(' ')).toContain('http_headers={"User-Agent"="proxy-client/1","X-Team"="tutulab"}')
     const opencode = JSON.parse(start('opencode', on('opencode')).env?.OPENCODE_CONFIG_CONTENT ?? '{}')
-    expect(opencode.provider['antumi-glm-1'].options.headers).toEqual(headers)
+    expect(opencode.provider['tutulab-glm-1'].options.headers).toEqual(headers)
     const minimax = JSON.parse(start('opencode', on('opencode', 'minimax')).env?.OPENCODE_CONFIG_CONTENT ?? '{}')
-    expect(minimax.provider['antumi-glm-1'].options.headers).toEqual({ ...headers, authorization: 'Bearer {env:ANTUMI_MODEL_PROVIDER_KEY}' })
+    expect(minimax.provider['tutulab-glm-1'].options.headers).toEqual({ ...headers, authorization: 'Bearer {env:TUTULAB_MODEL_PROVIDER_KEY}' })
   })
 
   it('leaves an agent on its own account without a provider', () => {

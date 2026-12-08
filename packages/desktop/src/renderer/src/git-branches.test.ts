@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { GitBranch } from '@antumi/protocol'
+import { GitBranch } from '@tutulab/protocol'
 import { branchGroupIds, branchMatch, branchNodes, branchRows, compareBranchNames } from './git-branches'
 
 const branch = (name: string, favorite?: boolean, remote: string | null = null) => GitBranch.parse({ ref: remote ? `refs/remotes/${remote}/${name}` : `refs/heads/${name}`, name, remote, favorite, sha: 'abc', upstream: null, worktree: null, protected: false })

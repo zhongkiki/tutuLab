@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { antumiToolName } from './chat'
+import { tutulabToolName } from './chat'
 
 export const MAX_BOOKMARKS = 5000
 
@@ -24,7 +24,7 @@ export type BookmarkImport = z.infer<typeof BookmarkImport>
 // The agent's look into the user's bookmarks, read-only.
 export const BROWSER_BOOKMARKS_TOOL = 'browser_bookmarks'
 export function isBrowserBookmarksTool(name: string): boolean {
-  return antumiToolName(name) === BROWSER_BOOKMARKS_TOOL
+  return tutulabToolName(name) === BROWSER_BOOKMARKS_TOOL
 }
 
 // Bookmarks whose title, address or folder hold every word of the query, case aside.

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { create } from 'zustand'
-import type { ExternalSession } from '@antumi/protocol'
+import type { ExternalSession } from '@tutulab/protocol'
 import { perform, selectConversation, useCore } from './core-store'
 
 type ExternalSessionsState = { sessions: ExternalSession[] | null; loading: boolean }

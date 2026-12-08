@@ -1,4 +1,4 @@
-import { trackedBranch, type GitOutgoing, type GitResult, type GitStatus } from '@antumi/protocol'
+import { trackedBranch, type GitOutgoing, type GitResult, type GitStatus } from '@tutulab/protocol'
 import { git, gitOrNull } from './git-changes'
 import { logCommits, writeGit } from './git-repository'
 import { Rejection } from './rejection'

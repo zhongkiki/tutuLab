@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { UsageForecast } from '@antumi/protocol'
+import type { UsageForecast } from '@tutulab/protocol'
 import { forecastRunsOut } from './quota-forecast'
 
 const forecast = (values: Partial<UsageForecast>): UsageForecast => ({

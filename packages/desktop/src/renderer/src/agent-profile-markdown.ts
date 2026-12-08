@@ -9,7 +9,7 @@ import {
   type DelegationMode,
   type SkillRef,
   type SkillRepo
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 
 export const MAX_AGENT_PROFILE_MARKDOWN_BYTES = 128 * 1024
 

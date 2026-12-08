@@ -1,5 +1,5 @@
 import { t } from '../i18n'
-import { checkTaskProfile, type AgentKind, type AgentProfile, type Squad, type Task } from '@antumi/protocol'
+import { checkTaskProfile, type AgentKind, type AgentProfile, type Squad, type Task } from '@tutulab/protocol'
 import { updateTask, useCore } from '../core-store'
 import { useInstalledAgents } from '../installed-agents'
 import { agentLabel } from '../labels'

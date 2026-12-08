@@ -1,4 +1,4 @@
-import { quotaVerdict, usageLevel, usagePresentable, type QuotaReading } from '@antumi/protocol'
+import { quotaVerdict, usageLevel, usagePresentable, type QuotaReading } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { usePreferences } from '../preferences'
 import { percentText, resetText, shownPercent, subscriptionText, useNow, walletText, windowLabel } from '../usage-format'

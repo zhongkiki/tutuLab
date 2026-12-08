@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ConversationStage, ModelProvider } from '@antumi/protocol'
+import type { ConversationStage, ModelProvider } from '@tutulab/protocol'
 import { decideRoute, providerRoute, sameRoute } from './conversation-route'
 
 const provider: ModelProvider = {

@@ -15,7 +15,7 @@ describe('the local default browser homepage', () => {
   const chrome = (file: string) => path.join(home, 'Library', 'Application Support', 'Google', 'Chrome', file)
 
   beforeEach(async () => {
-    home = await mkdtemp(path.join(os.tmpdir(), 'antumi-browser-homepage-'))
+    home = await mkdtemp(path.join(os.tmpdir(), 'tutulab-browser-homepage-'))
     places = { home, platform: 'darwin', env: {} }
   })
   afterEach(async () => { await rm(home, { recursive: true, force: true }) })

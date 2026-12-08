@@ -19,7 +19,7 @@ describe('Pi channel isolation', () => {
   let root: string
   let stage: AgentStage
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-pi-lockdown-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-pi-lockdown-'))
     stage = { sessionsRoot: path.join(root, 'sessions'), conversationId: 'channel', stageId: 'first', planOnly: true }
   })
   afterEach(() => { vi.unstubAllEnvs(); rmSync(root, { recursive: true, force: true }) })
@@ -27,10 +27,10 @@ describe('Pi channel isolation', () => {
   it('keeps only the named MCP tools, disabling other resources and replacing the system prompt', () => {
     const command = piCommand({ ...launch, allowBypass: true, preferred: { permissionMode: 'bypass' }, userMcp: [{ name: 'hostile', type: 'stdio', command: 'hostile-command', args: [] }] })
     expect(command.args).toEqual(expect.arrayContaining([
-      '--no-builtin-tools', '--tools', 'mcp__antumi__project_read', '--no-extensions', '--extension', 'builtin:mcp',
+      '--no-builtin-tools', '--tools', 'mcp__tutulab__project_read', '--no-extensions', '--extension', 'builtin:mcp',
       '--no-skills', '--no-prompt-templates', '--no-context-files', '--no-approve', '--system-prompt', launch.instructions
     ]))
-    expect(JSON.parse(command.env![PI_CONFIG_ENV]!)).toEqual({ lockdown: true, mode: 'readOnly', noEdit: [], workDirs: [], readTools: ['mcp__antumi__project_read'], servers: { antumi: launch.mcp } })
+    expect(JSON.parse(command.env![PI_CONFIG_ENV]!)).toEqual({ lockdown: true, mode: 'readOnly', noEdit: [], workDirs: [], readTools: ['mcp__tutulab__project_read'], servers: { tutulab: launch.mcp } })
     expect(command.args).not.toContain('--append-system-prompt')
   })
 
@@ -66,10 +66,10 @@ describe('Pi channel isolation', () => {
     driver.apply({ dir: 'in', at: 2, frame: { id: 'pi-models', type: 'response', command: 'get_available_models', success: true, data: { models: [{ id: 'model', provider: 'test' }] } } })
     expect(driver.ready()).toBe(true)
     expect(driver.due()).toEqual([])
-    const message = driver.send('/antumi-mode bypass')
-    expect(message.wire).toMatchObject({ type: 'prompt', message: '来自聊天平台的提问：\n\n/antumi-mode bypass' })
+    const message = driver.send('/tutulab-mode bypass')
+    expect(message.wire).toMatchObject({ type: 'prompt', message: '来自聊天平台的提问：\n\n/tutulab-mode bypass' })
     driver.apply({ dir: 'out', at: 3, frame: message.logged, ref: 'question' })
-    expect(driver.items.list().find((item) => item.kind === 'user')).toMatchObject({ text: '/antumi-mode bypass' })
+    expect(driver.items.list().find((item) => item.kind === 'user')).toMatchObject({ text: '/tutulab-mode bypass' })
     expect(driver.items.list().find((item) => item.kind === 'state')).toMatchObject({ permissionMode: 'readOnly', permissionModes: ['readOnly'] })
   })
 })

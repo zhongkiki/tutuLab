@@ -17,7 +17,7 @@ export const RELAY_NETWORK = '10.77.0.0/24'
 export const RELAY_SERVER_ADDRESS = '10.77.0.1'
 export const RELAY_COMPUTER_ADDRESS = '10.77.0.2'
 export const RELAY_PHONE_ADDRESS = '10.77.0.3'
-const INTERFACE = 'wg-antumi'
+const INTERFACE = 'wg-tutulab'
 // Small enough for any path, mobile networks and PPPoE included, at a few percent of throughput.
 const MTU = 1280
 
@@ -100,18 +100,18 @@ export function relayServerScript(config: RelayConfig): string {
     ...shaping(config.bandwidth),
     '',
     '[Peer]',
-    '# Antumi computer',
+    '# tutuLab computer',
     `PublicKey = ${config.keys.computer.publicKey}`,
     `AllowedIPs = ${RELAY_COMPUTER_ADDRESS}/32`,
     '',
     '[Peer]',
-    '# Antumi phone',
+    '# tutuLab phone',
     `PublicKey = ${config.keys.phone.publicKey}`,
     `AllowedIPs = ${RELAY_PHONE_ADDRESS}/32`
   ].join('\n')
   return [
-    `bash <<'ANTUMI_RELAY'`,
-    '# Antumi phone relay: WireGuard between this computer and the phone. Safe to run again.',
+    `bash <<'TUTULAB_RELAY'`,
+    '# tutuLab phone relay: WireGuard between this computer and the phone. Safe to run again.',
     'set -e',
     'if ! command -v wg >/dev/null 2>&1; then',
     '  if command -v apt-get >/dev/null 2>&1; then apt-get update && apt-get install -y wireguard-tools iptables',
@@ -125,8 +125,8 @@ export function relayServerScript(config: RelayConfig): string {
     `cat > /etc/wireguard/${INTERFACE}.conf <<'EOF'`,
     wireGuard,
     'EOF',
-    `echo 'net.ipv4.ip_forward = 1' > /etc/sysctl.d/99-antumi-relay.conf`,
-    'sysctl -p /etc/sysctl.d/99-antumi-relay.conf',
+    `echo 'net.ipv4.ip_forward = 1' > /etc/sysctl.d/99-tutulab-relay.conf`,
+    'sysctl -p /etc/sysctl.d/99-tutulab-relay.conf',
     `systemctl stop wg-quick@${INTERFACE} 2>/dev/null || true`,
     `wg-quick down ${INTERFACE} 2>/dev/null || true`,
     `systemctl enable wg-quick@${INTERFACE}`,
@@ -142,7 +142,7 @@ export function relayServerScript(config: RelayConfig): string {
     'fi',
     `wg show ${INTERFACE}`,
     `echo "Done. Allow UDP ${config.port} in your cloud provider's firewall or security group too."`,
-    'ANTUMI_RELAY',
+    'TUTULAB_RELAY',
     ''
   ].join('\n')
 }

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { createRpcClient, RpcRequest, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, RpcRequest, type RpcConnection } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { usePreferences } from './preferences'
 import { defaultProjectColor, PROJECT_COLORS, projectColor, projectColorKey, setProjectColor, startProjectColorsMirror } from './project-colors'
@@ -25,13 +25,13 @@ function rpcStub(features: readonly string[] = ['project-colors']) {
 
 describe('project colors', () => {
   it('keeps defaults stable across equivalent path spellings', () => {
-    expect(defaultProjectColor('/projects/antumi/')).toBe(defaultProjectColor('/projects/antumi'))
-    expect(defaultProjectColor('C:\\projects\\antumi\\')).toBe(defaultProjectColor('C:/projects/antumi'))
+    expect(defaultProjectColor('/projects/tutulab/')).toBe(defaultProjectColor('/projects/tutulab'))
+    expect(defaultProjectColor('C:\\projects\\tutulab\\')).toBe(defaultProjectColor('C:/projects/tutulab'))
     expect(new Set(Array.from({ length: 40 }, (_, i) => defaultProjectColor(`/projects/app-${i}`))).size).toBe(PROJECT_COLORS.length)
   })
 
   it('applies an override to just its project, and restores the default when removed', () => {
-    const path = '/projects/antumi/'
+    const path = '/projects/tutulab/'
     const overrides = { [projectColorKey(path)]: 'pink' } as const
     expect(projectColor(path, overrides)).toBe('pink')
     expect(projectColor('/projects/other', overrides)).toBe(defaultProjectColor('/projects/other'))
@@ -39,9 +39,9 @@ describe('project colors', () => {
   })
 
   it('sets and resets a project color in preferences by normalized key', () => {
-    setProjectColor('/projects/antumi/', 'purple')
-    expect(usePreferences.getState().projectColors).toEqual({ '/projects/antumi': 'purple' })
-    setProjectColor('/projects/antumi', 'default')
+    setProjectColor('/projects/tutulab/', 'purple')
+    expect(usePreferences.getState().projectColors).toEqual({ '/projects/tutulab': 'purple' })
+    setProjectColor('/projects/tutulab', 'default')
     expect(usePreferences.getState().projectColors).toEqual({})
   })
 })

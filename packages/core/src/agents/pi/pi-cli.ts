@@ -2,8 +2,8 @@ import { refreshActiveAgentProxy, buildActiveAgentChildEnv } from '../../agent-p
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import semver from 'semver'
-import type { AgentCliInstallation, ChatCatalog } from '@antumi/protocol'
-import { launchFile } from '@antumi/protocol/node'
+import type { AgentCliInstallation, ChatCatalog } from '@tutulab/protocol'
+import { launchFile } from '@tutulab/protocol/node'
 import { probeChatCatalog } from '../../chat-catalog'
 import { findOnPath, parseVersion } from '../../environment-check'
 import { Rejection } from '../../rejection'
@@ -14,7 +14,7 @@ import { PiRpc } from './pi-rpc'
 
 const execute = promisify(execFile)
 
-// Antumi's extension adds its MCP servers with registerMcpServer, which Pi has from 0.99.
+// tutuLab's extension adds its MCP servers with registerMcpServer, which Pi has from 0.99.
 export const PI_MIN_VERSION = '0.99.0'
 
 export function piCompatible(version: string | null, minimum = PI_MIN_VERSION): boolean {
@@ -46,7 +46,7 @@ export async function requirePi(options: { env?: NodeJS.ProcessEnv; minVersion?:
   if (!command) throw new Rejection('pi-cli-missing', '未找到 Pi，请安装后重新检测')
   const version = await piVersion(command, options.env)
   const minimum = options.minVersion ?? PI_MIN_VERSION
-  checkCliVersion(command, version, piCompatible(version, minimum), new Rejection('pi-upgrade-required', `请升级 Pi，Antumi 需要 ${minimum} 以上版本`), options.env)
+  checkCliVersion(command, version, piCompatible(version, minimum), new Rejection('pi-upgrade-required', `请升级 Pi，tutuLab 需要 ${minimum} 以上版本`), options.env)
   return command
 }
 

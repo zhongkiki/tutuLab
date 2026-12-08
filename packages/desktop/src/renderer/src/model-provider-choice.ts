@@ -1,4 +1,4 @@
-import { providerEndpoint, type AgentKind, type ChatCatalog, type ModelProvider } from '@antumi/protocol'
+import { providerEndpoint, type AgentKind, type ChatCatalog, type ModelProvider } from '@tutulab/protocol'
 
 // The providers an agent can start on: ones with a key that serve it.
 export function servingProviders(providers: readonly ModelProvider[], agent: AgentKind): ModelProvider[] {

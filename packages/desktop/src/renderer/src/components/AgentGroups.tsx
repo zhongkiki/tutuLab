@@ -1,5 +1,5 @@
 import { useRef, useState, type MouseEvent, type ReactNode } from 'react'
-import { MAX_AGENT_GROUP_NAME, agentGroupNameTaken, sortAgentGroups, type AgentGroup, type AgentProfile } from '@antumi/protocol'
+import { MAX_AGENT_GROUP_NAME, agentGroupNameTaken, sortAgentGroups, type AgentGroup, type AgentProfile } from '@tutulab/protocol'
 import { ALL_GROUPS, UNGROUPED, groupCounts, type GroupFilter } from '../agent-groups'
 import { askConfirm } from '../confirm-dialog'
 import { perform, useCore } from '../core-store'

@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { type BranchHolder, type Conversation, type ProjectBranches } from '@antumi/protocol'
+import { type BranchHolder, type Conversation, type ProjectBranches } from '@tutulab/protocol'
 import { gitOrNull } from './git-changes'
 import { Rejection } from './rejection'
 import { execFileAsync } from './hidden-exec'
@@ -33,7 +33,7 @@ async function checkedOutElsewhere(dir: string, topLevel: string): Promise<{ els
 
 // Who holds each branch checked out in another folder: the repo's own folder, a conversation
 // working there (see worktreeOwner; its folder is named <id>/<repo>), or something else. An
-// archived one holds it only when no other works there: their worktrees stay. `roots`: where Antumi
+// archived one holds it only when no other works there: their worktrees stay. `roots`: where tutuLab
 // lays its worktrees out, as given and as its real path, since git may list a folder by either.
 export function branchHolders(elsewhere: Record<string, string>, main: string | null, conversations: readonly Conversation[], roots: readonly string[] = []): Record<string, BranchHolder> {
   const same = (a: string, b: string) => path.resolve(a) === path.resolve(b)

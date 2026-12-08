@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import { CircleCheck, CircleDashed, CircleDot, CircleSlash, Eye, ListTodo, Plus } from 'lucide-react-native'
-import { TASK_STATUSES, type TaskStatus } from '@antumi/protocol'
+import { TASK_STATUSES, type TaskStatus } from '@tutulab/protocol'
 import { EmptyState, FloatingButton, ListGroup, ListRow, Screen } from '../components/ui'
 import { ago, strings, t } from '../i18n'
 import { pop, push } from '../navigation'

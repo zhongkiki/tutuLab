@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { AgentProfile } from '@antumi/protocol'
+import { AgentProfile } from '@tutulab/protocol'
 import { AgentAvatar, MascotAvatar, ProfileAvatar } from './AgentAvatar'
 import { DERIVED_COLOURS, DERIVED_MASCOTS, MASCOTS, PALETTE, agentAvatar, agentAvatarUri, rerolledAvatar } from './agent-mascots'
 

@@ -1,4 +1,4 @@
-import { PULL_REQUEST_GITLAB, type PullRequestEligibility, type PullRequestHostKind, type PullRequestLink } from '@antumi/protocol'
+import { PULL_REQUEST_GITLAB, type PullRequestEligibility, type PullRequestHostKind, type PullRequestLink } from '@tutulab/protocol'
 import { Rejection } from './rejection'
 
 // What of the pull requests a client is sent, by the hosts it said it reads (system.hello `reads`).

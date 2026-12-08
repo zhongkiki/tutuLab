@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import type { AgentPreviewRef } from '@antumi/protocol'
+import type { AgentPreviewRef } from '@tutulab/protocol'
 import { AGENT_PREVIEW_SCHEME } from '../shared/agent-preview'
 
 // A distinct origin lets each sandbox load only assets checked against its own conversation.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { STEP_PROGRESS_TOOL } from '@antumi/protocol'
-import { antumiReadTools } from './agent-command'
+import { STEP_PROGRESS_TOOL } from '@tutulab/protocol'
+import { tutulabReadTools } from './agent-command'
 import { checkPreviewFile, createMcpHandler, needsStepChecklist } from './mcp-server'
 import { stepProgressTools } from './mcp-step-progress-tools'
 import { unattendedAnswer } from './unattended-answer'
@@ -15,10 +15,10 @@ describe('step_progress MCP tool', () => {
     expect(needsStepChecklist({ agent: 'codex' })).toBe(false)
     expect(needsStepChecklist({ agent: 'cursor' })).toBe(false)
     expect(needsStepChecklist(null)).toBe(false)
-    expect(antumiReadTools(true)).not.toContain(STEP_PROGRESS_TOOL)
-    expect(antumiReadTools(false)).not.toContain(STEP_PROGRESS_TOOL)
-    expect(antumiReadTools(true, true)).toContain(STEP_PROGRESS_TOOL)
-    expect(antumiReadTools(false, true)).toContain(STEP_PROGRESS_TOOL)
+    expect(tutulabReadTools(true)).not.toContain(STEP_PROGRESS_TOOL)
+    expect(tutulabReadTools(false)).not.toContain(STEP_PROGRESS_TOOL)
+    expect(tutulabReadTools(true, true)).toContain(STEP_PROGRESS_TOOL)
+    expect(tutulabReadTools(false, true)).toContain(STEP_PROGRESS_TOOL)
     expect(unattendedAnswer({
       id: 'a:1',
       stageId: 's',
@@ -26,7 +26,7 @@ describe('step_progress MCP tool', () => {
       at: 1,
       kind: 'approval',
       requestId: '1',
-      tool: 'mcp__antumi__step_progress',
+      tool: 'mcp__tutulab__step_progress',
       title: '',
       detail: null,
       toolItemId: null,

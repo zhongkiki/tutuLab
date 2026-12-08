@@ -1,5 +1,5 @@
 {
-  "name": "@antumi/harmony",
+  "name": "@tutulab/harmony",
   "private": true,
   "version": "0.2.6",
   "description": "The phone app on HarmonyOS NEXT. Built with hvigor (see docs/MOBILE.md, 鸿蒙原生版); this package.json only gives the Node tests, typecheck and release script their dependencies.",
@@ -9,7 +9,7 @@
     "collect:hap": "node scripts/collect-hap.mjs"
   },
   "devDependencies": {
-    "@antumi/protocol": "workspace:*",
+    "@tutulab/protocol": "workspace:*",
     "@noble/ciphers": "catalog:",
     "@noble/curves": "catalog:",
     "@noble/hashes": "catalog:",

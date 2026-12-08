@@ -1,6 +1,6 @@
 # Create your own pet
 
-Turn a favorite character into a desktop companion, drawn by hand or with an image generation tool. A pet needs sprite sheets and registration data; Antumi provides walking, jumping, blinking, and mouse interaction.
+Turn a favorite character into a desktop companion, drawn by hand or with an image generation tool. A pet needs sprite sheets and registration data; tutuLab provides walking, jumping, blinking, and mouse interaction.
 
 Built native pet packs can be imported directly from a local ZIP or folder in **Settings → Pet → My Pets** for immediate use, or submitted through the pet resource repository for official recommendation. Copy this guide to give an agent the requirements for preparing the artwork and configuration.
 
@@ -32,7 +32,7 @@ The optional typing pose requires both `typing.webp` and `typing-base.webp` (512
 
 ## 2. Register the head, eyes, and walk
 
-Copy an existing pet in the [pet resource repository](https://github.com/flyhero/antumi-pets) to `pets/<your-pet-id>/`, using its `rig.json` as a starting point. Measure the new artwork rather than keeping the old coordinates after replacing the images.
+Copy an existing pet in the [pet resource repository](https://github.com/zhongkiki/tutuLab-pets) to `pets/<your-pet-id>/`, using its `rig.json` as a starting point. Measure the new artwork rather than keeping the old coordinates after replacing the images.
 
 Registration uses **256 × 256 cell coordinates**, with the origin at the top left, x increasing rightward, and y downward. The 512px typing images use the same coordinate basis.
 
@@ -46,7 +46,7 @@ Registration uses **256 × 256 cell coordinates**, with the origin at the top le
 | `armEdge` | Arm clipping boundary as a percentage from 0 to 100 |
 | Optional `typing` | Vertical offsetY, overall scale (optional, defaults to 1, anchored at the bottom center of the canvas), typing cycleMs, and each arm's clipping path (clip), shoulder pivot, and lift angle |
 
-Coordinates range from 0 to 256. Necks must be above the foot baseline, head rectangles must have positive width and height, and `walkNecks` must contain exactly 12 entries. See the [Format 1 definition](https://github.com/flyhero/antumi/blob/main/packages/protocol/src/pet.ts) for all fields and ranges.
+Coordinates range from 0 to 256. Necks must be above the foot baseline, head rectangles must have positive width and height, and `walkNecks` must contain exactly 12 entries. See the [Format 1 definition](https://github.com/zhongkiki/tutuLab/blob/main/packages/protocol/src/pet.ts) for all fields and ranges.
 
 ## 3. Build the resource pack
 
@@ -69,10 +69,10 @@ Resource packs must meet these requirements:
 
 ## 4. Preview in a development build
 
-You need an Antumi source development environment. Run this from the main Antumi repository, replacing the example path with your resource repository's actual `dist` path. In Windows PowerShell, set `$env:ANTUMI_HOME` and `$env:ANTUMI_PET_DIRECTORY` first, then run `pnpm dev`.
+You need an tutuLab source development environment. Run this from the main tutuLab repository, replacing the example path with your resource repository's actual `dist` path. In Windows PowerShell, set `$env:TUTULAB_HOME` and `$env:TUTULAB_PET_DIRECTORY` first, then run `pnpm dev`.
 
 ```sh
-ANTUMI_HOME=~/.antumi-demo ANTUMI_PET_DIRECTORY=/path/to/antumi-pets/dist pnpm dev
+TUTULAB_HOME=~/.tutulab-demo TUTULAB_PET_DIRECTORY=/path/to/tutulab-pets/dist pnpm dev
 ```
 
 Open **Settings → Pet** and select **Download & use** for your pet. In this development environment the button reads local build outputs and still performs full package validation. Test data stays in the separate demo directory.
@@ -81,10 +81,10 @@ Check idle, working, waiting, and failed states, then blinking, gaze, turning, w
 
 ## 5. Submit your pet for recommendation
 
-Once you have built and previewed your pet, host the resource pack or source repository at a publicly accessible URL. Then [submit the link in an Antumi Issue](https://github.com/flyhero/antumi/issues/new) to have it considered for recommendation.
+Once you have built and previewed your pet, host the resource pack or source repository at a publicly accessible URL. Then [submit the link in an tutuLab Issue](https://github.com/zhongkiki/tutuLab/issues/new) to have it considered for recommendation.
 
 Include the pet's name and description, a preview image or animation, the resource pack or source repository link, and your preferred author credit so the artwork and format can be reviewed.
 
-After review, Antumi's author may add suitable pets to the recommendations so other users can discover and download them in **Settings → Pet**.
+After review, tutuLab's author may add suitable pets to the recommendations so other users can discover and download them in **Settings → Pet**.
 
-Recommended pets are distributed through the catalog and Release attachments in the [pet resource repository](https://github.com/flyhero/antumi-pets). Antumi's author handles inclusion and publication. Keep published versions unchanged and increase the version for changes.
+Recommended pets are distributed through the catalog and Release attachments in the [pet resource repository](https://github.com/zhongkiki/tutuLab-pets). tutuLab's author handles inclusion and publication. Keep published versions unchanged and increase the version for changes.

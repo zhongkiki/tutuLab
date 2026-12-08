@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { danmakuPersonaKey, type DanmakuGenerateParams, type DanmakuSnapshot } from '@antumi/protocol'
+import { danmakuPersonaKey, type DanmakuGenerateParams, type DanmakuSnapshot } from '@tutulab/protocol'
 import type { DanmakuRoute } from './danmaku-route'
 import { DanmakuService, danmakuPrompt, parseDanmakuLines, type DanmakuDeps } from './danmaku-service'
 import type { SmallModelJob } from './small-model-store'

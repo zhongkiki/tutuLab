@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AgentProfile, Conversation, Task, TaskCall } from '@antumi/protocol'
+import { AgentProfile, Conversation, Task, TaskCall } from '@tutulab/protocol'
 import { pinnedAgentStatus, pinnedAgentSummary } from './pinned-agent-status'
 
 const id = '11111111-1111-4111-8111-111111111111'

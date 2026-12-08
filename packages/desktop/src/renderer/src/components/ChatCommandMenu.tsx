@@ -2,10 +2,10 @@ import { getLocale, t, tr } from '../i18n'
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject, type TextareaHTMLAttributes } from 'react'
 import type { EditorView } from '@codemirror/view'
 import { isolateHistory } from '@codemirror/commands'
-import { commandRange, commandSelection, expandPrompt, insertCommand, matchCommands, offeredCommands, typedAntumiCommand, type CommandEntry } from '../chat-commands'
+import { commandRange, commandSelection, expandPrompt, insertCommand, matchCommands, offeredCommands, typedTutuLabCommand, type CommandEntry } from '../chat-commands'
 import type { Mention } from '../chat-mentions'
 
-const ANTUMI_LABEL = () => t('ChatCommandMenu.myCommands')
+const TUTULAB_LABEL = () => t('ChatCommandMenu.myCommands')
 
 type InputProps = Pick<TextareaHTMLAttributes<HTMLTextAreaElement>, 'aria-autocomplete' | 'aria-expanded' | 'aria-controls' | 'aria-activedescendant'>
 
@@ -74,7 +74,7 @@ export function useChatCommandMenu({ text, caret = text.length, mentions = [], e
   const shown = useMemo(() => {
     const matches = range === null ? [] : matchCommands(offeredCommands(entries, range), range.query)
     const agent = matches.flatMap((entry) => entry.source === 'agent' ? [entry] : [])
-    return [...matches.filter((entry) => entry.source === 'antumi'), ...agent.filter((entry) => entry.kind !== 'skill'), ...agent.filter((entry) => entry.kind === 'skill')]
+    return [...matches.filter((entry) => entry.source === 'tutulab'), ...agent.filter((entry) => entry.kind !== 'skill'), ...agent.filter((entry) => entry.kind === 'skill')]
   }, [entries, range?.leading, query, getLocale()])
   // Mid-text, a list still loading would take the Enter meant to send the message.
   const open = !suppressed && query !== null && text !== closedAt && (shown.length > 0 || (loading && range?.leading === true))
@@ -134,7 +134,7 @@ export function useChatCommandMenu({ text, caret = text.length, mentions = [], e
 
   // Before a message goes, the user's own command it names expands into the input instead.
   const expand = (value: string): string | null => {
-    const typed = typedAntumiCommand(value, entries)
+    const typed = typedTutuLabCommand(value, entries)
     if (!typed) return null
     const expanded = expandPrompt(typed.command.prompt, typed.args)
     return expanded === value.trim() ? null : expanded
@@ -167,7 +167,7 @@ export function useChatCommandMenu({ text, caret = text.length, mentions = [], e
     <div className="menu menu-up chat-command-menu">
       <ul id={listId} role="listbox" aria-label={t('ChatCommandMenu.slashCommands')} aria-busy={loading || undefined} className="menu-list">
         {loading && <li role="presentation" className="menu-label">{t('ChatCommandMenu.loading')}</li>}
-        {group('antumi', ANTUMI_LABEL(), (entry) => entry.source === 'antumi')}
+        {group('tutulab', TUTULAB_LABEL(), (entry) => entry.source === 'tutulab')}
         {group('command', t('ChatCommandMenu.commands', { agentLabel: agentLabel }), (entry) => entry.source === 'agent' && entry.kind !== 'skill')}
         {group('skill', t('ChatCommandMenu.skills'), (entry) => entry.source === 'agent' && entry.kind === 'skill')}
       </ul>

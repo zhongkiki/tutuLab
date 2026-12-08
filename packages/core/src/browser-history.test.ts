@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { BROWSER_HISTORY_DAYS } from '@antumi/protocol'
+import { BROWSER_HISTORY_DAYS } from '@tutulab/protocol'
 import { BrowserHistoryStore } from './browser-history'
 import { TaskStore } from './task-store'
 
@@ -22,8 +22,8 @@ describe('BrowserHistoryStore', () => {
   let store: BrowserHistoryStore
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-browser-history-'))
-    database = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-browser-history-'))
+    database = path.join(root, 'tutulab.db')
     tasks = new TaskStore(database)
     emitted = 0
     clock = 1000

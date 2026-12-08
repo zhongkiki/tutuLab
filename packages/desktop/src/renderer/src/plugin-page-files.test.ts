@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { createRpcClient, type PluginPageFiles, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type PluginPageFiles, type RpcConnection } from '@tutulab/protocol'
 import { forgetPluginPageFiles, pluginPageFiles } from './plugin-page-files'
 
 const ref = { plugin: 'demo.plugin', page: 'reader' }

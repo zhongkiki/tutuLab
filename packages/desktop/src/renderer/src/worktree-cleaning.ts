@@ -1,4 +1,4 @@
-import type { WorktreeCleanResult } from '@antumi/protocol'
+import type { WorktreeCleanResult } from '@tutulab/protocol'
 
 // How far a clean has got: the worktree going now, and how each one before it went (failures by
 // their reason code).

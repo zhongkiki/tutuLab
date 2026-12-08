@@ -1,5 +1,5 @@
 import { t } from './i18n'
-import { AGENT_KINDS, agentAdvice, type AgentKind, type AgentUsage, type QuotaAdvice } from '@antumi/protocol'
+import { AGENT_KINDS, agentAdvice, type AgentKind, type AgentUsage, type QuotaAdvice } from '@tutulab/protocol'
 import type { Notice } from './attention'
 import { agentLabel } from './labels'
 import { adviceText, alternativeAgent, spacedText } from './quota-advice-text'

@@ -82,7 +82,7 @@ describe('connectRpc', () => {
     const connecting = connectRpc('ws://127.0.0.1:1/')
     const socket = FakeSocket.opened[0]!
     if (opened) socket.onopen?.()
-    const failure = expect(connecting).rejects.toThrow(opened ? 'system.hello timed out' : 'Antumi core connection timed out')
+    const failure = expect(connecting).rejects.toThrow(opened ? 'system.hello timed out' : 'tutuLab core connection timed out')
     await vi.advanceTimersByTimeAsync(15_000)
     await failure
     expect(socket.close).toHaveBeenCalledOnce()

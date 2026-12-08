@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type ReactNode } from 'react'
 import { InfoTip } from './InfoTip'
-import { MAX_MEMORY_CHARS, type AgentMemory, type AgentProfile } from '@antumi/protocol'
+import { MAX_MEMORY_CHARS, type AgentMemory, type AgentProfile } from '@tutulab/protocol'
 import { memoryAfter, memoryCount, memoryGroups, memoryNearlyFull, memoryProjectNames, memoryReplaced, memoryScopes, repeatedClick, saveAgentMemory, useAgentMemories, useAgentMemoriesProblem, withAccepted, writingNext } from '../agent-memories'
 import { askConfirm } from '../confirm-dialog'
 import { timeAgo } from '../conversation-state'

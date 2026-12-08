@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { Fragment, useState } from 'react'
-import { MIN_DECIDED_RUNS, type DashboardModel } from '@antumi/protocol'
+import { MIN_DECIDED_RUNS, type DashboardModel } from '@tutulab/protocol'
 import { workedFor } from '../chat-tools'
 import { acceptance } from '../dashboard-model'
 import { agentLabel } from '../labels'

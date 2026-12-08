@@ -11,7 +11,7 @@ let root: string
 let credentials: string
 const quota = { buckets: [{ modelId: 'gemini-2.5-pro', remainingFraction: 0.75, resetTime: '2026-10-30T00:00:00Z' }, { modelId: 'gemini-3.8-flash', remainingFraction: 0.912 }, { modelId: 'unknown' }] }
 beforeEach(async () => {
-  root = await mkdtemp(path.join(os.tmpdir(), 'antumi-gemini-usage-'))
+  root = await mkdtemp(path.join(os.tmpdir(), 'tutulab-gemini-usage-'))
   installed.home = path.join(root, '.gemini'); installed.auth = null; installed.signedIn = false
   vi.stubEnv('GEMINI_CLI_HOME', root)
   for (const key of ['GEMINI_API_KEY', 'GOOGLE_API_KEY', 'GOOGLE_GENAI_USE_VERTEXAI', 'GOOGLE_CLOUD_PROJECT', 'GOOGLE_CLOUD_PROJECT_ID']) vi.stubEnv(key, '')

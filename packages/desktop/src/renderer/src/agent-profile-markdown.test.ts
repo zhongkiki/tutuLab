@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AgentProfileFields, type SkillRepo } from '@antumi/protocol'
+import { AgentProfileFields, type SkillRepo } from '@tutulab/protocol'
 import {
   MAX_AGENT_PROFILE_MARKDOWN_BYTES,
   agentProfileMarkdownFilename,
@@ -187,7 +187,7 @@ describe('parseAgentProfileMarkdown', () => {
     }
   })
 
-  it('round-trips exported Antumi agent profiles including --- lines in multiline fields and empty skill/mcp overrides', () => {
+  it('round-trips exported tutuLab agent profiles including --- lines in multiline fields and empty skill/mcp overrides', () => {
     const original = {
       name: 'PR: 审查专家',
       description: '第一行说明\n---\n...\n第二行: 含冒号',

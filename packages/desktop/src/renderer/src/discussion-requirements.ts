@@ -1,5 +1,5 @@
 import { localized, t } from './i18n'
-import { DEFAULT_DISCUSSION_REQUIREMENTS } from '@antumi/protocol'
+import { DEFAULT_DISCUSSION_REQUIREMENTS } from '@tutulab/protocol'
 
 // Sent to the agents as they are, so in Chinese whatever the interface.
 const PRO = '正方：支持题目中的主张，全程坚持这一立场，回应反方的质疑。'

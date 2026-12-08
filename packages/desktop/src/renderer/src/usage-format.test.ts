@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AgentUsage, UsageWindow } from '@antumi/protocol'
+import type { AgentUsage, UsageWindow } from '@tutulab/protocol'
 import { elapsedPercent, spendNote, subscriptionText, walletText, windowLabel } from './usage-format'
 
 const window = (kind: UsageWindow['kind'], model: string | null = null): UsageWindow => ({ kind, model, usedPercent: 9, windowMinutes: 1, resetsAt: null })

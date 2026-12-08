@@ -34,14 +34,14 @@ describe.each(platforms)('browser shortcuts on %s', (platform) => {
     const focus = vi.spyOn(slot, 'focusApp')
     const browser = defaultPanelShortcut('toggle-browser', platform)
     expect(press({ key: 'l', code: 'KeyL', control: browser.ctrl, meta: browser.meta, shift: false }).preventDefault).toHaveBeenCalled()
-    expect(send).toHaveBeenLastCalledWith('antumi:browser-shortcut', { kind: 'toggle-browser' })
+    expect(send).toHaveBeenLastCalledWith('tutulab:browser-shortcut', { kind: 'toggle-browser' })
     // The address bar it goes to is the app's, so the page gives the focus back.
     expect(focus).toHaveBeenCalledTimes(1)
     press({})
-    expect(send).toHaveBeenLastCalledWith('antumi:browser-shortcut', { kind: 'toggle-terminal' })
+    expect(send).toHaveBeenLastCalledWith('tutulab:browser-shortcut', { kind: 'toggle-terminal' })
     const files = defaultPanelShortcut('toggle-files', platform)
     press({ key: 'E', code: 'KeyE', control: files.ctrl, meta: files.meta, shift: files.shift })
-    expect(send).toHaveBeenLastCalledWith('antumi:browser-shortcut', { kind: 'toggle-files' })
+    expect(send).toHaveBeenLastCalledWith('tutulab:browser-shortcut', { kind: 'toggle-files' })
   })
 
   it('reads live settings for an existing tab and releases old or disabled keys', () => {
@@ -64,15 +64,15 @@ describe.each(platforms)('browser shortcuts on %s', (platform) => {
     const original = SHORTCUTS['open-settings'].defaults(platform)[0]!
     const key = { key: original.key, code: 'Comma', control: original.ctrl, meta: original.meta, shift: false }
     press(key)
-    expect(send).toHaveBeenLastCalledWith('antumi:browser-shortcut', { kind: 'open-settings' })
+    expect(send).toHaveBeenLastCalledWith('tutulab:browser-shortcut', { kind: 'open-settings' })
     slot.setPanelShortcuts(withShortcut(slot.getPanelShortcuts(), platform, 'open-settings', { key: 'F6', ctrl: false, meta: false, alt: false, shift: false }))
     send.mockClear()
     expect(press(key).preventDefault).not.toHaveBeenCalled()
     press({ key: 'F6', code: 'F6', control: false, meta: false, shift: false })
-    expect(send).toHaveBeenLastCalledWith('antumi:browser-shortcut', { kind: 'open-settings' })
+    expect(send).toHaveBeenLastCalledWith('tutulab:browser-shortcut', { kind: 'open-settings' })
     const task = SHORTCUTS['new-task'].defaults(platform)[0]!
     press({ key: task.key, code: 'KeyN', control: task.ctrl, meta: task.meta, shift: false })
-    expect(send).toHaveBeenLastCalledWith('antumi:browser-shortcut', { kind: 'new-task' })
+    expect(send).toHaveBeenLastCalledWith('tutulab:browser-shortcut', { kind: 'new-task' })
   })
 
   it('consumes a held panel key without dispatching again, and leaves IME alone', () => {

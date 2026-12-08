@@ -82,10 +82,10 @@ export function withSendBack(call: Pick<TaskCall, 'attempt' | 'sentBack'>, text:
 }
 
 export const TASK_CALL_TOOLS = {
-  dispatch: 'antumi_task_dispatch', status: 'antumi_task_status', message: 'antumi_task_message', cancel: 'antumi_task_cancel'
+  dispatch: 'tutulab_task_dispatch', status: 'tutulab_task_status', message: 'tutulab_task_message', cancel: 'tutulab_task_cancel'
 } as const
 // What the caller has handed out, and what its saved agent has on its hands (feature agent-work-tools).
-export const WORK_LIST_TOOL = 'antumi_work_list'
+export const WORK_LIST_TOOL = 'tutulab_work_list'
 
 // At most this many failed project checks before a turn's end is handed back as a failure.
 export const MAX_TASK_CALL_CHECKS = 3
@@ -182,7 +182,7 @@ const TURN_ENDED: Record<string, string> = { interrupted: '这一轮被中断了
 export const TASK_CALL_GONE = '任务已被删除'
 export const TASK_CALL_RESET = '任务回到了未开始（被重做或改动），交给用户处理'
 export const TASK_CALL_STILL_PLANNING = '切换到执行后，智能体仍停在规划模式，什么也没改；没有交去验收。请在任务的会话里切换模式，再让它按计划执行'
-export const TASK_CALL_NOT_SENT = '任务的指令没有送达（Antumi 中途重启了），请用 antumi_task_message 让它接着做'
+export const TASK_CALL_NOT_SENT = '任务的指令没有送达（tutuLab 中途重启了），请用 tutulab_task_message 让它接着做'
 
 // The message an answer to the call's nth question goes to the task's conversation as.
 export function answerRef(callId: string, attempt: number, number: number): string {

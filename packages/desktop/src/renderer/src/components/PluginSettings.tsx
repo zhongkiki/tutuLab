@@ -1,6 +1,6 @@
 import { getLocale, t, tr } from '../i18n'
 import { useEffect, useId, useRef, useState } from 'react'
-import { githubRepository, type PluginInstallSource, type RecommendedPlugin } from '@antumi/protocol'
+import { githubRepository, type PluginInstallSource, type RecommendedPlugin } from '@tutulab/protocol'
 import { perform, receivePlugins, showError, useCore } from '../core-store'
 import { pluginName } from '../plugin-name'
 import { checkMaintenanceUpdates, useMaintenanceUpdates } from '../maintenance-updates'
@@ -146,7 +146,7 @@ export function PluginSettings() {
             <div className="settings-field">
               <label className="settings-field-label" htmlFor={`${ids}-location`}>{kind === 'local' ? t('PluginSettings.pluginPath') : t('PluginSettings.githubRepository')}</label>
               <input id={`${ids}-location`} className="input mono" value={location} required disabled={busy} placeholder={kind === 'local' ? t('PluginSettings.fullPathToPluginDirectoryOrZip') : 'https://github.com/owner/repository'} onChange={(event) => { setLocation(event.target.value); setTrusted(false) }} />
-              {kind === 'local' && window.antumi?.pickPlugin && <div className="plugin-actions">
+              {kind === 'local' && window.tutulab?.pickPlugin && <div className="plugin-actions">
                 <button className="button ghost" type="button" disabled={busy} onClick={() => { void pickPlugin('directory').then((path) => { if (path) { setLocation(path); setTrusted(false) } }) }}>{t('PluginSettings.chooseDirectory')}</button>
                 <button className="button ghost" type="button" disabled={busy} onClick={() => { void pickPlugin('zip').then((path) => { if (path) { setLocation(path); setTrusted(false) } }) }}>{t('PluginSettings.chooseZip')}</button>
               </div>}
@@ -202,7 +202,7 @@ export function PluginSettings() {
               <div className="settings-row-text">
                 <span id={`${ids}-${plugin.id}`} className="settings-row-label">{pluginName(plugin)}</span>
                 <p className="settings-row-description">{plugin.id} · {plugin.version} · {plugin.enabled ? plugin.problem ? t('PluginSettings.failedToStart') : t('PluginSettings.enabled') : t('PluginSettings.disabled')}</p>
-                <p className="settings-row-description">{plugin.origin.kind === 'bundled' ? t('PluginSettings.bundledWithAntumi') : plugin.origin.kind === 'github' ? <>GitHub · <RepositoryLink repository={plugin.origin.repository} /></> : plugin.origin.path}</p>
+                <p className="settings-row-description">{plugin.origin.kind === 'bundled' ? t('PluginSettings.bundledWithtutuLab') : plugin.origin.kind === 'github' ? <>GitHub · <RepositoryLink repository={plugin.origin.repository} /></> : plugin.origin.path}</p>
               </div>
               <Toggle labelId={`${ids}-${plugin.id}`} checked={plugin.enabled} disabled={busy} onChange={(enabled) => { void run((connection) => connection.call('plugins.setEnabled', { id: plugin.id, enabled }), enabled ? t('PluginSettings.pluginEnabled') : t('PluginSettings.pluginDisabled')) }} />
             </div>

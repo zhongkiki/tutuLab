@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { accountsSupported, type AgentKind, type UsageHistory } from '@antumi/protocol'
+import { accountsSupported, type AgentKind, type UsageHistory } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { accountName } from '../agent-accounts'
 import { getLocale, t } from '../i18n'

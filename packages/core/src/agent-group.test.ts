@@ -3,7 +3,7 @@ import { DatabaseSync } from 'node:sqlite'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import type { AgentGroup, AgentProfile } from '@antumi/protocol'
+import type { AgentGroup, AgentProfile } from '@tutulab/protocol'
 import { AgentProfileService } from './agent-profile-service'
 import { AgentProfileStore } from './agent-profile-store'
 import { AttachmentStore } from './attachment-store'
@@ -31,8 +31,8 @@ describe('agent groups', () => {
     profiles = new AgentProfileService(store, chats, { profile: (profile) => changed.push(profile), call: () => {}, groups: (groups) => announced.push(groups) })
   }
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-agent-groups-'))
-    db = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-agent-groups-'))
+    db = path.join(root, 'tutulab.db')
     changed = []; announced = []
     open()
   })

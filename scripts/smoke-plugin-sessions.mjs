@@ -8,7 +8,7 @@ import { build } from 'esbuild'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const require = createRequire(path.join(root, 'packages/desktop/package.json'))
-const directory = await mkdtemp(path.join(os.tmpdir(), 'antumi-plugin-sessions-'))
+const directory = await mkdtemp(path.join(os.tmpdir(), 'tutulab-plugin-sessions-'))
 try {
   execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', path.join(directory, 'key.pem'), '-out', path.join(directory, 'cert.pem'), '-subj', '/CN=localhost', '-days', '1'], { stdio: 'ignore' })
   const script = path.join(directory, 'main.cjs')
@@ -20,7 +20,7 @@ try {
     } }]
   })
   await new Promise((resolve, reject) => {
-    const child = spawn(require('electron'), [script], { env: { ...process.env, ANTUMI_PLUGIN_SMOKE_HOME: directory }, stdio: 'inherit' })
+    const child = spawn(require('electron'), [script], { env: { ...process.env, TUTULAB_PLUGIN_SMOKE_HOME: directory }, stdio: 'inherit' })
     const timer = setTimeout(() => { child.kill(); reject(new Error('Electron plugin session smoke timed out')) }, 60_000)
     child.on('error', reject)
     child.on('close', (code) => { clearTimeout(timer); code === 0 ? resolve() : reject(new Error(`Electron smoke exited ${code}`)) })

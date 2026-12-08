@@ -3,7 +3,7 @@ import { ProviderPicker } from './ProviderPicker'
 import { usePreferences } from '../preferences'
 import { t, tr } from '../i18n'
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
-import { AgentKind, IMAGE_MIME_TYPES, type RpcParams, type TaskImage } from '@antumi/protocol'
+import { AgentKind, IMAGE_MIME_TYPES, type RpcParams, type TaskImage } from '@tutulab/protocol'
 import { dismissError, perform, selectTask, setNewTaskOpen, useCore } from '../core-store'
 import { defaultAgent } from '../default-agent'
 import { useInstalledAgents } from '../installed-agents'
@@ -188,7 +188,7 @@ export function NewTaskDialog() {
       <div className="modal-body new-task-body">
         <header className="new-task-header">
           <div className="new-task-breadcrumb">
-            <span>Antumi</span>
+            <span>tutuLab</span>
             <span className="new-task-breadcrumb-separator" aria-hidden="true">›</span>
             <h2 id={`${ids}-heading`}>{t('NewTaskDialog.createdManually')}</h2>
             {sourceDraft && <SourceLink source={sourceDraft.source} />}

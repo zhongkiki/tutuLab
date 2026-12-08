@@ -1,4 +1,4 @@
-import type { Conversation } from '@antumi/protocol'
+import type { Conversation } from '@tutulab/protocol'
 import { useCodingRulesEnabled, useConversationRuleSnapshots } from '../core-store'
 import { deliveryLabel, summarizeConversationRules } from '../coding-rules-presentation'
 import { t } from '../i18n'

@@ -29,11 +29,11 @@ describe('Pi CLI', () => {
     expect(piEfforts({ id: 'm', provider: 'p', reasoning: false })).toEqual([])
   })
 
-  it('offers a model provider\'s models under Antumi\'s name for it, with the effort levels Pi has', () => {
+  it('offers a model provider\'s models under tutuLab\'s name for it, with the effort levels Pi has', () => {
     const models = piProviderModels({ providerId: 'glm', defaultModel: 'glm-5', models: [{ id: 'glm-5', label: null, contextWindow: null, maxOutput: null, efforts: ['high', 'turbo'] }, { id: 'glm-4.7', label: 'GLM 4.7', contextWindow: null, maxOutput: null, efforts: [] }] })
     expect(models).toEqual([
-      { id: 'antumi-glm/glm-5', label: 'glm-5', description: null, efforts: ['high'], isDefault: true },
-      { id: 'antumi-glm/glm-4.7', label: 'GLM 4.7', description: null, efforts: [], isDefault: false }
+      { id: 'tutulab-glm/glm-5', label: 'glm-5', description: null, efforts: ['high'], isDefault: true },
+      { id: 'tutulab-glm/glm-4.7', label: 'GLM 4.7', description: null, efforts: [], isDefault: false }
     ])
   })
 

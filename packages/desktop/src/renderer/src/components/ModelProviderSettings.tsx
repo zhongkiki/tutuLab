@@ -6,7 +6,7 @@ import { useLayoutEffect, useId, useRef, useState, type FormEvent } from 'react'
 import {
   AGENT_KINDS, MODEL_PROVIDER_PRESETS, MODEL_PROVIDER_PRESET_IDS, agentDescriptor, newApiQuotaText, newApiUsageUrl, providerUrlProblem, providerWireFor, sameModels,
   type AgentKind, type GeminiAuth, type GeminiProxy, type ModelProvider, type ModelProviderInput, type ModelProviderModels, type ProviderSmallJobs, type ModelProviderPreset, type ModelProviderPresetId, type ModelProviderProbe, type ProviderModel, type ProviderWire
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { perform, setSettingsOpen, useAccountsSupported, useCore } from '../core-store'
 import { agentLabel } from '../labels'
 import { formatTokens, pickedIds } from '../provider-model-limits'
@@ -613,7 +613,7 @@ function ProviderRow({ provider, probe, onProbe, onEdit }: { provider: ModelProv
 }
 
 // Third-party coding plans an agent can be started on in place of its own account. Nothing goes into
-// the agents' own configuration; the key stays in Antumi's credentials.
+// the agents' own configuration; the key stays in tutuLab's credentials.
 export function ModelProviderSettings() {
   const connected = useCore((s) => s.connection === 'connected')
   const providers = useCore((s) => s.modelProviders)
@@ -623,7 +623,7 @@ export function ModelProviderSettings() {
   const accountsSupported = useAccountsSupported()
   const probes = useProviderProbes((state) => state.probes)
 
-  if (!connected) return <SettingsEmptyState icon={<CloudIcon />} title={t('SettingsPage.providersDisconnected')}>{t('ChatCommandSettings.connectToAntumiCoreToView')}</SettingsEmptyState>
+  if (!connected) return <SettingsEmptyState icon={<CloudIcon />} title={t('SettingsPage.providersDisconnected')}>{t('ChatCommandSettings.connectToTutuLabCoreToView')}</SettingsEmptyState>
   if (importing && canImport) return <CcSwitchImportSettings onDone={() => setImporting(false)} />
   if (draft) return <ProviderForm key={draft.id ?? 'new'} initial={draft} onDone={(saved, retest) => { setDraft(null); if (saved && retest) void probeProvider(saved.id); else if (saved) keepProbe(saved.id, saved.revision - 1, saved.revision) }} />
   return (

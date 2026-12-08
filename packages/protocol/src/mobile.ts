@@ -44,7 +44,7 @@ export type MobilePairing = z.infer<typeof MobilePairing>
 export const MobileGatewayState = z.enum(['off', 'starting', 'running', 'failed'])
 export type MobileGatewayState = z.infer<typeof MobileGatewayState>
 
-// Antumi's own bridge on the user's server (docs/MOBILE.md): this computer keeps a connection open
+// tutuLab's own bridge on the user's server (docs/MOBILE.md): this computer keeps a connection open
 // to it, and phones reach the computer through it with what the gateway already encrypts.
 export const MobileBridgeState = z.enum(['off', 'connecting', 'connected', 'failed'])
 export type MobileBridgeState = z.infer<typeof MobileBridgeState>
@@ -181,7 +181,7 @@ export const MobilePairingCode = z.object({
 })
 export type MobilePairingCode = z.infer<typeof MobilePairingCode>
 
-const PAIR_PREFIX = 'antumi://pair?p='
+const PAIR_PREFIX = 'tutulab://pair?p='
 
 function toBase64Url(bytes: Uint8Array): string {
   let binary = ''
@@ -215,7 +215,7 @@ export function decodePairingCode(text: string): MobilePairingCode | null {
 // A push's tap target: the conversation, and which paired computer it is on (its public key).
 export type MobileChatLink = { computer: string; conversation: string }
 
-const CHAT_PREFIX = 'antumi://chat?'
+const CHAT_PREFIX = 'tutulab://chat?'
 
 export function encodeChatLink(link: MobileChatLink): string {
   return `${CHAT_PREFIX}c=${encodeURIComponent(link.computer)}&id=${encodeURIComponent(link.conversation)}`
@@ -250,7 +250,7 @@ export type MobileHello = z.infer<typeof MobileHello>
 // The cleartext first message on the socket, before Noise: it picks the pattern (pairing or a
 // paired phone), and is bound into the handshake as the prologue, so it cannot be changed unseen.
 export const MobileOpening = z.object({
-  antumi: z.literal('mobile'),
+  tutulab: z.literal('mobile'),
   v: z.number().int(),
   mode: z.enum(['pair', 'connect']),
   pairing: z.string().max(100).optional()
@@ -258,7 +258,7 @@ export const MobileOpening = z.object({
 export type MobileOpening = z.infer<typeof MobileOpening>
 
 export function mobilePrologue(opening: MobileOpening): Uint8Array {
-  return new TextEncoder().encode(`antumi-mobile/${opening.v}/${opening.mode}/${opening.pairing ?? ''}`)
+  return new TextEncoder().encode(`tutulab-mobile/${opening.v}/${opening.mode}/${opening.pairing ?? ''}`)
 }
 
 // The gateway's own messages inside the encrypted link, apart from JSON-RPC frames.

@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import { ChatWorking } from './ChatWorking'
 import { StopBackground } from '../background-work'
 

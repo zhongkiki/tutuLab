@@ -1,5 +1,5 @@
-import type { SourceCommentState, SourceCommentOptions, SourceCommentPage } from '@antumi/protocol'
-import type { LoginNotice, LoginPrompt, SettingField, SourceCommentResult, SourceIssue, SourceStatusResult, SourceTransitions, SourceUser, WritebackRuleHints, WritebackType } from '@antumi/protocol'
+import type { SourceCommentState, SourceCommentOptions, SourceCommentPage } from '@tutulab/protocol'
+import type { LoginNotice, LoginPrompt, SettingField, SourceCommentResult, SourceIssue, SourceStatusResult, SourceTransitions, SourceUser, WritebackRuleHints, WritebackType } from '@tutulab/protocol'
 
 // The seam a task source plugs into. Core owns everything around it (settings and credential
 // storage, polling, the inbox, turning issues into tasks); a provider only talks to its tracker.

@@ -1,5 +1,5 @@
 import { t } from '../i18n'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import { dollars, smallModelExplanation } from '../model-cost-format'
 import { compact } from '../stat-format'
 

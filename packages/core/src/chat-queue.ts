@@ -1,4 +1,4 @@
-import type { ChatReference, ChatImage, ChatQueued, ChatTurnState } from '@antumi/protocol'
+import type { ChatReference, ChatImage, ChatQueued, ChatTurnState } from '@tutulab/protocol'
 import type { ChatRecord } from './chat-driver'
 
 // The messages the user wrote while the agent worked, sent one at a time as each turn completes:

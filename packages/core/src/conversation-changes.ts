@@ -1,4 +1,4 @@
-import type { FileDiff, FolderChanges } from '@antumi/protocol'
+import type { FileDiff, FolderChanges } from '@tutulab/protocol'
 import { changedFileAt, changedFiles, commitsSince, diffOf, gitOrNull } from './git-changes'
 import { Rejection } from './rejection'
 

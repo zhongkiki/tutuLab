@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n'
 import { useId, useRef, useState, type FormEvent } from 'react'
-import { AGENT_KINDS, agentDescriptor, knowledgeBaseSkillRefs, skillRepositoryUrl, type RecommendedSkillRepo, type SkillRepo, type SkillSearchResult } from '@antumi/protocol'
+import { AGENT_KINDS, agentDescriptor, knowledgeBaseSkillRefs, skillRepositoryUrl, type RecommendedSkillRepo, type SkillRepo, type SkillSearchResult } from '@tutulab/protocol'
 import { useEffect } from 'react'
 import { perform, useCore } from '../core-store'
 import { agentLabel } from '../labels'
@@ -117,8 +117,8 @@ function SearchMarket({ repos, canManage, onManage }: { repos: readonly SkillRep
   )
 }
 
-// Agent Skills Antumi installs for its agents, a card each: what is installed and pinned where,
-// what Antumi suggests that is not installed yet, and any other repository by its address.
+// Agent Skills tutuLab installs for its agents, a card each: what is installed and pinned where,
+// what tutuLab suggests that is not installed yet, and any other repository by its address.
 export function SkillsSettingsSection() {
   const connected = useCore((s) => s.connection === 'connected')
   const searchSupported = useCore((s) => s.rpc?.features.includes('skills-search') ?? false)
@@ -153,7 +153,7 @@ export function SkillsSettingsSection() {
     }
   }
 
-  if (!connected) return <p className="settings-empty">{t('ChatCommandSettings.connectToAntumiCoreToView')}</p>
+  if (!connected) return <p className="settings-empty">{t('ChatCommandSettings.connectToTutuLabCoreToView')}</p>
   // Which agents take a bundle is the descriptors' to say.
   const takers = AGENT_KINDS.filter((kind) => agentDescriptor(kind).capabilities.skills).map(agentLabel)
   const others = AGENT_KINDS.filter((kind) => !agentDescriptor(kind).capabilities.skills).map(agentLabel)

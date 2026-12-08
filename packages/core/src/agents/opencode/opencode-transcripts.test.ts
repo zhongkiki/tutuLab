@@ -6,7 +6,7 @@ import { afterEach, beforeEach, expect, it } from 'vitest'
 import { opencodeTranscripts } from './opencode-transcripts'
 
 let root: string
-beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'antumi-opencode-')) })
+beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-opencode-')) })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 it('imports OpenCode 2.x parts kept in session_part', async () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { browserHostOf, describeBrowserPage, describeClosedTab, isLocalHost, normalizeBrowserUrl, parseBrowserPage, parseClosedTab } from './browser'
-import { browserToolKind, imageMarker, isAntumiRequest, isBrowserTool, isPreviewImage, isPreviewTool, antumiToolName, takeImageMarkers, toolImagePath } from './chat'
+import { browserToolKind, imageMarker, isTutuLabRequest, isBrowserTool, isPreviewImage, isPreviewTool, tutulabToolName, takeImageMarkers, toolImagePath } from './chat'
 import { McpServerName } from './mcp'
 import { isTerminalRunTool } from './terminal'
 
@@ -19,21 +19,21 @@ describe('isLocalHost', () => {
 })
 
 describe('tool names', () => {
-  it('reads Antumi tools as either agent names them', () => {
-    expect(antumiToolName('mcp__antumi__browser_click')).toBe('browser_click')
-    expect(antumiToolName('antumi.show_preview')).toBe('show_preview')
-    expect(antumiToolName('Bash')).toBeNull()
-    expect(antumiToolName('mcp__other__browser_click')).toBeNull()
-    expect(isPreviewTool('antumi.show_preview')).toBe(true)
+  it('reads tutuLab tools as either agent names them', () => {
+    expect(tutulabToolName('mcp__tutulab__browser_click')).toBe('browser_click')
+    expect(tutulabToolName('tutulab.show_preview')).toBe('show_preview')
+    expect(tutulabToolName('Bash')).toBeNull()
+    expect(tutulabToolName('mcp__other__browser_click')).toBeNull()
+    expect(isPreviewTool('tutulab.show_preview')).toBe(true)
   })
 
-  it('reads its own requests, image markers and server name as Antumi writes them', () => {
-    expect(isTerminalRunTool('antumi_terminal_run')).toBe(true)
-    expect(isAntumiRequest('antumi:browser-host:1')).toBe(true)
-    expect(isAntumiRequest('toolu_1')).toBe(false)
+  it('reads its own requests, image markers and server name as tutuLab writes them', () => {
+    expect(isTerminalRunTool('tutulab_terminal_run')).toBe(true)
+    expect(isTutuLabRequest('tutulab:browser-host:1')).toBe(true)
+    expect(isTutuLabRequest('toolu_1')).toBe(false)
     const id = `${'c'.repeat(64)}.png`
-    expect(takeImageMarkers(`[antumi-image ${id} 2x1]`).images).toEqual([{ id, width: 2, height: 1 }])
-    expect(McpServerName.safeParse('antumi').success).toBe(false)
+    expect(takeImageMarkers(`[tutulab-image ${id} 2x1]`).images).toEqual([{ id, width: 2, height: 1 }])
+    expect(McpServerName.safeParse('tutulab').success).toBe(false)
   })
 
   it('shows a picture a call looked at on disk from the file, for a Read, a view_image or an image_gen alone', () => {
@@ -55,11 +55,11 @@ describe('tool names', () => {
   })
 
   it('knows the browser tools and no other', () => {
-    expect(browserToolKind('mcp__antumi__browser_navigate')).toBe('navigate')
-    expect(browserToolKind('antumi.browser_tabs')).toBe('tabs')
-    expect(browserToolKind('antumi.browser_fly')).toBeNull()
-    expect(browserToolKind('mcp__antumi__show_preview')).toBeNull()
-    expect(isBrowserTool('antumi.browser_click')).toBe(true)
+    expect(browserToolKind('mcp__tutulab__browser_navigate')).toBe('navigate')
+    expect(browserToolKind('tutulab.browser_tabs')).toBe('tabs')
+    expect(browserToolKind('tutulab.browser_fly')).toBeNull()
+    expect(browserToolKind('mcp__tutulab__show_preview')).toBeNull()
+    expect(isBrowserTool('tutulab.browser_click')).toBe(true)
     expect(isBrowserTool('Edit')).toBe(false)
   })
 })
@@ -81,7 +81,7 @@ describe('image markers', () => {
   })
 
   it('returns text without markers untouched', () => {
-    expect(takeImageMarkers('[antumi-image nope 1x1]\nplain')).toEqual({ text: '[antumi-image nope 1x1]\nplain', images: [] })
+    expect(takeImageMarkers('[tutulab-image nope 1x1]\nplain')).toEqual({ text: '[tutulab-image nope 1x1]\nplain', images: [] })
   })
 })
 describe('normalizeBrowserUrl', () => {
@@ -102,7 +102,7 @@ describe('normalizeBrowserUrl', () => {
 })
 
 describe('browser page text', () => {
-  const tab = { id: '8a0b5f7c-5b0e-4e8d-9d1e-0c1c2b3a4d5e', url: 'http://localhost:5173/', title: 'Antumi 测试页' }
+  const tab = { id: '8a0b5f7c-5b0e-4e8d-9d1e-0c1c2b3a4d5e', url: 'http://localhost:5173/', title: 'tutuLab 测试页' }
 
   it('reads the page back out of what the tool told the model', () => {
     expect(parseBrowserPage(describeBrowserPage(tab, '- heading [ref=e1]'))).toEqual(tab)

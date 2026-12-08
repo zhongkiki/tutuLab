@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n'
 import { useCallback, useState, type FormEvent } from 'react'
-import { MAX_TASK_REPOS, type TaskRepo, type ProjectChoice } from '@antumi/protocol'
+import { MAX_TASK_REPOS, type TaskRepo, type ProjectChoice } from '@tutulab/protocol'
 import { perform, useCore } from '../core-store'
 import { canPickFolder, pickFolder } from '../desktop-bridge'
 import { ContextMenu, MenuItem, menuPoint, type MenuPoint } from './ContextMenu'

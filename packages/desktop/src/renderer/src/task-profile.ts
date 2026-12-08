@@ -1,4 +1,4 @@
-import type { AgentProfile, Task, TaskLaunchOptions } from '@antumi/protocol'
+import type { AgentProfile, Task, TaskLaunchOptions } from '@tutulab/protocol'
 
 // The saved agent a task is given to: null once it is gone, undefined for a task given to none.
 export function taskProfile(task: Pick<Task, 'profileId'>, profiles: Readonly<Record<string, AgentProfile>>): AgentProfile | null | undefined {

@@ -76,7 +76,7 @@ describe('startGeminiRelay', () => {
         seen.push({ url: req.url ?? '', headers: req.headers, body: body ? JSON.parse(body) : null })
         res.writeHead(200, { 'content-type': 'text/event-stream' })
         res.write(': PING\n\n')
-        res.write('data: {"candidates":[{"content":{"parts":[{"text":"antumi"}],"role":"model"}}]}\n\n')
+        res.write('data: {"candidates":[{"content":{"parts":[{"text":"tutulab"}],"role":"model"}}]}\n\n')
         res.write(': PING\n\n')
         res.end('data: {"candidates":[{"content":{"parts":[{"text":""}],"role":"model"},"finishReason":"STOP"}]}\n\n')
       })
@@ -90,7 +90,7 @@ describe('startGeminiRelay', () => {
       apiKey: 'sk-real-upstream',
       auth: 'auth_token',
       proxy: 'direct',
-      headers: { 'User-Agent': 'custom-client/2.0', 'X-Team': 'antumi', 'X-Goog-Api-Key': 'legacy-header' }
+      headers: { 'User-Agent': 'custom-client/2.0', 'X-Team': 'tutulab', 'X-Goog-Api-Key': 'legacy-header' }
     })
 
     const unauthorized = await fetch(`${relay.url}/v1beta/models/gemini-4-neon:streamGenerateContent?alt=sse`, { method: 'POST', body: '{}' })
@@ -112,14 +112,14 @@ describe('startGeminiRelay', () => {
     expect(response.status).toBe(200)
     const text = await response.text()
     expect(text).not.toContain(': PING')
-    expect(text).toContain('data: {"candidates":[{"content":{"parts":[{"text":"antumi"}],"role":"model"}}]}')
+    expect(text).toContain('data: {"candidates":[{"content":{"parts":[{"text":"tutulab"}],"role":"model"}}]}')
 
     expect(seen).toHaveLength(1)
     expect(seen[0]?.url).toBe('/v1/models/gemini-4-neon:streamGenerateContent?alt=sse')
     expect(seen[0]?.headers.authorization).toBe('Bearer sk-real-upstream')
     expect(seen[0]?.headers['x-goog-api-key']).toBeUndefined()
     expect(seen[0]?.headers['user-agent']).toBe('custom-client/2.0')
-    expect(seen[0]?.headers['x-team']).toBe('antumi')
+    expect(seen[0]?.headers['x-team']).toBe('tutulab')
     expect(seen[0]?.body).toEqual({
       contents: [
         { role: 'user', parts: [{ text: 'hi' }] },

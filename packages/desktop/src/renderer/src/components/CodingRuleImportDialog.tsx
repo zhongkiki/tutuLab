@@ -3,7 +3,7 @@ import {
   MAX_CODING_RULES,
   type CodingRule,
   type CodingRuleScope
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import {
   CODING_RULE_IMPORT_ACCEPT,
   importCodingRulesFromFile,

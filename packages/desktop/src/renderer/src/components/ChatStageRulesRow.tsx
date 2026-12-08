@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import type { StageRuleSnapshot } from '@antumi/protocol'
+import type { StageRuleSnapshot } from '@tutulab/protocol'
 import { deliveryLabel, precedenceLabel, scopeLabel, skipReasonLabel } from '../coding-rules-presentation'
 import { t } from '../i18n'
 import { ChevronRightIcon, RulesIcon } from './icons'
 import './coding-rules.css'
 
 // Layer 2 in-chat collapsible single-line row shown directly under each stage header when rules
-// applied or hit budget limits. Compact greyscale rhythm matching Antumi's chat folds.
+// applied or hit budget limits. Compact greyscale rhythm matching tutuLab's chat folds.
 export function ChatStageRulesRow({
   snapshot,
   onOpenInspector

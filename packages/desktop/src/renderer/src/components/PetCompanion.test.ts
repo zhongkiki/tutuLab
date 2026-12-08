@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { Task } from '@antumi/protocol'
+import { Task } from '@tutulab/protocol'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -89,8 +89,8 @@ describe('PetHud', () => {
           agent: 'claude',
           agentName: '架构师',
           profileId: 'p1',
-          projectPath: 'D:/repo/antumi',
-          projectName: 'antumi',
+          projectPath: 'D:/repo/tutulab',
+          projectName: 'tutulab',
           isTask: true,
           isSquad: true,
           squadName: '核心团队',
@@ -127,7 +127,7 @@ describe('PetHud', () => {
     }))
     expect(html).toContain('重构认证模块')
     expect(html).toContain('架构师')
-    expect(html).toContain('antumi')
+    expect(html).toContain('tutulab')
     expect(html).toContain('核心团队')
     expect(html).toContain('1 项请求等待处理')
     expect(html).toContain('打开主窗口')
@@ -150,7 +150,7 @@ describe('PetHud', () => {
     }))
     expect(html).toContain('No active Agent work right now')
     expect(html).toContain('Do not disturb')
-    expect(html).not.toContain('Open Antumi')
+    expect(html).not.toContain('Open tutuLab')
   })
 })
 
@@ -178,7 +178,7 @@ describe('PetEventToast', () => {
 
 describe('PetSettings', () => {
   it('renders all five sections and desktop-mode controls when desktop bridge is available', () => {
-    vi.stubGlobal('window', { antumi: { desktopPetSync: () => Promise.resolve() } })
+    vi.stubGlobal('window', { tutulab: { desktopPetSync: () => Promise.resolve() } })
     const html = renderToStaticMarkup(createElement(PetSettings))
     expect(html).toContain('运行模式')
     expect(html).toContain('独立桌面')
@@ -196,7 +196,7 @@ describe('PetSettings', () => {
   })
 
   it('hides desktop mode option when platform disables desktop pet (e.g. Wayland)', () => {
-    vi.stubGlobal('window', { antumi: { desktopPetSync: () => Promise.resolve(), desktopPetSupported: false } })
+    vi.stubGlobal('window', { tutulab: { desktopPetSync: () => Promise.resolve(), desktopPetSupported: false } })
     const html = renderToStaticMarkup(createElement(PetSettings))
     expect(html).toContain('应用内')
     expect(html).not.toContain('贴边迷你模式')
@@ -220,7 +220,7 @@ describe('desktop pet appearance isolation', () => {
     const dataset: Record<string, string | undefined> = { window: 'desktop-pet' }
     vi.stubGlobal('window', {
       matchMedia: () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }),
-      antumi: { wallpaperGet, wallpaperPick: async () => null, setTheme }
+      tutulab: { wallpaperGet, wallpaperPick: async () => null, setTheme }
     })
     vi.stubGlobal('document', {
       documentElement: {

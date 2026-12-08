@@ -10,7 +10,7 @@ describe('a delegated member\'s worktree', () => {
   afterEach(() => dirs.splice(0).forEach((dir) => rmSync(dir, { recursive: true, force: true })))
   const git = (cwd: string, ...args: string[]) => execFileSync('git', ['-C', cwd, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { encoding: 'utf8' }).trim()
   const repo = () => {
-    const dir = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-delegation-')))
+    const dir = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-delegation-')))
     dirs.push(dir)
     const source = path.join(dir, 'src')
     git(dir, 'init', '-q', '-b', 'main', source)
@@ -37,8 +37,8 @@ describe('a delegated member\'s worktree', () => {
     const id = '0000000a-0000-4000-8000-000000000000'
     const head = git(source, 'rev-parse', 'HEAD')
     const laid = await layOutDelegationWorktree(id, source, root)
-    expect(laid).toMatchObject({ source, base: head, created: true, branch: 'antumi/0000000a' })
-    expect(git(laid.dir, 'rev-parse', '--abbrev-ref', 'HEAD')).toBe('antumi/0000000a')
+    expect(laid).toMatchObject({ source, base: head, created: true, branch: 'tutulab/0000000a' })
+    expect(git(laid.dir, 'rev-parse', '--abbrev-ref', 'HEAD')).toBe('tutulab/0000000a')
     // The source moves on; the member's branch does not follow it.
     writeFileSync(path.join(source, 'b.txt'), 'b'); git(source, 'add', 'b.txt'); git(source, 'commit', '-q', '-m', 'b')
     const again = await layOutDelegationWorktree(id, source, root)
@@ -57,16 +57,16 @@ describe('a delegated member\'s worktree', () => {
   })
 
   it('tells the caller what to merge, or that there is nothing', () => {
-    expect(describeWorktreeOutcome('antumi/x', { branch: 'antumi/x', head: 'h', commits: 2, changes: 1, error: null }))
-      .toBe('（worktree 委派：分支 `antumi/x`，2 个提交，1 个未提交文件。有 1 个未提交文件留在 worktree 里，合并前不要清理它。合并后请重新运行检查。）')
-    expect(describeWorktreeOutcome('antumi/x', { branch: 'antumi/x', head: 'h', commits: 0, changes: 0, error: null }))
-      .toBe('（worktree 委派：分支 `antumi/x`，没有新的提交，也没有未提交的文件。没有要合并的。）')
-    expect(describeWorktreeOutcome('antumi/x', { branch: 'main', head: null, commits: null, changes: null, error: 'boom' }))
-      .toContain('成员当前在分支 `main`，不是 `antumi/x`；读取 worktree 状态时出错：boom')
+    expect(describeWorktreeOutcome('tutulab/x', { branch: 'tutulab/x', head: 'h', commits: 2, changes: 1, error: null }))
+      .toBe('（worktree 委派：分支 `tutulab/x`，2 个提交，1 个未提交文件。有 1 个未提交文件留在 worktree 里，合并前不要清理它。合并后请重新运行检查。）')
+    expect(describeWorktreeOutcome('tutulab/x', { branch: 'tutulab/x', head: 'h', commits: 0, changes: 0, error: null }))
+      .toBe('（worktree 委派：分支 `tutulab/x`，没有新的提交，也没有未提交的文件。没有要合并的。）')
+    expect(describeWorktreeOutcome('tutulab/x', { branch: 'main', head: null, commits: null, changes: null, error: 'boom' }))
+      .toContain('成员当前在分支 `main`，不是 `tutulab/x`；读取 worktree 状态时出错：boom')
   })
 
   it('checks worktrees root containment by full path segment', () => {
-    const base = path.resolve(path.sep, 'antumi')
+    const base = path.resolve(path.sep, 'tutulab')
     const root = path.join(base, 'worktrees')
     expect(inWorktreesRoot(path.join(root, 'wt-1'), root)).toBe(true)
     expect(inWorktreesRoot(path.join(root, '..wt'), root)).toBe(true)

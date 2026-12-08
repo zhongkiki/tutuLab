@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PluginManifest } from '@antumi/protocol'
+import { PluginManifest } from '@tutulab/protocol'
 import { pluginBrowserRequest } from './plugin-browser'
 
 const manifest = PluginManifest.parse({ id: 'demo.reader', version: '1.0.0', engines: { antumi: '*' }, entry: { runtime: 'node', main: 'main.mjs' },

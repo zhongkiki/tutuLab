@@ -1,10 +1,10 @@
 import { UsageSettings } from './UsageSettings'
 import { getLocale, localized, messageSearchText, t, tr, useLocale } from '../i18n'
-import type { BrowserSite, BrowserStatus, WireUsage } from '@antumi/protocol'
+import type { BrowserSite, BrowserStatus, WireUsage } from '@tutulab/protocol'
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactElement } from 'react'
 import { ProviderPicker } from './ProviderPicker'
 import { useProviderCatalog } from '../agent-models'
-import { AGENT_KINDS, agentDescriptor, DEFAULT_AGENT_CONCURRENCY, LANGUAGE_NAMES, PROTOCOL_VERSION, quickModel, TRANSLATE_LANGUAGES, UNATTENDED_MODES, type AgentKind, type SourceDescriptor, type UnattendedMode } from '@antumi/protocol'
+import { AGENT_KINDS, agentDescriptor, DEFAULT_AGENT_CONCURRENCY, LANGUAGE_NAMES, PROTOCOL_VERSION, quickModel, TRANSLATE_LANGUAGES, UNATTENDED_MODES, type AgentKind, type SourceDescriptor, type UnattendedMode } from '@tutulab/protocol'
 import packageJson from '../../../../package.json'
 import { perform, setAwakeMode, setChatSettings, setSettingsOpen, useAwakeSupported, useCore, useBrowserSupported, useChatCommandsSupported, useCodingRulesSupported, useConversationArchiveSupported, useKnowledgeBaseSupported, useMcpServersSupported, useModelProvidersSupported, useSessionImportSupported, useAccountsSupported, useAgentProxySupported, useProjectConfigEditSupported, useSkillsSupported, useTranslateSupported, useWireLogSupported } from '../core-store'
 import { MAX_PROJECT_NAME, setPreference, usePreferences, type Preferences } from '../preferences'
@@ -257,7 +257,7 @@ function browserStatusText(status: BrowserStatus | null): string {
   if (!status) return t('SettingsPage.checking')
   switch (status.state) {
     case 'app-closed':
-      return t('SettingsPage.notConnectedTheBrowserRunsInTheAntumi')
+      return t('SettingsPage.notConnectedTheBrowserRunsInThetutuLab')
     case 'starting':
       return t('SettingsPage.starting')
     case 'ready':
@@ -453,7 +453,7 @@ function PermissionSettings() {
       )}
       {chatSettings?.readHistory !== undefined && (
         <SettingsRow
-          label={t('SettingsPage.letAgentsReadYourAntumiRecords')}
+          label={t('SettingsPage.letAgentsReadYourTutuLabRecords')}
           description={t('SettingsPage.agentsCanListAndReadYourConversationsTasks')}
           control={(labelId) => (
             <Toggle labelId={labelId} checked={chatSettings.readHistory ?? true} onChange={(next) => void setChatSettings({ readHistory: next })} />
@@ -555,7 +555,7 @@ function ProjectSettings() {
   }
 
   if (!connected) {
-    return <p className="settings-empty">{t('ChatCommandSettings.connectToAntumiCoreToView')}</p>
+    return <p className="settings-empty">{t('ChatCommandSettings.connectToTutuLabCoreToView')}</p>
   }
   if (projects === null) {
     return <p className="settings-empty">{t('DashboardPanel.loading')}</p>
@@ -651,7 +651,7 @@ function DebugSettings() {
       />
       <SettingsRow
         label={t('SettingsPage.alreadyRecorded')}
-        description={t('SettingsPage.storedInAntumiSessionsSessionWireUpTo', { value1: usage ? t('SettingsPage.segmentsTotal', { value1: usage.files, value2: formatBytes(usage.bytes) }) : '' })}
+        description={t('SettingsPage.storedInTutuLabSessionsSessionWireUpTo', { value1: usage ? t('SettingsPage.segmentsTotal', { value1: usage.files, value2: formatBytes(usage.bytes) }) : '' })}
         control={() => (
           <button type="button" className="button" disabled={clearing || !usage || usage.files === 0} onClick={() => void clear()}>{t('SettingsPage.deleteAll')}</button>
         )}
@@ -700,7 +700,7 @@ function AboutSettings() {
       <UpdateSettings />
       <SettingsRow label={t('SettingsPage.protocolVersion')} control={() => <span className="mono">{PROTOCOL_VERSION}</span>} />
       <SettingsRow
-        label="Antumi core"
+        label="tutuLab core"
         // Selectable here, unlike the status bar's tooltip, so it can go into a bug report.
         description={connection === 'connecting' && failure ? t('StatusBar.lastConnectionFailure', { value1: failure }) : undefined}
         control={() => (
@@ -913,7 +913,7 @@ const RUN_PERMISSIONS_SECTION: Section = localized(() => ({
     t('ChatCodeRun.run'), t('SettingsPage.runDescription'), t('SettingsPage.maximumConcurrentAgents'), t('SettingsPage.perAgentLimits'), t('SettingsPage.keepComputerAwake'),
     '并发', 'concurrency', 'awake', t('ChatPlan.execute'), t('GitInspector.task'), t('SettingsPage.planning'), ...AGENT_KINDS,
     t('SettingsPage.permissions'), t('SettingsPage.permissionsDescription'), 'permission', t('SettingsPage.defaultPermissionMode'), t('SettingsPage.defaultPermissionKeepExisting'), t('SettingsPage.scheduledRunPermissions'), t('SettingsPage.unattended'),
-    t('OverviewView.schedules'), t('SettingsPage.access'), 'chrome', t('SettingsPage.letClaudeCodeUseYourChrome'), t('SettingsPage.letAgentsReadYourAntumiRecords'), t('SettingsPage.records'), t('SettingsPage.history')
+    t('OverviewView.schedules'), t('SettingsPage.access'), 'chrome', t('SettingsPage.letClaudeCodeUseYourChrome'), t('SettingsPage.letAgentsReadYourTutuLabRecords'), t('SettingsPage.records'), t('SettingsPage.history')
   ],
   Icon: PulseIcon,
   Body: RunPermissionSettings,
@@ -1057,7 +1057,7 @@ const DEBUG_SECTION: Section = localized(() => ({
   id: 'debug',
   group: t('ChatFontPicker.other'),
   title: t('SettingsPage.debug'),
-  description: t('SettingsPage.rawDataExchangedBetweenAntumiAndAgents'),
+  description: t('SettingsPage.rawDataExchangedBetweenTutuLabAndAgents'),
   keywords: [t('SettingsPage.debug'), 'debug', t('Inspector.rawData'), t('SettingsPage.logs'), 'log', 'stdout', 'stderr', 'stdin', 'json', t('SettingsPage.protocol'), t('SettingsPage.traffic'), 'wire'],
   Icon: BugIcon,
   Body: DebugSettings
@@ -1074,7 +1074,7 @@ const KNOWLEDGE_SECTION: Section = localized(() => ({
   Body: KnowledgeBaseSettings
 }))
 
-// The browser Antumi hosts for chat agents, where core offers one; it follows the task sources.
+// The browser tutuLab hosts for chat agents, where core offers one; it follows the task sources.
 const BROWSER_SECTION: Section = localized(() => ({
   id: 'browser',
   group: t('SettingsPage.integrations'),
@@ -1252,7 +1252,7 @@ export function SettingsPage() {
             </div>
           ))}
         </nav>
-        <footer className="settings-nav-footer"><span>Antumi</span><span>v{packageJson.version}</span></footer>
+        <footer className="settings-nav-footer"><span>tutuLab</span><span>v{packageJson.version}</span></footer>
       </aside>
 
       <main className="settings-content" ref={content}>

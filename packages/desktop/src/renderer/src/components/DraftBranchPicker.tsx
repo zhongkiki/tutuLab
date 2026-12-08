@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useCallback, useEffect, useState, type KeyboardEvent } from 'react'
-import type { ProjectBranches } from '@antumi/protocol'
+import type { ProjectBranches } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { shortRef } from '../task-starts'
 import { BranchIcon, CheckIcon, ChevronDownIcon, WarningIcon } from './icons'

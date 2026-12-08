@@ -19,9 +19,9 @@ export function glassOn(): boolean {
     try {
       supported = uiMaterial.isImmersiveMaterialSupported();
       // Once a run, to tell from the log which look the phone gets.
-      console.info(`[antumi] immersive material: ${supported}, level ${uiMaterial.getGlobalMaterialLevel()}, app state ${uiMaterial.getMaterialInfo().state}`);
+      console.info(`[tutulab] immersive material: ${supported}, level ${uiMaterial.getGlobalMaterialLevel()}, app state ${uiMaterial.getMaterialInfo().state}`);
     } catch (error) {
-      console.info(`[antumi] system material unread: ${JSON.stringify(error)}`);
+      console.info(`[tutulab] system material unread: ${JSON.stringify(error)}`);
       supported = false;
     }
   }

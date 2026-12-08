@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n'
 import { useState } from 'react'
-import { quotaVerdict, type AgentKind, type ChatItem, type Conversation } from '@antumi/protocol'
+import { quotaVerdict, type AgentKind, type ChatItem, type Conversation } from '@tutulab/protocol'
 import { accountName, accountsOf } from '../agent-accounts'
 import { useInstalledAgents } from '../installed-agents'
 import { perform, setSchedulesOpen, useCore, useUsageLimitSupported } from '../core-store'

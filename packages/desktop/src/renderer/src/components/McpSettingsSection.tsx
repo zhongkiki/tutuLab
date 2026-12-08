@@ -1,7 +1,7 @@
 import { SupportActions } from './ContactAuthor'
 import { localized, t, tr } from '../i18n'
 import { useEffect, useId, useState, type FormEvent } from 'react'
-import { AGENT_KINDS, agentDescriptor, McpServerName, type AgentKind, type McpImportCandidate, type McpProbe, type McpServer, type McpServerInput } from '@antumi/protocol'
+import { AGENT_KINDS, agentDescriptor, McpServerName, type AgentKind, type McpImportCandidate, type McpProbe, type McpServer, type McpServerInput } from '@tutulab/protocol'
 import { perform, useCore } from '../core-store'
 import { agentLabel } from '../labels'
 import { Segmented, SettingsGroup, Toggle } from './SettingsControls'
@@ -182,7 +182,7 @@ function ServerForm({ initial, onDone }: { initial: Draft; onDone: (saved: strin
           </span>
         ))}
         <span><button type="button" className="button ghost" onClick={() => set({ secrets: [...draft.secrets, { key: '', value: '', stored: false }] })}>{tr('McpSettingsSection.add', { what: what })}</button></span>
-        <span className="chat-command-hint">{t('McpSettingsSection.valuesAreStoredOnlyInAntumiSLocal')}</span>
+        <span className="chat-command-hint">{t('McpSettingsSection.valuesAreStoredOnlyInTutuLabSLocal')}</span>
       </div>
       <div className="chat-command-field">
         <span>{t('McpSettingsSection.shareWithAgents')}</span>
@@ -267,7 +267,7 @@ function ServerRow({ server, probe, onProbe, onEdit }: { server: McpServer; prob
   )
 }
 
-const SOURCE_TEXT: Record<AgentKind, string> = localized(() => ({ claude: '~/.claude.json', codex: t('McpSettingsSection.codexConfigToml'), cursor: '~/.cursor/mcp.json', opencode: 'opencode.json', pi: '~/.pi/agent/mcp.json', dsh: '~/.dsh/profiles/antumi/cordis.patch.yml', antigravity: '~/.gemini/config/mcp_config.json', zcode: '~/.zcode/cli/config.json', kimi: '~/.kimi-code/mcp.json', gemini: '~/.gemini/settings.json', codebuddy: '~/.codebuddy/.mcp.json', codearts: '~/.codeartsdoer/codearts_cli.json', trae: '~/.trae/traecli.toml', omp: '~/.omp/agent/mcp.json', hermes: '~/.hermes/config.yaml', workbuddy: '~/.codebuddy/.mcp.json', mcode: '~/.minimax/mcp.json', qoder: '~/.qoder/settings.json', qodercn: '~/.qoder-cn/settings.json', kiro: '~/.kiro/settings/mcp.json' }))
+const SOURCE_TEXT: Record<AgentKind, string> = localized(() => ({ claude: '~/.claude.json', codex: t('McpSettingsSection.codexConfigToml'), cursor: '~/.cursor/mcp.json', opencode: 'opencode.json', pi: '~/.pi/agent/mcp.json', dsh: '~/.dsh/profiles/tutulab/cordis.patch.yml', antigravity: '~/.gemini/config/mcp_config.json', zcode: '~/.zcode/cli/config.json', kimi: '~/.kimi-code/mcp.json', gemini: '~/.gemini/settings.json', codebuddy: '~/.codebuddy/.mcp.json', codearts: '~/.codeartsdoer/codearts_cli.json', trae: '~/.trae/traecli.toml', omp: '~/.omp/agent/mcp.json', hermes: '~/.hermes/config.yaml', workbuddy: '~/.codebuddy/.mcp.json', mcode: '~/.minimax/mcp.json', qoder: '~/.qoder/settings.json', qodercn: '~/.qoder-cn/settings.json', kiro: '~/.kiro/settings/mcp.json' }))
 
 // Servers the agents have in their own configuration, taken in under names the user can change.
 // Each goes to the chosen agents but the one it came from, which loads it already.
@@ -328,7 +328,7 @@ function ImportPanel({ onDone }: { onDone: (imported: string[]) => void }) {
                 <span className="settings-project-path mono" title={candidate.transport.type === 'stdio' ? candidate.transport.command : candidate.transport.url}>
                   {candidate.transport.type === 'stdio' ? [candidate.transport.command, ...candidate.transport.args].join(' ') : candidate.transport.url}
                 </span>
-                {on && <input className="input mono mcp-candidate-name" value={chosen[key] ?? ''} aria-label={t('McpSettingsSection.nameForInAntumi', { value1: candidate.name })} onChange={(event) => setChosen((current) => ({ ...current, [key]: event.target.value }))} spellCheck={false} />}
+                {on && <input className="input mono mcp-candidate-name" value={chosen[key] ?? ''} aria-label={t('McpSettingsSection.nameForIntutuLab', { value1: candidate.name })} onChange={(event) => setChosen((current) => ({ ...current, [key]: event.target.value }))} spellCheck={false} />}
                 {blocked && !on && <span className="settings-note warning">{blocked}</span>}
               </li>
             )
@@ -351,7 +351,7 @@ function ImportPanel({ onDone }: { onDone: (imported: string[]) => void }) {
   )
 }
 
-// The user's MCP servers: handed at each start to the agents picked for each, beside Antumi's own,
+// The user's MCP servers: handed at each start to the agents picked for each, beside tutuLab's own,
 // with nothing written into the agents' own configuration.
 export function McpSettingsSection() {
   const connected = useCore((s) => s.connection === 'connected')
@@ -369,7 +369,7 @@ export function McpSettingsSection() {
     setProbes((current) => current[name]?.updatedAt === updatedAt ? { ...current, [name]: { updatedAt, result: result ?? 'unavailable' } } : current)
   }
 
-  if (!connected) return <p className="settings-empty">{t('ChatCommandSettings.connectToAntumiCoreToView')}</p>
+  if (!connected) return <p className="settings-empty">{t('ChatCommandSettings.connectToTutuLabCoreToView')}</p>
   if (draft) return <ServerForm key={draft.previousName ?? 'new'} initial={draft} onDone={(saved) => { setDraft(null); if (saved) void probe(saved) }} />
   if (importing) return <ImportPanel onDone={(imported) => { setImporting(false); imported.forEach((name) => void probe(name)) }} />
   return (

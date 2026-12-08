@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process'
 import { z } from 'zod'
-import { GeminiAuth, GeminiProxy, ProviderHeaders } from '@antumi/protocol'
-import { planLaunch } from '@antumi/protocol/node'
+import { GeminiAuth, GeminiProxy, ProviderHeaders } from '@tutulab/protocol'
+import { planLaunch } from '@tutulab/protocol/node'
 import { GEMINI_RELAY_ENV, startGeminiRelay } from './agents/antigravity/gemini-relay'
 import { PROVIDER_KEY_ENV } from './provider-launch'
 

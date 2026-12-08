@@ -1,5 +1,5 @@
 import { useMemo, useSyncExternalStore } from 'react'
-import type { RpcConnection, TaskCall } from '@antumi/protocol'
+import type { RpcConnection, TaskCall } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { conversationRecordFeed } from './conversation-record-feed'
 
@@ -25,7 +25,7 @@ export function useTaskCalls(id: string | null) {
 }
 
 // Shared with the phone, which answers and accepts them in the caller's chat the same way.
-export { taskCallsToReview as tasksToReview, taskCallsWaitingOnUser as tasksWaitingOnYou } from '@antumi/protocol'
+export { taskCallsToReview as tasksToReview, taskCallsWaitingOnUser as tasksWaitingOnYou } from '@tutulab/protocol'
 
 // Of the tasks back for review, the one shown in full above the composer (the one picked while it
 // is still there, else the one waiting longest) and the others, left to a compact list.

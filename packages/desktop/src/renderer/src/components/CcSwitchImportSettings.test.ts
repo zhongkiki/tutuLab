@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StateCreator } from 'zustand'
-import { createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type RpcConnection } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { setLocale } from '../i18n'
 import { ModelProviderSettings } from './ModelProviderSettings'
@@ -36,7 +36,7 @@ describe('CC Switch import entry', () => {
     useCore.setState({ rpc })
     const html = renderToStaticMarkup(createElement(CcSwitchImportSettings, { onDone() {} }))
     expect(html).toContain('一次性复制')
-    expect(html).toContain('读取的是运行 Antumi 后端的电脑')
+    expect(html).toContain('读取的是运行 tutuLab 后端的电脑')
     expect(html).toContain('读取服务商')
     expect(send).not.toHaveBeenCalled()
   })

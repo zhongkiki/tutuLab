@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useState } from 'react'
-import type { Task } from '@antumi/protocol'
+import type { Task } from '@tutulab/protocol'
 import { useCore, useSquadsSupported } from '../core-store'
 import { agentLabel, dayAndTime } from '../labels'
 import { ChevronDownIcon } from './icons'

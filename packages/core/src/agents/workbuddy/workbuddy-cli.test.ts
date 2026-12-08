@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { writeTestNodeCommand } from '../../test-node-command'
-import { agentDescriptor } from '@antumi/protocol'
+import { agentDescriptor } from '@tutulab/protocol'
 // Entered through the registry, as core is: the adapter files reach it while they load.
 import { adapterOf } from '..'
 import { setWorkbuddyPlugins, workbuddyInstallation } from './workbuddy-adapter'
@@ -25,9 +25,9 @@ describe('WorkBuddy on the published CodeBuddy CLI', () => {
     expect(workbuddy.command({ ...launch, extraProjects: ['/other'] })).toEqual({ command: 'codebuddy', args: ['--acp', '--add-dir', '/other'] })
   })
 
-  it('loads the skills bundle Antumi built for its start, as a plugin folder, for WorkBuddy and for CodeBuddy', () => {
+  it('loads the skills bundle tutuLab built for its start, as a plugin folder, for WorkBuddy and for CodeBuddy', () => {
     for (const agent of [workbuddy, codebuddy]) {
-      expect(agent.command({ ...launch, skills: { dir: '/antumi/skills/bundles/abc' } })).toEqual({ command: 'codebuddy', args: ['--acp', '--plugin-dir', '/antumi/skills/bundles/abc'] })
+      expect(agent.command({ ...launch, skills: { dir: '/tutulab/skills/bundles/abc' } })).toEqual({ command: 'codebuddy', args: ['--acp', '--plugin-dir', '/tutulab/skills/bundles/abc'] })
       expect(agent.command({ ...launch, extraProjects: ['/other'], skills: { dir: '/s' } }).args).toEqual(['--acp', '--add-dir', '/other', '--plugin-dir', '/s'])
       expect(agent.command(launch).args).toEqual(['--acp'])
     }

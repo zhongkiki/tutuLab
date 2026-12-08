@@ -1,5 +1,5 @@
 import { t } from './i18n'
-import type { DirectoryEntry } from '@antumi/protocol'
+import type { DirectoryEntry } from '@tutulab/protocol'
 
 export type Listing = { entries: DirectoryEntry[]; truncated: boolean } | 'error'
 // A folder row stands for a chain when compacted: `path` its first folder, which opens and closes it,

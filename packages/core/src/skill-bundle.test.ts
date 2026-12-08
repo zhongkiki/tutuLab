@@ -2,7 +2,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import type { SkillRepo } from '@antumi/protocol'
+import type { SkillRepo } from '@tutulab/protocol'
 import { buildBundle, bundleKey, removeBundlesOf, type SkillMaterializer } from './skill-bundle'
 
 const COMMIT_A = 'a'.repeat(40)
@@ -37,7 +37,7 @@ describe('buildBundle', () => {
     for (const target of targets) cpSync(source, target, { recursive: true })
   }
 
-  beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'antumi-bundle-')) })
+  beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-bundle-')) })
   afterEach(() => rmSync(root, { recursive: true, force: true }))
 
   it('copies the chosen skills twice over, as a plugin and as an agents folder, under one manifest', async () => {
@@ -47,7 +47,7 @@ describe('buildBundle', () => {
     expect(bundle).toEqual({ dir: path.join(root, 'bundles', bundleKey([{ repo: 'r', commit: COMMIT_A, skill: 'notes' }])), skills: [{ repo: 'r', skill: 'notes' }], missing: [] })
     expect(readFileSync(path.join(bundle!.dir, 'skills', 'notes', 'scripts', 'run.sh'), 'utf8')).toBe('echo')
     expect(readFileSync(path.join(bundle!.dir, '.agents', 'skills', 'notes', 'SKILL.md'), 'utf8')).toContain('name: notes')
-    expect(JSON.parse(readFileSync(path.join(bundle!.dir, '.claude-plugin', 'plugin.json'), 'utf8'))).toEqual({ name: 'antumi-skills', version: '1.0.0' })
+    expect(JSON.parse(readFileSync(path.join(bundle!.dir, '.claude-plugin', 'plugin.json'), 'utf8'))).toEqual({ name: 'tutulab-skills', version: '1.0.0' })
     expect(existsSync(path.join(bundle!.dir, 'skills', 'other'))).toBe(false)
     expect(readdirSync(path.join(root, 'bundles'))).toEqual([path.basename(bundle!.dir)])
   })

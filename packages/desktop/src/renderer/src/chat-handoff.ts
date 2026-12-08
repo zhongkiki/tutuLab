@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { AgentKind, ChatPermissionMode } from '@antumi/protocol'
+import type { AgentKind, ChatPermissionMode } from '@tutulab/protocol'
 
 // A conversation's handoff while the user sets it up in its composer: the agent picked to take the
 // work over, and the mode, model and effort it starts in. Nothing happens until the composer sends it.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AgentCall, AgentProfile, Conversation, Routine, ScheduledRun, Task, TaskCall } from '@antumi/protocol'
+import { AgentCall, AgentProfile, Conversation, Routine, ScheduledRun, Task, TaskCall } from '@tutulab/protocol'
 import { agentWork } from './agent-work'
 
 const id = (n: number) => `${String(n).padStart(8, '0')}-0000-4000-8000-000000000000`

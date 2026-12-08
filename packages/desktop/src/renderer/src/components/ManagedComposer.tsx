@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react'
 import { create } from 'zustand'
-import { RpcError, type Conversation } from '@antumi/protocol'
+import { RpcError, type Conversation } from '@tutulab/protocol'
 import { composerDraft, EMPTY_DRAFT, saveComposerDraft, useComposerDraft } from '../composer-drafts'
 import { useCore } from '../core-store'
 import { t } from '../i18n'

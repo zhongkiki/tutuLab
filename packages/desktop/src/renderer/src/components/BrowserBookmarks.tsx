@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useEffect, useMemo, useState, type KeyboardEvent, type MouseEvent } from 'react'
-import { matchBookmarks, type Bookmark, type BookmarkFields, type BrowserTab } from '@antumi/protocol'
+import { matchBookmarks, type Bookmark, type BookmarkFields, type BrowserTab } from '@tutulab/protocol'
 import { addBookmark, deleteBookmark, importBookmarks, perform, useBookmarksSupported, useCore } from '../core-store'
 import { bookmarkSources, canImportBookmarks, pickBookmarksFile, readBookmarks, type BookmarkSource } from '../desktop-bridge'
 import { focusBrowserTab } from '../browser-state'

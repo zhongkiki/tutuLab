@@ -1,4 +1,4 @@
-import { compareVersions, isVersion } from '@antumi/protocol'
+import { compareVersions, isVersion } from '@tutulab/protocol'
 
 export function releaseNotes(changelog: string, version: string): string {
   const sections = changelog.split(/^## /m).slice(1)

@@ -97,7 +97,7 @@ export function urlPath(path: string): string {
   return rooted.split('/').map((part, index) => (index === 1 && /^[a-zA-Z]:$/.test(part) ? part : encodeURIComponent(part))).join('/')
 }
 
-// main's antumi-preview protocol reads the file at the URL's path.
+// main's tutulab-preview protocol reads the file at the URL's path.
 export function previewUrl(path: string): string {
-  return `antumi-preview://file${urlPath(path)}`
+  return `tutulab-preview://file${urlPath(path)}`
 }

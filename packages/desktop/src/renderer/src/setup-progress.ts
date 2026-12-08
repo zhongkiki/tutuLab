@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { AgentKind, agentReadiness, agentSetupIdentity, AGENT_KINDS, type Environment, type ExternalSession, type ModelProvider, type ProviderReadiness, type SourceDescriptor } from '@antumi/protocol'
+import { AgentKind, agentReadiness, agentSetupIdentity, AGENT_KINDS, type Environment, type ExternalSession, type ModelProvider, type ProviderReadiness, type SourceDescriptor } from '@tutulab/protocol'
 import { canResume, resumableSessions } from './resumable-sessions'
 
 export const SetupProgress = z.object({
@@ -17,7 +17,7 @@ export type SetupSituation = {
   providers: readonly ModelProvider[]
   sources: readonly SourceDescriptor[] | null
   probes?: ProviderReadiness
-  // Sessions the agents ran outside Antumi; null while they are being looked for.
+  // Sessions the agents ran outside tutuLab; null while they are being looked for.
   sessions: readonly ExternalSession[] | null
 }
 

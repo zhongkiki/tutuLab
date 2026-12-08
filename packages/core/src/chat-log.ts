@@ -2,7 +2,7 @@ import { appendFileSync, mkdirSync, openSync, readFileSync, closeSync, fstatSync
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { z } from 'zod'
-import { ChatReference, ChatImage, ChatItem, ChatModelRequest, ChatOption } from '@antumi/protocol'
+import { ChatReference, ChatImage, ChatItem, ChatModelRequest, ChatOption } from '@tutulab/protocol'
 import type { ChatRecord } from './chat-driver'
 
 const Level = z.enum(['info', 'warning', 'error']).catch('info')
@@ -59,7 +59,7 @@ export function parseChatRecord(line: string): LoggedRecord | null {
   }
 }
 
-// A chat stage's record of what passed between Antumi and the agent, one JSON line each. It is
+// A chat stage's record of what passed between tutuLab and the agent, one JSON line each. It is
 // the stage's history: the chat view is rebuilt from it, so it is written before anything acts on it.
 export class ChatLog {
   private ready = false

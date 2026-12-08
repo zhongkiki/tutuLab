@@ -1,17 +1,17 @@
-import { AgentProxySettings, DEFAULT_AGENT_PROXY_SETTINGS, isAgentKind, validateAgentProxySettings } from '@antumi/protocol'
+import { AgentProxySettings, DEFAULT_AGENT_PROXY_SETTINGS, isAgentKind, validateAgentProxySettings } from '@tutulab/protocol'
 import { Rejection } from './rejection'
 import path from 'node:path'
 import { z } from 'zod'
-import { ChatPermissionMode, ChatSettings, DEFAULT_AGENT_CONCURRENCY, DEFAULT_WORKTREE_CLEAN_DAYS, KnowledgeBase, ProjectColors, TitleNaming, UnattendedMode, freshBackends, normalizeProjectColors } from '@antumi/protocol'
-import { readJsonIfExists, writePrivateJson } from '@antumi/protocol/node'
+import { ChatPermissionMode, ChatSettings, DEFAULT_AGENT_CONCURRENCY, DEFAULT_WORKTREE_CLEAN_DAYS, KnowledgeBase, ProjectColors, TitleNaming, UnattendedMode, freshBackends, normalizeProjectColors } from '@tutulab/protocol'
+import { readJsonIfExists, writePrivateJson } from '@tutulab/protocol/node'
 
 // Suggestions on, as in Claude Code itself; a title summed up after the first turn, since the first
 // message is rarely a good one; scheduled runs allowed everything, with nobody told of it
 // (unattendedWidened, see load); an agent that can drives the user's own browser; agents may read the user's
-// history in Antumi; no knowledge base until the user picks one; nothing archived on its own, while
+// history in tutuLab; no knowledge base until the user picks one; nothing archived on its own, while
 // worktrees that provably hold nothing go a week after their conversation was put away; the
 // resets services announce for everyone shown with the usage; every agent on until the desktop says
-// otherwise; worktrees under Antumi's home; every agent at the default limit, so none listed (see
+// otherwise; worktrees under tutuLab's home; every agent at the default limit, so none listed (see
 // changedLimits). Each field falls back on its own, so one bad value resets nothing else.
 const DEFAULTS = {
   agentProxy: DEFAULT_AGENT_PROXY_SETTINGS,
@@ -89,13 +89,13 @@ export class ChatSettingsStore {
   ) {}
 
   // A file it cannot read leaves the defaults rather than keeping core from starting. fresh: this
-  // home has never run Antumi before.
+  // home has never run tutuLab before.
   async load(fresh = false): Promise<Required<ChatSettings>> {
     let saved: unknown
     try {
       saved = await readJsonIfExists(this.file)
     } catch (error) {
-      console.error('[antumi-core] unreadable chat settings; using the defaults', error)
+      console.error('[tutulab-core] unreadable chat settings; using the defaults', error)
     }
     const earlier = Earlier.parse(saved ?? {})
     this.settings = Saved.parse(saved ?? {})
@@ -107,7 +107,7 @@ export class ChatSettingsStore {
     this.settings = { ...this.settings, unattendedMode: 'bypass', unattendedWidened: earlier.unattendedWidened ?? careful }
     if (fresh && saved === undefined) {
       this.settings = { ...this.settings, ...FRESH_INSTALL }
-      await writePrivateJson(this.file, { version: 1, ...this.settings }).catch((error: unknown) => console.error('[antumi-core] cannot save chat settings', error))
+      await writePrivateJson(this.file, { version: 1, ...this.settings }).catch((error: unknown) => console.error('[tutulab-core] cannot save chat settings', error))
     }
     return this.settings
   }

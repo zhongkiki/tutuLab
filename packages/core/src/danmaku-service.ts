@@ -16,7 +16,7 @@ import {
   type DanmakuStatus,
   type DanmakuTone,
   type DanmakuUsageStats
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import type { DanmakuCorpusStore } from './danmaku-corpus'
 import type { DanmakuRoutes } from './danmaku-route'
 import type { QuickAskOptions, QuickRequests } from './quick-request'
@@ -393,7 +393,7 @@ export class DanmakuService {
     const { text, model } = await this.deps.quick.ask(route.agent, danmakuPrompt(params), route.model, tracking, route.provider?.request, options)
     const lines = parseDanmakuLines(text, params.count, params.snapshots)
     if (lines.length === 0) throw new Rejection('quick-failed', 'danmaku response contained no usable lines')
-    await this.keep(params, lines).catch((error: unknown) => console.error('[antumi-core] cannot keep danmaku lines', error))
+    await this.keep(params, lines).catch((error: unknown) => console.error('[tutulab-core] cannot keep danmaku lines', error))
 
     const result: DanmakuGenerateResult = { lines, model, hourRequests }
     this.cache.set(key, { at: this.now(), result })

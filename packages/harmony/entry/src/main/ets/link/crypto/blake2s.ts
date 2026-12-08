@@ -1,4 +1,4 @@
-// BLAKE2s-256 (RFC 7693), unkeyed, the hash of Antumi's Noise suite. Plain TypeScript the ArkTS
+// BLAKE2s-256 (RFC 7693), unkeyed, the hash of tutuLab's Noise suite. Plain TypeScript the ArkTS
 // compiler accepts, so the same file runs on the phone and in the Node tests that hold it to
 // @noble/hashes, which core uses.
 

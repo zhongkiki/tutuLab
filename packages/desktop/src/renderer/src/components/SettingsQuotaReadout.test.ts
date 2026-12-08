@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { AgentUsage, ProviderPlanUsage } from '@antumi/protocol'
+import type { AgentUsage, ProviderPlanUsage } from '@tutulab/protocol'
 import { SettingsQuotaReadout } from './SettingsQuotaReadout'
 
 const preference = vi.hoisted(() => ({ remaining: false }))

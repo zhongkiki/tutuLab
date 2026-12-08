@@ -1,4 +1,4 @@
-import type { AgentKind } from '@antumi/protocol'
+import type { AgentKind } from '@tutulab/protocol'
 import { resolveModel, useAgentCatalog } from '../agent-models'
 import { useCore, useDiscussionMemberModesSupported, useDiscussionModelProvidersSupported, useDiscussionProfilesSupported } from '../core-store'
 import { defaultMemberName, memberAsJoining, memberProfileUnavailable, type DiscussionMemberDraft } from '../discussions'

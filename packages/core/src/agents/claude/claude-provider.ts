@@ -1,4 +1,4 @@
-import type { ChatModel, ProviderModel } from '@antumi/protocol'
+import type { ChatModel, ProviderModel } from '@tutulab/protocol'
 import { PROVIDER_MARK_ENV, providerChatModels, type ProviderLaunch } from '../../provider-launch'
 import { anthropicBaseUrl, CLAUDE_1M_CONTEXT, parseClaudeModelId } from '../../provider-request'
 
@@ -37,7 +37,7 @@ export function claudeProviderModels(provider: Pick<ProviderLaunch, 'models' | '
   return [...models.values()].map(({ row }) => row)
 }
 
-// Read before ANTHROPIC_BASE_URL decides where requests go: inherited from Antumi's own
+// Read before ANTHROPIC_BASE_URL decides where requests go: inherited from tutuLab's own
 // environment, any would send the stage elsewhere. The daemon cannot unset a variable, so these
 // are set empty, which Claude Code reads as unset.
 const CLEARED = [

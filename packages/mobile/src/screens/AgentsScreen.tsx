@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Text } from 'react-native'
 import { Bot, MessageSquare } from 'lucide-react-native'
-import { conversationAsking, conversationWaiting, conversationWorking, type AgentWork, type Conversation } from '@antumi/protocol'
+import { conversationAsking, conversationWaiting, conversationWorking, type AgentWork, type Conversation } from '@tutulab/protocol'
 import { AgentAvatar, EmptyState, ListGroup, ListRow, Muted, Screen, type AvatarStatus } from '../components/ui'
 import { handedOutKey, handedOutTarget, workEmpty, workGroups, workHandedOutText, workHandedOutWaits, workRunText, workRunWaits } from '../agent-work'
 import { homeOf, listedAgents } from '../handed-out'

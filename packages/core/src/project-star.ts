@@ -1,8 +1,8 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { z } from 'zod'
-import { PROJECT_GITHUB_REPOSITORY, type ProjectStarIdentity, type ProjectStarResult, type ProjectStarStatus } from '@antumi/protocol'
-import { planLaunch } from '@antumi/protocol/node'
+import { PROJECT_GITHUB_REPOSITORY, type ProjectStarIdentity, type ProjectStarResult, type ProjectStarStatus } from '@tutulab/protocol'
+import { planLaunch } from '@tutulab/protocol/node'
 import type { SourceService } from './source-service'
 
 const execFileAsync = promisify(execFile)
@@ -117,7 +117,7 @@ export class ProjectStar {
   private request(credential: Credential, path: string, method: 'GET' | 'PUT', signal: AbortSignal): Promise<Response> {
     return this.fetch(`${API}${path}`, {
       method, signal, redirect: 'error',
-      headers: { accept: 'application/vnd.github+json', authorization: `Bearer ${credential.token}`, 'x-github-api-version': '2022-11-28', 'user-agent': 'Antumi' }
+      headers: { accept: 'application/vnd.github+json', authorization: `Bearer ${credential.token}`, 'x-github-api-version': '2022-11-28', 'user-agent': 'tutuLab' }
     })
   }
 }

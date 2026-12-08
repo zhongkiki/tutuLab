@@ -11,7 +11,7 @@ describe('Qoder CLI detection and status', () => {
   let bin: string
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-qoder-cli-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-qoder-cli-'))
     bin = path.join(root, 'bin')
     mkdirSync(bin, { recursive: true })
     vi.spyOn(os, 'homedir').mockReturnValue(root)

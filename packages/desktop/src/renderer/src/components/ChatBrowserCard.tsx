@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n'
 import { useContext, useEffect, useRef, useState, type RefObject } from 'react'
-import { browserToolKind, CODEX_IMAGE_GENERATION, toolImagePath, type ChatItem } from '@antumi/protocol'
+import { browserToolKind, CODEX_IMAGE_GENERATION, toolImagePath, type ChatItem } from '@tutulab/protocol'
 import { useImageUrl } from '../attachment-images'
 import { useNearView } from '../near-view'
 import { ChatFindExpansion, useDisclosure } from '../chat-disclosure'

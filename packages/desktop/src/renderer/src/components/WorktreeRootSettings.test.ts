@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StateCreator } from 'zustand'
-import { createRpcClient, type ChatSettings, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type ChatSettings, type RpcConnection } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { WorktreeRootSettings } from './WorktreeRootSettings'
 
@@ -18,7 +18,7 @@ vi.mock('../desktop-bridge', () => ({ canPickFolder: () => true, pickFolder: vi.
 
 function connect(features: string[], settings: Partial<ChatSettings>): void {
   const client = createRpcClient(() => {})
-  const rpc: RpcConnection = { ...client, features, worktreesDefault: '/home/me/.antumi/worktrees', close: () => {}, closed: new Promise(() => {}) }
+  const rpc: RpcConnection = { ...client, features, worktreesDefault: '/home/me/.tutulab/worktrees', close: () => {}, closed: new Promise(() => {}) }
   useCore.setState({ connection: 'connected', rpc, chatSettings: { promptSuggestions: true, ...settings } })
 }
 
@@ -29,7 +29,7 @@ describe('worktree location settings', () => {
   it('shows the default folder as the default, with nothing to restore', () => {
     connect(['worktree-root'], { worktreeRoot: null })
     const html = render()
-    expect(html).toContain('/home/me/.antumi/worktrees（默认）')
+    expect(html).toContain('/home/me/.tutulab/worktrees（默认）')
     expect(html).toContain('选择文件夹')
     expect(html).not.toContain('恢复默认')
   })

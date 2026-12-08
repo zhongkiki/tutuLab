@@ -2,7 +2,7 @@ import { SourceUpdatesPanel, SourceCommentBadge } from './SourceUpdatesPanel'
 import { getLocale, localized, t, tr } from '../i18n'
 import { useCallback, useEffect, useMemo, useState, type DragEvent, type ReactNode } from 'react'
 import { create } from 'zustand'
-import { AGENT_KINDS, type AgentKind, manualMoves, type Task, type TaskStatus } from '@antumi/protocol'
+import { AGENT_KINDS, type AgentKind, manualMoves, type Task, type TaskStatus } from '@tutulab/protocol'
 import { timeAgo } from '../conversation-state'
 import { selectTask, setNewTaskOpen, useCore } from '../core-store'
 import { agentLabel, STATUS_LABEL } from '../labels'
@@ -75,7 +75,7 @@ export function TaskBoard() {
   const beginDrag = useCallback((id: string, event: DragEvent<HTMLElement>) => {
     setDragId(id)
     event.dataTransfer.effectAllowed = 'move'
-    event.dataTransfer.setData('application/x-antumi-task', id)
+    event.dataTransfer.setData('application/x-tutulab-task', id)
   }, [])
   const dropOn = useCallback((status: TaskStatus, event: DragEvent<HTMLElement>) => {
     event.preventDefault()

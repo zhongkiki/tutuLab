@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { CallbackResponse } from 'electron'
-import { BROWSER_HOST_DECISION_WAIT_MS } from '@antumi/protocol'
+import { BROWSER_HOST_DECISION_WAIT_MS } from '@tutulab/protocol'
 import { gatedHost, HostGate, type GatedSession } from './host-gate'
 
 describe('gatedHost', () => {

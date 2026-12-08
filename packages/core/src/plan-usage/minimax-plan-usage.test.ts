@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { MODEL_PROVIDER_PRESETS, type ModelProvider } from '@antumi/protocol'
+import { MODEL_PROVIDER_PRESETS, type ModelProvider } from '@tutulab/protocol'
 import { UsageFetchError } from '../usage-source'
 import { parseMiniMaxRemains, readMiniMaxPlanUsage } from './minimax-plan-usage'
 
@@ -76,11 +76,11 @@ describe('MiniMax plan usage', () => {
       .mockResolvedValueOnce(new Response('not found', { status: 404 }))
       .mockResolvedValueOnce(Response.json({ base_resp: ok, model_remains: [text] }))
     vi.stubGlobal('fetch', fetch)
-    const read = await readMiniMaxPlanUsage(provider('minimax-cn', { 'X-Client': 'antumi' }), 'mm-key')
+    const read = await readMiniMaxPlanUsage(provider('minimax-cn', { 'X-Client': 'tutulab' }), 'mm-key')
     expect(read.windows.map((window) => window.kind)).toEqual(['session', 'weekly'])
     expect(fetch.mock.calls.map(([url]) => url)).toEqual(['https://api.minimaxi.com/v1/token_plan/remains', 'https://api.minimaxi.com/v1/api/openplatform/coding_plan/remains'])
     expect(fetch).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({
-      headers: { 'X-Client': 'antumi', Authorization: 'Bearer mm-key', Accept: 'application/json' }, redirect: 'error'
+      headers: { 'X-Client': 'tutulab', Authorization: 'Bearer mm-key', Accept: 'application/json' }, redirect: 'error'
     }))
   })
 

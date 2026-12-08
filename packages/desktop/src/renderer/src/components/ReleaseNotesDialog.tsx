@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { PROJECT_GITHUB_URL } from '@antumi/protocol'
+import { PROJECT_GITHUB_URL } from '@tutulab/protocol'
 import { releaseHighlights, shouldAnnounceRelease } from '../../../shared/release-notes'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { useCore } from '../core-store'
@@ -17,7 +17,7 @@ export function ReleaseNotesDialog() {
   const existingInstallation = useRef(usePreferences.getState().guideSeen)
   useEffect(() => { void loadCurrentRelease() }, [])
   useEffect(() => {
-    if (!ready || import.meta.env.DEV || !window.antumi) return
+    if (!ready || import.meta.env.DEV || !window.tutulab) return
     const previous = usePreferences.getState().releaseNotesVersion
     const announce = shouldAnnounceRelease(previous, currentRelease.version, existingInstallation.current)
     if ((previous === null && !announce) || (announce && !currentRelease.notes)) {

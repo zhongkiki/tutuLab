@@ -23,7 +23,7 @@ class HarmonyStore implements SessionStore {
   private readonly dir: string;
 
   constructor(context: common.UIAbilityContext) {
-    this.files = preferences.getPreferencesSync(context, { name: 'antumi' });
+    this.files = preferences.getPreferencesSync(context, { name: 'tutulab' });
     this.dir = context.filesDir;
   }
 
@@ -33,7 +33,7 @@ class HarmonyStore implements SessionStore {
       if (!fileIo.accessSync(path)) return null;
       return fileIo.readTextSync(path);
     } catch (error) {
-      console.error(`[antumi] read ${name} failed: ${JSON.stringify(error)}`);
+      console.error(`[tutulab] read ${name} failed: ${JSON.stringify(error)}`);
       return null;
     }
   }
@@ -51,7 +51,7 @@ class HarmonyStore implements SessionStore {
       }
       fileIo.renameSync(partial, path);
     } catch (error) {
-      console.error(`[antumi] write ${name} failed: ${JSON.stringify(error)}`);
+      console.error(`[tutulab] write ${name} failed: ${JSON.stringify(error)}`);
     }
   }
 
@@ -60,12 +60,12 @@ class HarmonyStore implements SessionStore {
     try {
       if (fileIo.accessSync(path)) fileIo.unlinkSync(path);
     } catch (error) {
-      console.error(`[antumi] delete ${name} failed: ${JSON.stringify(error)}`);
+      console.error(`[tutulab] delete ${name} failed: ${JSON.stringify(error)}`);
     }
   }
 
   private alias(name: string): Uint8Array {
-    return utf8Encode(`antumi.${name}`);
+    return utf8Encode(`tutulab.${name}`);
   }
 
   readSecret(name: string): string | null {
@@ -90,7 +90,7 @@ class HarmonyStore implements SessionStore {
     try {
       asset.removeSync(query);
     } catch (error) {
-      if ((error as BusinessError).code !== NOT_FOUND) console.error(`[antumi] asset remove failed: ${JSON.stringify(error)}`);
+      if ((error as BusinessError).code !== NOT_FOUND) console.error(`[tutulab] asset remove failed: ${JSON.stringify(error)}`);
     }
     const item: asset.AssetMap = new Map();
     item.set(asset.Tag.ALIAS, this.alias(name));
@@ -100,7 +100,7 @@ class HarmonyStore implements SessionStore {
       asset.addSync(item);
     } catch (error) {
       // The key still serves this run; the next would need pairing again.
-      console.error(`[antumi] asset add failed, ${name} is kept for this run only: ${JSON.stringify(error)}`);
+      console.error(`[tutulab] asset add failed, ${name} is kept for this run only: ${JSON.stringify(error)}`);
     }
   }
 
@@ -109,7 +109,7 @@ class HarmonyStore implements SessionStore {
       const value = this.files.getSync(name, '');
       return typeof value === 'string' && value.length > 0 ? value : null;
     } catch (error) {
-      console.error(`[antumi] preferences read failed: ${JSON.stringify(error)}`);
+      console.error(`[tutulab] preferences read failed: ${JSON.stringify(error)}`);
       return null;
     }
   }
@@ -118,10 +118,10 @@ class HarmonyStore implements SessionStore {
     try {
       this.files.putSync(name, value);
     } catch (error) {
-      console.error(`[antumi] preferences write failed: ${JSON.stringify(error)}`);
+      console.error(`[tutulab] preferences write failed: ${JSON.stringify(error)}`);
       return;
     }
-    this.files.flush().catch((error: BusinessError) => console.error(`[antumi] preferences flush failed: ${error.message}`));
+    this.files.flush().catch((error: BusinessError) => console.error(`[tutulab] preferences flush failed: ${error.message}`));
   }
 }
 
@@ -134,7 +134,7 @@ function random(length: number): Uint8Array {
     if (generator === null) generator = cryptoFramework.createRandom();
     return generator.generateRandomSync(length).data;
   } catch (error) {
-    console.error(`[antumi] system randomness unavailable: ${JSON.stringify(error)}`);
+    console.error(`[tutulab] system randomness unavailable: ${JSON.stringify(error)}`);
     throw new Error(`randomness unavailable: ${(error as BusinessError).message}`);
   }
 }

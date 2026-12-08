@@ -10,12 +10,12 @@ import { codeartsConfig } from './codearts-config'
 type Ask = { sessionID: string; permission: string; patterns?: string[]; metadata?: Record<string, unknown> }
 const Hook = <Input>() => z.custom<(input: Input, output: { status: string }) => Promise<void>>((value) => typeof value === 'function')
 const Hooks = z.object({ 'chat.message': Hook<{ sessionID: string; agent: string }>(), 'permission.ask': Hook<Ask>() })
-const Plugin = z.object({ AntumiPermissions: z.custom<(input: { directory: string; worktree: string }) => Promise<unknown>>((value) => typeof value === 'function') })
+const Plugin = z.object({ TutuLabPermissions: z.custom<(input: { directory: string; worktree: string }) => Promise<unknown>>((value) => typeof value === 'function') })
 
 let root: string
 let project: string
 beforeEach(() => {
-  root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-codearts-plugin-')))
+  root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-codearts-plugin-')))
   project = path.join(root, 'project')
   mkdirSync(project)
 })
@@ -34,7 +34,7 @@ const launch = () => ({
 async function loaded() {
   const file = await writeCodeartsPlugin(stage(), launch())
   const module = Plugin.parse(await import(`${pathToFileURL(file).href}?${Date.now()}`))
-  const hooks = Hooks.parse(await module.AntumiPermissions({ directory: project, worktree: project }))
+  const hooks = Hooks.parse(await module.TutuLabPermissions({ directory: project, worktree: project }))
   const prompt = (sessionID: string, agent: string) => hooks['chat.message']({ sessionID, agent }, { status: 'ask' })
   const ask = async (input: Ask) => {
     const output = { status: 'ask' }
@@ -120,7 +120,7 @@ describe('CodeArts permission plugin', () => {
 describe('CodeArts config', () => {
   const config = (extra: Parameters<typeof codeartsConfig>[0] = {}, plugin?: string) => z.looseObject({ agent: z.record(z.string(), z.looseObject({ mode: z.string(), permission: z.record(z.string(), z.string()) })), plugin: z.array(z.string()).optional() }).parse(JSON.parse(codeartsConfig(extra, plugin)))
 
-  it('adds Antumi’s agents, taking edit and command tools away from planning and read-only ones', () => {
+  it('adds tutuLab’s agents, taking edit and command tools away from planning and read-only ones', () => {
     const parsed = config()
     expect(Object.keys(parsed.agent)).toEqual([CODEARTS_AGENTS.auto, CODEARTS_AGENTS.plan, CODEARTS_AGENTS.readOnly])
     for (const agent of [CODEARTS_AGENTS.plan, CODEARTS_AGENTS.readOnly]) expect(parsed.agent[agent]).toMatchObject({ mode: 'primary', permission: { edit: 'deny', write: 'deny', deleteFile: 'deny', bash: 'deny', task: 'deny' } })

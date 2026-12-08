@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StateCreator } from 'zustand'
-import { createRpcClient, type Routine, type RpcConnection, type ScheduledRun } from '@antumi/protocol'
+import { createRpcClient, type Routine, type RpcConnection, type ScheduledRun } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { RoutinesSection } from './RoutinesSection'
 

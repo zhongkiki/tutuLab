@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
-import { AgentMemory, AgentMemorySource, type KnownMemory, type MemoryOrigin, type MemoryStatus } from '@antumi/protocol'
+import { AgentMemory, AgentMemorySource, type KnownMemory, type MemoryOrigin, type MemoryStatus } from '@tutulab/protocol'
 import { Rejection } from './rejection'
 
 const COLUMNS = 'id, profile_id AS profileId, project, text, origin, status, source, replaces, quote, created_at AS createdAt, updated_at AS updatedAt'

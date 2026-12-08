@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client'
-import { composeMessage, createRpcClient, Task, type ChatItem, type ChatReference, type ChatQueued, type Conversation } from '@antumi/protocol'
+import { composeMessage, createRpcClient, Task, type ChatItem, type ChatReference, type ChatQueued, type Conversation } from '@tutulab/protocol'
 import { ConversationChat } from '../src/renderer/src/components/ConversationChat'
 import { TaskChat } from '../src/renderer/src/components/TaskChat'
 import { saveComposerDraft } from '../src/renderer/src/composer-drafts'
@@ -79,7 +79,7 @@ let finishWithdrawal: (() => void) | undefined
 let finishUpload: (() => void) | undefined
 let finishStop: (() => void) | undefined
 if (upload === 'remote-file') {
-  window.antumi = {
+  window.tutulab = {
     platform: 'win32',
     onFullScreenChange: () => () => {},
     getCoreEndpoint: async () => null,
@@ -88,7 +88,7 @@ if (upload === 'remote-file') {
     backendAccess: async () => ({ where: { kind: 'ssh', host: 'fixture' }, filesHere: false }),
     localPathForFile: (file) => 'C:/fixture/' + file.name,
     putDropped: (path) => new Promise((resolve) => {
-      trace.push({ method: 'antumi:put-dropped', params: { path } })
+      trace.push({ method: 'tutulab:put-dropped', params: { path } })
       finishUpload = () => resolve({ path: '/remote/drops/remote.txt' })
     })
   }

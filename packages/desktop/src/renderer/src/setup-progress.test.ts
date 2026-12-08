@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { agentSetupIdentity, type AgentKind, type EnvironmentCheck, type ExternalSession, type SourceDescriptor } from '@antumi/protocol'
+import { agentSetupIdentity, type AgentKind, type EnvironmentCheck, type ExternalSession, type SourceDescriptor } from '@tutulab/protocol'
 import { configuredSources, initialSetupStatus, preferredSetupAgent, SetupProgress, setupResumable, setupStep, type SetupSituation } from './setup-progress'
 
 const check = (tool: AgentKind, signedIn: boolean | null, status: EnvironmentCheck['status'] = 'ok'): EnvironmentCheck => ({ tool, status, signedIn, version: '1.0.0', path: `/bin/${tool}` })

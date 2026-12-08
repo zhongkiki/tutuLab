@@ -1,4 +1,4 @@
-import type { PullRequestRepo } from '@antumi/protocol'
+import type { PullRequestRepo } from '@tutulab/protocol'
 import { gitOrNull } from './git-changes'
 import { parseRemote, sshHostname } from './github-remote'
 

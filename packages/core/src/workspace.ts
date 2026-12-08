@@ -1,7 +1,7 @@
 import { mkdir, readdir, rmdir, stat } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import { isFinished, shortTaskId, type RepoStartOptions, type Task, type TaskRepo, type TaskStart } from '@antumi/protocol'
+import { isFinished, shortTaskId, type RepoStartOptions, type Task, type TaskRepo, type TaskStart } from '@tutulab/protocol'
 import { Rejection } from './rejection'
 import { repoStartOptions, resolveStart } from './task-start'
 import { execFileAsync } from './hidden-exec'
@@ -185,7 +185,7 @@ export async function prepareWorkspace(
   // An issue key in the branch name is how Jira links the branch to the issue.
   const slug = task.slug ?? branchSlug(task.title)
   const key = task.source ? branchKey(task.source.key) : ''
-  const branch = `antumi/${key ? `${key}-` : ''}${shortId}${slug ? `-${slug}` : ''}`
+  const branch = `tutulab/${key ? `${key}-` : ''}${shortId}${slug ? `-${slug}` : ''}`
   const taskDir = path.join(worktreesRoot, shortId)
   const multi = task.repos.length > 1
 
@@ -289,7 +289,7 @@ export type ConversationWorktree = { dir: string; topLevel: string; created: boo
 
 export async function prepareConversationWorktrees(conversationId: string, projects: readonly string[], worktreesRoot: string, primaryStart?: string): Promise<ConversationWorktree[]> {
   const shortId = shortTaskId(conversationId)
-  const branch = `antumi/${shortId}`
+  const branch = `tutulab/${shortId}`
   const topLevels: string[] = []
   for (const project of projects) {
     const topLevel = await gitTopLevel(project)
@@ -336,14 +336,14 @@ async function worktreeOutput(dir: string, args: readonly string[]): Promise<str
 
 // What a redo keeps of an attempt in one repo: everything it left, uncommitted work committed on
 // top, on a branch of its own, so the task's branch can start again with nothing lost. Hooks are
-// skipped and a missing identity filled in, as this commit is Antumi's keeping, not the user's.
+// skipped and a missing identity filled in, as this commit is tutuLab's keeping, not the user's.
 async function keepAttemptWork(topLevel: string, repo: TaskRepo & { branch: string }, attempt: number): Promise<string | null> {
   const dir = repo.worktreePath && (await isDirectory(repo.worktreePath)) ? repo.worktreePath : null
   if (dir && (await worktreeOutput(dir, ['status', '--porcelain']))) {
     const named = (await gitConfig(dir, 'user.name')) && (await gitConfig(dir, 'user.email'))
-    const identity = named ? [] : ['-c', 'user.name=Antumi', '-c', 'user.email=antumi@localhost']
+    const identity = named ? [] : ['-c', 'user.name=tutuLab', '-c', 'user.email=tutulab@localhost']
     await worktreeGit(dir, ['add', '-A'])
-    await worktreeGit(dir, [...identity, 'commit', '--no-verify', '-q', '-m', `Antumi：第 ${attempt} 次尝试里没提交的改动`])
+    await worktreeGit(dir, [...identity, 'commit', '--no-verify', '-q', '-m', `tutuLab：第 ${attempt} 次尝试里没提交的改动`])
   }
   if (!(await branchExists(topLevel, repo.branch))) return null
   const head = await worktreeOutput(topLevel, ['rev-parse', `refs/heads/${repo.branch}`])

@@ -1,12 +1,12 @@
 import { z } from 'zod'
-import { isStepProgressTool, RESERVED_MCP_SERVER_NAME, STEP_PROGRESS_TOOL, StepProgressInput, type ChatTodo } from '@antumi/protocol'
+import { isStepProgressTool, RESERVED_MCP_SERVER_NAME, STEP_PROGRESS_TOOL, StepProgressInput, type ChatTodo } from '@tutulab/protocol'
 
 export const CLAUDE_STEP_PROGRESS_TOOL = `mcp__${RESERVED_MCP_SERVER_NAME}__${STEP_PROGRESS_TOOL}`
 
 // Claude Code keeps its checklist with task tools: TaskCreate adds one (its result names the id),
 // TaskUpdate changes one by id, TaskList restates them all. Older versions wrote the whole list
 // with TodoWrite instead, and headless `-p` sessions without built-in task tools report steps via
-// Antumi's `step_progress` MCP tool. Their cards stay out of the chat; this turns the calls back
+// tutuLab's `step_progress` MCP tool. Their cards stay out of the chat; this turns the calls back
 // into the list.
 export const CLAUDE_TASK_TOOLS: ReadonlySet<string> = new Set([
   'TaskCreate',

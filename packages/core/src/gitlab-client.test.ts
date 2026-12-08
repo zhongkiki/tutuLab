@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import type { PullRequestRepo } from '@antumi/protocol'
+import type { PullRequestRepo } from '@tutulab/protocol'
 import type { SourceCredential } from './source-provider'
 import { GitLabClient, gitlabDetail, gitlabLogTail, glabHost, normalizeOrigin, type GlabHost } from './gitlab-client'
 import { HostError } from './pull-request-host'
@@ -12,14 +12,14 @@ type Call = { url: string; origin: string; path: string; method: string; token: 
 type Reply = (call: Call) => Response | undefined
 const SELF = 'https://git.example.com:8443/gitlab'
 const self: PullRequestRepo = { host: 'gitlab', owner: 'team/sub', name: 'app', origin: SELF }
-const com: PullRequestRepo = { host: 'gitlab', owner: 'flyhero', name: 'antumi' }
+const com: PullRequestRepo = { host: 'gitlab', owner: 'flyhero', name: 'tutulab' }
 const SELF_PROJECT = '/gitlab/api/v4/projects/team%2Fsub%2Fapp'
-const COM_PROJECT = '/api/v4/projects/flyhero%2Fantumi'
+const COM_PROJECT = '/api/v4/projects/flyhero%2Ftutulab'
 const SHA = 'a'.repeat(40)
 const credential = (token: string): SourceCredential => ({ kind: 'token', payload: { token } })
 const mr = (overrides: Record<string, unknown> = {}) => ({
   iid: 5, project_id: 9, source_project_id: 9, web_url: `${SELF}/team/sub/app/-/merge_requests/5`, state: 'opened', draft: false, title: 'Add MRs',
-  sha: SHA, source_branch: 'antumi/abc', target_branch: 'main', has_conflicts: false, detailed_merge_status: 'mergeable', merge_status: 'can_be_merged',
+  sha: SHA, source_branch: 'tutulab/abc', target_branch: 'main', has_conflicts: false, detailed_merge_status: 'mergeable', merge_status: 'can_be_merged',
   merged_at: null, updated_at: '2026-11-07T10:00:00Z', head_pipeline: { id: 77 }, ...overrides
 })
 // Developer (30) for these tokens, Reporter (20) for any other.
@@ -85,7 +85,7 @@ describe('GitLabClient', () => {
   it('sends each token only to its own instance, pinned, signed and without redirects', async () => {
     const h = harness()
     const pull = await h.client.pull(self, 5)
-    expect(pull).toMatchObject({ number: 5, state: 'open', draft: false, headSha: SHA, headRef: 'antumi/abc', base: 'main', mergeable: 'mergeable', pipeline: 77 })
+    expect(pull).toMatchObject({ number: 5, state: 'open', draft: false, headSha: SHA, headRef: 'tutulab/abc', base: 'main', mergeable: 'mergeable', pipeline: 77 })
     expect(h.calls.map((call) => [call.origin, call.path, call.token])).toEqual([
       ['https://git.example.com:8443', SELF_PROJECT, 'Bearer self-secret'],
       ['https://git.example.com:8443', `${SELF_PROJECT}/merge_requests/5`, 'Bearer self-secret']
@@ -127,14 +127,14 @@ describe('GitLabClient', () => {
 
   it('finds the branch\'s merge requests in the project, not a fork\'s', async () => {
     const h = harness((call) => (call.path.includes('/merge_requests?') ? Response.json([mr({ iid: 8, source_project_id: 42 }), mr({ iid: 6, state: 'merged' })]) : undefined))
-    expect((await h.client.pullsByHead(self, 'antumi/abc')).map((pull) => [pull.number, pull.state])).toEqual([[6, 'merged']])
-    expect(h.asked()[0]?.path).toBe(`${SELF_PROJECT}/merge_requests?source_branch=antumi%2Fabc&state=all&order_by=updated_at&sort=desc&per_page=10`)
+    expect((await h.client.pullsByHead(self, 'tutulab/abc')).map((pull) => [pull.number, pull.state])).toEqual([[6, 'merged']])
+    expect(h.asked()[0]?.path).toBe(`${SELF_PROJECT}/merge_requests?source_branch=tutulab%2Fabc&state=all&order_by=updated_at&sort=desc&per_page=10`)
   })
 
   it('opens a merge request, a draft by its title', async () => {
     const h = harness((call) => (call.method === 'POST' ? Response.json(mr({ title: call.body && typeof call.body === 'object' && 'title' in call.body ? call.body.title : '', draft: true })) : undefined))
-    const pull = await h.client.createPull(self, { title: 'Add MRs', body: 'Why.', head: 'antumi/abc', base: 'main', draft: true })
-    expect(h.asked()[0]).toMatchObject({ method: 'POST', path: `${SELF_PROJECT}/merge_requests`, body: { source_branch: 'antumi/abc', target_branch: 'main', title: 'Draft: Add MRs', description: 'Why.' } })
+    const pull = await h.client.createPull(self, { title: 'Add MRs', body: 'Why.', head: 'tutulab/abc', base: 'main', draft: true })
+    expect(h.asked()[0]).toMatchObject({ method: 'POST', path: `${SELF_PROJECT}/merge_requests`, body: { source_branch: 'tutulab/abc', target_branch: 'main', title: 'Draft: Add MRs', description: 'Why.' } })
     expect(pull).toMatchObject({ draft: true, title: 'Draft: Add MRs' })
     await h.client.createPull(self, { title: 'Draft: Already', body: '', head: 'b', base: 'main', draft: true })
     expect(h.asked()[1]?.body).toMatchObject({ title: 'Draft: Already' })
@@ -142,7 +142,7 @@ describe('GitLabClient', () => {
 
   it('words a second merge request for the branch as the host does, which the service looks for', async () => {
     const h = harness((call) => (call.method === 'POST' ? Response.json({ message: ['Another open merge request already exists for this source branch: !5'] }, { status: 409 }) : undefined))
-    await expect(h.client.createPull(self, { title: 'T', body: '', head: 'antumi/abc', base: 'main', draft: false })).rejects.toMatchObject({ code: 'request-failed', message: expect.stringMatching(/already exists/) })
+    await expect(h.client.createPull(self, { title: 'T', body: '', head: 'tutulab/abc', base: 'main', draft: false })).rejects.toMatchObject({ code: 'request-failed', message: expect.stringMatching(/already exists/) })
   })
 
   it('takes the head pipeline\'s jobs and trigger jobs as its checks', async () => {
@@ -290,7 +290,7 @@ describe('GitLab helpers', () => {
 
 describe('the glab credential probe', () => {
   it('closes stdin on a launcher that waits for the end of redirected input', async () => {
-    const bin = mkdtempSync(path.join(os.tmpdir(), 'antumi-glab-probe-'))
+    const bin = mkdtempSync(path.join(os.tmpdir(), 'tutulab-glab-probe-'))
     try {
       writeTestNodeCommand(bin, 'glab', "process.stdin.on('end', () => console.log(process.argv.includes('token') ? 'glpat_probe' : '')); process.stdin.resume()")
       vi.stubEnv('PATH', bin)

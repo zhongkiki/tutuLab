@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import type { ChatDriver, ChatStageOptions } from '../../chat-driver'
 import { AcpDriver } from '../acp/acp-driver'
 import { qoder, qodercn, qoderMemoryArgs } from './qoder-adapter'
@@ -110,8 +110,8 @@ describe('Qoder Global & Qoder CN ACP', () => {
   it('normalizes MCP tool names (including server names containing double underscores) and handles session/cancel cleanly', () => {
     const driver = replay(qoderDialect, mcpCancel)
     expect(driver.failure()).toBeNull()
-    expect(items(driver, 'tool').some((tool) => tool.name === 'echo_srv.ping' && tool.output === 'PONG:hello-antumi')).toBe(true)
-    expect(items(driver, 'assistant')[0]?.text).toContain('PONG:hello-antumi')
+    expect(items(driver, 'tool').some((tool) => tool.name === 'echo_srv.ping' && tool.output === 'PONG:hello-tutulab')).toBe(true)
+    expect(items(driver, 'assistant')[0]?.text).toContain('PONG:hello-tutulab')
     expect(items(driver, 'turn').map((turn) => turn.state)).toEqual(['completed', 'interrupted'])
     expect(mcpCancel.some((record) => record.dir === 'out' && record.frame.method === 'session/cancel')).toBe(true)
 
@@ -196,7 +196,7 @@ describe('Qoder Global & Qoder CN ACP', () => {
     expect(resumedCn.failure()).toBeNull()
   })
 
-  it('builds distinct launch commands and passes --plugin-dir when Antumi skills are attached', () => {
+  it('builds distinct launch commands and passes --plugin-dir when tutuLab skills are attached', () => {
     const base = { providerSessionId: null, resume: false, handoffPath: null, cwd: '/work', extraProjects: [] }
     expect(qoder.command(base)).toEqual({ command: 'qoder', args: ['--acp'] })
     expect(qodercn.command(base)).toEqual({ command: 'qodercn', args: ['--acp'] })

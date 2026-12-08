@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import { applicableWriteback, EMPTY_WRITEBACK, NO_WRITEBACK_OPTIONS, translatedText, WRITEBACK_STAGES, type SourceWritebackConfig, type WritebackLane, type WritebackOptions, type WritebackPerson, type WritebackRuleHints, type WritebackStage, type WritebackType } from '@antumi/protocol'
+import { applicableWriteback, EMPTY_WRITEBACK, NO_WRITEBACK_OPTIONS, translatedText, WRITEBACK_STAGES, type SourceWritebackConfig, type WritebackLane, type WritebackOptions, type WritebackPerson, type WritebackRuleHints, type WritebackStage, type WritebackType } from '@tutulab/protocol'
 import { perform, useCore } from '../core-store'
 import { getLocale, t } from '../i18n'
 import { ChatPicker } from './ChatPicker'

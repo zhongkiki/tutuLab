@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { MobileOpening as ProtocolOpening } from '@antumi/protocol'
+import { MobileOpening as ProtocolOpening } from '@tutulab/protocol'
 import { ConnectCancel, connectMobile, type MobileConnection } from '../entry/src/main/ets/link/connector'
 import { CHUNK_BYTES, MobileLink } from '../entry/src/main/ets/link/link'
 import { keyPairFromPrivate, NoiseHandshake, type NoiseKeyPair } from '../entry/src/main/ets/link/noise'

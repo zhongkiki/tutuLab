@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import type { ChatRecord, ChatStageOptions } from '../../chat-driver'
 import { parseChatRecord } from '../../chat-log'
 import { CodexAppServer, commandDescription, unwrapShell } from './codex-app-server'
@@ -126,18 +126,18 @@ describe('CodexAppServer', () => {
     // As the chat host does: what is due goes out and is logged before the answer comes in.
     const send = () => { const frames = driver.due(); frames.forEach((frame) => driver.apply({ dir: 'out', at: 1, frame })); return frames }
     send()
-    driver.apply({ dir: 'in', at: 1, frame: { id: 'antumi-init', result: {} } })
+    driver.apply({ dir: 'in', at: 1, frame: { id: 'tutulab-init', result: {} } })
     const opened = send().find((frame) => JSON.stringify(frame).includes('"method":"thread/'))
-    expect(opened).toEqual({ id: 'antumi-thread', method: 'thread/fork', params: expect.objectContaining({ threadId: 'thread-1', lastTurnId: 'turn-2', cwd: '/work/repo', excludeTurns: true }) })
+    expect(opened).toEqual({ id: 'tutulab-thread', method: 'thread/fork', params: expect.objectContaining({ threadId: 'thread-1', lastTurnId: 'turn-2', cwd: '/work/repo', excludeTurns: true }) })
     // Asked for once: while the answer is on its way, and after, nothing asks again (each ask made
     // Codex another thread, and each answer took the stage's turns away to it).
     const opens = () => send().filter((frame) => JSON.stringify(frame).includes('"method":"thread/')).length
     expect(opens()).toBe(0)
-    driver.apply({ dir: 'in', at: 2, frame: { id: 'antumi-thread', result: { thread: { id: 'thread-2' } } } })
+    driver.apply({ dir: 'in', at: 2, frame: { id: 'tutulab-thread', result: { thread: { id: 'thread-2' } } } })
     expect(driver.providerSessionId()).toBe('thread-2')
     expect(opens()).toBe(0)
     // A thread opened again stays a stranger: the stage keeps the one it has.
-    driver.apply({ dir: 'in', at: 3, frame: { id: 'antumi-thread', result: { thread: { id: 'thread-3' } } } })
+    driver.apply({ dir: 'in', at: 3, frame: { id: 'tutulab-thread', result: { thread: { id: 'thread-3' } } } })
     expect(driver.providerSessionId()).toBe('thread-2')
   })
 
@@ -158,11 +158,11 @@ describe('CodexAppServer steering', () => {
     const out = (frame: unknown, ref?: string) => driver.apply({ dir: 'out', at: 1, frame, ...(ref ? { ref } : {}) })
     const answer = (frame: unknown) => driver.apply({ dir: 'in', at: 2, frame })
     driver.due().forEach((frame) => out(frame))
-    answer({ id: 'antumi-init', result: {} })
+    answer({ id: 'tutulab-init', result: {} })
     driver.due().forEach((frame) => out(frame))
-    answer({ id: 'antumi-skills', result: { data: [] } })
-    answer({ id: 'antumi-thread', result: { thread: { id: 'thread-1' } } })
-    out({ id: 'antumi-turn-1', method, params: { threadId: 'thread-1', input: [{ type: 'text', text: 'list forty numbers' }] } }, 'm1')
+    answer({ id: 'tutulab-skills', result: { data: [] } })
+    answer({ id: 'tutulab-thread', result: { thread: { id: 'thread-1' } } })
+    out({ id: 'tutulab-turn-1', method, params: { threadId: 'thread-1', input: [{ type: 'text', text: 'list forty numbers' }] } }, 'm1')
     expect(driver.canSteer()).toBe(false)
     answer({ method: 'turn/started', params: { threadId: 'thread-1', turn: { id: 'turn-1' } } })
     return { driver, out, answer }
@@ -173,11 +173,11 @@ describe('CodexAppServer steering', () => {
     expect(driver.canSteer()).toBe(true)
     expect(ofKind(driver.items.list(), 'state')[0]?.steerable).toBe(true)
     const { wire } = driver.steer('stop and say STEERED')
-    expect(wire).toEqual({ id: 'antumi-steer-1', method: 'turn/steer', params: { threadId: 'thread-1', input: [{ type: 'text', text: 'stop and say STEERED', text_elements: [] }], expectedTurnId: 'turn-1' } })
+    expect(wire).toEqual({ id: 'tutulab-steer-1', method: 'turn/steer', params: { threadId: 'thread-1', input: [{ type: 'text', text: 'stop and say STEERED', text_elements: [] }], expectedTurnId: 'turn-1' } })
     out(wire, 'm2')
     // Not the user's until Codex says it took it.
     expect(driver.items.get('u:m2')).toBeUndefined()
-    answer({ id: 'antumi-steer-1', result: { turnId: 'turn-1' } })
+    answer({ id: 'tutulab-steer-1', result: { turnId: 'turn-1' } })
     expect(driver.items.get('u:m2')).toMatchObject({ kind: 'user', text: 'stop and say STEERED' })
     expect(driver.queuedToSend()).toBeNull()
   })
@@ -186,7 +186,7 @@ describe('CodexAppServer steering', () => {
     const { driver, out, answer } = running()
     const { wire } = driver.steer('too late')
     out(wire, 'm2')
-    answer({ id: 'antumi-steer-1', error: { code: -32600, message: 'no active turn to steer' } })
+    answer({ id: 'tutulab-steer-1', error: { code: -32600, message: 'no active turn to steer' } })
     expect(driver.items.get('u:m2')).toBeUndefined()
     expect(ofKind(driver.items.list(), 'notice').at(-1)?.text).toContain('这一轮刚好结束了')
     answer({ method: 'turn/completed', params: { threadId: 'thread-1', turn: { id: 'turn-1', status: 'completed' } } })
@@ -197,7 +197,7 @@ describe('CodexAppServer steering', () => {
     const { driver, answer } = running()
     const { wire } = driver.steer('too late')
     driver.apply({ dir: 'out', at: 1, frame: wire, ref: 'm2', strict: true })
-    answer({ id: 'antumi-steer-1', error: { code: -32600, message: 'no active turn to steer' } })
+    answer({ id: 'tutulab-steer-1', error: { code: -32600, message: 'no active turn to steer' } })
     expect(driver.items.get('u:m2')).toBeUndefined()
     expect(driver.items.get('steer-refused:m2')).toMatchObject({ kind: 'notice', text: expect.stringContaining('too late') })
     answer({ method: 'turn/completed', params: { threadId: 'thread-1', turn: { id: 'turn-1', status: 'completed' } } })
@@ -219,11 +219,11 @@ describe('CodexAppServer questions asked in passing', () => {
     const out = (frame: unknown, ref?: string) => driver.apply({ dir: 'out', at: 1, frame, ...(ref ? { ref } : {}) })
     const answer = (frame: unknown) => driver.apply({ dir: 'in', at: 2, frame })
     driver.due().forEach((frame) => out(frame))
-    answer({ id: 'antumi-init', result: {} })
+    answer({ id: 'tutulab-init', result: {} })
     driver.due().forEach((frame) => out(frame))
-    answer({ id: 'antumi-skills', result: { data: [] } })
-    answer({ id: 'antumi-thread', result: { thread: { id: 'thread-1' } } })
-    out({ id: 'antumi-turn-1', method: 'turn/start', params: { threadId: 'thread-1', input: [{ type: 'text', text: 'release it' }] } }, 'm1')
+    answer({ id: 'tutulab-skills', result: { data: [] } })
+    answer({ id: 'tutulab-thread', result: { thread: { id: 'thread-1' } } })
+    out({ id: 'tutulab-turn-1', method: 'turn/start', params: { threadId: 'thread-1', input: [{ type: 'text', text: 'release it' }] } }, 'm1')
     answer({ method: 'turn/started', params: { threadId: 'thread-1', turn: { id: 'turn-1' } } })
     return { driver, out, answer }
   }
@@ -280,7 +280,7 @@ describe('CodexAppServer questions asked in passing', () => {
 })
 
 describe('CodexAppServer state', () => {
-  // gpt-6-luna at low effort, then medium effort with the untrusted policy (Antumi's ask).
+  // gpt-6-luna at low effort, then medium effort with the untrusted policy (tutuLab's ask).
   const records = fixture('codex-options.jsonl')
   const stateOf = (driver: CodexAppServer) => ofKind(driver.items.list(), 'state')[0]
 
@@ -306,7 +306,7 @@ describe('CodexAppServer state', () => {
 
   it('turns a plan update into the turn\'s checklist', () => {
     const driver = new CodexAppServer('stage-1', OPTIONS)
-    driver.apply({ dir: 'out', at: 1, frame: { id: 'antumi-turn-1', method: 'turn/start', params: { input: [{ type: 'text', text: 'go' }] } }, ref: 'ref-1' })
+    driver.apply({ dir: 'out', at: 1, frame: { id: 'tutulab-turn-1', method: 'turn/start', params: { input: [{ type: 'text', text: 'go' }] } }, ref: 'ref-1' })
     driver.apply({ dir: 'in', at: 2, frame: { method: 'turn/plan/updated', params: { plan: [{ step: 'Write the parser', status: 'completed' }, { step: 'Test it', status: 'inProgress' }] } } })
     const todos = [
       { content: 'Write the parser', status: 'completed', activeForm: null },
@@ -367,7 +367,7 @@ describe('CodexAppServer options', () => {
   it('opens a thread with what the conversation chose last time', () => {
     const driver = new CodexAppServer('stage-1', { ...OPTIONS, preferred: { permissionMode: 'ask', model: 'gpt-6-luna' } })
     driver.apply({ dir: 'out', at, frame: driver.due()[0] })
-    driver.apply({ dir: 'in', at, frame: { id: 'antumi-init', result: {} } })
+    driver.apply({ dir: 'in', at, frame: { id: 'tutulab-init', result: {} } })
     expect(driver.due()[1]).toMatchObject({ method: 'thread/start', params: { approvalPolicy: 'untrusted', sandbox: 'workspace-write', model: 'gpt-6-luna' } })
   })
 })
@@ -380,9 +380,9 @@ describe('CodexAppServer commands', () => {
   ])('classifies resume failure %s as a lost session: %s', (message, lost) => {
     const driver = new CodexAppServer('stage-1', { ...OPTIONS, resume: 'unsaved' })
     driver.due().forEach((frame) => driver.apply({ dir: 'out', at, frame }))
-    driver.apply({ dir: 'in', at, frame: { id: 'antumi-init', result: {} } })
+    driver.apply({ dir: 'in', at, frame: { id: 'tutulab-init', result: {} } })
     driver.due().forEach((frame) => driver.apply({ dir: 'out', at, frame }))
-    driver.apply({ dir: 'in', at, frame: { id: 'antumi-thread', error: { code: -32600, message } } })
+    driver.apply({ dir: 'in', at, frame: { id: 'tutulab-thread', error: { code: -32600, message } } })
     expect(driver.ready()).toBe(false)
     expect(driver.failure()).toBe(message)
     expect(driver.sessionLost()).toBe(lost)
@@ -390,14 +390,14 @@ describe('CodexAppServer commands', () => {
 
   const handshake = (driver: CodexAppServer, threadId = 'thread-1', thread: Record<string, unknown> = {}, answerSkills = true) => {
     driver.due().forEach((frame) => driver.apply({ dir: 'out', at, frame }))
-    driver.apply({ dir: 'in', at, frame: { id: 'antumi-init', result: {} } })
+    driver.apply({ dir: 'in', at, frame: { id: 'tutulab-init', result: {} } })
     const [initialized, open, models, config, skills] = driver.due()
-    expect(models).toEqual({ id: 'antumi-models', method: 'model/list', params: {} })
-    expect(config).toEqual({ id: 'antumi-config', method: 'config/read', params: { cwd: '/work/repo' } })
-    expect(skills).toEqual({ id: 'antumi-skills', method: 'skills/list', params: { cwds: ['/work/repo'] } })
+    expect(models).toEqual({ id: 'tutulab-models', method: 'model/list', params: {} })
+    expect(config).toEqual({ id: 'tutulab-config', method: 'config/read', params: { cwd: '/work/repo' } })
+    expect(skills).toEqual({ id: 'tutulab-skills', method: 'skills/list', params: { cwds: ['/work/repo'] } })
     for (const frame of [initialized, open, models, config, skills]) driver.apply({ dir: 'out', at, frame })
-    driver.apply({ dir: 'in', at, frame: { id: 'antumi-thread', result: { thread: { id: threadId }, ...thread } } })
-    if (answerSkills) driver.apply({ dir: 'in', at, frame: { id: 'antumi-skills', result: { data: [] } } })
+    driver.apply({ dir: 'in', at, frame: { id: 'tutulab-thread', result: { thread: { id: threadId }, ...thread } } })
+    if (answerSkills) driver.apply({ dir: 'in', at, frame: { id: 'tutulab-skills', result: { data: [] } } })
     return { initialized, open }
   }
 
@@ -440,9 +440,9 @@ describe('CodexAppServer commands', () => {
   it('takes the model config.toml names as the default, keeping only that of the config', () => {
     const driver = new CodexAppServer('stage-1', OPTIONS)
     handshake(driver)
-    driver.apply({ dir: 'in', at, frame: { id: 'antumi-models', result: { data: [{ id: 'gpt-x', isDefault: true }, { id: 'gpt-y', isDefault: false }] } } })
-    const reply = { id: 'antumi-config', result: { config: { model: 'gpt-y', mcp_servers: { secret: { env: { TOKEN: 'x' } } } } } }
-    expect(driver.logged(reply)).toEqual({ id: 'antumi-config', result: { config: { model: 'gpt-y' } } })
+    driver.apply({ dir: 'in', at, frame: { id: 'tutulab-models', result: { data: [{ id: 'gpt-x', isDefault: true }, { id: 'gpt-y', isDefault: false }] } } })
+    const reply = { id: 'tutulab-config', result: { config: { model: 'gpt-y', mcp_servers: { secret: { env: { TOKEN: 'x' } } } } } }
+    expect(driver.logged(reply)).toEqual({ id: 'tutulab-config', result: { config: { model: 'gpt-y' } } })
     driver.apply({ dir: 'in', at, frame: reply })
     expect(ofKind(driver.items.list(), 'state')[0]?.models.map((model) => [model.id, model.isDefault])).toEqual([['gpt-x', false], ['gpt-y', true]])
   })
@@ -454,8 +454,8 @@ describe('CodexAppServer commands', () => {
     ]
     const driver = new CodexAppServer('stage-1', { ...OPTIONS, providerModels })
     handshake(driver)
-    driver.apply({ dir: 'in', at, frame: { id: 'antumi-models', result: { data: [{ id: 'gpt-x', isDefault: true }] } } })
-    driver.apply({ dir: 'in', at, frame: { id: 'antumi-config', result: { config: { model: 'ark-code-latest' } } } })
+    driver.apply({ dir: 'in', at, frame: { id: 'tutulab-models', result: { data: [{ id: 'gpt-x', isDefault: true }] } } })
+    driver.apply({ dir: 'in', at, frame: { id: 'tutulab-config', result: { config: { model: 'ark-code-latest' } } } })
     const state = ofKind(driver.items.list(), 'state')[0]
     expect(state?.models.map((model) => [model.id, model.label, model.isDefault])).toEqual([['ark-code-latest', 'Ark Code', true], ['doubao-seed-code', 'Doubao Seed Code', false]])
     expect(state?.models[0]?.efforts).toEqual(['low', 'high'])
@@ -463,7 +463,7 @@ describe('CodexAppServer commands', () => {
   })
 
   const skillsReply = {
-    id: 'antumi-skills',
+    id: 'tutulab-skills',
     result: {
       data: [{
         cwd: '/work/repo',
@@ -498,17 +498,17 @@ describe('CodexAppServer commands', () => {
     const driver = new CodexAppServer('stage-1', OPTIONS)
     handshake(driver, 'thread-1', {}, false)
     expect(driver.ready()).toBe(false)
-    driver.apply({ dir: 'in', at, frame: { id: 'antumi-skills', error: { code: -32601, message: 'method not found' } } })
+    driver.apply({ dir: 'in', at, frame: { id: 'tutulab-skills', error: { code: -32601, message: 'method not found' } } })
     expect(driver.ready()).toBe(true)
   })
 
   it('compacts the thread on /compact, as a turn of its own', () => {
     const driver = withSkills()
     const { wire } = driver.send('/compact')
-    expect(wire).toEqual({ id: 'antumi-turn-1', method: 'thread/compact/start', params: { threadId: 'thread-1' } })
+    expect(wire).toEqual({ id: 'tutulab-turn-1', method: 'thread/compact/start', params: { threadId: 'thread-1' } })
     driver.apply({ dir: 'out', at, frame: wire, ref: 'ref-1' })
     expect(userTexts(driver)).toEqual(['/compact'])
-    driver.apply({ dir: 'in', at, frame: { id: 'antumi-turn-1', result: {} } })
+    driver.apply({ dir: 'in', at, frame: { id: 'tutulab-turn-1', result: {} } })
     driver.apply({ dir: 'in', at, frame: { method: 'turn/started', params: { threadId: 'thread-1', turn: { id: 't-1', status: 'inProgress' } } } })
     expect(driver.interrupt()).toContainEqual(expect.objectContaining({ method: 'turn/interrupt', params: { threadId: 'thread-1', turnId: 't-1' } }))
     driver.apply({ dir: 'in', at, frame: { method: 'item/completed', params: { threadId: 'thread-1', item: { type: 'contextCompaction', id: 'c-1' } } } })
@@ -524,7 +524,7 @@ describe('CodexAppServer commands', () => {
     const { wire } = driver.send('/review  main ')
     expect(wire).toMatchObject({ method: 'review/start', params: { target: { type: 'baseBranch', branch: 'main' } } })
     driver.apply({ dir: 'out', at, frame: wire, ref: 'ref-1' })
-    driver.apply({ dir: 'in', at, frame: driver.logged({ id: 'antumi-turn-1', result: { turn: { id: 't-1', items: [{ type: 'userMessage' }] }, reviewThreadId: 'thread-1' } }) })
+    driver.apply({ dir: 'in', at, frame: driver.logged({ id: 'tutulab-turn-1', result: { turn: { id: 't-1', items: [{ type: 'userMessage' }] }, reviewThreadId: 'thread-1' } }) })
     expect(userTexts(driver)).toEqual(['/review main'])
     expect(driver.interrupt()).toContainEqual(expect.objectContaining({ params: { threadId: 'thread-1', turnId: 't-1' } }))
   })
@@ -573,7 +573,7 @@ describe('CodexAppServer commands', () => {
     const driver = withSkills()
     expect(driver.due()).toEqual([])
     driver.apply({ dir: 'in', at, frame: { method: 'skills/changed', params: {} } })
-    expect(driver.due()).toEqual([{ id: 'antumi-skills', method: 'skills/list', params: { cwds: ['/work/repo'] } }])
+    expect(driver.due()).toEqual([{ id: 'tutulab-skills', method: 'skills/list', params: { cwds: ['/work/repo'] } }])
   })
 
   it('leaves a waiting plan waiting through a command', () => {
@@ -686,10 +686,10 @@ describe('CodexAppServer commands', () => {
 
   it('shakes hands, then opens a thread with its policy stated outright', () => {
     const driver = new CodexAppServer('stage-1', { ...OPTIONS, extraDirs: ['/work/web'] })
-    expect(driver.due()).toEqual([expect.objectContaining({ id: 'antumi-init', method: 'initialize' })])
+    expect(driver.due()).toEqual([expect.objectContaining({ id: 'tutulab-init', method: 'initialize' })])
     const { initialized, open } = handshake(driver)
     expect(initialized).toEqual({ method: 'initialized' })
-    expect(open).toEqual({ id: 'antumi-thread', method: 'thread/start', params: { cwd: '/work/repo', approvalPolicy: 'on-request', sandbox: 'workspace-write' } })
+    expect(open).toEqual({ id: 'tutulab-thread', method: 'thread/start', params: { cwd: '/work/repo', approvalPolicy: 'on-request', sandbox: 'workspace-write' } })
     expect(driver.ready()).toBe(true)
     expect(driver.due()).toEqual([])
     expect(driver.send('go').wire).toMatchObject({
@@ -749,7 +749,7 @@ describe('CodexAppServer commands', () => {
     driver.apply({ dir: 'out', at, frame: driver.send('go').wire, ref: 'ref-1' })
     const execpolicy = { acceptWithExecpolicyAmendment: { execpolicy_amendment: ['cat', 'plan.md'] } }
     driver.apply({ dir: 'in', at, frame: { id: 3, method: 'item/commandExecution/requestApproval', params: { itemId: 'exec-3', command: "/bin/zsh -lc 'cat plan.md'", availableDecisions: ['accept', execpolicy, 'cancel'] } } })
-    // Codex proposes the command word for word; Antumi sends its own short prefix in its place.
+    // Codex proposes the command word for word; tutuLab sends its own short prefix in its place.
     const ours = { acceptWithExecpolicyAmendment: { execpolicy_amendment: ['cat'] } }
     expect(driver.items.get('a:3')).toMatchObject({
       decisions: ['allow', 'allowForSession', 'deny'],
@@ -800,11 +800,11 @@ describe('CodexAppServer commands', () => {
     handshake(driver)
     driver.apply({ dir: 'out', at, frame: driver.send('go').wire, ref: 'ref-1' })
     expect(() => driver.interrupt()).toThrow(expect.objectContaining({ reason: 'chat-turn-not-started' }))
-    driver.apply({ dir: 'in', at, frame: { id: 'antumi-turn-1', result: { turn: { id: 'turn-9' } } } })
+    driver.apply({ dir: 'in', at, frame: { id: 'tutulab-turn-1', result: { turn: { id: 'turn-9' } } } })
     driver.apply({ dir: 'in', at, frame: { id: 4, method: 'item/tool/requestUserInput', params: { questions: [{ id: 'q1', header: 'Pick', question: 'Which?', options: [{ label: 'A' }] }] } } })
     expect(driver.interrupt()).toEqual([
       { id: 4, result: { answers: {} } },
-      { id: 'antumi-interrupt-1', method: 'turn/interrupt', params: { threadId: 'thread-1', turnId: 'turn-9' } }
+      { id: 'tutulab-interrupt-1', method: 'turn/interrupt', params: { threadId: 'thread-1', turnId: 'turn-9' } }
     ])
   })
 
@@ -812,7 +812,7 @@ describe('CodexAppServer commands', () => {
     const driver = new CodexAppServer('stage-1', OPTIONS)
     handshake(driver)
     driver.apply({ dir: 'out', at, frame: driver.send('go').wire, ref: 'ref-1' })
-    driver.apply({ dir: 'in', at, frame: { id: 'antumi-turn-1', result: { turn: { id: 'turn-9' } } } })
+    driver.apply({ dir: 'in', at, frame: { id: 'tutulab-turn-1', result: { turn: { id: 'turn-9' } } } })
     const command = (id: string, status: string) => ({ type: 'commandExecution', id, command: 'sleep 5', status, exitCode: status === 'inProgress' ? null : 1 })
     driver.apply({ dir: 'in', at, frame: { method: 'item/completed', params: { item: command('exec-1', 'failed') } } })
     driver.apply({ dir: 'in', at, frame: { method: 'item/started', params: { item: command('exec-2', 'inProgress') } } })
@@ -903,7 +903,7 @@ describe('CodexAppServer commands', () => {
     expect(unwrapShell('powershell.exe -File script.ps1')).toBe('powershell.exe -File script.ps1')
   })
 
-  it('puts a command in words from Codex\'s own reading of it, when every part is one Antumi knows', () => {
+  it('puts a command in words from Codex\'s own reading of it, when every part is one tutuLab knows', () => {
     const read = (name: string) => ({ type: 'read', name, path: `/work/repo/${name}` })
     expect(commandDescription([read('a.ts'), read('b.ts')])).toBe('读取 a.ts、b.ts')
     expect(commandDescription([{ type: 'listFiles', path: 'src' }, read('a.ts')])).toBe('列出 src 里的文件，读取 a.ts')
@@ -944,7 +944,7 @@ describe('CodexAppServer commands', () => {
 
 describe('CodexAppServer plan mode, as recorded', () => {
   // Codex 0.156.1: a plan-mode turn that ended with a plan, then the turn that carried it out with
-  // edits accepted, as Antumi logged them.
+  // edits accepted, as tutuLab logged them.
   const records = fixture('codex-plan.jsonl')
 
   it('shows the plan as one approval, answered by the turn that carried it out', () => {
@@ -1049,9 +1049,9 @@ describe('CodexAppServer subagents', () => {
   const thread = 'thread-main'
   const opened = (): CodexAppServer => {
     const driver = new CodexAppServer('stage-1', OPTIONS)
-    driver.apply({ dir: 'out', at: 1, frame: { id: 'antumi-thread', method: 'thread/start', params: {} } })
-    driver.apply({ dir: 'in', at: 2, frame: { id: 'antumi-thread', result: { thread: { id: thread } } } })
-    driver.apply({ dir: 'out', at: 3, frame: { id: 'antumi-turn-1', method: 'turn/start', params: { threadId: thread, input: [{ type: 'text', text: 'go' }] } }, ref: 'ref-1' })
+    driver.apply({ dir: 'out', at: 1, frame: { id: 'tutulab-thread', method: 'thread/start', params: {} } })
+    driver.apply({ dir: 'in', at: 2, frame: { id: 'tutulab-thread', result: { thread: { id: thread } } } })
+    driver.apply({ dir: 'out', at: 3, frame: { id: 'tutulab-turn-1', method: 'turn/start', params: { threadId: thread, input: [{ type: 'text', text: 'go' }] } }, ref: 'ref-1' })
     return driver
   }
   const collab = (id: string, tool: string, status: string, receiverThreadIds: string[], agentsStates: Record<string, { status: string; message: string | null }>) => ({
@@ -1151,7 +1151,7 @@ describe('CodexAppServer usage limits', () => {
   const at = 1_790_000_000_000
   const frame = (value: Record<string, unknown>): ChatRecord => ({ dir: 'in', at, frame: value })
   const records = (error: Record<string, unknown>, willRetry: boolean): ChatRecord[] => [
-    { dir: 'out', at, frame: { method: 'turn/start', id: 'antumi-turn-1', params: {} }, ref: 'ref-1' },
+    { dir: 'out', at, frame: { method: 'turn/start', id: 'tutulab-turn-1', params: {} }, ref: 'ref-1' },
     frame({ method: 'turn/started', params: { turn: { id: 'turn-a' } } }),
     frame({ method: 'error', params: { error, willRetry, threadId: 'thread-1', turnId: 'turn-a' } }),
     // A retried request goes on; one Codex gave up on ends the turn with the same error.
@@ -1236,7 +1236,7 @@ describe('CodexAppServer usage limits', () => {
     expect(driver.items.get('t:i1')).toMatchObject({ output: 'saved', images: [{ id, width: 8, height: 6 }] })
     const logged = driver.logged(completed)
     expect(JSON.stringify(logged)).not.toContain('AAAA')
-    expect(JSON.stringify(logged)).toContain(`[antumi-image ${id} 8x6]`)
+    expect(JSON.stringify(logged)).toContain(`[tutulab-image ${id} 8x6]`)
     const replayed = replay([{ dir: 'in', at: 1, frame: logged }])
     expect(replayed.items.get('t:i1')).toMatchObject({ output: 'saved', images: [{ id, width: 8, height: 6 }] })
 
@@ -1269,7 +1269,7 @@ describe('CodexAppServer usage limits', () => {
 
 describe('CodexAppServer stopping a background command it asked approval for', () => {
   // Codex 0.160.1, approval on request: the command starts before it is approved, without a process
-  // id, and none follows. Antumi lists the thread's background terminals for it, then stops it.
+  // id, and none follows. tutuLab lists the thread's background terminals for it, then stops it.
   const records = fixture('codex-background-approved-stop.jsonl')
   const listed = records.findIndex((record) => record.dir === 'out' && JSON.stringify(record.frame).includes('backgroundTerminals/list'))
   const asked = records.findIndex((record) => record.dir === 'out' && JSON.stringify(record.frame).includes('backgroundTerminals/terminate'))
@@ -1279,7 +1279,7 @@ describe('CodexAppServer stopping a background command it asked approval for', (
     const [command] = ofKind(driver.items.list(), 'tool')
     expect(command).toMatchObject({ name: 'commandExecution', status: 'running', background: true })
     expect(command?.stoppable).toBeUndefined()
-    expect(driver.due()).toContainEqual({ id: 'antumi-terminals-1', method: 'thread/backgroundTerminals/list', params: { threadId: expect.any(String) } })
+    expect(driver.due()).toContainEqual({ id: 'tutulab-terminals-1', method: 'thread/backgroundTerminals/list', params: { threadId: expect.any(String) } })
     driver.apply(records[listed]!)
     expect(JSON.stringify(driver.due())).not.toContain('backgroundTerminals/list')
   })
@@ -1297,14 +1297,14 @@ describe('CodexAppServer stopping a background command it asked approval for', (
     const driver = replay(records.slice(0, asked))
     const [command] = ofKind(driver.items.list(), 'tool')
     expect(command).toMatchObject({ status: 'running', background: true, stoppable: true })
-    expect(driver.stopBackground(command!.id)).toEqual([{ id: 'antumi-stop-1', method: 'thread/backgroundTerminals/terminate', params: { threadId: expect.any(String), processId: '67014' } }])
+    expect(driver.stopBackground(command!.id)).toEqual([{ id: 'tutulab-stop-1', method: 'thread/backgroundTerminals/terminate', params: { threadId: expect.any(String), processId: '67014' } }])
     expect(JSON.stringify(driver.due())).not.toContain('backgroundTerminals/list')
   })
 
   it('keeps only the items and processes of the list in the log, and ends the command as stopped', () => {
     const driver = replay(records)
-    const response = records.flatMap((record) => record.dir === 'in' && JSON.stringify(record.frame).includes('"antumi-terminals-1"') ? [record.frame] : [])[0]
-    expect(driver.logged(response)).toEqual({ id: 'antumi-terminals-1', result: { data: [{ itemId: expect.stringMatching(/^exec-/), processId: '67014' }] } })
+    const response = records.flatMap((record) => record.dir === 'in' && JSON.stringify(record.frame).includes('"tutulab-terminals-1"') ? [record.frame] : [])[0]
+    expect(driver.logged(response)).toEqual({ id: 'tutulab-terminals-1', result: { data: [{ itemId: expect.stringMatching(/^exec-/), processId: '67014' }] } })
     expect(ofKind(driver.items.list(), 'tool')[0]).toMatchObject({ status: 'interrupted', stopReason: 'user', background: true })
   })
 })
@@ -1321,7 +1321,7 @@ describe('CodexAppServer stopping a background command', () => {
     const [command] = ofKind(driver.items.list(), 'tool')
     expect(command).toMatchObject({ name: 'commandExecution', status: 'running', background: true, stoppable: true })
     expect(driver.stopBackground(command!.id)).toEqual([{
-      id: 'antumi-stop-1',
+      id: 'tutulab-stop-1',
       method: 'thread/backgroundTerminals/terminate',
       params: { threadId: expect.any(String), processId: '9016' }
     }])
@@ -1341,7 +1341,7 @@ describe('CodexAppServer stopping a background command', () => {
     const driver = replay(records.slice(0, asked + 1))
     driver.apply({ dir: 'in', at: 1790000020000, frame: { id: 22, result: { terminated: false } } })
     expect(ofKind(driver.items.list(), 'notice').map((notice) => notice.text)).toEqual(['没能停止后台命令：它已经结束了'])
-    expect(driver.stopBackground(ofKind(driver.items.list(), 'tool')[0]!.id)).toMatchObject([{ id: 'antumi-stop-2' }])
+    expect(driver.stopBackground(ofKind(driver.items.list(), 'tool')[0]!.id)).toMatchObject([{ id: 'tutulab-stop-2' }])
   })
 })
 

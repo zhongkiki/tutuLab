@@ -1,4 +1,4 @@
-import { browserToolKind, parseBrowserPage, parseClosedTab, type BrowserTab, type ChatItem } from '@antumi/protocol'
+import { browserToolKind, parseBrowserPage, parseClosedTab, type BrowserTab, type ChatItem } from '@tutulab/protocol'
 
 type ToolItem = Extract<ChatItem, { kind: 'tool' }>
 export type RunTab = Pick<BrowserTab, 'id' | 'url' | 'title'> & { closed: boolean }

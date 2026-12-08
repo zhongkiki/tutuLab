@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { trackedBranch, type GitOutgoing, type GitStatus, type GitTarget } from '@antumi/protocol'
+import { trackedBranch, type GitOutgoing, type GitStatus, type GitTarget } from '@tutulab/protocol'
 import { getLocale, t } from '../i18n'
 import { useCore } from '../core-store'
 import { setPreference, usePreferences } from '../preferences'

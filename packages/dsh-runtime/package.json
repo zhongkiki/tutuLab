@@ -1,5 +1,5 @@
 {
-  "name": "@antumi/dsh-runtime",
+  "name": "@tutulab/dsh-runtime",
   "version": "0.19.6-beta.2",
   "private": true,
   "type": "module",
@@ -18,7 +18,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@antumi/protocol": "workspace:*",
+    "@tutulab/protocol": "workspace:*",
     "@deepseek-ai/cordis": "~4.1.0",
     "@deepseek-ai/dsh-acp": "0.2.2-rc.3",
     "@deepseek-ai/dsh-acp-app": "0.2.2-rc.3",

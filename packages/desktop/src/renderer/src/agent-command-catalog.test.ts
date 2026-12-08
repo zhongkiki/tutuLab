@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createRpcClient, RpcRequest, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, RpcRequest, type RpcConnection } from '@tutulab/protocol'
 import { loadAgentCommands } from './agent-command-catalog'
 
 function connection() {

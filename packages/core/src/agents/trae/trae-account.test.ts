@@ -12,7 +12,7 @@ describe('TRAE accounts', () => {
   let home: string
   const saved = process.env.TRAE_HOME
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-trae-account-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-trae-account-'))
     own = path.join(root, 'own')
     home = path.join(root, 'accounts', 'second')
     mkdirSync(path.join(own, 'cli', 'sessions'), { recursive: true })
@@ -39,7 +39,7 @@ describe('TRAE accounts', () => {
   })
 
   it('signs in at trae.cn by default and at trae.ai for the international site', () => {
-    // A saved site owns both variables: it clears whatever Antumi's process had, so the China site
+    // A saved site owns both variables: it clears whatever tutuLab's process had, so the China site
     // falls back to the CLI's own default and the international one sets its own.
     expect(traeAccounts.site?.('cn')).toEqual({ env: {}, unsetEnv: ['TRAECLI_LOGIN_URL', 'TRAECLI_ACCOUNT_API_HOST'] })
     // Both, or the page signs in at trae.ai and the code is taken to the China API, which refuses it.

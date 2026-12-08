@@ -9,7 +9,7 @@ let root: string
 const windows = process.platform === 'win32'
 const executable = (name: string, body: string, dir = root) => writeTestNodeCommand(dir, name, body)
 
-beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'antumi-cursor-cli-')) })
+beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-cursor-cli-')) })
 afterEach(() => { vi.unstubAllEnvs(); rmSync(root, { recursive: true, force: true }) })
 
 describe('Cursor CLI identity and compatibility', () => {

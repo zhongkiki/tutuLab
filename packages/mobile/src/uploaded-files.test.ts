@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { appendUploadedFiles, fileSizeLabel, textWithoutUploadedFiles, uploadedFiles } from './uploaded-files'
 
-const report = { path: '/home/me/.antumi/attachments/pasted/c/uploads/a-report.pdf', name: 'report.pdf', size: 2048 }
+const report = { path: '/home/me/.tutulab/attachments/pasted/c/uploads/a-report.pdf', name: 'report.pdf', size: 2048 }
 
 describe('uploaded files in a message', () => {
   it('appends the path the agent reads and marks it as the file the user picked', () => {

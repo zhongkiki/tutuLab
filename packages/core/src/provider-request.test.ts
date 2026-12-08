@@ -117,7 +117,7 @@ describe('askProvider', () => {
     expect(seen).toHaveLength(6)
     for (let index = 0; index < seen.length; index += 2) {
       expect(seen[index]?.headers['x-opencode-session']).toBeUndefined()
-      expect(seen[index + 1]?.headers['x-opencode-session']).toMatch(/^ses_antumi_[0-9a-f-]+$/i)
+      expect(seen[index + 1]?.headers['x-opencode-session']).toMatch(/^ses_tutulab_[0-9a-f-]+$/i)
     }
   })
 
@@ -255,7 +255,7 @@ describe('probeModelProvider', () => {
     expect(seen).toHaveLength(4)
     expect(seen[0]?.headers['x-opencode-session']).toBeUndefined()
     const reused = seen[1]?.headers['x-opencode-session']
-    expect(reused).toMatch(/^ses_antumi_[0-9a-f-]+$/i)
+    expect(reused).toMatch(/^ses_tutulab_[0-9a-f-]+$/i)
     expect(seen[2]?.headers['x-opencode-session']).toBe(reused)
     expect(seen[3]?.headers['x-opencode-session']).toBe(reused)
   })

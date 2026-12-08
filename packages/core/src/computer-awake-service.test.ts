@@ -21,7 +21,7 @@ describe('computer awake policy', () => {
   })
 
   it('defaults to auto and preserves an explicitly disabled machine setting', async () => {
-    const root = mkdtempSync(path.join(os.tmpdir(), 'antumi-awake-'))
+    const root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-awake-'))
     roots.push(root)
     const file = path.join(root, 'awake.json')
     const config = new AwakeConfigStore(file)

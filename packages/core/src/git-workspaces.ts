@@ -1,7 +1,7 @@
 import { access, realpath } from 'node:fs/promises'
 import path from 'node:path'
 import { gte } from 'semver'
-import type { GitWorkspace } from '@antumi/protocol'
+import type { GitWorkspace } from '@tutulab/protocol'
 import { git } from './git-changes'
 import { execFileAsync } from './hidden-exec'
 

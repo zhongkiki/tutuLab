@@ -5,7 +5,7 @@ import { startTunnelHelper } from './backend-tunnel'
 // said goes to stderr. It runs until the app closes its stdin, or a signal.
 
 function fail(error: unknown): never {
-  process.stderr.write(`[antumi-tunnel] ${error instanceof Error ? error.message : String(error)}\n`)
+  process.stderr.write(`[tutulab-tunnel] ${error instanceof Error ? error.message : String(error)}\n`)
   process.exit(1)
 }
 
@@ -15,5 +15,5 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.on(signal, () => void helper.stop())
 }
 const reason = await helper.stopped
-if (reason) process.stderr.write(`[antumi-tunnel] ${reason.message}\n`)
+if (reason) process.stderr.write(`[tutulab-tunnel] ${reason.message}\n`)
 process.exit(0)

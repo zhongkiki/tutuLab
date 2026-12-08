@@ -1,12 +1,12 @@
 import path from 'node:path'
-import { DSH_CONFIG_ENV, DSH_PROVIDER_KEY_ENV, DshRuntimeConfig, DshMode } from '@antumi/protocol'
-import { antumiReadTools, type AgentCommand } from '../../agent-command'
+import { DSH_CONFIG_ENV, DSH_PROVIDER_KEY_ENV, DshRuntimeConfig, DshMode } from '@tutulab/protocol'
+import { tutulabReadTools, type AgentCommand } from '../../agent-command'
 import type { AgentLaunch } from '../agent-adapter'
 import { PROVIDER_MARK_ENV, providerChatModels, type ProviderLaunch } from '../../provider-launch'
 import { anthropicBaseUrl } from '../../provider-request'
 
-export const DSH_PROVIDER_ENV = 'ANTUMI_DSH_PROVIDER'
-const providerName = (provider: Pick<ProviderLaunch, 'providerId'>) => `antumi-${provider.providerId}`
+export const DSH_PROVIDER_ENV = 'TUTULAB_DSH_PROVIDER'
+const providerName = (provider: Pick<ProviderLaunch, 'providerId'>) => `tutulab-${provider.providerId}`
 const LEVELS = new Set(['off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'])
 export const dshProviderModels = (provider: Pick<ProviderLaunch, 'providerId' | 'models' | 'defaultModel'>) => providerChatModels(provider, (model) => JSON.stringify([providerName(provider), model.id])).map((model) => ({ ...model, efforts: model.efforts.filter((level) => LEVELS.has(level)) }))
 
@@ -36,7 +36,7 @@ export function dshRuntimeConfig(launch: AgentLaunch): DshRuntimeConfig {
     mode, lock, allowBypass: Boolean(launch.allowBypass) && !lock,
     workDirs: [...launch.extraProjects, ...(launch.knowledgeBase?.write ? [launch.knowledgeBase.path] : [])],
     noEdit: [...(launch.planOnly?.dirs ?? launch.readOnly?.dirs ?? []), ...(launch.references ?? []), ...(launch.knowledgeBase && !launch.knowledgeBase.write ? [launch.knowledgeBase.path] : [])],
-    readTools: antumiReadTools(launch.todos !== false).map((tool) => `mcp__antumi__${tool}`),
+    readTools: tutulabReadTools(launch.todos !== false).map((tool) => `mcp__tutulab__${tool}`),
     skills: launch.skills ? [path.join(launch.skills.dir, '.agents', 'skills')] : [],
     ...(launch.provider ? { initialModel: { provider: providerName(launch.provider), model: launch.provider.defaultModel } } : {})
   }
@@ -44,7 +44,7 @@ export function dshRuntimeConfig(launch: AgentLaunch): DshRuntimeConfig {
 
 export function dshCommand(launch: AgentLaunch): AgentCommand {
   return {
-    command: 'dsh', args: ['--profile', 'antumi'],
+    command: 'dsh', args: ['--profile', 'tutulab'],
     env: {
       [DSH_CONFIG_ENV]: JSON.stringify(dshRuntimeConfig(launch)),
       ...(launch.provider ? {

@@ -1,4 +1,4 @@
-import type { CoreEndpoint } from '@antumi/protocol'
+import type { CoreEndpoint } from '@tutulab/protocol'
 import type { SshBackendProblem, SshStartupStage } from '../../shared/backend-location'
 import { linuxArch, type LinuxArch } from '../linux-backend/bundled-archive'
 import {
@@ -30,7 +30,7 @@ export type SshBackendOptions = {
   host: SshHost
   // This app's way to Node for a server that has none new enough and cannot download it.
   fetchNode?: FetchNode | null
-  // The user accepted Antumi's data home on a shared filesystem for this one fixed server.
+  // The user accepted tutuLab's data home on a shared filesystem for this one fixed server.
   allowSharedStorage?: boolean
   startWaitMs?: number
   exitGraceMs?: number
@@ -42,7 +42,7 @@ export type SshBackendStart = { ok: true; place: SshBackendPlace; endpoint: Core
 // Off this connection's session, so a closing ssh sends it no hangup, with its output in the
 // server's own logs. $1 names the log.
 const LAUNCH_SCRIPT = [
-  'logs="$HOME/.antumi/logs"',
+  'logs="$HOME/.tutulab/logs"',
   'mkdir -p -m 700 "$logs"',
   'cd "$HOME"',
   'name=$1',
@@ -68,13 +68,13 @@ const PROBE_SCRIPT = [
   '    done',
   '    findmnt -n -o FSTYPE -T "$target" 2> /dev/null || stat -f -c %T -- "$target" 2> /dev/null',
   '  }',
-  '  data_home=${ANTUMI_HOME:-"$HOME/.antumi"}',
+  '  data_home=${TUTULAB_HOME:-"$HOME/.tutulab"}',
   '  if [ -f "$data_home/allow-shared-storage" ]; then',
   '    printf "allowShared=1\\n"',
   '  fi',
   '  printf "dataFs=%s\\n" "$(mount_type "$data_home")"',
-  '  if [ -e "$data_home/antumi.db" ]; then',
-  '    printf "databaseFs=%s\\n" "$(mount_type "$data_home/antumi.db")"',
+  '  if [ -e "$data_home/tutulab.db" ]; then',
+  '    printf "databaseFs=%s\\n" "$(mount_type "$data_home/tutulab.db")"',
   '  fi',
   'fi',
   'if command -v busctl > /dev/null 2>&1 && command -v loginctl > /dev/null 2>&1; then',

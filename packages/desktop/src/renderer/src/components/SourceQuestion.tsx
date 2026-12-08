@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { SOURCE_RUN_AWAITING_REPLY, type AutoInvestigationRun, type SourceRunQuestion, type SourceUpdateTarget } from '@antumi/protocol'
+import { SOURCE_RUN_AWAITING_REPLY, type AutoInvestigationRun, type SourceRunQuestion, type SourceUpdateTarget } from '@tutulab/protocol'
 import { selectConversation, selectTask, showSourceUpdates } from '../core-store'
 import { t } from '../i18n'
 

@@ -1,4 +1,4 @@
-import { providerEndpoint, providerRouteKey, type AgentKind, type ConversationRoute, type ConversationStage, type ModelProvider, type ProviderEndpoint, type ProviderRoute } from '@antumi/protocol'
+import { providerEndpoint, providerRouteKey, type AgentKind, type ConversationRoute, type ConversationStage, type ModelProvider, type ProviderEndpoint, type ProviderRoute } from '@tutulab/protocol'
 import type { ResolvedModelProvider } from './model-providers'
 import type { ProviderLaunch } from './provider-launch'
 

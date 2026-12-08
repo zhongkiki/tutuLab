@@ -1,4 +1,4 @@
-import { conversationAlert, conversationAsking, isHelper, isLocked, plainTeamMentions, type Conversation } from '@antumi/protocol'
+import { conversationAlert, conversationAsking, isHelper, isLocked, plainTeamMentions, type Conversation } from '@tutulab/protocol'
 import { named, waiting, type ActionableTarget } from './attention'
 import type { CompanionSnapshot } from './pet-companion-state'
 import { agentLabel } from './labels'
@@ -90,12 +90,12 @@ export class PetEventTracker {
       if (!c || (!isSettledConversation(c, next) && !c.parentConversationId)) {
         const label = c ? named(c, next.tasks, next.squadRuns) : null
         const target: ActionableTarget = label?.target.kind === 'task' ? label.target : { kind: 'conversation', id: failure.conversationId }
-        emit('failed', `workFailure:${failure.id}`, failure.conversationId, plainTeamMentions(label?.title ?? 'Antumi'), c ? agentLabel(c.agent) : 'Antumi', target)
+        emit('failed', `workFailure:${failure.id}`, failure.conversationId, plainTeamMentions(label?.title ?? 'tutuLab'), c ? agentLabel(c.agent) : 'tutuLab', target)
       }
     }
     for (const task of Object.values(next.tasks)) {
       if (task.squadId && task.status === 'review' && previous.tasks[task.id]?.status === 'running') {
-        emit('completed', `task-review:${task.id}:${task.updatedAt}`, task.conversationId, plainTeamMentions(task.title), task.agent ? agentLabel(task.agent) : 'Antumi', { kind: 'task', id: task.id })
+        emit('completed', `task-review:${task.id}:${task.updatedAt}`, task.conversationId, plainTeamMentions(task.title), task.agent ? agentLabel(task.agent) : 'tutuLab', { kind: 'task', id: task.id })
       }
     }
     return events

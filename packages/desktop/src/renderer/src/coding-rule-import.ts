@@ -7,7 +7,7 @@ import {
   type CodingRulePrecedence,
   type CodingRuleScope,
   type CodingRuleWorkMode
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 
 export const MAX_CODING_RULE_TEXT_BYTES = 512 * 1024
 export const MAX_CODING_RULE_DOCX_BYTES = 2 * 1024 * 1024
@@ -763,7 +763,7 @@ function parseStructuredDocument(
     return { ok: true, rules: structuredRules }
   }
 
-  // Not a recognized Antumi rule schema (e.g. a plain config file): import raw text cleanly.
+  // Not a recognized tutuLab rule schema (e.g. a plain config file): import raw text cleanly.
   const fallback = buildRule({
     fields: Object.create(null),
     rawContent: cleaned,

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { mergeMethodsFor, type PullRequestCheck, type PullRequestComment, type PullRequestLink, type PullRequestMergeMethod, type PullRequestReview, type Task } from '@antumi/protocol'
+import { mergeMethodsFor, type PullRequestCheck, type PullRequestComment, type PullRequestLink, type PullRequestMergeMethod, type PullRequestReview, type Task } from '@tutulab/protocol'
 import { askConfirm } from '../confirm-dialog'
 import { timeAgo } from '../conversation-state'
 import { perform, useCore } from '../core-store'

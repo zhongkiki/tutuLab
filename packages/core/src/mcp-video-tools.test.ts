@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { RpcConnection } from '@antumi/protocol'
+import type { RpcConnection } from '@tutulab/protocol'
 import { videoToolsOverCore, VIDEO_TOOL } from './mcp-video-tools'
 import { createMcpHandler, filmsWithWorkbuddy } from './mcp-server'
 

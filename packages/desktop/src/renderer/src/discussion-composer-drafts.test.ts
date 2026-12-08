@@ -2,11 +2,11 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StateCreator } from 'zustand'
-import { createRpcClient, Discussion, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, Discussion, type RpcConnection } from '@tutulab/protocol'
 
 vi.hoisted(() => {
   const matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} })
-  vi.stubGlobal('window', { antumi: undefined, matchMedia, addEventListener() {}, removeEventListener() {} })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia, addEventListener() {}, removeEventListener() {} })
   vi.stubGlobal('matchMedia', matchMedia)
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
@@ -122,7 +122,7 @@ describe('discussion composer drafts', () => {
       setItem: (key: string, value: string) => stored.set(key, value)
     })
     try {
-      localStorage.setItem('antumi.discussion-composer-drafts', JSON.stringify({
+      localStorage.setItem('tutulab.discussion-composer-drafts', JSON.stringify({
         'disc-reloaded': { text: '切走再切回还在', asTopic: true, images: [IMAGE], files: [TEXT_FILE] },
         'disc-empty': { text: '', asTopic: false, images: [], files: [] },
         corrupt: { text: 42 }

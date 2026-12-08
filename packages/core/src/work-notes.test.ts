@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, realpathSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { withoutMessageNotes, type HandedOutItem } from '@antumi/protocol'
+import { withoutMessageNotes, type HandedOutItem } from '@tutulab/protocol'
 import { AttachmentStore } from './attachment-store'
 import { ConversationService } from './conversation-service'
 import { ConversationStore } from './conversation-store'
@@ -35,8 +35,8 @@ describe('the note a caller\'s message carries of what it handed out', () => {
     return sent(sessionId).at(-1)!
   }
   beforeEach(async () => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-work-notes-')))
-    db = path.join(root, 'antumi.db')
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-work-notes-')))
+    db = path.join(root, 'tutulab.db')
     tasks = new TaskStore(db); projects = new ProjectRegistry(db); conversationStore = new ConversationStore(db)
     daemon = fakeChatDaemon()
     chats = new ConversationService(conversationStore, daemon, path.join(root, 'sessions'), () => {}, projects, new AttachmentStore(path.join(root, 'attachments')))
@@ -77,7 +77,7 @@ describe('the note a caller\'s message carries of what it handed out', () => {
   })
 
   it('tells a conversation that may hand work out how follow-ups and tasks go', () => {
-    expect(JSON.stringify(daemon.spawns.at(-1))).toContain('antumi_task_dispatch')
-    expect(JSON.stringify(daemon.spawns.at(-1))).toContain('antumi_work_list')
+    expect(JSON.stringify(daemon.spawns.at(-1))).toContain('tutulab_task_dispatch')
+    expect(JSON.stringify(daemon.spawns.at(-1))).toContain('tutulab_work_list')
   })
 })

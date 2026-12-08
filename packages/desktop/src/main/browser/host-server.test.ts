@@ -1,7 +1,7 @@
 import { connect } from 'node:net'
 import { afterEach, describe, expect, it } from 'vitest'
 import { WebSocket } from 'ws'
-import { browserHostUrl } from '@antumi/protocol/node'
+import { browserHostUrl } from '@tutulab/protocol/node'
 import { startHostServer, type HostHandlers, type HostServer } from './host-server'
 
 const unused = (): never => {

@@ -1,4 +1,4 @@
-import type { SkillChange, SkillEntry } from '@antumi/protocol'
+import type { SkillChange, SkillEntry } from '@tutulab/protocol'
 
 // Include scripts and references: a skill can change without its description changing.
 export function skillUpdateChanges(before: readonly SkillEntry[], after: readonly SkillEntry[], files: readonly string[]): SkillChange[] {

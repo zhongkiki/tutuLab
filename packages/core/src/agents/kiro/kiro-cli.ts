@@ -5,8 +5,8 @@ import path from 'node:path'
 import { promisify } from 'node:util'
 import semver from 'semver'
 import { z } from 'zod'
-import type { AgentCliInstallation, ChatCatalog } from '@antumi/protocol'
-import { launchFile, nodeLaunchHost } from '@antumi/protocol/node'
+import type { AgentCliInstallation, ChatCatalog } from '@tutulab/protocol'
+import { launchFile, nodeLaunchHost } from '@tutulab/protocol/node'
 import { buildActiveAgentChildEnv, refreshActiveAgentProxy } from '../../agent-proxy'
 import { probeChatCatalog } from '../../chat-catalog'
 import { Rejection } from '../../rejection'
@@ -242,7 +242,7 @@ export async function kiroSignedIn(): Promise<boolean | null> {
 // KIRO_HOME directory avoids leaving empty probe sessions in ~/.kiro/sessions.
 export async function kiroCatalog(cwd: string): Promise<ChatCatalog | null> {
   const command = await requireKiroCli()
-  const staging = await mkdtemp(path.join(os.tmpdir(), 'antumi-kiro-catalog-'))
+  const staging = await mkdtemp(path.join(os.tmpdir(), 'tutulab-kiro-catalog-'))
   try {
     return await probeChatCatalog(
       new AcpDriver(kiroDialect, 'catalog', { cwd, extraDirs: [], resume: null }, true),

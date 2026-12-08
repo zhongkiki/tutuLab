@@ -1,4 +1,4 @@
-import type { SourceUpdateTarget } from '@antumi/protocol'
+import type { SourceUpdateTarget } from '@tutulab/protocol'
 import { useCore } from './core-store'
 
 export function useSourceUpdateSummary(target: SourceUpdateTarget | null) {

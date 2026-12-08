@@ -1,4 +1,4 @@
-import type { ChannelPlatform } from '@antumi/protocol'
+import type { ChannelPlatform } from '@tutulab/protocol'
 
 // A card as core draws it, of no platform (docs/CHANNEL-LOOP.md): a heading, a few paragraphs of
 // Markdown core put together, and buttons that carry nothing but a one-use token. A formatter per

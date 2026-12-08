@@ -8,7 +8,7 @@ import * as LocalAuthentication from 'expo-local-authentication'
 import { ApkUpdateSheet } from './components/apk-update-sheet'
 import { Button } from './components/ui'
 import { t } from './i18n'
-import { decodeChatLink, decodePairingCode } from '@antumi/protocol'
+import { decodeChatLink, decodePairingCode } from '@tutulab/protocol'
 import { push, reset } from './navigation'
 import { NativeNavigator } from './native-navigation'
 import { boot, openComputer, startNotificationRouting, unlock, useSession } from './session'
@@ -47,8 +47,8 @@ export function App() {
   useEffect(() => {
     let mounted = true
     let stopRouting: (() => void) | undefined
-    // A pairing link tapped on the phone (antumi://pair?…) opens the app on it; a push tapped
-    // (antumi://chat?…), on its conversation, when the computer it names is paired here.
+    // A pairing link tapped on the phone (tutulab://pair?…) opens the app on it; a push tapped
+    // (tutulab://chat?…), on its conversation, when the computer it names is paired here.
     const opened = (url: string | null | undefined) => {
       if (!url) return
       if (decodePairingCode(url)) return push({ name: 'pair', link: url })

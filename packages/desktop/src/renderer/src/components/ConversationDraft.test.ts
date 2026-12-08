@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { StateCreator } from 'zustand'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { AgentProfile, createRpcClient, type ChatCatalog, type ConversationConfiguration, type ModelProvider, type RpcConnection } from '@antumi/protocol'
+import { AgentProfile, createRpcClient, type ChatCatalog, type ConversationConfiguration, type ModelProvider, type RpcConnection } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { EMPTY_DRAFT, saveComposerDraft } from '../composer-drafts'
 import { providerChoiceKey } from '../draft-choices'
@@ -11,7 +11,7 @@ import { usePreferences } from '../preferences'
 import { ConversationDraft, initialDraftPicks, resolveDraftModel, resolveDraftPermissionMode } from './ConversationDraft'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 vi.mock('zustand', async (load) => {

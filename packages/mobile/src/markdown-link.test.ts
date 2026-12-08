@@ -7,7 +7,7 @@ describe('safeMarkdownLink', () => {
       ['https://example.com', 'https://example.com'],
       ['http://localhost:3000/path?a=1#top', 'http://localhost:3000/path?a=1#top'],
       ['HTTPS://EXAMPLE.COM/Docs', 'https://EXAMPLE.COM/Docs'],
-      ['  https://antumi.app/zh/指南  ', 'https://antumi.app/zh/指南'],
+      ['  https://tutulab.app/zh/指南  ', 'https://tutulab.app/zh/指南'],
       ['https://[::1]:8080/path', 'https://[::1]:8080/path'],
       ['Obsidian://open?vault=notes&file=Today', 'obsidian://open?vault=notes&file=Today']
     ]
@@ -27,7 +27,7 @@ describe('safeMarkdownLink', () => {
       'mailto:user@example.com',
       'file:///etc/passwd',
       'intent://scan/#Intent;scheme=zxing;end',
-      'antumi://pair?p=secret',
+      'tutulab://pair?p=secret',
       '//evil.example/path',
       './README.md',
       'https://',

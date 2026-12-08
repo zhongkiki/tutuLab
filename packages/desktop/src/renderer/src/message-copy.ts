@@ -1,4 +1,4 @@
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import { withoutQuoteMarkers } from './chat-quotes'
 
 export function copyTextForItem(item: ChatItem): string {

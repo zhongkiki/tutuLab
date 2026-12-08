@@ -1,7 +1,7 @@
 {
   "app": {
-    "bundleName": "app.antumi.harmony",
-    "vendor": "antumi",
+    "bundleName": "app.tutulab.harmony",
+    "vendor": "tutulab",
     "versionCode": 8,
     "versionName": "0.2.6",
     "icon": "$media:layered_image",

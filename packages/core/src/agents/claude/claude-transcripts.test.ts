@@ -77,14 +77,14 @@ describe('claudeTranscript', () => {
       assistant('a1', 'u1', 2, 'msg_1', {
         type: 'tool_use',
         id: 'toolu_p1',
-        name: 'mcp__antumi__step_progress',
+        name: 'mcp__tutulab__step_progress',
         input: { steps: [{ content: 'Export', status: 'in_progress', activeForm: 'Exporting' }, { content: 'Verify', status: 'pending' }] }
       }),
       user('r1', 'a1', 3, [{ type: 'tool_result', tool_use_id: 'toolu_p1', content: 'ok', is_error: false }]),
       assistant('a2', 'r1', 4, 'msg_2', {
         type: 'tool_use',
         id: 'toolu_p2',
-        name: 'mcp__antumi__step_progress',
+        name: 'mcp__tutulab__step_progress',
         input: { steps: [{ content: 'Export', status: 'completed' }, { content: 'Verify', status: 'completed' }] }
       }),
       user('r2', 'a2', 5, [{ type: 'tool_result', tool_use_id: 'toolu_p2', content: 'ok', is_error: false }]),
@@ -93,7 +93,7 @@ describe('claudeTranscript', () => {
       assistant('a4', 'u2', 8, 'msg_4', {
         type: 'tool_use',
         id: 'toolu_p3',
-        name: 'mcp__antumi__step_progress',
+        name: 'mcp__tutulab__step_progress',
         input: { steps: [{ content: 'Failed update', status: 'in_progress' }] }
       }),
       user('r3', 'a4', 9, [{ type: 'tool_result', tool_use_id: 'toolu_p3', content: 'err', is_error: true }]),
@@ -125,7 +125,7 @@ describe('claudeTranscripts', () => {
   let root: string
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-claude-projects-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-claude-projects-'))
   })
 
   afterEach(() => {

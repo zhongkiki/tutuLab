@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { EMPTY_WRITEBACK, NO_WRITEBACK_OPTIONS, pickTransition, resolveLane, Task, type SourceTransitions, type SourceUpdateTarget, type SourceUser, type SourceWritebackConfig, type TaskSource, type WritebackLane, type WritebackOptions } from '@antumi/protocol'
+import { EMPTY_WRITEBACK, NO_WRITEBACK_OPTIONS, pickTransition, resolveLane, Task, type SourceTransitions, type SourceUpdateTarget, type SourceUser, type SourceWritebackConfig, type TaskSource, type WritebackLane, type WritebackOptions } from '@tutulab/protocol'
 import { Rejection } from './rejection'
 import { intentFor, SourceWriteback } from './source-writeback'
 import { SourceWritebackStore } from './source-writeback-store'
@@ -87,7 +87,7 @@ describe('source writeback', () => {
   const settled = async () => { for (let i = 0; i < 5; i++) await new Promise<void>((resolve) => setImmediate(resolve)) }
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-source-writeback-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-source-writeback-'))
     tasks = new TaskStore(path.join(root, 'test.db'))
     store = new SourceWritebackStore(path.join(root, 'test.db'))
     rules = EMPTY_WRITEBACK
@@ -113,7 +113,7 @@ describe('source writeback', () => {
     await expect(writeback.transition(target, '99')).rejects.toThrow(Rejection)
   })
 
-  it('posts a comment by hand and takes its id as Antumi’s own', async () => {
+  it('posts a comment by hand and takes its id as tutuLab’s own', async () => {
     const write = await writeback.comment(target, '  Looks good  ')
     expect(write).toMatchObject({ kind: 'comment', state: 'sent', detail: 'Looks good', origin: 'user', result: 'c-1' })
     expect(comments[0]?.writeId).toBe(write.id)
@@ -769,9 +769,9 @@ describe('a summary for a task from a chat platform', () => {
   let store: SourceWritebackStore
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-writeback-chat-'))
-    tasks = new TaskStore(path.join(root, 'antumi.db'))
-    store = new SourceWritebackStore(path.join(root, 'antumi.db'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-writeback-chat-'))
+    tasks = new TaskStore(path.join(root, 'tutulab.db'))
+    store = new SourceWritebackStore(path.join(root, 'tutulab.db'))
   })
 
   afterEach(() => {

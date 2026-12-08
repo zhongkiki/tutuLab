@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import type { ModelProviderPreset } from '@antumi/protocol'
+import type { ModelProviderPreset } from '@tutulab/protocol'
 import { PRESET_VENDOR, type ProviderLogo } from '../provider-vendors'
 import bailianLogo from '../assets/providers/bailian.svg'
 import deepseekLogo from '../assets/deepseek.svg'

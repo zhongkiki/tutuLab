@@ -3,7 +3,7 @@ import type { AgentDescriptor } from './agent-descriptor'
 // Kiro CLI V3 (`kiro-cli acp --agent-engine=v3`) controls tool approval via its `autopilot` config
 // option (`off` = Supervised, `on` = Autopilot), separate from workflow agent modes (`vibe`, `spec`,
 // `plan`, etc.). V3 ACP rejects V2's `--trust-all-tools` flag, so full bypass is not claimed.
-// Read-only stages lock `autopilot` to `off` while Antumi automatically denies file-write and
+// Read-only stages lock `autopilot` to `off` while tutuLab automatically denies file-write and
 // non-read-only shell permission requests over ACP (including `_meta.kiro.consent`).
 export const kiro: AgentDescriptor = {
   label: 'Kiro CLI',

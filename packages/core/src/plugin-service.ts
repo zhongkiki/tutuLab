@@ -3,8 +3,8 @@ import path from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { rcompare } from 'semver'
 import { z } from 'zod'
-import { MAX_PLUGIN_PAGE_BYTES, MAX_PLUGIN_PAGE_PARAMS, PluginInfo, PluginManifest, type PluginPageFiles, PluginVersion, type PluginInstallSource, RecommendedPlugin } from '@antumi/protocol'
-import { readJsonIfExists, writePrivateJson } from '@antumi/protocol/node'
+import { MAX_PLUGIN_PAGE_BYTES, MAX_PLUGIN_PAGE_PARAMS, PluginInfo, PluginManifest, type PluginPageFiles, PluginVersion, type PluginInstallSource, RecommendedPlugin } from '@tutulab/protocol'
+import { readJsonIfExists, writePrivateJson } from '@tutulab/protocol/node'
 import { renameWhenFree } from './patient-rename'
 import { githubPluginPackages, packagePath, readManifest, stagePlugin } from './plugin-package'
 import { PluginProcess } from './plugin-process'
@@ -28,7 +28,7 @@ export class PluginService {
   private readonly loaded = new Map<string, Loaded>()
   private readonly problems = new Map<string, string>()
   private readonly pageCalls = new Map<string, number>()
-  // Saved records this version cannot read (a newer Antumi's, say), written back as they were.
+  // Saved records this version cannot read (a newer tutuLab's, say), written back as they were.
   private unread: unknown[] = []
   private pending: Promise<unknown> = Promise.resolve()
   private checking: Promise<PluginInfo[]> | null = null
@@ -37,7 +37,7 @@ export class PluginService {
 
   constructor(
     private readonly root: string,
-    private readonly antumiVersion: string,
+    private readonly tutulabVersion: string,
     private readonly sources: SourceService,
     private readonly config: SourceConfigStore,
     private readonly builtins: readonly SourceProvider[],
@@ -66,7 +66,7 @@ export class PluginService {
     for (const record of this.registry.plugins) {
       try {
         if (!record.enabled) {
-          await readManifest(path.join(this.root, record.manifest.id, record.manifest.version), this.antumiVersion)
+          await readManifest(path.join(this.root, record.manifest.id, record.manifest.version), this.tutulabVersion)
           continue
         }
         const candidate = await this.prepare(path.join(this.root, record.manifest.id, record.manifest.version))
@@ -221,7 +221,7 @@ export class PluginService {
         const staging = await mkdtemp(path.join(this.root, '.check-'))
         try {
           await stagePlugin(this.updateSource(record), staging)
-          const manifest = await readManifest(staging, this.antumiVersion)
+          const manifest = await readManifest(staging, this.tutulabVersion)
           if (manifest.id !== record.manifest.id) throw new Error('更新包的插件 ID 不匹配')
           update = { availability: rcompare(manifest.version, record.manifest.version) < 0 ? 'available' : 'current', latestVersion: manifest.version, checkedAt: Date.now(), error: null }
         } catch (error) {
@@ -320,7 +320,7 @@ export class PluginService {
     let installedVersion: { id: string; version: string } | undefined
     try {
       await stagePlugin(source, staging)
-      const manifest = await readManifest(staging, this.antumiVersion)
+      const manifest = await readManifest(staging, this.tutulabVersion)
       if (expectedId && manifest.id !== expectedId) throw new Error('更新包的插件 ID 不匹配')
       this.checkOwners(manifest)
       const current = this.registry.plugins.find((entry) => entry.manifest.id === manifest.id)
@@ -365,7 +365,7 @@ export class PluginService {
   }
 
   private async prepare(directory: string): Promise<Loaded> {
-    const manifest = await readManifest(directory, this.antumiVersion)
+    const manifest = await readManifest(directory, this.tutulabVersion)
     this.checkOwners(manifest)
     const process = new PluginProcess(manifest, packagePath(directory, manifest.entry.main))
     return { process, providers: await process.providers() }

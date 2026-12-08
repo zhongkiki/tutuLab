@@ -1,7 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { EditorSelection } from '@codemirror/state'
 import type { EditorView } from '@codemirror/view'
-import { chatReferencesIn, parseQuotes, type ChatItem, type ChatReference } from '@antumi/protocol'
+import { chatReferencesIn, parseQuotes, type ChatItem, type ChatReference } from '@tutulab/protocol'
 import { isAgentCallDelivery } from './agent-calls'
 import { NO_DELIVERIES, useChatDeliveries, withChatDeliveries, type ChatDelivery } from './chat-deliveries'
 import { readMentionedText, type Mention, type MentionedText } from './chat-mentions'
@@ -79,7 +79,7 @@ function recallEntry(text: string, references?: readonly ChatReference[]): Menti
   return readMentionedText(body, chatReferencesIn(text, body, references))
 }
 
-// The conversation's sent user texts (newest first), stripping Antumi's wrapper notes and quotes,
+// The conversation's sent user texts (newest first), stripping tutuLab's wrapper notes and quotes,
 // restoring mention chips, skipping empty/image-only sends, and collapsing consecutive duplicates.
 export function composerHistoryEntries(
   items: readonly ChatItem[],

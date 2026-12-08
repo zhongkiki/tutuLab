@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useCallback, useState, type ReactNode } from 'react'
-import type { ResolvedFile } from '@antumi/protocol'
+import type { ResolvedFile } from '@tutulab/protocol'
 import { canOpenFile, canRevealFile } from '../desktop-bridge'
 import { copyFileText, FILE_MANAGER, openResolvedFile, revealResolvedFile, showResolvedFile } from '../file-actions'
 import type { FileScope } from '../file-tabs'

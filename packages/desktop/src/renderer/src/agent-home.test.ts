@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { AgentProfile, Conversation, createRpcClient, RpcRequest, type RpcConnection } from '@antumi/protocol'
+import { AgentProfile, Conversation, createRpcClient, RpcRequest, type RpcConnection } from '@tutulab/protocol'
 import { agentHome, openAgentHome, resetAgentHome } from './agent-home'
 import { useConfirmDialog } from './confirm-dialog'
 import { useCore } from './core-store'

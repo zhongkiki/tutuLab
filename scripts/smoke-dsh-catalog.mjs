@@ -1,4 +1,4 @@
-// Exercise an installed runtime tarball, just as Antumi does on first use.
+// Exercise an installed runtime tarball, just as tutuLab does on first use.
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -13,9 +13,9 @@ import { dshCommand } from '../packages/core/src/agents/dsh/dsh-command.ts'
 const cli = process.argv[2]
 assert(cli, 'Pass the absolute path to @deepseek-ai/dsh/lib/bin.js')
 const bundle = fileURLToPath(new URL('../packages/dsh-runtime/dist/runtime.tgz', import.meta.url))
-const home = await mkdtemp(path.join(tmpdir(), 'antumi-dsh-catalog-'))
-const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/KEY|PASSWORD|SECRET|TOKEN|^DSH_|^ANTUMI_/i.test(key)))
-const env = { ...cleanEnv, DSH_HOME: home, DSH_TELEMETRY_DISABLED: '1', ANTUMI_CATALOG_FIXTURE_KEY: 'fixture' }
+const home = await mkdtemp(path.join(tmpdir(), 'tutulab-dsh-catalog-'))
+const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/KEY|PASSWORD|SECRET|TOKEN|^DSH_|^TUTULAB_/i.test(key)))
+const env = { ...cleanEnv, DSH_HOME: home, DSH_TELEMETRY_DISABLED: '1', TUTULAB_CATALOG_FIXTURE_KEY: 'fixture' }
 const nativeModel = 'native-fixture-model'
 const routedModel = 'routed-fixture-model'
 const nativeValue = JSON.stringify(['native-fixture', nativeModel])
@@ -51,8 +51,8 @@ async function check(label, args, { route, expectedModel = nativeValue, preload 
   const deadline = setTimeout(() => child.kill(), 30_000)
   try {
     const init = await ask('initialize', { protocolVersion: 1, clientCapabilities: {} })
-    assert.equal(init._meta?.antumiDshRuntime, 1, label)
-    const catalog = await ask('_antumi/models', {})
+    assert.equal(init._meta?.tutulabDshRuntime, 1, label)
+    const catalog = await ask('_tutulab/models', {})
     const values = catalog.models.map((model) => model.value)
     assert(values.includes(expectedModel), `${label}: expected model missing from the catalog`)
     if (route) assert(!values.includes(nativeValue), `${label}: native provider should not leak into the routed catalog`)
@@ -69,21 +69,21 @@ async function check(label, args, { route, expectedModel = nativeValue, preload 
 }
 
 try {
-  execFileSync(process.execPath, [cli, 'plugin', '--profile', 'antumi', 'add', bundle], { cwd: home, env, stdio: 'inherit', timeout: 180_000 })
+  execFileSync(process.execPath, [cli, 'plugin', '--profile', 'tutulab', 'add', bundle], { cwd: home, env, stdio: 'inherit', timeout: 180_000 })
   // A profile-local provider, with a fake key and an endpoint that is never called.
-  await writeFile(path.join(home, 'profiles', 'antumi', 'cordis.patch.yml'), JSON.stringify([
+  await writeFile(path.join(home, 'profiles', 'tutulab', 'cordis.patch.yml'), JSON.stringify([
     { id: 'llm-pi-ai', config: { providers: { 'native-fixture': {
-      api: 'openai-completions', apiKeyEnv: 'ANTUMI_CATALOG_FIXTURE_KEY', baseURL: 'http://127.0.0.1:1/v1',
+      api: 'openai-completions', apiKeyEnv: 'TUTULAB_CATALOG_FIXTURE_KEY', baseURL: 'http://127.0.0.1:1/v1',
       models: [{ id: nativeModel, name: 'Native Fixture Model', input: ['text'], contextWindow: 16_000, maxTokens: 2048 }]
     } } } }
   ]))
   const overlay = path.join(home, 'stage.yml')
   await check('catalog from a clean installed profile', [])
   await writeFile(overlay, dshOverlay(false))
-  await check('native session with the Antumi overlay', ['--patch', overlay])
+  await check('native session with the tutuLab overlay', ['--patch', overlay])
   await writeFile(overlay, dshOverlay(true))
-  await check('session routed through an Antumi provider', ['--patch', overlay], {
-    expectedModel: JSON.stringify(['antumi-fixture', routedModel]),
+  await check('session routed through an tutuLab provider', ['--patch', overlay], {
+    expectedModel: JSON.stringify(['tutulab-fixture', routedModel]),
     route: {
       providerId: 'fixture', endpoint: { wire: 'openai-chat', baseUrl: 'http://127.0.0.1:1/v1', anthropic: null },
       defaultModel: routedModel, smallModel: routedModel, apiKey: 'fixture', headers: {},

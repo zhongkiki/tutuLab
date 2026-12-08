@@ -2,13 +2,13 @@ import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { DANMAKU_TONES, MAX_DANMAKU_CORPUS_LINES } from '@antumi/protocol'
+import { DANMAKU_TONES, MAX_DANMAKU_CORPUS_LINES } from '@tutulab/protocol'
 import { DanmakuCorpusStore } from './danmaku-corpus'
 
 const tempDirs: string[] = []
 
 async function makeStore(now?: () => number): Promise<{ store: DanmakuCorpusStore; dir: string }> {
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-danmaku-corpus-'))
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-danmaku-corpus-'))
   tempDirs.push(dir)
   return { store: new DanmakuCorpusStore(dir, now), dir }
 }

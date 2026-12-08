@@ -4,8 +4,8 @@ import { spawn } from 'node:child_process'
 import { mkdtemp, readFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import { agentDescriptor, quickModel, type AgentKind, type CostBaseline, type ChatCatalog, type ModelMetering, type ProviderEndpoint, type SmallModelKind } from '@antumi/protocol'
-import { planLaunch } from '@antumi/protocol/node'
+import { agentDescriptor, quickModel, type AgentKind, type CostBaseline, type ChatCatalog, type ModelMetering, type ProviderEndpoint, type SmallModelKind } from '@tutulab/protocol'
+import { planLaunch } from '@tutulab/protocol/node'
 import type { QuickCommand } from './agents/agent-adapter'
 import { adapterOf } from './agents'
 import { Rejection } from './rejection'
@@ -107,7 +107,7 @@ export class QuickRequests {
       throw new Rejection('quick-unsupported', `${agent} takes no one-off requests`)
     }
     const { model } = await this.modelFor(agent, picked)
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-quick-'))
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-quick-'))
     const accounting = this.deps.accounting
     let job: string | undefined
     try {
@@ -143,7 +143,7 @@ export class QuickRequests {
   private async requestDriver(agent: AgentKind, prompt: string, picked: string | undefined, tracking: QuickTracking | undefined, options: QuickAskOptions): Promise<{ text: string; model: string | null }> {
     const { model } = await this.modelFor(agent, picked)
     if (!model) throw new Rejection('quick-unsupported', `pick a model for ${agentDescriptor(agent).label} to answer with`)
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-quick-'))
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-quick-'))
     const accounting = this.deps.accounting
     let job: string | undefined
     try {

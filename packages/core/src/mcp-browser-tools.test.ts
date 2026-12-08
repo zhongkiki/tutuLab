@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { RpcError, type BrowserConsole, type BrowserTab, type RpcConnection, type RpcMethod, type RpcParams } from '@antumi/protocol'
+import { RpcError, type BrowserConsole, type BrowserTab, type RpcConnection, type RpcMethod, type RpcParams } from '@tutulab/protocol'
 import { AttachmentStore } from './attachment-store'
 import { browserToolsOverCore, BROWSER_ARGUMENTS } from './mcp-browser-tools'
 
@@ -40,7 +40,7 @@ describe('browser tools over core', () => {
   const withCore = <T>(work: (connection: RpcConnection) => Promise<T>) => work(rpc as unknown as RpcConnection)
 
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-browser-tools-'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-browser-tools-'))
     writeFileSync(path.join(dir, `${'d'.repeat(64)}.jpg`), Buffer.from([0xff, 0xd8, 0xff]))
     calls = []
     tabs = []
@@ -77,7 +77,7 @@ describe('browser tools over core', () => {
     tabs = [tab(TAB_A, 'http://localhost/')]
     const shot = await tools.call('screenshot', { fullPage: true })
     expect(shot.image).toEqual({ data: Buffer.from([0xff, 0xd8, 0xff]).toString('base64'), mimeType: 'image/jpeg' })
-    expect(shot.text).not.toContain('[antumi-image')
+    expect(shot.text).not.toContain('[tutulab-image')
     expect(calls.at(-1)).toMatchObject({ method: 'browser.screenshot', params: { tabId: TAB_A, fullPage: true } })
   })
 
@@ -98,7 +98,7 @@ describe('browser tools over core', () => {
   it('turns core\'s refusals into advice', async () => {
     const tools = browserToolsOverCore(withCore, CONV, new AttachmentStore(dir))
     failWith = new RpcError('closed', -32000, 'browser-app-closed')
-    expect(await tools.call('snapshot', {})).toMatchObject({ isError: true, text: expect.stringContaining('打开 Antumi 应用') })
+    expect(await tools.call('snapshot', {})).toMatchObject({ isError: true, text: expect.stringContaining('打开 tutuLab 应用') })
     failWith = null
     expect(await tools.call('click', { ref: 'e1' })).toMatchObject({ isError: true, text: expect.stringContaining('没有打开的标签页') })
   })

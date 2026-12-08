@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n'
 import { useEffect, useState } from 'react'
-import { knowledgeBaseKind, type KnowledgeBaseKind, type KnowledgeFolder, type KnowledgeVault } from '@antumi/protocol'
+import { knowledgeBaseKind, type KnowledgeBaseKind, type KnowledgeFolder, type KnowledgeVault } from '@tutulab/protocol'
 import { perform, setChatSettings, useCore, useSkillsSupported } from '../core-store'
 import { canPickFolder, pickFolder } from '../desktop-bridge'
 import { projectName } from './ProjectPicker'
@@ -50,7 +50,7 @@ export function KnowledgeBaseSettings() {
     void setChatSettings({ knowledgeBase: { path: picked, write: chosen?.write ?? true, ...(kindsSupported ? { kind } : {}) } })
   }
 
-  if (!connected) return <p className="settings-empty">{t('ChatCommandSettings.connectToAntumiCoreToView')}</p>
+  if (!connected) return <p className="settings-empty">{t('ChatCommandSettings.connectToTutuLabCoreToView')}</p>
   if (!chatSettings) return <p className="settings-empty">{t('DashboardPanel.loading')}</p>
   const others = (vaults ?? []).filter((vault) => vault.path !== chosenPath)
   return (

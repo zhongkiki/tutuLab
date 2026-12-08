@@ -1,4 +1,4 @@
-import type { DaemonEvent, DaemonMethod, DaemonParams, DaemonResult } from '@antumi/protocol/node'
+import type { DaemonEvent, DaemonMethod, DaemonParams, DaemonResult } from '@tutulab/protocol/node'
 import type { SessionHost } from './daemon-client'
 
 type PipeSession = { output: string; exitCode: number | null; stderr: string; io: 'pty' | 'pipe' }
@@ -101,13 +101,13 @@ export function fakeChatDaemon() {
         writes.push({ sessionId, frame })
         const text = JSON.stringify(frame)
         if (text.includes('"subtype":"initialize"') && fake.answerInit) {
-          queueMicrotask(() => fake.emit(sessionId, { type: 'control_response', response: { subtype: 'success', request_id: 'antumi-init', response: { models: fake.models } } }))
+          queueMicrotask(() => fake.emit(sessionId, { type: 'control_response', response: { subtype: 'success', request_id: 'tutulab-init', response: { models: fake.models } } }))
         }
         if (text.includes('"method":"skills/list"')) {
-          queueMicrotask(() => fake.emit(sessionId, { id: 'antumi-skills', result: { data: [] } }))
+          queueMicrotask(() => fake.emit(sessionId, { id: 'tutulab-skills', result: { data: [] } }))
         }
         // A mode switch is taken as Claude takes it: acknowledged, then reported.
-        const switched = /"request_id":"(antumi-option-\d+)","request":\{"subtype":"set_permission_mode","mode":"(\w+)"/.exec(text)
+        const switched = /"request_id":"(tutulab-option-\d+)","request":\{"subtype":"set_permission_mode","mode":"(\w+)"/.exec(text)
         if (switched) {
           const [, requestId, mode] = switched
           queueMicrotask(() => {
@@ -116,7 +116,7 @@ export function fakeChatDaemon() {
           })
         }
         // Its checkpoints of the files: put back, or what would be, as Claude answers rewind_files.
-        const rewound = /"request_id":"(antumi-rewind-\d+)","request":\{"subtype":"rewind_files"/.exec(text)
+        const rewound = /"request_id":"(tutulab-rewind-\d+)","request":\{"subtype":"rewind_files"/.exec(text)
         if (rewound) {
           const requestId = rewound[1]
           // Only a dry run names the files, as Claude Code 2.1.310 answers.

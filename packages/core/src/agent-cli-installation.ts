@@ -1,11 +1,11 @@
-import { AGENT_KINDS, type AgentCliInstallation, type AgentKind, type Environment, type Terminal } from '@antumi/protocol'
+import { AGENT_KINDS, type AgentCliInstallation, type AgentKind, type Environment, type Terminal } from '@tutulab/protocol'
 import { adapterOf } from './agents'
 import type { EnvironmentService } from './environment-check'
 import type { TerminalService } from './terminal-service'
 import { Rejection } from './rejection'
 
 // Offered for an agent whose application is there without its CLI, by the commands its maker
-// publishes for the core host rather than the client OS; or, for one whose runtime Antumi
+// publishes for the core host rather than the client OS; or, for one whose runtime tutuLab
 // downloads itself, whenever that is missing.
 export function agentCliInstallations(environment: Pick<Environment, 'checks' | 'detectedAgents'>, platform: NodeJS.Platform): AgentCliInstallation[] {
   return AGENT_KINDS.flatMap((kind) => {

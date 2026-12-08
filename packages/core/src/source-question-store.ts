@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
-import { SourceUpdateTarget, SourceUser, TaskSource } from '@antumi/protocol'
+import { SourceUpdateTarget, SourceUser, TaskSource } from '@tutulab/protocol'
 
 // The states a question goes through. A plain string on disk: one a later core adds reads as
 // neither open nor settled here, so it is left alone.
@@ -71,7 +71,7 @@ export class SourceQuestionStore {
       catch { parsed = undefined }
       const question = SourceQuestion.safeParse(parsed)
       if (question.success) return [question.data]
-      console.error('[antumi-core] skipping a source question this version cannot read')
+      console.error('[tutulab-core] skipping a source question this version cannot read')
       return []
     })
   }

@@ -8,7 +8,7 @@ import { CjkFontPicker } from './CjkFontPicker'
 import { Resettable } from './SettingsControls'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), addEventListener() {}, removeEventListener() {} })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), addEventListener() {}, removeEventListener() {} })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
   vi.stubGlobal('localStorage', { getItem: () => null, setItem() {} })
 })

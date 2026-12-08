@@ -3,7 +3,7 @@ import { Suspense, lazy, useEffect, useId, useRef, useState, type ReactNode } fr
 import {
   CHANNEL_DEFAULTS, CHANNEL_PLATFORMS, ChannelInput, MAX_OPEN_TURN_TIMEOUT_SEC, channelPlatform, checkChannelProfile, translatedText,
   type AgentKind, type Channel, type ChannelCredentialKey, type ChannelPlatform, type ChannelProfileBlocker, type ChannelRequest, type DocAccess, type DocLocation, type TaskCardReview
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { setChannels, useChannelFollowUpsSupported, useChannelOpenSupported, useChannelPlatformToolsSupported, useChannelReadiness, useChannels, useChannelsSupported, useChannelTaskCardsSupported, useChannelTaskProfileSupported, useChannelTaskReportsSupported, useChannelTasksSupported } from '../channels'
 import { askConfirm } from '../confirm-dialog'
 import { timeAgo } from '../conversation-state'

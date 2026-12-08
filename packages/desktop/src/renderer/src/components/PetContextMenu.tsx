@@ -80,7 +80,7 @@ export function PetContextMenu({
     <div className="pet-context-menu" role="menu" data-pet-interactive aria-label={t('Pet.menuAriaLabel')}>
       <button type="button" role="menuitem" className="pet-menu-item" onClick={act(onOpenMain)}>
         <PopInIcon />
-        <span className="pet-menu-label">{t('Pet.menuOpenAntumi')}</span>
+        <span className="pet-menu-label">{t('Pet.menuOpentutuLab')}</span>
       </button>
       <button type="button" role="menuitem" className="pet-menu-item" onClick={act(() => onNewConversation())}>
         <PlusIcon />

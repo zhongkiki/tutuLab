@@ -1,5 +1,5 @@
 import { t } from '../i18n'
-import type { ChatCatalog } from '@antumi/protocol'
+import type { ChatCatalog } from '@tutulab/protocol'
 import { resolveModel, type ModelChoice } from '../agent-models'
 import { ChatModelPicker, ChatPicker, modelMeta, type PickerSize } from './ChatPicker'
 import { effortLabel } from './ChatOptionsBar'

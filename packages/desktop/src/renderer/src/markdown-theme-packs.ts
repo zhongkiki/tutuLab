@@ -13,7 +13,7 @@ const source = z.string().url().refine((value) => {
 })
 
 export const MarkdownThemeManifest = z.object({
-  format: z.literal('antumi-markdown-theme'),
+  format: z.literal('tutulab-markdown-theme'),
   version: z.literal(1),
   themeVersion: MarkdownThemeVersion.optional(),
   name: z.string().trim().min(1).max(80),
@@ -67,6 +67,6 @@ export function exportMarkdownTheme(pack: MarkdownThemePack): string {
 export function importMarkdownTheme(text: string, filename: string): MarkdownThemeManifest {
   if (text.length > 65_536) throw new Error('size')
   return MarkdownThemeManifest.parse(/\.css$/i.test(filename)
-    ? { format: 'antumi-markdown-theme', version: 1, name: filename.replace(/\.css$/i, '').slice(0, 80), css: text }
+    ? { format: 'tutulab-markdown-theme', version: 1, name: filename.replace(/\.css$/i, '').slice(0, 80), css: text }
     : JSON.parse(text))
 }

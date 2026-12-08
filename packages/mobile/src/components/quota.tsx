@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
-import { QUOTA_STALE_MS, newApiQuotaText, usageAccount, usageLevel, type AgentUsage, type ModelProvider, type ProviderPlanUsage, type UsageWindow } from '@antumi/protocol'
+import { QUOTA_STALE_MS, newApiQuotaText, usageAccount, usageLevel, type AgentUsage, type ModelProvider, type ProviderPlanUsage, type UsageWindow } from '@tutulab/protocol'
 import { ago, locale, t } from '../i18n'
 import { agentName } from '../labels'
 import { hasNewApiQuota, hasPlanUsage, planErrorText, quotaProviders, resetText, shownProviderPlans, shownQuotas, usedText, windowName } from '../quota-text'

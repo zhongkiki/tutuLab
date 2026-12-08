@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AgentUsage, ModelProvider, ProviderPlanUsage, UsageWindow } from '@antumi/protocol'
+import type { AgentUsage, ModelProvider, ProviderPlanUsage, UsageWindow } from '@tutulab/protocol'
 import { clock } from './chat-text'
 import { fill, strings } from './i18n'
 import { exhaustedText, hasNewApiQuota, hasPlanUsage, planErrorText, quotaProviders, resetText, shownProviderPlans, shownQuotas, usedText, windowName } from './quota-text'

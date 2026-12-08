@@ -1,7 +1,7 @@
 import { fetchWithAgentProxy } from '../../agent-proxy'
 import { readFile } from 'node:fs/promises'
 import { z } from 'zod'
-import type { UsageWindow } from '@antumi/protocol'
+import type { UsageWindow } from '@tutulab/protocol'
 import { fetchUsageJson, parseJson, UsageFetchError, type UsageReading } from '../../usage-source'
 import { ANTIGRAVITY_VERSION, antigravityTokenFile } from './antigravity-runtime'
 import { activeAntigravityBackend } from './antigravity-backend'
@@ -30,7 +30,7 @@ export async function readAntigravityCredential(file = antigravityTokenFile()): 
   return Credential.safeParse(parseJson(await readFile(file, 'utf8').catch(() => null))).data ?? null
 }
 
-// Access tokens live an hour and the server refreshes its own only while it runs, so Antumi
+// Access tokens live an hour and the server refreshes its own only while it runs, so tutuLab
 // refreshes one for itself and keeps it in memory: the saved sign-in is never written.
 const tokens = new Map<string, { token: string; until: number }>()
 
@@ -53,12 +53,12 @@ async function accessToken(credential: Credential, now = Date.now()): Promise<st
   return granted.data.access_token
 }
 
-// The structured User-Agent the server sends for a client (useragent.build_user_agent), Antumi named
+// The structured User-Agent the server sends for a client (useragent.build_user_agent), tutuLab named
 // as the surface: the backend attributes the call to Antigravity by it.
 export function antigravityUserAgent(platform: NodeJS.Platform = process.platform, arch = process.arch): string {
   const osType = platform === 'win32' ? 'windows' : platform
   const machine = arch === 'x64' ? 'amd64' : arch
-  return `antigravity/acp/${ANTIGRAVITY_VERSION} (aidev_client; os_type=${osType}; arch=${machine}; host_path=antumi/1; proxy_client=antigravity/sdk)`
+  return `antigravity/acp/${ANTIGRAVITY_VERSION} (aidev_client; os_type=${osType}; arch=${machine}; host_path=tutulab/1; proxy_client=antigravity/sdk)`
 }
 
 const Bucket = z.looseObject({

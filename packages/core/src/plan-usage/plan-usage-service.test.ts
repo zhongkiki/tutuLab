@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ModelProvider, ProviderPlanUsage, UsageWindow } from '@antumi/protocol'
+import type { ModelProvider, ProviderPlanUsage, UsageWindow } from '@tutulab/protocol'
 import { UsageFetchError } from '../usage-source'
 import type { PlanUsageReader } from './plan-usage-reader'
 import { PlanUsageService, type PlanUsageTarget } from './plan-usage-service'

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ChannelPlatform, ChannelState } from '@antumi/protocol'
+import { ChannelPlatform, ChannelState } from '@tutulab/protocol'
 
 // What passes between core and its channel gateway, over the Node IPC channel core forked it
 // with. The gateway holds the platforms' connections and nothing of core's: no token, no RPC. It

@@ -1,4 +1,4 @@
-import type { AgentKind } from '@antumi/protocol'
+import type { AgentKind } from '@tutulab/protocol'
 import { Rejection } from './rejection'
 
 // Short-lived CLI calls live in core; persistent processes are also guarded by the daemon.

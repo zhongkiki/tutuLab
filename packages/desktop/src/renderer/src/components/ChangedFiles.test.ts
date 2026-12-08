@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import type { ChangedFile, FolderChanges, RepoChanges } from '@antumi/protocol'
+import type { ChangedFile, FolderChanges, RepoChanges } from '@tutulab/protocol'
 import { ChangedFiles, fetchFolderChanges, fetchTaskChanges, FileDiffView } from './Inspector'
 
 const preference = vi.hoisted(() => ({ view: 'list' as 'list' | 'tree' }))

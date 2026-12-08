@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { CodexPetManifest, PetCatalogEntry, PetCommunityEntry, PetMetadata } from '@antumi/protocol'
+import { CodexPetManifest, PetCatalogEntry, PetCommunityEntry, PetMetadata } from '@tutulab/protocol'
 import { setLocale } from '../i18n'
 import * as petLibrary from '../pet-library'
 import { DEFAULT_PREFERENCES, usePreferences } from '../preferences'
@@ -38,7 +38,7 @@ afterEach(() => {
 
 describe('Pet Center and dual-format skin integration', () => {
   it('renders Pet Center tabs alongside Stage 1 settings without regressions', () => {
-    vi.stubGlobal('window', { antumi: { desktopPetSync: () => Promise.resolve() } })
+    vi.stubGlobal('window', { tutulab: { desktopPetSync: () => Promise.resolve() } })
     const html = renderToStaticMarkup(createElement(PetSettings))
     expect(html).toContain('官方宠物')
     expect(html).toContain('我的宠物')
@@ -50,7 +50,7 @@ describe('Pet Center and dual-format skin integration', () => {
     expect(html).toContain('勿扰模式')
   })
 
-  it('builds a unified PetSkin for both Antumi native and Codex V1/V2 resources', () => {
+  it('builds a unified PetSkin for both tutuLab native and Codex V1/V2 resources', () => {
     const nativeSkin = petSkin(petLibrary.BUILTIN_PET, 96)
     expect(nativeSkin.id).toBe('clay')
     expect(nativeSkin.width).toBe(96)
@@ -78,14 +78,14 @@ describe('Pet Center and dual-format skin integration', () => {
 
   it('separates native and Codex creation guides clearly', () => {
     const html = renderToStaticMarkup(createElement(PetCreationGuide))
-    expect(html).toContain('Antumi 原生宠物创作指南')
+    expect(html).toContain('tutuLab 原生宠物创作指南')
     expect(html).toContain('Codex Pet 导入与创作说明')
     expect(html).toContain('poses.webp')
   })
 
   it.each([
-    ['zh-CN', '以下宠物由 Petdex 社区用户上传，Antumi 不审核，也不代表角色版权方授权。', '申请下架'],
-    ['en', 'These pets are uploaded by Petdex community users. Antumi does not review them and is not affiliated with or licensed by any character rights holders.', 'Request takedown']
+    ['zh-CN', '以下宠物由 Petdex 社区用户上传，tutuLab 不审核，也不代表角色版权方授权。', '申请下架'],
+    ['en', 'These pets are uploaded by Petdex community users. tutuLab does not review them and is not affiliated with or licensed by any character rights holders.', 'Request takedown']
   ] as const)('renders the third-party notice and an external Petdex takedown link in %s', (locale, notice, takedown) => {
     setLocale(locale)
     const html = renderToStaticMarkup(createElement(PetCommunityBrowser, {
@@ -255,7 +255,7 @@ describe('Pet Center and dual-format skin integration', () => {
       version: '1.0.0',
       name: { zh: '像素狐狸', en: 'Pixel Fox' },
       description: { zh: '官方宠物', en: 'Official pet' },
-      format: 'antumi',
+      format: 'tutulab',
       source: 'official'
     })
     const html = renderToStaticMarkup(

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { SourceId } from './source'
 
-export const PROJECT_GITHUB_REPOSITORY = 'flyhero/antumi'
+export const PROJECT_GITHUB_REPOSITORY = 'zhongkiki/tutuLab'
 export const PROJECT_GITHUB_URL = `https://github.com/${PROJECT_GITHUB_REPOSITORY}`
 
 export const ProjectStarIdentity = z.object({

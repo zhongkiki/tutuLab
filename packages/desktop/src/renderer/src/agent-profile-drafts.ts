@@ -1,11 +1,11 @@
 import { usePreferences } from './preferences'
 import { useCallback, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 import { z } from 'zod'
-import { AgentProfileFields, type AgentKind, type AgentProfile } from '@antumi/protocol'
+import { AgentProfileFields, type AgentKind, type AgentProfile } from '@tutulab/protocol'
 
 // Empty names are valid drafts, but never valid saved profiles.
 const DraftFields = AgentProfileFields.extend({ name: z.string().max(60) })
-const STORAGE_KEY = 'antumi.agent-profile-drafts'
+const STORAGE_KEY = 'tutulab.agent-profile-drafts'
 let memory: Record<string, z.infer<typeof DraftFields>> = {}
 let loaded = false
 let storageAvailable = true

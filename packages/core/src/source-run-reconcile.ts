@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ISSUE_STATUS_CATEGORIES, SourceOwnership, sourceOwnership, type SourceDelivery, type SourceTransitions } from '@antumi/protocol'
+import { ISSUE_STATUS_CATEGORIES, SourceOwnership, sourceOwnership, type SourceDelivery, type SourceTransitions } from '@tutulab/protocol'
 import type { ConversationService } from './conversation-service'
 import { Rejection } from './rejection'
 
@@ -101,7 +101,7 @@ export class SourceRunChecks {
     if (key) this.last.set(key, this.now())
     try { return await this.read(issue) }
     catch (error) {
-      console.error('[antumi-core] reading an issue for a running source run failed:', error instanceof Error ? error.message : error)
+      console.error('[tutulab-core] reading an issue for a running source run failed:', error instanceof Error ? error.message : error)
       return null
     }
   }

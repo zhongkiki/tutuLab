@@ -21,7 +21,7 @@ describe('codexAccounts.prepare', () => {
   const saved = process.env.CODEX_HOME
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-codex-account-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-codex-account-'))
     own = path.join(root, 'own')
     home = path.join(root, 'accounts', 'work')
     mkdirSync(path.join(own, 'skills'), { recursive: true })

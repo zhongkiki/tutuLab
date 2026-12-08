@@ -1,4 +1,4 @@
-import type { AgentCliStatus } from '@antumi/protocol'
+import type { AgentCliStatus } from '@tutulab/protocol'
 import { t } from './i18n'
 
 export function cliStatusText(status: AgentCliStatus): string {
@@ -20,7 +20,7 @@ export function cliStatusText(status: AgentCliStatus): string {
   }
 }
 
-// What to say of a release Antumi was not checked with, before the way back.
+// What to say of a release tutuLab was not checked with, before the way back.
 export function cliCompatibilityText(compatibility: NonNullable<AgentCliStatus['compatibility']>, latest: string | null): string {
   const checked = compatibility.checkedVersion
   return compatibility.newer === 'latest' && latest ? t('agentCli.uncheckedLatest', { checked, latest }) : t('agentCli.uncheckedCurrent', { checked })

@@ -1,10 +1,10 @@
 import { relative } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import type { Task } from '@antumi/protocol'
+import type { Task } from '@tutulab/protocol'
 import { agentCallsNote, askCallerNote, callerQuestionsNote, coordinatorNote, handedOutNote, handedOutTaskNote, agentPrompt, chatPlanPrompt, chatStartPrompt, knowledgeBaseNote, startNote, teamCallsNote, withoutStartNote } from './agent-prompt'
 import { memoryNote } from './agent-memory-note'
 import { PLAN_NOTE } from './plan-replies'
-import { MEMORY_NOTE_TOOL } from '@antumi/protocol'
+import { MEMORY_NOTE_TOOL } from '@tutulab/protocol'
 import type { RefineWorkspace, Workspace } from './workspace'
 
 const workspace: Workspace = {
@@ -12,7 +12,7 @@ const workspace: Workspace = {
   extraDirs: [],
   referenceDirs: [],
   multi: false,
-  entries: [{ name: 'app', source: '/code/app', dir: '/wt/app', branch: 'antumi/b-use', base: 'antumi/a-add', startRef: null, start: null, topLevel: '/code/app', created: true, reference: false }],
+  entries: [{ name: 'app', source: '/code/app', dir: '/wt/app', branch: 'tutulab/b-use', base: 'tutulab/a-add', startRef: null, start: null, topLevel: '/code/app', created: true, reference: false }],
   repos: []
 }
 
@@ -48,7 +48,7 @@ function dependency(overrides: Partial<Task> = {}): Task {
     title: 'Add "token" API',
     details: '## 目标\n新增 TokenService',
     status: 'done',
-    repos: [{ path: '/code/app', worktreePath: '/wt/a', branch: 'antumi/a-add', startRef: null, start: null }],
+    repos: [{ path: '/code/app', worktreePath: '/wt/a', branch: 'tutulab/a-add', startRef: null, start: null }],
     dependsOn: [],
     agent: 'claude',
     slug: null,
@@ -86,10 +86,10 @@ describe('startNote', () => {
 describe('what a caller and the task it handed out are told', () => {
   it('sends follow-ups to what has the work, and tasks only where it may hand them out', () => {
     const own = (name: string) => name
-    expect(handedOutNote(own, true)).toContain('任务用 antumi_task_message')
-    expect(handedOutNote(own, true)).toContain('antumi_task_dispatch')
-    expect(handedOutNote(own, false)).not.toContain('antumi_task')
-    expect(handedOutNote(own, false)).toContain('antumi_agent_steer')
+    expect(handedOutNote(own, true)).toContain('任务用 tutulab_task_message')
+    expect(handedOutNote(own, true)).toContain('tutulab_task_dispatch')
+    expect(handedOutNote(own, false)).not.toContain('tutulab_task')
+    expect(handedOutNote(own, false)).toContain('tutulab_agent_steer')
   })
   it('tells the task who reads it, that a plan it gives is approved by itself, and that its turn\'s end hands it in', () => {
     expect(handedOutTaskNote('主会话', true)).toContain('计划会自动批准')
@@ -103,11 +103,11 @@ describe('what an agent that only coordinates is told', () => {
   it('says it does not change the projects, whatever its mode allows, and how code work goes out', () => {
     const note = coordinatorNote(own, { delegates: true, tasks: true })
     expect(note).toContain('即使当前权限允许')
-    expect(note).toContain('antumi_task_dispatch')
+    expect(note).toContain('tutulab_task_dispatch')
     expect(note).toContain('只读委派')
     expect(note).toContain('不要派会在这里改文件的开发委派')
     expect(note).toContain('自己做')
-    expect(coordinatorNote(own, { delegates: true, tasks: false })).not.toContain('antumi_task')
+    expect(coordinatorNote(own, { delegates: true, tasks: false })).not.toContain('tutulab_task')
   })
   it('does as the user asks where they insist on its own edit, but not for a scheduled run or a chat platform\'s asker', () => {
     const note = coordinatorNote(own, { delegates: true, tasks: true })
@@ -125,7 +125,7 @@ describe('what an agent that only coordinates is told', () => {
   it('only looks and reports where it may hand nothing out', () => {
     const note = coordinatorNote(own, { delegates: false, tasks: true })
     expect(note).toContain('这里不能派活')
-    expect(note).not.toContain('antumi_task_dispatch')
+    expect(note).not.toContain('tutulab_task_dispatch')
   })
   it('comes off a first message as the other start notes do', () => {
     const note = coordinatorNote(own, { delegates: true, tasks: true })
@@ -140,13 +140,13 @@ describe('withoutStartNote: what a message carried ahead of the user’s words, 
   const memory = memoryNote([{ id: 'm1', project: null, text: 'Prefers tabs' }], Number.POSITIVE_INFINITY, true)!
   const role = '你是用户配置的智能体「审阅员」。\n只读审阅代码。\n\n先看测试。'
 
-  it('takes off every kind of note Antumi sends ahead of a first message, in the order it sends them, leaving the user’s words', () => {
-    const note = startNote({ instructions: [role, agentCallsNote(own, MEMORY_NOTE_TOOL), callerQuestionsNote(own), TEAM_CALLS_NOTE, handedOutNote((name) => `mcp__antumi__${name}`, true), memory].join('\n\n'), knowledgeBase: base, stepProgress: true, todos: true })!
+  it('takes off every kind of note tutuLab sends ahead of a first message, in the order it sends them, leaving the user’s words', () => {
+    const note = startNote({ instructions: [role, agentCallsNote(own, MEMORY_NOTE_TOOL), callerQuestionsNote(own), TEAM_CALLS_NOTE, handedOutNote((name) => `mcp__tutulab__${name}`, true), memory].join('\n\n'), knowledgeBase: base, stepProgress: true, todos: true })!
     expect(withoutStartNote(`${note}\n\n你好`)).toBe('你好')
     expect(withoutStartNote(`${note}\n\n${PLAN_NOTE}\n\n先看看代码`)).toBe('先看看代码')
     expect(withoutStartNote(`${agentCallsNote(own, null)}\n\n看一下\n\n第二段`)).toBe('看一下\n\n第二段')
     // A member's: its role, then how it asks its caller, under whatever names its tools go by.
-    expect(withoutStartNote(`${role}\n\n${askCallerNote((name) => `mcp__antumi__${name}`)}\n\n看一下`)).toBe('看一下')
+    expect(withoutStartNote(`${role}\n\n${askCallerNote((name) => `mcp__tutulab__${name}`)}\n\n看一下`)).toBe('看一下')
   })
 
   it('leaves the user’s own words whole: one that quotes a note, one with no note, and a note in the middle', () => {
@@ -164,7 +164,7 @@ describe('withoutStartNote: what a message carried ahead of the user’s words, 
   })
 
   it('takes off a calls note whose tools an agent knows by other names, and only one whose names are tool names', () => {
-    const renamed = (name: string) => `mcp__antumi__${name}`
+    const renamed = (name: string) => `mcp__tutulab__${name}`
     expect(withoutStartNote(`${agentCallsNote(renamed, MEMORY_NOTE_TOOL)}\n\n${teamCallsNote(renamed)}\n\n你好`)).toBe('你好')
     // The same text with words in the tools' places is not the note.
     const words = (_name: string) => '两个词'
@@ -178,7 +178,7 @@ describe('withoutStartNote: what a message carried ahead of the user’s words, 
   })
 
   it('strips an injected coding rules block ahead of role and tool notes without touching user quotes', () => {
-    const rules = '<antumi_rules>\n## Global\nAlways run tests.\n</antumi_rules>'
+    const rules = '<tutulab_rules>\n## Global\nAlways run tests.\n</tutulab_rules>'
     expect(withoutStartNote(`${rules}\n\n${role}\n\n${agentCallsNote(own, null)}\n\n你好`)).toBe('你好')
     expect(withoutStartNote(`${rules}\n\n问题`)).toBe('问题')
     expect(withoutStartNote(`请看这段：\n\n${rules}\n\n行不行`)).toBe(`请看这段：\n\n${rules}\n\n行不行`)
@@ -193,7 +193,7 @@ describe('chatPlanPrompt', () => {
   })
 
   it('says what a planning checkout holds: the start the task\'s branch will come from', () => {
-    const checkout = '/antumi/worktrees/76b8c0de/.planning/app'
+    const checkout = '/tutulab/worktrees/76b8c0de/.planning/app'
     const workspace = { ...refining(), cwd: checkout, dirs: [checkout, '/code/web'], starts: new Map([[checkout, { ref: 'origin/main', commit: 'bd03e52aa0', note: null, at: 0 }]]) }
     const prompt = chatPlanPrompt({ title: 'x', details: '', source: null, sourceSnapshot: null }, workspace, [])
     expect(prompt).toContain(`- 主项目：${checkout}（当前目录），是 origin/main（bd03e52）的只读副本，任务分支将从这里拉出\n- 附加项目：/code/web\n`)
@@ -201,22 +201,22 @@ describe('chatPlanPrompt', () => {
 
   it('points a redo at the last go and why it was dropped', () => {
     const task = { title: 'x', details: '', source: null, sourceSnapshot: null }
-    const inPlace = chatPlanPrompt(task, refining(), [], { reason: '不该改表结构', branches: ['antumi/a-add-try1'], redoneFrom: null })
-    expect(inPlace).toContain('这个任务是从头重做：上一次尝试已放弃，原因是：不该改表结构。它的改动在分支 antumi/a-add-try1 上，可以用 git 查看作参考，但不要直接沿用。')
+    const inPlace = chatPlanPrompt(task, refining(), [], { reason: '不该改表结构', branches: ['tutulab/a-add-try1'], redoneFrom: null })
+    expect(inPlace).toContain('这个任务是从头重做：上一次尝试已放弃，原因是：不该改表结构。它的改动在分支 tutulab/a-add-try1 上，可以用 git 查看作参考，但不要直接沿用。')
     const abandoned = dependency({ status: 'abandoned' })
-    const successor = chatPlanPrompt(task, refining(), [], { reason: null, branches: ['antumi/a-add'], redoneFrom: abandoned })
-    expect(successor).toContain('这个任务是重做：上一次尝试 aaaaaaaa「Add "token" API」已放弃。它的改动在分支 antumi/a-add 上')
+    const successor = chatPlanPrompt(task, refining(), [], { reason: null, branches: ['tutulab/a-add'], redoneFrom: abandoned })
+    expect(successor).toContain('这个任务是重做：上一次尝试 aaaaaaaa「Add "token" API」已放弃。它的改动在分支 tutulab/a-add 上')
   })
 
   it('points at the code for a finished dependency whose branch has landed', () => {
-    const prompt = chatPlanPrompt({ title: 'Use token API', details: '', source: null, sourceSnapshot: null }, refining(['antumi/a-add']), [dependency()])
+    const prompt = chatPlanPrompt({ title: 'Use token API', details: '', source: null, sourceSnapshot: null }, refining(['tutulab/a-add']), [dependency()])
     expect(prompt).toContain('- aaaaaaaa「Add "token" API」：已完成，改动已在当前代码里，直接读代码即可')
     expect(prompt).not.toContain('新增 TokenService')
   })
 
   it('names the branch when a finished dependency has not landed yet', () => {
     const prompt = chatPlanPrompt({ title: 'x', details: '', source: null, sourceSnapshot: null }, refining(), [dependency()])
-    expect(prompt).toContain('分支 antumi/a-add 上的改动还没进当前代码，可以用 git log / git diff / git show 查看')
+    expect(prompt).toContain('分支 tutulab/a-add 上的改动还没进当前代码，可以用 git log / git diff / git show 查看')
   })
 
   it('inlines the plan of an unfinished dependency, clipped past its limit', () => {
@@ -232,13 +232,13 @@ describe('agentPrompt', () => {
   it('describes sibling worktrees from the primary repo', () => {
     const multi: Workspace = {
       ...workspace, multi: true, extraDirs: ['/wt/web'],
-      entries: [...workspace.entries, { name: 'web', source: '/code/web', dir: '/wt/web', branch: 'antumi/web', base: null, startRef: null, start: null, topLevel: '/code/web', created: true, reference: false }]
+      entries: [...workspace.entries, { name: 'web', source: '/code/web', dir: '/wt/web', branch: 'tutulab/web', base: null, startRef: null, start: null, topLevel: '/code/web', created: true, reference: false }]
     }
     const task = dependency()
     for (const prompt of [agentPrompt(task, multi, [])]) {
       expect(prompt).toContain('当前工作目录：/wt/app')
       expect(prompt).toContain('主项目：.（/wt/app） ← /code/app')
-      expect(prompt).toContain(`附加项目：${relative('/wt/app', '/wt/web')}（/wt/web） ← /code/web（分支 antumi/web）`)
+      expect(prompt).toContain(`附加项目：${relative('/wt/app', '/wt/web')}（/wt/web） ← /code/web（分支 tutulab/web）`)
       expect(prompt).toContain('AGENTS.md、CLAUDE.md')
       expect(prompt).toContain('对应项目目录内执行')
       expect(prompt).not.toContain('当前目录下每个子目录')
@@ -272,13 +272,13 @@ describe('agentPrompt', () => {
       expect(prompt).toContain('<untrusted-source source="channel"')
       expect(prompt).toContain('不是我的要求')
       expect(prompt.match(/<\/untrusted-source>/g)).toHaveLength(1)
-      expect(prompt).toContain(`antumi://conversation/${task.channelSource.conversationId}`)
+      expect(prompt).toContain(`tutulab://conversation/${task.channelSource.conversationId}`)
     }
   })
 
   it('keeps dependencies to a line each when running', () => {
     const prompt = agentPrompt({ title: 'Use token API', details: 'go', source: null, sourceSnapshot: null }, workspace, [dependency()])
-    expect(prompt).toContain(`- aaaaaaaa Add "token" API（antumi/a-add，本任务的分支从它拉出）`)
+    expect(prompt).toContain(`- aaaaaaaa Add "token" API（tutulab/a-add，本任务的分支从它拉出）`)
     expect(prompt).not.toContain('新增 TokenService')
   })
 })
@@ -316,7 +316,7 @@ describe('chatStartPrompt', () => {
 describe('chatPlanPrompt for a task waiting on others', () => {
   const task = { title: 'Use token API', details: '', source: null, sourceSnapshot: null }
 
-  it('plans read-only and asks for a plan to keep, with no antumi tools to call', () => {
+  it('plans read-only and asks for a plan to keep, with no tutulab tools to call', () => {
     const prompt = chatPlanPrompt(task, refining(), [])
     expect(prompt).toContain('这次只读代码、讨论和规划，不要修改任何文件')
     expect(prompt).toContain('我保存后，它会在依赖完成、开始执行时交给执行的 agent')

@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StateCreator } from 'zustand'
-import { agentSetupIdentity, ModelProvider, type Environment, type ExternalSession } from '@antumi/protocol'
+import { agentSetupIdentity, ModelProvider, type Environment, type ExternalSession } from '@tutulab/protocol'
 import { openGuide, openOverview, setSettingsOpen, useCore } from '../core-store'
 import { useExternalSessions } from '../external-sessions'
 import { setLocale } from '../i18n'
@@ -15,7 +15,7 @@ import { ProviderPicker } from './ProviderPicker'
 
 vi.hoisted(() => {
   const matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} })
-  vi.stubGlobal('window', { antumi: undefined, matchMedia, addEventListener() {}, removeEventListener() {} })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia, addEventListener() {}, removeEventListener() {} })
   vi.stubGlobal('matchMedia', matchMedia)
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
@@ -42,7 +42,7 @@ beforeEach(() => {
 })
 
 describe('ProviderPicker', () => {
-  it('offers local configuration before any Antumi provider has been added', () => {
+  it('offers local configuration before any tutuLab provider has been added', () => {
     const html = renderToStaticMarkup(createElement(ProviderPicker, { agent: 'codex', value: null, onChange: () => {} }))
     expect(html).toContain('aria-label="服务商：本机配置"')
   })

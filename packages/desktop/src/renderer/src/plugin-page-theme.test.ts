@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { PluginPageTheme } from '@antumi/protocol'
+import { PluginPageTheme } from '@tutulab/protocol'
 import { PLUGIN_PAGE_COLORS, PLUGIN_PAGE_TYPEFACE, PLUGIN_PAGE_VALUES, pluginPageTheme } from './plugin-page-theme'
 
 describe('plugin page theme', () => {

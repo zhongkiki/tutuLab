@@ -1,6 +1,6 @@
 import { SupportActions } from './ContactAuthor'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { MAX_PLUGIN_PAGE_PARAMS, PLUGIN_PAGE_SCHEME, PluginPageFrameMessage, pluginPageState, type PluginPageHostMessage } from '@antumi/protocol'
+import { MAX_PLUGIN_PAGE_PARAMS, PLUGIN_PAGE_SCHEME, PluginPageFrameMessage, pluginPageState, type PluginPageHostMessage } from '@tutulab/protocol'
 import { leavePluginPage, useCore } from '../core-store'
 import { getLocale, t, useLocale } from '../i18n'
 import { usePreferences } from '../preferences'
@@ -56,7 +56,7 @@ export function PluginPageView({ plugin, page, visible = true }: PluginPageRef &
   const [error, setError] = useState<string | null>(null)
   // Fresh for every frame: what the frame says is believed only with it.
   const token = useMemo(() => crypto.randomUUID(), [plugin, page, version, generation])
-  const supported = Boolean(window.antumi?.pluginPageCreate)
+  const supported = Boolean(window.tutulab?.pluginPageCreate)
 
   useEffect(() => {
     if (!rpc || !version || !supported) return
@@ -70,9 +70,9 @@ export function PluginPageView({ plugin, page, visible = true }: PluginPageRef &
     setSrc(null); setError(null)
     void pluginPageFiles(rpc, ref, version).then(async (files) => {
       if (canceled) return
-      const url = await window.antumi?.pluginPageCreate?.(files)
+      const url = await window.tutulab?.pluginPageCreate?.(files)
       if (typeof url !== 'string' || !url.startsWith(`${PLUGIN_PAGE_SCHEME}://`)) throw new Error('Plugin page host unavailable')
-      if (canceled) { void window.antumi?.pluginPageRemove?.(url); return }
+      if (canceled) { void window.tutulab?.pluginPageRemove?.(url); return }
       pageUrl = url
       setSrc(url)
     }).catch((failure: unknown) => { if (!canceled) setError(reason(failure)) })
@@ -88,7 +88,7 @@ export function PluginPageView({ plugin, page, visible = true }: PluginPageRef &
     const call = (message: Call) => {
       // The page shows its own failures; the app's error toast stays out of it.
       const connection = useCore.getState().rpc
-      if (!connection) { post({ kind: 'response', id: message.id, error: t('coreStore.notConnectedToAntumiCore') }); return }
+      if (!connection) { post({ kind: 'response', id: message.id, error: t('coreStore.notConnectedToTutuLabCore') }); return }
       connection.call('plugins.pageCall', { id: plugin, page, method: message.method, params: message.params }).then(
         (answer) => { if (!canceled) post({ kind: 'response', id: message.id, result: answer.result }) },
         (failure: unknown) => { if (!canceled) post({ kind: 'response', id: message.id, error: reason(failure) }) }
@@ -152,7 +152,7 @@ export function PluginPageView({ plugin, page, visible = true }: PluginPageRef &
       window.removeEventListener('message', onMessage)
       observer.disconnect()
       appearance.removeEventListener('change', onAppearance)
-      if (pageUrl) void window.antumi?.pluginPageRemove?.(pageUrl)
+      if (pageUrl) void window.tutulab?.pluginPageRemove?.(pageUrl)
     }
   }, [rpc, plugin, page, version, generation, token, supported])
 

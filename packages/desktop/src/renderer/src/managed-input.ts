@@ -1,4 +1,4 @@
-import { agentDescriptor, type Conversation } from '@antumi/protocol'
+import { agentDescriptor, type Conversation } from '@tutulab/protocol'
 
 // What the user may do in a conversation another one manages (a delegation's member, a squad's)
 // while its agent is at work. steer: put a message into the turn it runs, where the agent takes

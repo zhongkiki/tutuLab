@@ -26,7 +26,7 @@ import {
   type ResetCredits,
   type UsageForecast,
   type UsageWindow
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { activateAccount, openUsageCard, refreshUsage, setSettingsOpen, spendResetCredit, useCore } from '../core-store'
 import { accountName, accountsOf } from '../agent-accounts'
 import { useInstalledAgents } from '../installed-agents'

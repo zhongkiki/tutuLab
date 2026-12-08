@@ -1,4 +1,4 @@
-import type { ChannelPlatform } from '@antumi/protocol'
+import type { ChannelPlatform } from '@tutulab/protocol'
 import { deliveryFailed, type ChannelConnector, type ConnectorEmit, type ConnectorFactory } from './channel-connector'
 import type { CoreToChannelGateway, GatewayChannel } from './channel-gateway-ipc'
 import { dingtalkConnector } from './channel-dingtalk'

@@ -1,5 +1,5 @@
 // Copies the unsigned HAP hvigor made into dist/ under the name a GitHub release carries:
-// Antumi-<version>-harmony-unsigned.hap (docs/RELEASING.md, 鸿蒙手机端). Unsigned on purpose: a
+// tutuLab-<version>-harmony-unsigned.hap (docs/RELEASING.md, 鸿蒙手机端). Unsigned on purpose: a
 // HarmonyOS phone installs only what is signed for it, so each user signs it with their own
 // Huawei account.
 import { copyFileSync, createReadStream, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
@@ -28,8 +28,8 @@ if (packaged.app.bundleName !== declared || (packaged.module.metadata ?? []).som
 }
 
 mkdirSync(dist, { recursive: true })
-for (const name of readdirSync(dist)) if (/^Antumi-.+-harmony.*\.hap$|^SHA256SUMS-harmony$/.test(name)) rmSync(path.join(dist, name))
-const name = `Antumi-${version}-harmony-unsigned.hap`
+for (const name of readdirSync(dist)) if (/^tutuLab-.+-harmony.*\.hap$|^SHA256SUMS-harmony$/.test(name)) rmSync(path.join(dist, name))
+const name = `tutuLab-${version}-harmony-unsigned.hap`
 const target = path.join(dist, name)
 copyFileSync(built, target)
 

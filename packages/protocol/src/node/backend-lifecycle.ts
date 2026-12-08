@@ -4,7 +4,7 @@ import type { AgentKind } from '../agent'
 import type { CoreEndpoint } from '../rpc'
 import { readCoreEndpoint } from './core-endpoint'
 import { createLineDecoder, daemonSchemas, type DaemonParams, type DaemonResult } from './daemon-protocol'
-import { antumiPaths } from './paths'
+import { tutulabPaths } from './paths'
 import { compareVersions } from '../version-order'
 
 // How an app treats a backend of another build. One app per home (this machine, a WSL distro)
@@ -77,7 +77,7 @@ function parsedLine(line: string): unknown {
 // with the same id back. Null when no daemon answers, or this one does not know the method.
 function daemonCall<M extends 'info' | 'retire' | 'requestSessionExit' | 'kill'>(method: M, home: string | undefined, params: DaemonParams<M>): Promise<Record<string, unknown> | null> {
   return new Promise((resolve) => {
-    const socket = net.connect(antumiPaths(home).daemonSocket)
+    const socket = net.connect(tutulabPaths(home).daemonSocket)
     const settle = (value: Record<string, unknown> | null) => {
       socket.destroy()
       resolve(value)
@@ -97,7 +97,7 @@ function daemonCall<M extends 'info' | 'retire' | 'requestSessionExit' | 'kill'>
 
 function daemonReachable(home?: string): Promise<boolean> {
   return new Promise((resolve) => {
-    const socket = net.connect(antumiPaths(home).daemonSocket)
+    const socket = net.connect(tutulabPaths(home).daemonSocket)
     socket.setTimeout(800, () => { socket.destroy(); resolve(false) })
     socket.once('connect', () => { socket.destroy(); resolve(true) })
     socket.once('error', () => resolve(false))
@@ -115,11 +115,11 @@ export async function retireOldDaemon(version: string, home?: string, rule: Repl
   const answer = await daemonCall('retire', home, {})
   if (answer?.retired !== true) {
     // Asked every few minutes: say so once per daemon, not each time.
-    if (reportedBusy !== info.pid) console.log(`[antumi] daemon ${String(info.version)} still runs ${String(answer?.live ?? '?')} sessions; keeping it until they end`)
+    if (reportedBusy !== info.pid) console.log(`[tutulab] daemon ${String(info.version)} still runs ${String(answer?.live ?? '?')} sessions; keeping it until they end`)
     reportedBusy = info.pid
     return false
   }
-  console.log(`[antumi] daemon ${String(info.version)} is older than this app (${version}); replacing it`)
+  console.log(`[tutulab] daemon ${String(info.version)} is older than this app (${version}); replacing it`)
   const until = Date.now() + 10_000
   while (Date.now() < until && (await daemonReachable(home))) await sleep(200)
   return true
@@ -129,7 +129,7 @@ export async function retireOldDaemon(version: string, home?: string, rule: Repl
 // file on SIGTERM. Sessions live in the daemon, so the agents it served run on; the new core takes
 // them up again. True once its process is gone.
 async function retireCore(endpoint: CoreEndpoint, version: string): Promise<boolean> {
-  console.log(`[antumi] core ${endpoint.version ?? '(unversioned)'} is older than this app (${version}); replacing it`)
+  console.log(`[tutulab] core ${endpoint.version ?? '(unversioned)'} is older than this app (${version}); replacing it`)
   try {
     process.kill(endpoint.pid, 'SIGTERM')
   } catch {
@@ -175,7 +175,7 @@ export async function backendToStart(version: string, home?: string, rule: Repla
 // does; a timeout or any other error proves nothing.
 export function daemonPresence(home?: string): Promise<'there' | 'gone' | 'unknown'> {
   return new Promise((resolve) => {
-    const socket = net.connect(antumiPaths(home).daemonSocket)
+    const socket = net.connect(tutulabPaths(home).daemonSocket)
     const settle = (presence: 'there' | 'gone' | 'unknown') => {
       socket.destroy()
       resolve(presence)

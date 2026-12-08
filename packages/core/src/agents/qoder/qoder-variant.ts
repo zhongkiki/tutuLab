@@ -1,4 +1,4 @@
-import { AGENT_DESCRIPTORS } from '@antumi/protocol'
+import { AGENT_DESCRIPTORS } from '@tutulab/protocol'
 
 export type QoderKind = 'qoder' | 'qodercn'
 

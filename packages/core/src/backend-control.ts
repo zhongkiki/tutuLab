@@ -3,8 +3,8 @@ import { readdir, readFile, realpath } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { CoreEndpoint } from '@antumi/protocol'
-import { backendToStart, daemonToStart, runningCore } from '@antumi/protocol/node'
+import type { CoreEndpoint } from '@tutulab/protocol'
+import { backendToStart, daemonToStart, runningCore } from '@tutulab/protocol/node'
 
 // The daemon depends on node-pty, core does not: a specifier held in a variable is one TypeScript
 // does not resolve and esbuild leaves alone, so at run time it is found in the node_modules beside

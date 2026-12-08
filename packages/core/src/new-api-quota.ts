@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { newApiUsageUrl, type ModelProvider, type NewApiQuota } from '@antumi/protocol'
+import { newApiUsageUrl, type ModelProvider, type NewApiQuota } from '@tutulab/protocol'
 import { limitedProviderText, withProviderHeaders } from './provider-request'
 
 const Usage = z.object({

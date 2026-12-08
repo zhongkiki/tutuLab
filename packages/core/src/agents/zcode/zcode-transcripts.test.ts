@@ -35,7 +35,7 @@ const reminder = (turnId: string) => ({ role: 'user', semantics: { origin: 'agen
 const answer = (turnId: string) => ({ role: 'assistant', semantics: { origin: 'agent_runtime', kind: 'assistant_response', uiVisibility: 'visible' }, anchor: { turnId } })
 
 beforeEach(() => {
-  dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-zcode-'))
+  dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-zcode-'))
   file = path.join(dir, 'db.sqlite')
 })
 afterEach(() => rmSync(dir, { recursive: true, force: true }))

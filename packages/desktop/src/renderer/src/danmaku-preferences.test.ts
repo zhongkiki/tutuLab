@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_DANMAKU_HOURLY_REQUESTS, MAX_DANMAKU_HOURLY_REQUESTS } from '@antumi/protocol'
+import { DEFAULT_DANMAKU_HOURLY_REQUESTS, MAX_DANMAKU_HOURLY_REQUESTS } from '@tutulab/protocol'
 import { DanmakuPreferences, DEFAULT_DANMAKU_PREFERENCES } from './danmaku-preferences'
 
 describe('DanmakuPreferences', () => {

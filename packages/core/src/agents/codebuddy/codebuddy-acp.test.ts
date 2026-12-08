@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { isPlanApproval, type ChatItem } from '@antumi/protocol'
+import { isPlanApproval, type ChatItem } from '@tutulab/protocol'
 import type { ChatStageOptions } from '../../chat-driver'
 import { AcpDriver } from '../acp/acp-driver'
 import { codebuddyDialect } from './codebuddy-dialect'
@@ -46,21 +46,21 @@ describe('CodeBuddy Code ACP', () => {
     expect(() => driver.setOption('permissionMode', 'readOnly')).toThrow()
   })
 
-  it('replays a recorded session: a reply, an approved command and an approved Antumi MCP call', () => {
+  it('replays a recorded session: a reply, an approved command and an approved tutuLab MCP call', () => {
     const driver = replayed(recording)
     expect(driver.failure()).toBeNull()
     expect(items(driver, 'user').map((item) => item.text)).toEqual(['say hi', 'RUN-BASH please', 'RUN-MCP please'])
-    expect(items(driver, 'assistant').map((item) => item.text)).toEqual(['CodeBuddy ACP smoke OK', expect.stringContaining('antumi-codebuddy-smoke'), 'done: echo:hi'])
+    expect(items(driver, 'assistant').map((item) => item.text)).toEqual(['CodeBuddy ACP smoke OK', expect.stringContaining('tutulab-codebuddy-smoke'), 'done: echo:hi'])
     expect(items(driver, 'tool')).toMatchObject([
-      { name: 'commandExecution', title: 'printf antumi-codebuddy-smoke', status: 'done', output: expect.stringContaining('Stdout: antumi-codebuddy-smoke') },
-      { name: 'antumi.echo', status: 'done', output: 'echo:hi' }
+      { name: 'commandExecution', title: 'printf tutulab-codebuddy-smoke', status: 'done', output: expect.stringContaining('Stdout: tutulab-codebuddy-smoke') },
+      { name: 'tutulab.echo', status: 'done', output: 'echo:hi' }
     ])
     // Its permission requests carry no title: the call they belong to names them.
-    expect(items(driver, 'approval')).toMatchObject([{ tool: 'commandExecution', title: 'printf antumi-codebuddy-smoke', resolution: 'allowed' }, { tool: 'antumi.echo', title: 'mcp__antumi__echo', resolution: 'allowed' }])
+    expect(items(driver, 'approval')).toMatchObject([{ tool: 'commandExecution', title: 'printf tutulab-codebuddy-smoke', resolution: 'allowed' }, { tool: 'tutulab.echo', title: 'mcp__tutulab__echo', resolution: 'allowed' }])
     expect(items(driver, 'turn').map((turn) => turn.state)).toEqual(['completed', 'completed', 'completed'])
   })
 
-  it('reviews the plan from the file it wrote, and puts the session back in Antumi’s mode along with the approval', () => {
+  it('reviews the plan from the file it wrote, and puts the session back in tutuLab’s mode along with the approval', () => {
     const driver = replayed(planRecording)
     expect(driver.failure()).toBeNull()
     const plan = items(driver, 'approval')[0]!
@@ -90,11 +90,11 @@ describe('CodeBuddy Code ACP', () => {
     // Its one command, announced twice, counts once; its words are the card's report, not a reply.
     expect(items(driver, 'tool')).toMatchObject([{
       name: 'Task', title: 'Print the marker', status: 'done', metrics: { tools: 1 },
-      input: expect.stringContaining('RUN-BASH now and report'), output: expect.stringContaining('done: Stdout: antumi-codebuddy-smoke')
+      input: expect.stringContaining('RUN-BASH now and report'), output: expect.stringContaining('done: Stdout: tutulab-codebuddy-smoke')
     }])
     expect(items(driver, 'assistant').map((item) => item.text)).toEqual([expect.stringMatching(/^done: done: /)])
     // Its permission request names neither the call nor its tool: the subagent's call announced them.
-    expect(items(driver, 'approval')).toMatchObject([{ tool: 'commandExecution', title: 'printf antumi-codebuddy-smoke', detail: expect.stringContaining('子 Agent 的请求：'), resolution: 'allowed' }])
+    expect(items(driver, 'approval')).toMatchObject([{ tool: 'commandExecution', title: 'printf tutulab-codebuddy-smoke', detail: expect.stringContaining('子 Agent 的请求：'), resolution: 'allowed' }])
   })
 
   it('resumes through session/load without repeating the history it replays', () => {
@@ -109,7 +109,7 @@ describe('CodeBuddy Code ACP', () => {
   it('refuses a prompt longer than the line its ACP reads, which would stall the process, before it goes', () => {
     const driver = opened()
     const image = (bytes: number) => ({ id: `${'a'.repeat(64)}.png`, width: 4, height: 3, mime: 'image/png' as const, path: '/store/a.png', read: () => new Uint8Array(bytes) })
-    // Four of Antumi's largest images come to about 22 MB in base64; seven pass 32 MiB.
+    // Four of tutuLab's largest images come to about 22 MB in base64; seven pass 32 MiB.
     expect(driver.send('look', Array.from({ length: 4 }, () => image(4 * 1024 * 1024))).wire).toMatchObject({ method: 'session/prompt' })
     expect(() => driver.send('look', Array.from({ length: 7 }, () => image(4 * 1024 * 1024)))).toThrow(expect.objectContaining({ reason: 'chat-prompt-too-large', message: expect.stringContaining('最多接收 32 MB') }))
   })

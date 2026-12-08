@@ -18,7 +18,7 @@ describe('Codex channel launch', () => {
   let root: string
   let stage: AgentStage
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-codex-lockdown-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-codex-lockdown-'))
     stage = { sessionsRoot: root, conversationId: 'conversation', stageId: 'stage', planOnly: false }
   })
   afterEach(() => rmSync(root, { recursive: true, force: true }))
@@ -31,7 +31,7 @@ describe('Codex channel launch', () => {
       'features.multi_agent=false', 'features.multi_agent_v2=false', 'features.plugins=false', 'features.hooks=false',
       'features.apps=false', 'features.skip_host_skill_discovery=true', 'web_search="disabled"', 'project_doc_max_bytes=0',
       'approval_policy="never"', 'sandbox_mode="read-only"',
-      'mcp_servers.antumi={command="node",args=["mcp.mjs","--tool-set","channel"],enabled_tools=["project_read"],default_tools_approval_mode="approve",env={"ELECTRON_RUN_AS_NODE"="1"}}'
+      'mcp_servers.tutulab={command="node",args=["mcp.mjs","--tool-set","channel"],enabled_tools=["project_read"],default_tools_approval_mode="approve",env={"ELECTRON_RUN_AS_NODE"="1"}}'
     ]))
     expect(command.args).toContain('features.code_mode=false')
     expect(command.args).not.toContain('features.code_mode_host=false')
@@ -77,15 +77,15 @@ describe('Codex channel protocol', () => {
     })
     const send = () => { const frames = driver.due(); frames.forEach((frame) => driver.apply({ dir: 'out', at: 1, frame })); return frames }
     send()
-    driver.apply({ dir: 'in', at: 2, frame: { id: 'antumi-init', result: {} } })
+    driver.apply({ dir: 'in', at: 2, frame: { id: 'tutulab-init', result: {} } })
     const frames = send()
-    driver.apply({ dir: 'in', at: 3, frame: { id: 'antumi-thread', result: { thread: { id: 'thread' } } } })
+    driver.apply({ dir: 'in', at: 3, frame: { id: 'tutulab-thread', result: { thread: { id: 'thread' } } } })
     return { driver, frames }
   }
 
   it.each([null, 'previous-thread'])('uses only its channel prompt, a read-only sandbox and no approvals, including on resume (%s)', (resume) => {
     const { driver, frames } = opened(resume)
-    expect(frames).toContainEqual({ id: 'antumi-thread', method: resume ? 'thread/resume' : 'thread/start', params: {
+    expect(frames).toContainEqual({ id: 'tutulab-thread', method: resume ? 'thread/resume' : 'thread/start', params: {
       ...(resume ? { threadId: resume, excludeTurns: true } : { environments: [] }),
       cwd: '/private/channel', approvalPolicy: 'never', sandbox: 'read-only', model: 'gpt-6',
       baseInstructions: launch.instructions, developerInstructions: ''

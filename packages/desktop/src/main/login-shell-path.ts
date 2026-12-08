@@ -1,9 +1,9 @@
 import { homedir } from 'node:os'
 import { posix, win32 } from 'node:path'
-import { AGENT_KINDS, agentDescriptor } from '@antumi/protocol'
-import { runLoginShell } from '@antumi/protocol/node'
+import { AGENT_KINDS, agentDescriptor } from '@tutulab/protocol'
+import { runLoginShell } from '@tutulab/protocol/node'
 
-const PATH_MARK = '__ANTUMI_PATH__'
+const PATH_MARK = '__TUTULAB_PATH__'
 const PRINT_PATH = `printf '${PATH_MARK}%s${PATH_MARK}' "$PATH"`
 
 // What a shell printed to stdout, by the deadline at the latest.

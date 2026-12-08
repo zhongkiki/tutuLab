@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import type { ChatItem, ChatToolStatus } from '@antumi/protocol'
+import type { ChatItem, ChatToolStatus } from '@tutulab/protocol'
 import { toolIconKind, type ToolIconKind } from '../chat-tools'
 import { BookIcon, BookmarkIcon, GearIcon, GlobeIcon, ImageIcon, ListIcon, PencilIcon, RobotIcon, SearchIcon, TerminalIcon } from './icons'
 

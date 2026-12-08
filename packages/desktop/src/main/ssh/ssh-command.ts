@@ -1,7 +1,7 @@
 import { spawn, type ChildProcess, type SpawnOptions } from 'node:child_process'
 import { mkdirSync, statSync } from 'node:fs'
 import path from 'node:path'
-import { envValue } from '@antumi/protocol/node'
+import { envValue } from '@tutulab/protocol/node'
 import type { LinuxEnv, LinuxResult, LinuxRunOptions } from '../linux-backend/linux-target'
 
 // Running programs on an SSH host through the system's own ssh (docs/REMOTE.md, 连接), so the

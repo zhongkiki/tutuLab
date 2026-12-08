@@ -43,7 +43,7 @@ describe('pull requests on GitLab', () => {
   const stored = { taskId: 't', repoPath: '/a', number: 7, url: 'https://github.com/o/r/pull/7', headBranch: 'b', base: 'main', status: null, problem: null, fetchedAt: null, refreshing: false }
 
   it('still reads the GitHub rows stored before GitLab', () => {
-    expect(PullRequestLink.parse({ ...stored, repo: { host: 'github', owner: 'flyhero', name: 'antumi' } }).repo).toEqual({ host: 'github', owner: 'flyhero', name: 'antumi' })
+    expect(PullRequestLink.parse({ ...stored, repo: { host: 'github', owner: 'flyhero', name: 'tutulab' } }).repo).toEqual({ host: 'github', owner: 'flyhero', name: 'tutulab' })
   })
 
   it('takes a nested namespace and an instance of its own', () => {

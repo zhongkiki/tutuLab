@@ -1,4 +1,4 @@
-import type { ChatModelRequest } from '@antumi/protocol'
+import type { ChatModelRequest } from '@tutulab/protocol'
 
 export type RequestDraft = {
   startedAt: number | null

@@ -7,7 +7,7 @@ import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { backendToStart, coreGone, daemonPresence, daemonToStart, retireOldDaemon, runningCore, stopBackendForInstall } from './backend-lifecycle'
 import { writeCoreEndpoint } from './core-endpoint'
-import { antumiPaths } from './paths'
+import { tutulabPaths } from './paths'
 
 const APP = '2.0.0'
 const OLD = '1.0.0'
@@ -16,7 +16,7 @@ const NEWER = '2.1.0-beta.1'
 let home = ''
 const cleanup: (() => unknown)[] = []
 beforeEach(async () => {
-  home = await mkdtemp(path.join(tmpdir(), 'antumi-lifecycle-'))
+  home = await mkdtemp(path.join(tmpdir(), 'tutulab-lifecycle-'))
   vi.spyOn(console, 'log').mockImplementation(() => {})
 })
 afterEach(async () => {
@@ -88,7 +88,7 @@ async function fakeDaemon(fake: FakeDaemon): Promise<{ asked: string[] }> {
       }
     })
   })
-  server.listen(antumiPaths(home).daemonSocket)
+  server.listen(tutulabPaths(home).daemonSocket)
   await once(server, 'listening')
   cleanup.push(() => new Promise((resolve) => {
     for (const each of sockets) each.destroy()
@@ -111,7 +111,7 @@ async function fakeCore(version: string | undefined, pid: number, listening = tr
 
 // A socket file no daemon listens on any more, as one killed outright leaves it.
 async function staleSocket(): Promise<void> {
-  const socketPath = antumiPaths(home).daemonSocket
+  const socketPath = tutulabPaths(home).daemonSocket
   const script = `require('node:net').createServer().listen(${JSON.stringify(socketPath)}, () => process.stdout.write('ready'))`
   const proc = spawn(process.execPath, ['-e', script], { stdio: ['ignore', 'pipe', 'ignore'] })
   if (!proc.stdout) throw new Error('child did not start')
@@ -181,7 +181,7 @@ describe.skipIf(process.platform === 'win32')('backend lifecycle', () => {
 
     it.skipIf(asRoot)('is unknown when the socket cannot be reached for another reason', async () => {
       await fakeDaemon({ version: APP })
-      await chmod(antumiPaths(home).daemonSocket, 0o000)
+      await chmod(tutulabPaths(home).daemonSocket, 0o000)
       expect(await daemonPresence(home)).toBe('unknown')
     })
   })
@@ -240,7 +240,7 @@ describe.skipIf(process.platform === 'win32')('backend lifecycle', () => {
 
     it.skipIf(asRoot)('is false when the socket cannot be shown to be gone', async () => {
       await fakeDaemon({ version: APP })
-      await chmod(antumiPaths(home).daemonSocket, 0o000)
+      await chmod(tutulabPaths(home).daemonSocket, 0o000)
       expect(await daemonToStart(APP, home)).toBe(false)
     })
   })
@@ -359,7 +359,7 @@ describe.skipIf(process.platform === 'win32')('backend lifecycle', () => {
 
     it.skipIf(asRoot)('cannot tell when the daemon socket is neither there nor gone', async () => {
       await fakeDaemon({ version: APP })
-      await chmod(antumiPaths(home).daemonSocket, 0o000)
+      await chmod(tutulabPaths(home).daemonSocket, 0o000)
       expect(await stopBackendForInstall(APP, home)).toEqual({ stopped: false, blockers: null, process: 'daemon' })
     })
 

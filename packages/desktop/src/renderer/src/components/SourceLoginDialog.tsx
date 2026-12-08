@@ -1,7 +1,7 @@
 import { SupportActions } from './ContactAuthor'
 import { getLocale, t, tr } from '../i18n'
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
-import { translatedText, type LoginPrompt } from '@antumi/protocol'
+import { translatedText, type LoginPrompt } from '@tutulab/protocol'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { answerLogin, closeLogin, useCore } from '../core-store'
 import { sourceProblemText } from '../labels'

@@ -1,5 +1,5 @@
-import { base64Url } from '@antumi/protocol'
-import { keyPairFromPrivate } from '@antumi/protocol/mobile'
+import { base64Url } from '@tutulab/protocol'
+import { keyPairFromPrivate } from '@tutulab/protocol/mobile'
 import { Gateway } from './gateway'
 import { CoreToGateway, type GatewayToCore } from './gateway-ipc'
 

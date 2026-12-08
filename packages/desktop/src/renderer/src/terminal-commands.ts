@@ -1,4 +1,4 @@
-import type { Task, TerminalCommand } from '@antumi/protocol'
+import type { Task, TerminalCommand } from '@tutulab/protocol'
 
 export function commandTitle(command: Pick<TerminalCommand, 'label' | 'command'>): string {
   return command.label || command.command

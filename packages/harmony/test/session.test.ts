@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import type { AgentUsage, ChatItem, Conversation, Environment, ModelProvider, RpcParams, Task, TodoGroup } from '@antumi/protocol'
+import type { AgentUsage, ChatItem, Conversation, Environment, ModelProvider, RpcParams, Task, TodoGroup } from '@tutulab/protocol'
 import type { RpcHandlers } from '../../core/src/rpc-server'
 import { Rejection } from '../../core/src/rejection'
 import { Session, readCache, type SessionStore } from '../entry/src/main/ets/session/session'
@@ -685,11 +685,11 @@ describe('the HarmonyOS app\'s session against the real gateway', () => {
     await paired(phone)
     const key = phone.current!
     await until(() => (phone.status === 'online' ? true : undefined))
-    expect(phone.openLink(`antumi://chat?c=${encodeURIComponent('someone-else')}&id=${ID}`)).toBe(false)
+    expect(phone.openLink(`tutulab://chat?c=${encodeURIComponent('someone-else')}&id=${ID}`)).toBe(false)
     expect(phone.openLink('https://example.com')).toBe(false)
     expect(phone.takeOpening()).toBeNull()
     phone.disconnect()
-    expect(phone.openLink(`antumi://chat?c=${encodeURIComponent(key)}&id=${ID}`)).toBe(true)
+    expect(phone.openLink(`tutulab://chat?c=${encodeURIComponent(key)}&id=${ID}`)).toBe(true)
     await until(() => (phone.status === 'online' ? true : undefined))
     expect(phone.takeOpening()).toBe(ID)
     expect(phone.takeOpening()).toBeNull()

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import type { ChatStageOptions } from '../../chat-driver'
 import { AcpDriver } from '../acp/acp-driver'
 import { hermesDialect } from './hermes-dialect'
@@ -31,7 +31,7 @@ function opened(extra: Partial<ChatStageOptions> = {}) {
 describe('Hermes ACP', () => {
   it('authenticates with the configured runtime, opens a session, and maps its three edit-approval modes', () => {
     const driver = new AcpDriver(hermesDialect, 'stage', options)
-    expect(due(driver)).toEqual([{ jsonrpc: '2.0', id: 'hermes-init', method: 'initialize', params: { protocolVersion: 1, clientInfo: { name: 'antumi', version: '1' }, clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false } } }])
+    expect(due(driver)).toEqual([{ jsonrpc: '2.0', id: 'hermes-init', method: 'initialize', params: { protocolVersion: 1, clientInfo: { name: 'tutulab', version: '1' }, clientCapabilities: { fs: { readTextFile: false, writeTextFile: false }, terminal: false } } }])
     receive(driver, { id: 'hermes-init', result: init })
     expect(due(driver)).toMatchObject([{ id: 'hermes-auth', method: 'authenticate', params: { methodId: 'custom' } }])
     receive(driver, { id: 'hermes-auth', result: null })
@@ -80,7 +80,7 @@ describe('Hermes ACP', () => {
       driver.apply(record)
       const pending = items(driver, 'approval').find((item) => !item.resolution)
       if (pending) {
-        expect(pending).toMatchObject({ tool: 'fileChange', title: expect.stringContaining('/tmp/antumi-edit-test.txt') })
+        expect(pending).toMatchObject({ tool: 'fileChange', title: expect.stringContaining('/tmp/tutulab-edit-test.txt') })
         const answer = driver.respond(pending.requestId, { decision: 'allow' })
         expect(answer).toEqual([{ jsonrpc: '2.0', id: 0, result: { outcome: { outcome: 'selected', optionId: 'allow_once' } } }])
         answer.forEach((frame) => driver.apply({ dir: 'out', at: record.at, frame }))
@@ -90,7 +90,7 @@ describe('Hermes ACP', () => {
     expect(items(driver, 'turn')[0]).toMatchObject({ state: 'completed' })
   })
 
-  it('restores a session through session/load; the replayed history is Antumi-owned, not duplicated', () => {
+  it('restores a session through session/load; the replayed history is tutuLab-owned, not duplicated', () => {
     const driver = new AcpDriver(hermesDialect, 'stage', { ...options, resume: 'local-recording' })
     resumed.forEach((record) => driver.apply(record))
     expect(driver.failure()).toBeNull()

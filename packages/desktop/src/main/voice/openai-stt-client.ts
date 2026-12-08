@@ -73,7 +73,7 @@ export function extractRateLimitQuota(
 // Builds a single contiguous multipart/form-data Uint8Array so fetch sends a known fixed
 // payload length without chunked FormData streaming stalls across proxies.
 export function buildMultipartWavBody(fields: readonly [string, string][], wavBytes: Uint8Array): { contentType: string; body: Uint8Array<ArrayBuffer> } {
-  const boundary = `----AntumiVoice${randomBytes(12).toString('hex')}`
+  const boundary = `----TutuLabVoice${randomBytes(12).toString('hex')}`
   const encoder = new TextEncoder()
   const parts: Uint8Array[] = []
   for (const [name, value] of fields) {

@@ -1,5 +1,5 @@
 // Animation table adapted from the MIT-licensed Petdex (petdex-core) animation specification.
-import type { CodexPetGrid, PetPose } from '@antumi/protocol'
+import type { CodexPetGrid, PetPose } from '@tutulab/protocol'
 
 export const CODEX_ANIMATIONS = {
   idle: { row: 0, durations: [280, 110, 110, 140, 140, 320] },
@@ -21,7 +21,7 @@ export type CodexAnimationPlan = {
 
 export function resolveCodexLookFrame(lookX: number, lookY: number): CodexLookFrame | null {
   if (!Number.isFinite(lookX) || !Number.isFinite(lookY) || Math.hypot(lookX, lookY) < 0.25) return null
-  // Antumi gaze uses lookY > 0 for up (North = 0 rad) and lookX > 0 for forward/right (East = pi/2).
+  // tutuLab gaze uses lookY > 0 for up (North = 0 rad) and lookX > 0 for forward/right (East = pi/2).
   const angle = (Math.atan2(lookX, lookY) + 2 * Math.PI) % (2 * Math.PI)
   const direction = Math.round(angle / (Math.PI / 8)) % 16
   return { row: direction < 8 ? 9 : 10, col: direction % 8 }

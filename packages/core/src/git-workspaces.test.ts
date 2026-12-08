@@ -48,7 +48,7 @@ describe('a repository\'s main checkout', () => {
   const git = (cwd: string, ...args: string[]) => execFileSync('git', ['-C', cwd, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { encoding: 'utf8' }).trim()
 
   it('is found from the checkout itself, a folder in it and every worktree of it, and is nothing outside git', async () => {
-    const root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-main-checkout-')))
+    const root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-main-checkout-')))
     dirs.push(root)
     const repo = path.join(root, 'repo with spaces')
     git(root, 'init', '-q', '-b', 'main', repo)
@@ -68,7 +68,7 @@ describe('a repository\'s main checkout', () => {
   })
 
   it('does not offer a bare repository as a main checkout', async () => {
-    const root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-bare-checkout-')))
+    const root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-bare-checkout-')))
     dirs.push(root)
     const source = path.join(root, 'source')
     const repo = path.join(root, 'bare.git')
@@ -81,7 +81,7 @@ describe('a repository\'s main checkout', () => {
   })
 
   it('does not pass a folder git cannot read for one outside git', async () => {
-    const root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-main-checkout-')))
+    const root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-main-checkout-')))
     dirs.push(root)
     // A worktree whose repository cannot be reached, and a .git that says nothing git understands.
     const stranded = path.join(root, 'stranded')
@@ -118,7 +118,7 @@ describe('a repository\'s main checkout', () => {
   }
 
   it('is nothing on a machine without git, where every folder is its own project', async () => {
-    const root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-main-checkout-')))
+    const root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-main-checkout-')))
     dirs.push(root)
     const repo = path.join(root, 'repo')
     git(root, 'init', '-q', '-b', 'main', repo)
@@ -130,7 +130,7 @@ describe('a repository\'s main checkout', () => {
   })
 
   it.skipIf(process.platform === 'win32')('takes the stand-in macOS keeps where git would be for no git, and no other failure for it', async () => {
-    const root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-main-checkout-')))
+    const root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-main-checkout-')))
     dirs.push(root)
     const bin = path.join(root, 'bin')
     mkdirSync(bin)

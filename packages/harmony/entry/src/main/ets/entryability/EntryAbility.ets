@@ -7,7 +7,7 @@ import { Session } from '../session/session';
 import { systemModeChanged, useTheme } from '../common/Theme';
 import { followMotion } from '../common/Motion';
 
-// A tapped push hands the app its chat link (antumi://chat?…) in the want's parameters.
+// A tapped push hands the app its chat link (tutulab://chat?…) in the want's parameters.
 function openFrom(want: Want, session: Session): void {
   const parameters = want.parameters;
   const link = parameters !== undefined ? parameters['open'] : undefined;
@@ -47,18 +47,18 @@ export default class EntryAbility extends UIAbility {
   onWindowStageCreate(windowStage: window.WindowStage): void {
     windowStage.loadContent('pages/Index', (err: BusinessError) => {
       if (err.code) {
-        console.error(`[antumi] loadContent failed: ${JSON.stringify(err)}`);
+        console.error(`[tutulab] loadContent failed: ${JSON.stringify(err)}`);
         return;
       }
       // Pushes from the computer show only once the user allows notifications; the system asks once.
       notificationManager.requestEnableNotification(this.context).catch((error: BusinessError) => {
-        console.info(`[antumi] notifications not enabled: ${error.code}`);
+        console.info(`[tutulab] notifications not enabled: ${error.code}`);
       });
       // The input stays above the keyboard: the page shrinks rather than slides.
       try {
         windowStage.getMainWindowSync().getUIContext().setKeyboardAvoidMode(KeyboardAvoidMode.RESIZE);
       } catch (error) {
-        console.info(`[antumi] keyboard mode skipped: ${JSON.stringify(error)}`);
+        console.info(`[tutulab] keyboard mode skipped: ${JSON.stringify(error)}`);
       }
     });
   }

@@ -32,8 +32,8 @@ export const trae: AgentAdapter = {
   // It offers session/fork over ACP, untried; a handoff gives the new session its own tools.
   session: { preassignedId: false, folderBound: true, nativeFork: 'none' },
   startTimeoutMs: 60_000,
-  // Auto and Full Access approve MCP calls themselves; Antumi keeps its terminal approval policy.
-  mcpApproval: 'antumi',
+  // Auto and Full Access approve MCP calls themselves; tutuLab keeps its terminal approval policy.
+  mcpApproval: 'tutulab',
   catalog: traeCatalog,
   detect: detectTrae,
   usage: readTraeUsage,

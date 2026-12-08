@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { createLineDecoder, DaemonRequest, daemonSchemas } from '@antumi/protocol/node'
+import { createLineDecoder, DaemonRequest, daemonSchemas } from '@tutulab/protocol/node'
 import { DaemonClient } from './daemon-client'
 
 describe('daemon method discovery', () => {
@@ -16,8 +16,8 @@ describe('daemon method discovery', () => {
   })
 
   async function connect(cleanPipe: boolean) {
-    const root = mkdtempSync(path.join(os.tmpdir(), 'antumi-probe-'))
-    const socketPath = process.platform === 'win32' ? `\\\\.\\pipe\\antumi-probe-${randomUUID()}` : path.join(root, 'd.sock')
+    const root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-probe-'))
+    const socketPath = process.platform === 'win32' ? `\\\\.\\pipe\\tutulab-probe-${randomUUID()}` : path.join(root, 'd.sock')
     const startProcess = vi.fn(() => ({ sessionId: 'never-started' }))
     const requests: unknown[] = []
     const sockets = new Set<net.Socket>()

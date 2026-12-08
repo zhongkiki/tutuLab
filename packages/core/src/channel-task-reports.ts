@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { channelPlatform, shortTaskId, type ChannelTaskReport, type ChannelTaskStage, type SourceReport, type Task, type TaskStatus } from '@antumi/protocol'
+import { channelPlatform, shortTaskId, type ChannelTaskReport, type ChannelTaskStage, type SourceReport, type Task, type TaskStatus } from '@tutulab/protocol'
 import type { ChannelStore } from './channel-store'
 import type { ChannelTaskCards } from './channel-task-cards'
 import type { TaskWriteLink } from './task-store'
@@ -112,7 +112,7 @@ export class ChannelTaskReports {
             continue
           }
           await this.deliver(report).catch((error: unknown) => {
-            console.error(`[antumi-core] reporting task ${report.taskId} to its thread failed:`, error instanceof Error ? error.message : error)
+            console.error(`[tutulab-core] reporting task ${report.taskId} to its thread failed:`, error instanceof Error ? error.message : error)
             this.settle(report, 'failed', 'compose-failed')
           })
         }
@@ -170,8 +170,8 @@ export class ChannelTaskReports {
   }
 
   private async compose(stage: ChannelTaskStage, task: Task, platform: string): Promise<{ headline: string; summary: string[]; links: string[] }> {
-    // Antumi's, said outright: the platform may have tasks of its own.
-    const headline = `${HEADLINE[stage]}：Antumi 任务 #${shortTaskId(task.id)} ${task.title}`
+    // tutuLab's, said outright: the platform may have tasks of its own.
+    const headline = `${HEADLINE[stage]}：tutuLab 任务 #${shortTaskId(task.id)} ${task.title}`
     if (stage !== 'review') return { headline, summary: [], links: [] }
     return { headline, summary: await this.summary(task, platform), links: this.hooks.pullRequests(task.id).map((link) => link.url) }
   }

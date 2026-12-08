@@ -6,7 +6,7 @@ import { MARKDOWN_THEMES } from '../markdown-themes'
 import { MarkdownThemePack } from '../markdown-theme-packs'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined })
+  vi.stubGlobal('window', { tutulab: undefined })
 })
 
 const render = (text: string, theme?: string, packs?: readonly MarkdownThemePack[]) => renderToStaticMarkup(createElement(FileMarkdown, {
@@ -19,7 +19,7 @@ const render = (text: string, theme?: string, packs?: readonly MarkdownThemePack
 
 describe('Markdown file preview', () => {
   it('renders an installed theme through the same sanitized file renderer', () => {
-    const pack = MarkdownThemePack.parse({ format: 'antumi-markdown-theme', version: 1, id: '5dde10ce-045e-42d5-b2d7-3510edf38fc1', name: 'Custom', base: 'quiet', css: 'h2 { border-left: 3px solid var(--md-primary-color); }' })
+    const pack = MarkdownThemePack.parse({ format: 'tutulab-markdown-theme', version: 1, id: '5dde10ce-045e-42d5-b2d7-3510edf38fc1', name: 'Custom', base: 'quiet', css: 'h2 { border-left: 3px solid var(--md-primary-color); }' })
     const html = render('## Custom\n\n[Next](next.md)\n\n<script>alert(1)</script>', `user:${pack.id}`, [pack])
     expect(html).toContain('data-md-theme="quiet"')
     expect(html).toContain('data-md-scope=')
@@ -61,7 +61,7 @@ describe('Markdown file preview', () => {
     expect(markdownFileReference('..\\README.md', 'C:\\project\\docs\\guide.md')).toEqual({ path: 'C:/project/README.md', line: null })
     expect(markdownFileReference('https://example.com/a', '/project/docs/guide.md')).toBeNull()
     expect(render('[Next](next.md)')).toContain('title="/project/docs/next.md"')
-    expect(render('![Diagram](images/diagram.png)')).toContain('src="antumi-preview://file/project/docs/images/diagram.png"')
+    expect(render('![Diagram](images/diagram.png)')).toContain('src="tutulab-preview://file/project/docs/images/diagram.png"')
   })
 
   it('removes executable HTML and offers remote images as links', () => {

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { isLocalHost, type BrowserDownload, type BrowserNavigationOutcome } from '@antumi/protocol'
-import { BROWSER_HOST_PROTOCOL_VERSION, type BrowserHostEndpoint, type BrowserHostEvent, type BrowserHostMethod, type BrowserHostParams, type BrowserHostResult, type HostTab } from '@antumi/protocol/node'
+import { isLocalHost, type BrowserDownload, type BrowserNavigationOutcome } from '@tutulab/protocol'
+import { BROWSER_HOST_PROTOCOL_VERSION, type BrowserHostEndpoint, type BrowserHostEvent, type BrowserHostMethod, type BrowserHostParams, type BrowserHostResult, type HostTab } from '@tutulab/protocol/node'
 import type { HostLink } from './browser-host-client'
 import { pngBytes } from './image-fixtures'
 import { Rejection } from './rejection'

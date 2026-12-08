@@ -4,7 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { SkillRepo } from '@antumi/protocol'
+import type { SkillRepo } from '@tutulab/protocol'
 import { parseSkillFrontmatter } from './skill-manifest'
 import { SkillsLibrary, skillRepoId } from './skills-library'
 
@@ -34,12 +34,12 @@ describe('SkillsLibrary', () => {
   const url = () => pathToFileURL(upstream).href
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-skills-lib-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-skills-lib-'))
     // Named by its last two path segments, as a GitHub URL is by its owner and name.
     upstream = path.join(root, 'root', 'upstream')
     execFileSync('git', ['init', '-q', '-b', 'main', upstream])
-    git(upstream, 'config', 'user.name', 'Antumi Test')
-    git(upstream, 'config', 'user.email', 'antumi@example.com')
+    git(upstream, 'config', 'user.name', 'tutuLab Test')
+    git(upstream, 'config', 'user.email', 'tutulab@example.com')
     writeFileSync(path.join(upstream, 'README.md'), '# Skills\n')
     mkdirSync(path.join(upstream, '.claude-plugin'))
     writeFileSync(path.join(upstream, '.claude-plugin', 'plugin.json'), '{"name":"test-skills","version":"0.1.0"}')
@@ -355,13 +355,13 @@ describe('SkillsLibrary', () => {
   })
 
   it('installs and moves pins without invoking a required smudge filter', async () => {
-    writeFileSync(path.join(upstream, '.gitattributes'), '*.md filter=antumi-test\n')
+    writeFileSync(path.join(upstream, '.gitattributes'), '*.md filter=tutulab-test\n')
     const first = commit('configure filter')
     vi.stubEnv('GIT_CONFIG_COUNT', '2')
-    vi.stubEnv('GIT_CONFIG_KEY_0', 'filter.antumi-test.required')
+    vi.stubEnv('GIT_CONFIG_KEY_0', 'filter.tutulab-test.required')
     vi.stubEnv('GIT_CONFIG_VALUE_0', 'true')
-    vi.stubEnv('GIT_CONFIG_KEY_1', 'filter.antumi-test.smudge')
-    vi.stubEnv('GIT_CONFIG_VALUE_1', 'antumi-test-missing-filter')
+    vi.stubEnv('GIT_CONFIG_KEY_1', 'filter.tutulab-test.smudge')
+    vi.stubEnv('GIT_CONFIG_VALUE_1', 'tutulab-test-missing-filter')
     try {
       const repo = await library.install(url())
       expect(repo.commit).toBe(first)

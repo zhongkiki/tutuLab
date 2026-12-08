@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { AgentMemory, MAX_EVERYWHERE_MEMORY_CHARS, MAX_PROJECT_MEMORY_CHARS, RpcRequest, createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { AgentMemory, MAX_EVERYWHERE_MEMORY_CHARS, MAX_PROJECT_MEMORY_CHARS, RpcRequest, createRpcClient, type RpcConnection } from '@tutulab/protocol'
 import { callMemories, callMemoriesText, callNotePlace, memoryAfter, memoryGroups, memoryNearlyFull, memoryProjectName, memoryProjectNames, memoryReplaced, memoryScopes, repeatedClick, saveAgentMemory, withAccepted, workedInProject, writingNext } from './agent-memories'
 import { changeAgentMemories, loadAgentMemories, useCore, watchAgentMemories } from './core-store'
 
@@ -279,6 +279,6 @@ describe('saving the user\'s own entry', () => {
   })
 
   it('says so without a connection', async () => {
-    expect((await saveAgentMemory(null, { profileId: PROFILE, text: 'x', project: null })).problem).toBe('尚未连接到 Antumi core')
+    expect((await saveAgentMemory(null, { profileId: PROFILE, text: 'x', project: null })).problem).toBe('尚未连接到 tutuLab core')
   })
 })

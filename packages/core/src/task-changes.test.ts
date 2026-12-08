@@ -17,7 +17,7 @@ describe('task changes', () => {
   }
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-changes-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-changes-'))
     repo = path.join(root, 'app')
     execFileSync('git', ['init', '-q', '-b', 'main', repo])
     writeFileSync(path.join(repo, 'a.txt'), 'one\ntwo\n')
@@ -30,7 +30,7 @@ describe('task changes', () => {
   afterEach(() => rmSync(root, { recursive: true, force: true }))
 
   it('lists committed and uncommitted work since the branch started, and nothing main did after', async () => {
-    const dir = worktree('antumi/x', 'HEAD')
+    const dir = worktree('tutulab/x', 'HEAD')
     writeFileSync(path.join(repo, 'main.txt'), 'later on main\n')
     git(repo, 'add', '.')
     git(repo, 'commit', '-q', '-m', 'main moved on')
@@ -43,7 +43,7 @@ describe('task changes', () => {
     writeFileSync(path.join(dir, 'logo.bin'), Buffer.from([0, 1, 2, 0]))
     git(dir, 'add', 'logo.bin')
 
-    const changes = await repoChanges({ path: repo, worktreePath: dir, branch: 'antumi/x', startRef: null, start: null })
+    const changes = await repoChanges({ path: repo, worktreePath: dir, branch: 'tutulab/x', startRef: null, start: null })
     expect(changes.commits.map((commit) => commit.subject)).toEqual(['edit a, rename old'])
     expect(changes.files).toEqual([
       { path: 'a.txt', oldPath: null, kind: 'modified', additions: 2, deletions: 1 },
@@ -55,42 +55,42 @@ describe('task changes', () => {
   })
 
   it('leaves a dependency\'s work out when the branch was stacked on it', async () => {
-    const dep = worktree('antumi/dep', 'HEAD')
+    const dep = worktree('tutulab/dep', 'HEAD')
     writeFileSync(path.join(dep, 'dep.txt'), 'dependency\n')
     git(dep, 'add', '.')
     git(dep, 'commit', '-q', '-m', 'dep work')
-    const dir = worktree('antumi/task', 'antumi/dep')
+    const dir = worktree('tutulab/task', 'tutulab/dep')
     writeFileSync(path.join(dir, 'task.txt'), 'task\n')
     git(dir, 'add', '.')
     git(dir, 'commit', '-q', '-m', 'task work')
 
-    const changes = await repoChanges({ path: repo, worktreePath: dir, branch: 'antumi/task', startRef: null, start: null })
+    const changes = await repoChanges({ path: repo, worktreePath: dir, branch: 'tutulab/task', startRef: null, start: null })
     expect(changes.commits.map((commit) => commit.subject)).toEqual(['task work'])
     expect(changes.files.map((file) => file.path)).toEqual(['task.txt'])
   })
 
-  it('counts from the start Antumi recorded, which need not be anywhere near the repo\'s HEAD', async () => {
+  it('counts from the start tutuLab recorded, which need not be anywhere near the repo\'s HEAD', async () => {
     git(repo, 'branch', 'upstream')
     const upstream = worktree('upstream-wt', 'upstream')
     git(upstream, 'commit', '-q', '--allow-empty', '-m', 'upstream moved on')
     const start = git(upstream, 'rev-parse', 'HEAD')
-    const dir = worktree('antumi/x', start)
+    const dir = worktree('tutulab/x', start)
     git(dir, 'commit', '-q', '--allow-empty', '-m', 'task')
     git(repo, 'reflog', 'expire', '--expire=now', '--all')
 
     const recorded = { ref: 'origin/main', commit: start, note: null, at: 0 }
-    const changes = await repoChanges({ path: repo, worktreePath: dir, branch: 'antumi/x', startRef: null, start: recorded })
+    const changes = await repoChanges({ path: repo, worktreePath: dir, branch: 'tutulab/x', startRef: null, start: recorded })
     expect(changes.commits.map((commit) => commit.subject)).toEqual(['task'])
     expect(changes.base).toBe(start.slice(0, 7))
   })
 
   it('falls back to the fork point with the repo\'s HEAD once the reflog is gone', async () => {
-    const dir = worktree('antumi/x', 'HEAD')
+    const dir = worktree('tutulab/x', 'HEAD')
     git(dir, 'commit', '-q', '--allow-empty', '-m', 'task')
     git(repo, 'commit', '-q', '--allow-empty', '-m', 'main moved on')
     git(repo, 'reflog', 'expire', '--expire=now', '--all')
 
-    const changes = await repoChanges({ path: repo, worktreePath: dir, branch: 'antumi/x', startRef: null, start: null })
+    const changes = await repoChanges({ path: repo, worktreePath: dir, branch: 'tutulab/x', startRef: null, start: null })
     expect(changes.commits.map((commit) => commit.subject)).toEqual(['task'])
   })
 
@@ -99,10 +99,10 @@ describe('task changes', () => {
   })
 
   it('diffs one changed file, new ones included, and refuses any path outside the change list', async () => {
-    const dir = worktree('antumi/x', 'HEAD')
+    const dir = worktree('tutulab/x', 'HEAD')
     writeFileSync(path.join(dir, 'a.txt'), 'one\ntwo\nthree\n')
     writeFileSync(path.join(dir, 'c.txt'), 'new file\n')
-    const task = { path: repo, worktreePath: dir, branch: 'antumi/x', startRef: null, start: null }
+    const task = { path: repo, worktreePath: dir, branch: 'tutulab/x', startRef: null, start: null }
 
     expect((await fileDiff(task, 'a.txt')).diff).toContain('+three')
     expect(await fileDiff(task, 'c.txt')).toMatchObject({ diff: expect.stringContaining('+new file'), truncated: false })

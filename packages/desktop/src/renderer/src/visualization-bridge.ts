@@ -9,7 +9,7 @@ const Control = z.object({ id: z.string().max(100), label: z.string().max(200), 
 ]))
 export const VisualizationPanel = z.object({ id: z.string().max(100), label: z.string().max(200), controls: z.array(Control).max(12) })
 export type VisualizationPanel = z.infer<typeof VisualizationPanel>
-export const VisualizationMessage = z.intersection(z.object({ antumiVisualization: z.string() }), z.discriminatedUnion('kind', [
+export const VisualizationMessage = z.intersection(z.object({ tutulabVisualization: z.string() }), z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('ready') }),
   z.object({ kind: z.literal('height'), height: z.number().finite().nonnegative().max(10_000) }),
   z.object({ kind: z.literal('controls'), panels: z.array(VisualizationPanel).max(12) }),

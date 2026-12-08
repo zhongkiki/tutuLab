@@ -3,8 +3,8 @@ import path from 'node:path'
 import type { AgentLaunch, AgentStage } from '../agent-adapter'
 import { clearMcpReadyFile } from '../mcp-ready-file'
 
-// The primary agents Antumi adds for its own modes, as CodeArts lists them for ACP.
-export const CODEARTS_AGENTS = { auto: 'antumi-auto', plan: 'antumi-plan', readOnly: 'antumi-readonly', bypass: 'antumi-bypass' } as const
+// The primary agents tutuLab adds for its own modes, as CodeArts lists them for ACP.
+export const CODEARTS_AGENTS = { auto: 'tutulab-auto', plan: 'tutulab-plan', readOnly: 'tutulab-readonly', bypass: 'tutulab-bypass' } as const
 
 // What the plugin holds the session to: the folders it may write beside the project, those it may
 // only read, those never edited whatever the mode, and the file it writes once loaded.
@@ -13,11 +13,11 @@ export type CodeartsRules = { ready: string; writable: string[]; readable: strin
 type Stage = Pick<AgentStage, 'sessionsRoot' | 'conversationId' | 'stageId'>
 
 export function codeartsPluginFile(stage: Stage): string {
-  return path.join(stage.sessionsRoot, stage.conversationId, 'codearts', `antumi-permissions-${stage.stageId}.mjs`)
+  return path.join(stage.sessionsRoot, stage.conversationId, 'codearts', `tutulab-permissions-${stage.stageId}.mjs`)
 }
 
 export function codeartsPluginReadyFile(stage: Stage): string {
-  return path.join(stage.sessionsRoot, stage.conversationId, 'codearts', `antumi-permissions-${stage.stageId}.ready`)
+  return path.join(stage.sessionsRoot, stage.conversationId, 'codearts', `tutulab-permissions-${stage.stageId}.ready`)
 }
 
 // A readable entry is a file, or a folder's whole content written folder/** or folder/*.
@@ -36,8 +36,8 @@ export function codeartsRules(stage: Stage, launch: Pick<AgentLaunch, 'extraProj
 
 // CodeArts answers a permission request from its own run mode and whitelist, never from the rules
 // of an agent its config defines, and allows every edit. Its plugins see each request first and
-// may settle it, which is where Antumi's modes are kept. The plugin names a request's session
-// mode from the last prompt a primary agent of Antumi's or Build took: a subagent's session runs
+// may settle it, which is where tutuLab's modes are kept. The plugin names a request's session
+// mode from the last prompt a primary agent of tutuLab's or Build took: a subagent's session runs
 // for the one that started it, and the process holds one conversation at a time.
 export function codeartsPluginSource(rules: CodeartsRules): string {
   return `import { mkdir, writeFile } from 'node:fs/promises'
@@ -67,7 +67,7 @@ const READABLE = roots(RULES.readable)
 const FENCED = roots(RULES.fenced)
 const secret = (file) => /^\\.env(\\..+)?$/.test(path.basename(file)) && path.basename(file) !== '.env.example'
 
-export const AntumiPermissions = async ({ directory, worktree }) => {
+export const TutuLabPermissions = async ({ directory, worktree }) => {
   const base = worktree && worktree !== '/' ? worktree : directory
   // The project the session works in is its to write, as the other projects are.
   const WRITABLE = [...EXTRA, ...roots([directory, base])]

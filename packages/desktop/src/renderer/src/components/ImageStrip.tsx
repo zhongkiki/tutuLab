@@ -1,6 +1,6 @@
 import { getLocale, t, tr } from '../i18n'
 import { useRef } from 'react'
-import { IMAGE_MIME_TYPES, imageLabel, type TaskImage } from '@antumi/protocol'
+import { IMAGE_MIME_TYPES, imageLabel, type TaskImage } from '@tutulab/protocol'
 import { useImageUrl } from '../attachment-images'
 
 function Thumbnail({

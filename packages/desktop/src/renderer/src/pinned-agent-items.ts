@@ -1,4 +1,4 @@
-import type { AgentProfile, Conversation } from '@antumi/protocol'
+import type { AgentProfile, Conversation } from '@tutulab/protocol'
 import { arrangeItems, itemArchived, sortItems, type ListItem } from './conversation-list-items'
 import type { Preferences } from './preferences'
 

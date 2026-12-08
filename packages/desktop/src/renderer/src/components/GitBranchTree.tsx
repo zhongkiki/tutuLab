@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
-import type { GitBranch, GitTag } from '@antumi/protocol'
+import type { GitBranch, GitTag } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { branchGroupIds, branchMatch, branchRows, type BranchRow } from '../git-branches'
 import { setPreference, usePreferences } from '../preferences'

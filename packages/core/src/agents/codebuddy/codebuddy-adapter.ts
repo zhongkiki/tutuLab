@@ -29,7 +29,7 @@ export const codebuddy: AgentAdapter = {
     args: [
       '--acp',
       ...[...new Set([...launch.extraProjects, ...(launch.references ?? []), ...(launch.knowledgeBase ? [launch.knowledgeBase.path] : [])])].flatMap((dir) => ['--add-dir', dir]),
-      // Antumi's skills bundle, laid out as a Claude Code plugin, which the CLI loads from a folder.
+      // tutuLab's skills bundle, laid out as a Claude Code plugin, which the CLI loads from a folder.
       ...(launch.skills ? ['--plugin-dir', launch.skills.dir] : [])
     ],
     ...withEnv({ ...launch.account?.env, ...(launch.nativeMemory === 'off' ? NO_AUTO_MEMORY : {}) })
@@ -40,8 +40,8 @@ export const codebuddy: AgentAdapter = {
   // Its files come back only from its desktop sandbox's backups, which the CLI does not keep.
   session: { preassignedId: false, folderBound: true, nativeFork: 'none', rewind: { messages: 'any', files: false } },
   startTimeoutMs: 60_000,
-  // Auto and Bypass approve MCP calls themselves; Antumi keeps its terminal approval policy.
-  mcpApproval: 'antumi',
+  // Auto and Bypass approve MCP calls themselves; tutuLab keeps its terminal approval policy.
+  mcpApproval: 'tutulab',
   catalog: codebuddyCatalog,
   detect: detectCodebuddy,
   // Only the user's own account signs in in a terminal: the others are API keys, which core reads.

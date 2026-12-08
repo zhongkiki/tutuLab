@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { MODEL_PROVIDER_PRESETS, type ModelProvider } from '@antumi/protocol'
+import { MODEL_PROVIDER_PRESETS, type ModelProvider } from '@tutulab/protocol'
 import { parseGlmQuota, readGlmPlanUsage } from './glm-plan-usage'
 
 const quota = { code: 200, msg: 'ok', success: true, data: { level: 'pro', limits: [

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Conversation, TaskRepo } from '@antumi/protocol'
+import { Conversation, TaskRepo } from '@tutulab/protocol'
 import { conversationsByProject } from './conversation-projects'
 
 const chat = (id: string, changes: Partial<Conversation> = {}) => Conversation.parse({

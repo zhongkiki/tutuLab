@@ -9,7 +9,7 @@ function play(effect: string): void {
   try {
     if (!vibrator.isSupportEffectSync(effect)) return;
     vibrator.startVibration({ type: 'preset', effectId: effect, count: 1 }, { usage: 'touch' })
-      .catch((error: BusinessError) => console.info(`[antumi] haptic skipped: ${error.message}`));
+      .catch((error: BusinessError) => console.info(`[tutulab] haptic skipped: ${error.message}`));
   } catch {
     // No vibrator, or no permission: nothing to feel.
   }

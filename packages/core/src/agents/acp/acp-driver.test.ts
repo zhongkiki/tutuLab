@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { diffCounts, type ChatItem } from '@antumi/protocol'
+import { diffCounts, type ChatItem } from '@tutulab/protocol'
 import type { ChatStageOptions } from '../../chat-driver'
 import { AcpDriver } from './acp-driver'
 import type { AcpDialect } from './acp-dialect'
@@ -193,7 +193,7 @@ describe('ACP without a dialect of its own', () => {
     expect(JSON.stringify(driver.send('again').wire)).not.toContain('知识库')
   })
 
-  it('switches modes by the ids its dialect maps Antumi\'s to', () => {
+  it('switches modes by the ids its dialect maps tutuLab\'s to', () => {
     const driver = opened()
     expect(Request.parse(driver.setOption('permissionMode', 'plan')[0])).toMatchObject({ method: 'session/set_mode', params: { modeId: 'plan' } })
     expect(() => driver.setOption('permissionMode', 'readOnly')).toThrow()
@@ -223,8 +223,8 @@ describe('ACP without a dialect of its own', () => {
   })
 
   it('on a provider, offers only its models, keeps no cost, and fails rather than run another model', () => {
-    const providerModels = [{ id: 'antumi-ark/ark-code-latest', label: 'Ark Code', description: null, efforts: [], isDefault: true }]
-    const models = { currentModelId: 'antumi-ark/ark-code-latest', availableModels: [{ modelId: 'opencode/big-pickle', name: 'Big Pickle' }, { modelId: 'antumi-ark/ark-code-latest', name: 'ark-code-latest' }] }
+    const providerModels = [{ id: 'tutulab-ark/ark-code-latest', label: 'Ark Code', description: null, efforts: [], isDefault: true }]
+    const models = { currentModelId: 'tutulab-ark/ark-code-latest', availableModels: [{ modelId: 'opencode/big-pickle', name: 'Big Pickle' }, { modelId: 'tutulab-ark/ark-code-latest', name: 'ark-code-latest' }] }
     const start = (model: string) => {
       const driver = new AcpDriver(plain, 'stage', { ...OPTIONS, providerModels, preferred: { model } })
       due(driver)
@@ -233,9 +233,9 @@ describe('ACP without a dialect of its own', () => {
       receive(driver, { id: 'plain-session', result: { sessionId: 'session', modes, models } })
       return driver
     }
-    const driver = start('antumi-ark/ark-code-latest')
+    const driver = start('tutulab-ark/ark-code-latest')
     expect(driver.failure()).toBeNull()
-    expect(items(driver, 'state').at(-1)?.models).toEqual([{ id: 'antumi-ark/ark-code-latest', label: 'Ark Code', description: null, efforts: [], isDefault: true }])
+    expect(items(driver, 'state').at(-1)?.models).toEqual([{ id: 'tutulab-ark/ark-code-latest', label: 'Ark Code', description: null, efforts: [], isDefault: true }])
     const message = driver.send('hi')
     driver.apply({ dir: 'out', at: 3, frame: message.logged })
     receive(driver, { method: 'session/update', params: { sessionId: 'session', update: { sessionUpdate: 'usage_update', used: 1000, size: 200000, cost: { amount: 0.5, currency: 'USD' } } } })
@@ -395,13 +395,13 @@ describe('ACP agents that run a little off the standard', () => {
   it.each([{ name: 'call_mcp_tool' }, { kind: 'execute' }])('passes the previous resolved name and output context on an incremental $name $kind frame', (patch) => {
     const dialect: AcpDialect = { ...plain,
       toolName: (raw, name, _title, _id, context) => {
-        if (raw !== undefined) return 'antumi.show_preview'
-        expect(context?.previous).toBe('antumi.show_preview')
+        if (raw !== undefined) return 'tutulab.show_preview'
+        expect(context?.previous).toBe('tutulab.show_preview')
         expect(name).toBe(patch.name)
         return context?.previous ?? null
       },
       toolOutput: (_raw, context) => {
-        expect(context?.name).toBe('antumi.show_preview')
+        expect(context?.name).toBe('tutulab.show_preview')
         return undefined
       }
     }
@@ -409,7 +409,7 @@ describe('ACP agents that run a little off the standard', () => {
     prompt(driver)
     update(driver, { sessionUpdate: 'tool_call', toolCallId: 'mcp', name: 'call_mcp_tool', kind: 'execute', rawInput: {} })
     update(driver, { sessionUpdate: 'tool_call_update', toolCallId: 'mcp', ...patch, status: 'completed', rawOutput: { exit_code: 0, ok: true }, content: [{ type: 'content', content: { type: 'text', text: 'Preview ready' } }] })
-    expect(items(driver, 'tool')[0]).toMatchObject({ name: 'antumi.show_preview', output: 'Preview ready', status: 'done' })
+    expect(items(driver, 'tool')[0]).toMatchObject({ name: 'tutulab.show_preview', output: 'Preview ready', status: 'done' })
     expect(items(driver, 'tool')[0]?.execution).toBeUndefined()
   })
 
@@ -1050,7 +1050,7 @@ describe('ACP takeover edge cases', () => {
       ...plain,
       readOnlyMode: 'ask',
       readOnlyRefusal: (_params, { kind, command }) => kind === 'execute' && command !== 'git status'
-        ? { detail: '只读模式，Antumi 已拒绝执行非只读命令', ...(command ? { title: command } : {}) }
+        ? { detail: '只读模式，tutuLab 已拒绝执行非只读命令', ...(command ? { title: command } : {}) }
         : null
     }
     const driver = new AcpDriver(dialect, 'stage', { ...OPTIONS, readOnly: true })
@@ -1066,7 +1066,7 @@ describe('ACP takeover edge cases', () => {
       params: { sessionId: 'session', toolCall: { toolCallId: 'py', title: 'python', kind: 'execute', rawInput: { command: 'python -c "open(\'x\',\'w\').write(\'1\')"' } }, options }
     })
     expect(due(driver)).toEqual([{ jsonrpc: '2.0', id: 21, result: { outcome: { outcome: 'selected', optionId: 'no' } } }])
-    expect(items(driver, 'approval')[0]).toMatchObject({ resolution: 'denied', detail: '只读模式，Antumi 已拒绝执行非只读命令' })
+    expect(items(driver, 'approval')[0]).toMatchObject({ resolution: 'denied', detail: '只读模式，tutuLab 已拒绝执行非只读命令' })
 
     receive(driver, {
       id: 22,

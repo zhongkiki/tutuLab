@@ -1,4 +1,4 @@
-import { RpcError } from '@antumi/protocol'
+import { RpcError } from '@tutulab/protocol'
 import { ZodError } from 'zod'
 import { t } from './i18n'
 

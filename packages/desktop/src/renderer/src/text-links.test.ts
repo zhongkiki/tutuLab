@@ -48,11 +48,11 @@ describe('textLinks', () => {
 describe('shortLink', () => {
   it('drops the scheme, a leading www. and a closing slash', () => {
     expect(shortLink('https://www.example.com/')).toBe('example.com')
-    expect(shortLink('http://github.com/flyhero/antumi/pull/12')).toBe('github.com/flyhero/antumi/pull/12')
+    expect(shortLink('http://github.com/zhongkiki/tutuLab/pull/12')).toBe('github.com/zhongkiki/tutuLab/pull/12')
   })
 
   it('keeps the host and the end of a long path', () => {
-    const short = shortLink('https://github.com/flyhero/antumi/blob/main/packages/desktop/src/renderer/src/text-links.ts')
+    const short = shortLink('https://github.com/zhongkiki/tutuLab/blob/main/packages/desktop/src/renderer/src/text-links.ts')
     expect(short.length).toBe(36)
     expect(short.startsWith('github.com/…')).toBe(true)
     expect(short.endsWith('/text-links.ts')).toBe(true)

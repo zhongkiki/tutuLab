@@ -14,7 +14,7 @@ beforeEach(() => {
     setItem: (key: string, value: string) => storage.set(key, value)
   })
   vi.stubGlobal('window', {
-    antumi: { requestPopupDefaultMode: () => response },
+    tutulab: { requestPopupDefaultMode: () => response },
     addEventListener: events.addEventListener.bind(events)
   })
 })
@@ -48,25 +48,25 @@ it('remembers ignored Agent releases by backend after restarting', async () => {
 })
 
 it('remembers a provider per agent, including native configuration and unavailable provider IDs', async () => {
-  storage.set('antumi.preferences', JSON.stringify({ defaultProviders: { claude: 'gateway-123', codex: null } }))
+  storage.set('tutulab.preferences', JSON.stringify({ defaultProviders: { claude: 'gateway-123', codex: null } }))
   const { usePreferences, setPreference } = await import('./preferences')
   expect(usePreferences.getState().defaultProviders).toEqual({ claude: 'gateway-123', codex: null })
   setPreference('defaultProviders', { claude: 'another-gateway', codex: null })
-  expect(JSON.parse(storage.get('antumi.preferences') ?? '{}').defaultProviders).toEqual({ claude: 'another-gateway', codex: null })
+  expect(JSON.parse(storage.get('tutulab.preferences') ?? '{}').defaultProviders).toEqual({ claude: 'another-gateway', codex: null })
 })
 
 describe('project color preferences', () => {
   it('persists color choices and loads them after a restart', async () => {
     const { setPreference } = await import('./preferences')
-    setPreference('projectColors', { '/projects/antumi': 'purple' })
-    expect(JSON.parse(storage.get('antumi.preferences') ?? '{}').projectColors).toEqual({ '/projects/antumi': 'purple' })
+    setPreference('projectColors', { '/projects/tutulab': 'purple' })
+    expect(JSON.parse(storage.get('tutulab.preferences') ?? '{}').projectColors).toEqual({ '/projects/tutulab': 'purple' })
     vi.resetModules()
     const { usePreferences } = await import('./preferences')
-    expect(usePreferences.getState().projectColors).toEqual({ '/projects/antumi': 'purple' })
+    expect(usePreferences.getState().projectColors).toEqual({ '/projects/tutulab': 'purple' })
   })
 
   it('defaults old preferences and discards invalid colors without losing the theme', async () => {
-    storage.set('antumi.preferences', JSON.stringify({ theme: 'dark', projectColors: { '/projects/app': 'invalid' } }))
+    storage.set('tutulab.preferences', JSON.stringify({ theme: 'dark', projectColors: { '/projects/app': 'invalid' } }))
     const { usePreferences } = await import('./preferences')
     expect(usePreferences.getState().projectColors).toEqual({})
     expect(usePreferences.getState().theme).toBe('dark')
@@ -84,7 +84,7 @@ describe('island preference defaults', () => {
   })
 
   it.each(['off', 'requests', 'always'])('preserves the saved mode %s', async (island) => {
-    storage.set('antumi.preferences', JSON.stringify({ island }))
+    storage.set('tutulab.preferences', JSON.stringify({ island }))
     const { followPreferences, usePreferences, DEFAULT_PREFERENCES } = await import('./preferences')
     followPreferences()
     resolveDefault('always')
@@ -94,7 +94,7 @@ describe('island preference defaults', () => {
   })
 
   it.each([true, false])('preserves the legacy request popup switch %s', async (requestPopup) => {
-    storage.set('antumi.preferences', JSON.stringify({ requestPopup }))
+    storage.set('tutulab.preferences', JSON.stringify({ requestPopup }))
     const { followPreferences, usePreferences } = await import('./preferences')
     followPreferences()
     resolveDefault('always')
@@ -114,8 +114,8 @@ describe('island preference defaults', () => {
   it('keeps a choice received from another window while waiting for the display', async () => {
     const { followPreferences, usePreferences } = await import('./preferences')
     followPreferences()
-    storage.set('antumi.preferences', JSON.stringify({ island: 'off' }))
-    events.dispatchEvent(Object.assign(new Event('storage'), { key: 'antumi.preferences' }))
+    storage.set('tutulab.preferences', JSON.stringify({ island: 'off' }))
+    events.dispatchEvent(Object.assign(new Event('storage'), { key: 'tutulab.preferences' }))
     resolveDefault('always')
     await Promise.resolve()
     expect(usePreferences.getState().island).toBe('off')
@@ -128,7 +128,7 @@ describe('island preference defaults', () => {
     resolveDefault('always')
     await Promise.resolve()
     expect(usePreferences.getState()).toMatchObject({ island: 'always', notifications: false })
-    expect(JSON.parse(storage.get('antumi.preferences') ?? '{}')).toMatchObject({ island: 'always', notifications: false })
+    expect(JSON.parse(storage.get('tutulab.preferences') ?? '{}')).toMatchObject({ island: 'always', notifications: false })
   })
 
   it('uses the safe fallback with an older desktop bridge', async () => {
@@ -146,14 +146,14 @@ describe('group chats joining the conversation list', () => {
     [{ showArchivedDiscussions: true }, 'all', true],
     [{ showArchivedConversations: true, sidebarDiscussions: true }, 'all', true]
   ])('carries %j over once', async (saved, kinds, archived) => {
-    storage.set('antumi.preferences', JSON.stringify(saved))
+    storage.set('tutulab.preferences', JSON.stringify(saved))
     const { usePreferences } = await import('./preferences')
     expect(usePreferences.getState().conversationKinds).toBe(kinds)
     expect(usePreferences.getState().showArchivedConversations).toBe(archived)
   })
 
   it('leaves a choice made since alone', async () => {
-    storage.set('antumi.preferences', JSON.stringify({ conversationKinds: 'discussions', sidebarDiscussions: false, showArchivedDiscussions: true }))
+    storage.set('tutulab.preferences', JSON.stringify({ conversationKinds: 'discussions', sidebarDiscussions: false, showArchivedDiscussions: true }))
     const { usePreferences } = await import('./preferences')
     expect(usePreferences.getState().conversationKinds).toBe('discussions')
     expect(usePreferences.getState().showArchivedConversations).toBe(false)
@@ -166,27 +166,27 @@ describe('the sidebar splitting into a menu and a list', () => {
     [{ sidebarWidth: 400 }, 344],
     [{ sidebarWidth: 240 }, 240]
   ])('gives the list the room the one column had beside the icon menu: %j', async (saved, width) => {
-    storage.set('antumi.preferences', JSON.stringify(saved))
+    storage.set('tutulab.preferences', JSON.stringify(saved))
     const { usePreferences } = await import('./preferences')
     expect(usePreferences.getState().conversationListWidth).toBe(width)
   })
 
   it('keeps a sidebar that was put away out of the way, down to the icons', async () => {
-    storage.set('antumi.preferences', JSON.stringify({ sidebarHidden: true }))
+    storage.set('tutulab.preferences', JSON.stringify({ sidebarHidden: true }))
     const { usePreferences } = await import('./preferences')
     expect(usePreferences.getState().sidebarMenuCollapsed).toBe(true)
     expect(usePreferences.getState().sidebarHidden).toBe(true)
   })
 
   it('keeps the one column for a sidebar that showed', async () => {
-    storage.set('antumi.preferences', JSON.stringify({ sidebarWidth: 400 }))
+    storage.set('tutulab.preferences', JSON.stringify({ sidebarWidth: 400 }))
     const { usePreferences } = await import('./preferences')
     expect(usePreferences.getState().sidebarMenuCollapsed).toBe(false)
     expect(usePreferences.getState().sidebarWidth).toBe(400)
   })
 
   it('leaves a list width set since alone', async () => {
-    storage.set('antumi.preferences', JSON.stringify({ sidebarWidth: 400, sidebarMenuCollapsed: true, conversationListWidth: 300 }))
+    storage.set('tutulab.preferences', JSON.stringify({ sidebarWidth: 400, sidebarMenuCollapsed: true, conversationListWidth: 300 }))
     const { usePreferences } = await import('./preferences')
     expect(usePreferences.getState().conversationListWidth).toBe(300)
   })
@@ -206,14 +206,14 @@ describe('windows sharing preferences', () => {
   })
 
   it('keeps preferences a newer version saved', async () => {
-    storage.set('antumi.preferences', JSON.stringify({ palette: 'nord', laterSetting: 'kept' }))
+    storage.set('tutulab.preferences', JSON.stringify({ palette: 'nord', laterSetting: 'kept' }))
     const { setPreference } = await import('./preferences')
     setPreference('theme', 'dark')
-    expect(JSON.parse(storage.get('antumi.preferences') ?? '{}')).toMatchObject({ palette: 'nord', laterSetting: 'kept', theme: 'dark' })
+    expect(JSON.parse(storage.get('tutulab.preferences') ?? '{}')).toMatchObject({ palette: 'nord', laterSetting: 'kept', theme: 'dark' })
   })
 
   it('stores what was carried over, so a later change is not undone', async () => {
-    storage.set('antumi.preferences', JSON.stringify({ showArchivedDiscussions: true }))
+    storage.set('tutulab.preferences', JSON.stringify({ showArchivedDiscussions: true }))
     const { setPreference } = await import('./preferences')
     setPreference('showArchivedConversations', false)
     vi.resetModules()
@@ -259,10 +259,10 @@ describe('backdrop preferences', () => {
     expect(parsePreferences(saved)).not.toHaveProperty('backdrop')
   })
   it('persists the migration once so a later choice survives restarting', async () => {
-    storage.set('antumi.preferences', JSON.stringify({ backdrop: 'sea-glass' }))
+    storage.set('tutulab.preferences', JSON.stringify({ backdrop: 'sea-glass' }))
     const { setPreference, usePreferences } = await import('./preferences')
     expect(usePreferences.getState().backdropMode).toBe('preset')
-    expect(JSON.parse(storage.get('antumi.preferences') ?? '{}')).not.toHaveProperty('backdrop')
+    expect(JSON.parse(storage.get('tutulab.preferences') ?? '{}')).not.toHaveProperty('backdrop')
     setPreference('backdropMode', 'none')
     vi.resetModules()
     const restarted = await import('./preferences')
@@ -293,7 +293,7 @@ describe('companion preferences', () => {
     expect(parsePreferences({ ...old, petMode: 'desktop' })).toMatchObject({ petMode: 'desktop', petLevel: 'off' })
   })
   it('persists the migration and new fields across restart', async () => {
-    storage.set('antumi.preferences', JSON.stringify({ petLevel: 'off' }))
+    storage.set('tutulab.preferences', JSON.stringify({ petLevel: 'off' }))
     const { usePreferences, setPreference } = await import('./preferences')
     expect(usePreferences.getState()).toMatchObject({ petMode: 'off', petLevel: 'medium' })
     setPreference('petMode', 'desktop')
@@ -314,7 +314,7 @@ describe('companion preferences', () => {
     const { followPreferences, usePreferences } = await import('./preferences')
     followPreferences()
     setItemSpy.mockClear()
-    storage.set('antumi.preferences', JSON.stringify({
+    storage.set('tutulab.preferences', JSON.stringify({
       conversationKinds: 'all',
       showArchivedConversations: false,
       sidebarMenuCollapsed: false,
@@ -323,7 +323,7 @@ describe('companion preferences', () => {
       petOpacity: 65,
       petSavedPosition: { x: 10, y: 20, displayId: 1, relX: 0.1, relY: 0.2 }
     }))
-    for (const listener of storageListeners) listener({ key: 'antumi.preferences' })
+    for (const listener of storageListeners) listener({ key: 'tutulab.preferences' })
     expect(usePreferences.getState()).toMatchObject({ petMode: 'desktop', petOpacity: 65, petSavedPosition: { x: 10, y: 20, displayId: 1 } })
     expect(setItemSpy).not.toHaveBeenCalled()
     setItemSpy.mockRestore()

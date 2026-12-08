@@ -237,7 +237,7 @@ describe('first line', () => {
   it('rejects output ahead of the sentinel at once', async () => {
     const input = new PassThrough()
     input.write('Welcome to Ubuntu')
-    await expect(readFirstLine(input, { maxBytes: 4096, prefix: 'ANTUMI-TUNNEL 1 ' })).rejects.toThrow(/before the first line/)
+    await expect(readFirstLine(input, { maxBytes: 4096, prefix: 'TUTULAB-TUNNEL 1 ' })).rejects.toThrow(/before the first line/)
   })
 
   it('times out', async () => {

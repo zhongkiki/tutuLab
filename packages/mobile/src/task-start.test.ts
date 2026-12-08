@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Task } from '@antumi/protocol'
+import type { Task } from '@tutulab/protocol'
 import { startBlockerOf, startModeOf } from './task-start'
 
 function task(overrides: Partial<Task> = {}): Task {

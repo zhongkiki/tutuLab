@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { StateCreator } from 'zustand'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createRpcClient, Task, type Conversation, type RpcConnection, type SourceUpdateSummary } from '@antumi/protocol'
+import { createRpcClient, Task, type Conversation, type RpcConnection, type SourceUpdateSummary } from '@tutulab/protocol'
 import { showSourceUpdates, useCore } from '../core-store'
 import { useConfirmDialog } from '../confirm-dialog'
 import { AllowReplies, allowReplies, SourceCommentBadge, SourceUpdatesButton, SourceUpdatesPanel } from './SourceUpdatesPanel'
@@ -13,7 +13,7 @@ import { conversationSurface } from './chat-surface'
 import { ChatIcon, SourceIcon } from './icons'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 

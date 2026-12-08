@@ -1,4 +1,4 @@
-import { reviewRound, type Discussion, type DiscussionPost } from '@antumi/protocol'
+import { reviewRound, type Discussion, type DiscussionPost } from '@tutulab/protocol'
 
 // What a review does next once nothing is out, decided from what its posts say. Kept apart from the
 // service so each case can be read and tested on its own.

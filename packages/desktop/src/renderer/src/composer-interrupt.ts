@@ -1,4 +1,4 @@
-import { RpcError, type Conversation, type RpcConnection } from '@antumi/protocol'
+import { RpcError, type Conversation, type RpcConnection } from '@tutulab/protocol'
 import { create } from 'zustand'
 import { perform, showError, useCore } from './core-store'
 import { reasonText } from './labels'

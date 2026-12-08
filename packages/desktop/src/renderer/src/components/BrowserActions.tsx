@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { BrowserCaptureMode, BrowserTab } from '@antumi/protocol'
+import type { BrowserCaptureMode, BrowserTab } from '@tutulab/protocol'
 import { browserContextText, browserConversationChoices, browserConversationTarget, sendBrowserContextToComposer, shownChoices } from '../browser-context'
 import { perform, useCore } from '../core-store'
 import { t } from '../i18n'

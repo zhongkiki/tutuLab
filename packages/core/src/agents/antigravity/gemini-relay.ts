@@ -1,17 +1,17 @@
 import { randomBytes, timingSafeEqual } from 'node:crypto'
 import { createServer, type IncomingHttpHeaders, type IncomingMessage, type Server, type ServerResponse } from 'node:http'
 import { Agent, ProxyAgent, fetch as undiciFetch, type Dispatcher } from 'undici'
-import { normalizeProxyUrl, type GeminiAuth, type GeminiProxy } from '@antumi/protocol'
+import { normalizeProxyUrl, type GeminiAuth, type GeminiProxy } from '@tutulab/protocol'
 import { readExplicitEnvProxy } from '../../agent-proxy'
 import { failureText, geminiApiBase, geminiModelPath, geminiRequestHeaders, trimmed, withProviderHeaders } from '../../provider-request'
 import { bypassed } from '../../system-proxy'
 
 export const GEMINI_RELAY_ENV = {
-  upstreamUrl: 'ANTUMI_GEMINI_UPSTREAM_URL',
-  auth: 'ANTUMI_GEMINI_AUTH',
-  proxy: 'ANTUMI_GEMINI_PROXY',
-  headers: 'ANTUMI_GEMINI_HEADERS',
-  modelPaths: 'ANTUMI_GEMINI_MODEL_PATHS'
+  upstreamUrl: 'TUTULAB_GEMINI_UPSTREAM_URL',
+  auth: 'TUTULAB_GEMINI_AUTH',
+  proxy: 'TUTULAB_GEMINI_PROXY',
+  headers: 'TUTULAB_GEMINI_HEADERS',
+  modelPaths: 'TUTULAB_GEMINI_MODEL_PATHS'
 } as const
 
 // Local loopback HTTP relay between agy's Gemini SDK and a Gemini-compatible provider:

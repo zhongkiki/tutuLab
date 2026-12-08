@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AgentProfile, Squad } from '@antumi/protocol'
+import { AgentProfile, Squad } from '@tutulab/protocol'
 import { matchesListSearch, narrowList, searchNeedle } from './list-search'
 
 const id = (n: number) => `${String(n).padStart(8, '0')}-0000-4000-8000-000000000000`

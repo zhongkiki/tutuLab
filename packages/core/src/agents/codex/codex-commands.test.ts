@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { commandOf } from '@antumi/protocol'
+import { commandOf } from '@tutulab/protocol'
 import { codexCommand, requestText } from './codex-commands'
 
 const skills = [{ name: 'simplify', description: '', path: '/s/SKILL.md' }]

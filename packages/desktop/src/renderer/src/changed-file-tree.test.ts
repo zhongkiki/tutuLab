@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ChangedFile } from '@antumi/protocol'
+import type { ChangedFile } from '@tutulab/protocol'
 import { changedFileTree, orderedChangedFiles, type ChangedFileNode } from './changed-file-tree'
 
 const file = (path: string): ChangedFile => ({ path, oldPath: null, kind: 'modified', additions: 1, deletions: 0 })

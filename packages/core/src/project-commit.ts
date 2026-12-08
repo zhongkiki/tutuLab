@@ -1,4 +1,4 @@
-import type { CommitPushResult, CommitResult, PushResult } from '@antumi/protocol'
+import type { CommitPushResult, CommitResult, PushResult } from '@tutulab/protocol'
 import { git, gitOrNull } from './git-changes'
 import { Rejection } from './rejection'
 import { execFileAsync } from './hidden-exec'

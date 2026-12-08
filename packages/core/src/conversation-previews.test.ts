@@ -10,7 +10,7 @@ describe('conversation previews', () => {
   let artifacts: string
   let previews: ConversationPreviews
   beforeEach(async () => {
-    root = await mkdtemp(path.join(tmpdir(), 'antumi-preview-'))
+    root = await mkdtemp(path.join(tmpdir(), 'tutulab-preview-'))
     artifacts = path.join(root, 'first.previews')
     await mkdir(artifacts)
     previews = new ConversationPreviews((id) => [{ path: path.join(root, `${id}.previews`), anchor: root }])

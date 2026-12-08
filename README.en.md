@@ -1,19 +1,19 @@
 <div align="center">
 
-# Antumi
+# tutuLab
 
 ### Turn your coding agents into bots that stay on call for you.
 
 Give Claude Code or Codex a name, a job, a memory and permissions, and it becomes an agent that works on its own:<br>it has a home conversation, takes bugs and tasks, patrols on a schedule, answers colleagues in team chat, and gathers what needs your sign-off in one place.<br>It runs on the CLIs and sign-ins you already have; any of twenty agents can be the engine.
 
-[![Release](https://img.shields.io/github/v/release/flyhero/antumi?include_prereleases&label=release&color=blue)](https://github.com/flyhero/antumi/releases)
-[![Downloads](https://img.shields.io/github/downloads/flyhero/antumi/total?color=blue)](https://github.com/flyhero/antumi/releases)
+[![Release](https://img.shields.io/github/v/release/zhongkiki/tutuLab?include_prereleases&label=release&color=blue)](https://github.com/zhongkiki/tutuLab/releases)
+[![Downloads](https://img.shields.io/github/downloads/zhongkiki/tutuLab/total?color=blue)](https://github.com/zhongkiki/tutuLab/releases)
 ![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-0078D4?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMy40IDkuOCAydjkuNUgwek0xMSAxLjggMjQgMHYxMS40SDExek0wIDEyLjVoOS44VjIyTDAgMjAuNnpNMTEgMTIuNWgxM1YyNGwtMTMtMS44eiIvPjwvc3ZnPg==)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGVsbGlwc2UgY3g9IjEyIiBjeT0iMTMiIHJ4PSI3IiByeT0iMTAiIGZpbGw9IiMxMTEiLz48ZWxsaXBzZSBjeD0iMTIiIGN5PSIxNS41IiByeD0iNC42IiByeT0iNi41IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iOS44IiBjeT0iNy4yIiByPSIxLjUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxNC4yIiBjeT0iNy4yIiByPSIxLjUiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMCIgY3k9IjcuNCIgcj0iLjciIGZpbGw9IiMxMTEiLz48Y2lyY2xlIGN4PSIxNCIgY3k9IjcuNCIgcj0iLjciIGZpbGw9IiMxMTEiLz48cGF0aCBkPSJNOS44IDkuNmg0LjRMMTIgMTEuNnoiIGZpbGw9IiNGN0E0MUQiLz48ZWxsaXBzZSBjeD0iOCIgY3k9IjIyLjQiIHJ4PSIzIiByeT0iMS40IiBmaWxsPSIjRjdBNDFEIi8+PGVsbGlwc2UgY3g9IjE2IiBjeT0iMjIuNCIgcng9IjMiIHJ5PSIxLjQiIGZpbGw9IiNGN0E0MUQiLz48L3N2Zz4=)
 [![Android](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=white)](docs/MOBILE.md)
-[![HarmonyOS](https://img.shields.io/badge/HarmonyOS-000000?logo=harmonyos&logoColor=white)](https://github.com/flyhero/antumi/releases?q=tag:harmony-v0&expanded=true)
-[![License](https://img.shields.io/github/license/flyhero/antumi?color=lightgrey)](LICENSE)
+[![HarmonyOS](https://img.shields.io/badge/HarmonyOS-000000?logo=harmonyos&logoColor=white)](https://github.com/zhongkiki/tutuLab/releases?q=tag:harmony-v0&expanded=true)
+[![License](https://img.shields.io/github/license/zhongkiki/tutuLab?color=lightgrey)](LICENSE)
 
 **[Download the latest](#download) · [Start in three minutes](#start-in-three-minutes)** · [Agents](#agents-bots-that-do-the-work) · [What it does for you](#what-it-does-for-you) · [Supported agents](#supported-agents) · [Also included](#also-included) · [FAQ](#faq)
 
@@ -42,7 +42,7 @@ Give Claude Code or Codex a name, a job, a memory and permissions, and it become
   <a href="#supported-agents" title="Kiro CLI"><img src="docs/assets/agents/kiro.svg" alt="Kiro CLI" width="32" height="32" /></a>
 </p>
 
-<img src="docs/assets/showcase.png" alt="Antumi on the desktop, the same conversation carried on from a phone, and colleagues asking an agent in Slack, Feishu and DingTalk" />
+<img src="docs/assets/showcase.png" alt="tutuLab on the desktop, the same conversation carried on from a phone, and colleagues asking an agent in Slack, Feishu and DingTalk" />
 
 **One minute:** three bugs, from the inbox all the way to a merge.
 
@@ -52,7 +52,7 @@ https://github.com/user-attachments/assets/74747188-10e9-4d1d-b444-86c867f25c58
 
 ## Agents: bots that do the work
 
-An agent CLI in a terminal answers when you ask. An agent in Antumi has a name, a job and a memory, and knows what to do and how far it may go when no one is watching.
+An agent CLI in a terminal answers when you ask. An agent in tutuLab has a name, a job and a memory, and knows what to do and how far it may go when no one is watching.
 
 In the sidebar, open Agents and click New agent. Start from a template such as Code reviewer or Root cause analyst, or right-click a conversation that went well and choose Save as agent. Pick the agent CLI, model and instructions, and it is ready. Every agent has:
 
@@ -104,7 +104,7 @@ Colleagues mention the agent in Feishu, Lark, DingTalk, WeCom or Slack, and it r
 
 </td>
 <td width="62%">
-<a href="docs/assets/features/channel.webp"><img src="docs/assets/features/channel.webp" alt="Answering in team chat: an agent connected to Feishu, a colleague mentions it in a group, it reads the code and replies there, and Antumi's record shows the question, the answer and the files it read" width="100%" /></a>
+<a href="docs/assets/features/channel.webp"><img src="docs/assets/features/channel.webp" alt="Answering in team chat: an agent connected to Feishu, a colleague mentions it in a group, it reads the code and replies there, and tutuLab's record shows the question, the answer and the files it read" width="100%" /></a>
 </td>
 </tr>
 <tr>
@@ -164,7 +164,7 @@ With another account, it switches and the same conversation carries on. Without 
 
 ## Download
 
-Every installer is in the [latest release](https://github.com/flyhero/antumi/releases/latest), for macOS, Windows and Linux. Each brings its own runtime; you do not need Node.
+Every installer is in the [latest release](https://github.com/zhongkiki/tutuLab/releases/latest), for macOS, Windows and Linux. Each brings its own runtime; you do not need Node.
 
 <details>
 <summary><b>Which file for your system, and what to do the first time (macOS needs the quarantine attribute cleared)</b></summary>
@@ -175,15 +175,15 @@ Every installer is in the [latest release](https://github.com/flyhero/antumi/rel
 | macOS · Intel | `macos-x64.dmg` | Same as above |
 | Windows · x64 | `windows-x64.exe` | SmartScreen stops it once: choose More info → Run anyway |
 | Linux · x64 | `linux-amd64.deb`<br>`linux-x86_64.AppImage` | Install the deb with `sudo apt install ./<file>`; make the AppImage executable and run it |
-| Android | `android-arm64-v8a.apk` | In the [phone app releases](https://github.com/flyhero/antumi/releases?q=tag:mobile-v0&expanded=true); once installed, [pair it with the computer](docs/GETTING-STARTED.en.md#on-your-phone) |
+| Android | `android-arm64-v8a.apk` | In the [phone app releases](https://github.com/zhongkiki/tutuLab/releases?q=tag:mobile-v0&expanded=true); once installed, [pair it with the computer](docs/GETTING-STARTED.en.md#on-your-phone) |
 
 The macOS app is ad-hoc signed only. After installing, run this once:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/Antumi.app
+xattr -dr com.apple.quarantine /Applications/tutuLab.app
 ```
 
-**macOS notifications.** Do not run the app from the dmg, or system notifications will not be delivered. Choose Allow the first time a notification is sent; if you miss it, open System Settings → Notifications → Antumi, turn on Allow Notifications, and set the style to Banners or Alerts. If you would rather not use the command, double-click once so it is blocked, then choose Open Anyway under System Settings → Privacy & Security. Troubleshooting is in [Packaging and install](docs/ARCHITECTURE.md#8-打包与安装) (Chinese).
+**macOS notifications.** Do not run the app from the dmg, or system notifications will not be delivered. Choose Allow the first time a notification is sent; if you miss it, open System Settings → Notifications → tutuLab, turn on Allow Notifications, and set the style to Banners or Alerts. If you would rather not use the command, double-click once so it is blocked, then choose Open Anyway under System Settings → Privacy & Security. Troubleshooting is in [Packaging and install](docs/ARCHITECTURE.md#8-打包与安装) (Chinese).
 
 **Linux.** Ubuntu 22.04 and later need `sudo apt install libfuse2` before the AppImage runs. On Ubuntu 23.10 and later, a sandbox error means use the deb, or start with `--no-sandbox`.
 
@@ -193,10 +193,10 @@ xattr -dr com.apple.quarantine /Applications/Antumi.app
 
 ## Start in three minutes
 
-Install and sign in to at least one agent CLI first. On first launch, Antumi checks whether each is installed and usable.
+Install and sign in to at least one agent CLI first. On first launch, tutuLab checks whether each is installed and usable.
 
 1. **Make an agent.** In the sidebar, open Agents and click New agent, pick a template, the agent CLI and a permission mode, save, then right-click its card and choose Pin under Agents.
-2. **Give it a small task.** In the sidebar, open Tasks and click +, pick a project, choose the agent you just made to carry it out, write one line about what should change, and click Start. Antumi creates a worktree of its own; a plan comes first, and code changes only after you approve it.
+2. **Give it a small task.** In the sidebar, open Tasks and click +, pick a project, choose the agent you just made to carry it out, write one line about what should change, and click Start. tutuLab creates a worktree of its own; a plan comes first, and code changes only after you approve it.
 3. **Go do something else.** A system notification arrives when it is done or waiting for you, and everything waiting on you is in the Overview. You can keep giving it other work in its home conversation.
 4. **Review.** In the inspector on the right, read the diff of the whole branch, run the project's checks, and have it open the page in the built-in browser. Merge when you are satisfied.
 
@@ -238,7 +238,7 @@ Twenty: Claude Code, Codex, Cursor, OpenCode, Pi, DeepSeek Harness, Antigravity,
 
 - An agent marked — for read-only delegation can only be delegated work that may change code.
 - In conversations you run yourself, Allow everything is never selected by default. Unattended runs such as routines and scheduled sends always allow everything: they ask nothing, so a run can finish on its own.
-- ZCode uses the desktop app (installed where its installer puts it; no command needed) or `zcode-app-cli`; Antigravity is downloaded under Settings → External agents. That page also lists agent CLIs Antumi recognises but does not drive yet.
+- ZCode uses the desktop app (installed where its installer puts it; no command needed) or `zcode-app-cli`; Antigravity is downloaded under Settings → External agents. That page also lists agent CLIs tutuLab recognises but does not drive yet.
 - How each agent is connected is in [Architecture](docs/ARCHITECTURE.md) (Chinese) and [Adding a new Agent](docs/ADDING-AN-AGENT.en.md).
 
 You can also skip the official account: under Settings → Model providers, connect a coding plan such as Volcengine Ark, Zhipu or Kimi, or a custom endpoint, and import an existing CC Switch setup as it is. Cursor cannot use a provider. Using a subscription account through a proxy may break its terms and get the account banned; see the [user guide](docs/GETTING-STARTED.en.md#model-providers).
@@ -265,7 +265,7 @@ Shortcuts you will use: <kbd>N</kbd> on the board to note a task, <kbd>⌘</kbd>
 
 ## Where your data lives
 
-- **All on your computer.** Tasks, conversations and settings are kept in `~/.antumi/`. The backend listens only on `127.0.0.1` and needs this machine's token to connect; only when you turn on phone access does it open a second port, for paired phones.
+- **All on your computer.** Tasks, conversations and settings are kept in `~/.tutulab/`. The backend listens only on `127.0.0.1` and needs this machine's token to connect; only when you turn on phone access does it open a second port, for paired phones.
 - **Secrets are kept apart.** Task source tokens are stored in a file with mode 600 and handed only to their own source, never back to the interface and never to an agent.
 - **Phone to computer is end-to-end encrypted.** Through your own relay server, the server only forwards ciphertext it cannot read.
 - **The agent in team chat is read-only by default.** It can read only files in the projects you picked that `.gitignore` does not exclude, and nothing else on this computer. Only on a connection you set to Open does it act with its own permissions.
@@ -292,14 +292,14 @@ How far it goes is the permission mode you give it. With no mode set, unattended
 <details>
 <summary><b>Do I need to buy an API or sign up for an account?</b></summary>
 
-No. Antumi uses each agent CLI's own sign-in and subscription, and has no account of its own. Add a coding plan or custom endpoint under Settings → Model providers only if you want one.
+No. tutuLab uses each agent CLI's own sign-in and subscription, and has no account of its own. Add a coding plan or custom endpoint under Settings → Model providers only if you want one.
 
 </details>
 
 <details>
 <summary><b>Does it change my CLI's configuration? Can I still use it in a terminal?</b></summary>
 
-Yes, as before. Extra accounts and providers are injected as environment variables each time an agent starts; the agent's own configuration is left alone. A conversation half done in a terminal can be imported into Antumi and continued.
+Yes, as before. Extra accounts and providers are injected as environment variables each time an agent starts; the agent's own configuration is left alone. A conversation half done in a terminal can be imported into tutuLab and continued.
 
 </details>
 
@@ -313,7 +313,7 @@ No. Agents run in a background process, and closing the window does not interrup
 <details>
 <summary><b>Does it work with WSL or a remote Linux machine?</b></summary>
 
-Yes. Under Settings → Workspace → Runtime location, move the backend into a WSL distribution or onto a Linux server; tasks, conversations and agents then run there, and the interface stays on your machine. A remote server is reached over SSH, and Antumi installs Node there if it is missing; WSL is offered only in the Windows app. See [WSL](docs/GETTING-STARTED.en.md#projects-and-agents-live-in-wsl-windows) and [Remote server](docs/REMOTE.md) (Chinese).
+Yes. Under Settings → Workspace → Runtime location, move the backend into a WSL distribution or onto a Linux server; tasks, conversations and agents then run there, and the interface stays on your machine. A remote server is reached over SSH, and tutuLab installs Node there if it is missing; WSL is offered only in the Windows app. See [WSL](docs/GETTING-STARTED.en.md#projects-and-agents-live-in-wsl-windows) and [Remote server](docs/REMOTE.md) (Chinese).
 
 </details>
 
@@ -323,13 +323,13 @@ Yes. Under Settings → Workspace → Runtime location, move the backend into a 
 You need Node ≥ 22.13 and pnpm 12.
 
 ```bash
-git clone https://github.com/flyhero/antumi.git
-cd antumi
+git clone https://github.com/zhongkiki/tutuLab.git
+cd tutulab
 pnpm install
-ANTUMI_HOME=~/.antumi-demo pnpm dev
+TUTULAB_HOME=~/.tutulab-demo pnpm dev
 ```
 
-`ANTUMI_HOME` points at a test directory so your real data stays untouched. Packaging steps are in [Releasing](docs/RELEASING.md).
+`TUTULAB_HOME` points at a test directory so your real data stays untouched. Packaging steps are in [Releasing](docs/RELEASING.md).
 
 </details>
 
@@ -342,7 +342,7 @@ ANTUMI_HOME=~/.antumi-demo pnpm dev
   </tr>
   <tr>
     <td align="center">
-      <img src="docs/assets/wechat-group.jpg" alt="Antumi WeChat group" width="200" />
+      <img src="docs/assets/wechat-group.jpg" alt="tutuLab WeChat group" width="200" />
     </td>
     <td align="center">
       <img src="packages/desktop/src/renderer/src/assets/wechat-contact.jpg" alt="Mr.Wang’s personal WeChat QR code" width="260" />
@@ -354,12 +354,12 @@ ANTUMI_HOME=~/.antumi-demo pnpm dev
   </tr>
 </table>
 
-- If something feels awkward, or you want another agent connected, open an [issue](https://github.com/flyhero/antumi/issues).
+- If something feels awkward, or you want another agent connected, open an [issue](https://github.com/zhongkiki/tutuLab/issues).
 - Thanks to the [LINUX DO](https://linux.do) and [V2EX](https://www.v2ex.com) communities for their support.
 
 ## Sponsor
 
-Antumi is free and open source. If it helps you, consider sponsoring it. Sponsorship goes to Antumi's ongoing development, including relay services, plus development and certificates on every platform.
+tutuLab is free and open source. If it helps you, consider sponsoring it. Sponsorship goes to tutuLab's ongoing development, including relay services, plus development and certificates on every platform.
 
 <table>
   <tr>
@@ -368,10 +368,10 @@ Antumi is free and open source. If it helps you, consider sponsoring it. Sponsor
   </tr>
   <tr>
     <td align="center">
-      <img src="packages/desktop/src/renderer/src/assets/sponsor-wechat.jpg" alt="Antumi WeChat reward QR code" width="200" />
+      <img src="packages/desktop/src/renderer/src/assets/sponsor-wechat.jpg" alt="tutuLab WeChat reward QR code" width="200" />
     </td>
     <td align="center">
-      <img src="packages/desktop/src/renderer/src/assets/sponsor-alipay.jpg" alt="Antumi Alipay QR code" width="200" />
+      <img src="packages/desktop/src/renderer/src/assets/sponsor-alipay.jpg" alt="tutuLab Alipay QR code" width="200" />
     </td>
   </tr>
 </table>
@@ -380,17 +380,17 @@ Leave your nickname or GitHub username in the note and you will be thanked here.
 
 ## Contributing
 
-Antumi keeps getting better as more people join in. You are welcome to help improve it, even if it is just opening an [issue](https://github.com/flyhero/antumi/issues) or fixing a line in the docs; have a look at [Contributing](CONTRIBUTING.md) before you start. We hope to see you among the contributors.
+tutuLab keeps getting better as more people join in. You are welcome to help improve it, even if it is just opening an [issue](https://github.com/zhongkiki/tutuLab/issues) or fixing a line in the docs; have a look at [Contributing](CONTRIBUTING.md) before you start. We hope to see you among the contributors.
 
-<a href="https://github.com/flyhero/antumi/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=flyhero/antumi" alt="Antumi contributors" />
+<a href="https://github.com/zhongkiki/tutuLab/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=zhongkiki/tutuLab" alt="tutuLab contributors" />
 </a>
 
 ## Star history
 
-<a href="https://www.star-history.com/?repos=flyhero%2Fantumi&amp;type=date">
+<a href="https://www.star-history.com/?repos=zhongkiki%2FtutuLab&amp;type=date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=flyhero/antumi&amp;type=date&amp;theme=dark" />
-    <img src="https://api.star-history.com/chart?repos=flyhero/antumi&amp;type=date" alt="GitHub stars for Antumi over time" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=zhongkiki/tutuLab&amp;type=date&amp;theme=dark" />
+    <img src="https://api.star-history.com/chart?repos=zhongkiki/tutuLab&amp;type=date" alt="GitHub stars for tutuLab over time" />
   </picture>
 </a>

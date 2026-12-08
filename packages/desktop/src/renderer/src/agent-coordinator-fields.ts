@@ -1,4 +1,4 @@
-import { coordinates, type AgentProfileFields } from '@antumi/protocol'
+import { coordinates, type AgentProfileFields } from '@tutulab/protocol'
 
 type Coordinated = Pick<AgentProfileFields, 'capability' | 'audience' | 'coordinator'>
 

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { UsageAutomationEntry, UsageAutomationPolicy, accountUsage, agentDescriptor, quotaVerdict, type AgentAccounts, type AgentKind,
-  type AgentUsage, type ResetCreditOutcome, type UsageAutomationState, type UsageWindow } from '@antumi/protocol'
+  type AgentUsage, type ResetCreditOutcome, type UsageAutomationState, type UsageWindow } from '@tutulab/protocol'
 import { WarmupUncertain } from './quota-warmup'
 
 const HOUR = 3600_000
@@ -83,7 +83,7 @@ export class UsageAutomation {
   tick(): Promise<void> {
     if (this.stopped) return Promise.resolve()
     if (this.ticking) return this.ticking
-    this.ticking = this.pass().catch((error: unknown) => console.error('[antumi-core] quota automation:', error instanceof Error ? error.message : String(error)))
+    this.ticking = this.pass().catch((error: unknown) => console.error('[tutulab-core] quota automation:', error instanceof Error ? error.message : String(error)))
       .finally(() => { this.ticking = null })
     return this.ticking
   }
@@ -215,7 +215,7 @@ export class UsageAutomation {
           await this.deps.refresh(policy.agent, policy.account)
           action.state = 'completed'; action.detail = 'completed'; this.save(action)
         } catch (error) { action.state = error instanceof WarmupUncertain ? 'pending' : 'failed'; action.detail = error instanceof Error ? error.message : 'warmup failed'; this.save(action) }
-      }).catch((error: unknown) => console.error('[antumi-core] quota automation account:', error instanceof Error ? error.message : String(error)))
+      }).catch((error: unknown) => console.error('[tutulab-core] quota automation account:', error instanceof Error ? error.message : String(error)))
     }
     this.db.prepare("DELETE FROM usage_automation_log WHERE at < ? AND json_extract(data,'$.state') != 'pending' AND id NOT IN (SELECT id FROM usage_automation_log ORDER BY at DESC LIMIT 30)").run(now - 90 * 24 * HOUR)
   }

@@ -1,4 +1,4 @@
-import { openQuestion, type QuestionedWork } from '@antumi/protocol'
+import { openQuestion, type QuestionedWork } from '@tutulab/protocol'
 
 // A delegation that may ask its caller: its open question is what its member waits on.
 export type AskedCall = Pick<QuestionedWork, 'state' | 'attempt' | 'questions'> & { id: string; parentId: string }

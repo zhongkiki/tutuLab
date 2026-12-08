@@ -1,4 +1,4 @@
-import { AGENT_KINDS, agentDescriptor, agentSupportsReadOnly, quickModel, type AgentKind, type AgentProfileFields, type ChatCatalog } from '@antumi/protocol'
+import { AGENT_KINDS, agentDescriptor, agentSupportsReadOnly, quickModel, type AgentKind, type AgentProfileFields, type ChatCatalog } from '@tutulab/protocol'
 import { localized, t } from './i18n'
 import { providerSmallModel } from './model-provider-choice'
 

@@ -39,10 +39,10 @@ beforeEach(() => {
 
 describe('metaProjects', () => {
   it('leaves the primary project to its heading, naming only the others it reaches', () => {
-    expect(metaProjects(['/code/antumi', '/code/orca', '/code/multica'], true)).toBe('+orca、multica')
-    expect(metaProjects(['/code/antumi'], true)).toBeNull()
+    expect(metaProjects(['/code/tutulab', '/code/orca', '/code/multica'], true)).toBe('+orca、multica')
+    expect(metaProjects(['/code/tutulab'], true)).toBeNull()
     expect(metaProjects([], true)).toBeNull()
-    expect(metaProjects(['/code/antumi', '/code/orca'], false)).toBe('antumi、orca')
+    expect(metaProjects(['/code/tutulab', '/code/orca'], false)).toBe('tutulab、orca')
     expect(metaProjects([], false)).toBe('无项目')
   })
 })
@@ -51,7 +51,7 @@ describe('ProjectContextMenu', () => {
   it('offers project color choices alongside rename and updates preferences immediately', () => {
     const onRename = vi.fn()
     const onClose = vi.fn()
-    const render = () => ProjectContextMenu({ path: '/code/antumi/', at: { x: 10, y: 20 }, onRename, onClose })
+    const render = () => ProjectContextMenu({ path: '/code/tutulab/', at: { x: 10, y: 20 }, onRename, onClose })
 
     const items = collect(render())
     const rename = items.find((node): node is ReactElement<ComponentProps<typeof MenuItem>> => node.type === MenuItem)
@@ -67,7 +67,7 @@ describe('ProjectContextMenu', () => {
 
     const purple = radios.find((node) => node.props.label === '紫色')
     purple?.props.onSelect()
-    expect(usePreferences.getState().projectColors).toEqual({ '/code/antumi': 'purple' })
+    expect(usePreferences.getState().projectColors).toEqual({ '/code/tutulab': 'purple' })
     expect(onClose).toHaveBeenCalledTimes(1)
 
     const updated = collect(render())

@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from 'react'
-import type { Conversation } from '@antumi/protocol'
+import type { Conversation } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { selectConversation, useCore } from '../core-store'
 import { agentLabel } from '../labels'
@@ -54,7 +54,7 @@ export function ArchivedConversationSettings() {
     }
   }
 
-  if (!connected) return <p className="settings-empty">{t('ChatCommandSettings.connectToAntumiCoreToView')}</p>
+  if (!connected) return <p className="settings-empty">{t('ChatCommandSettings.connectToTutuLabCoreToView')}</p>
   if (groups.length === 0) return <p className="settings-empty">{t('ArchivedConversationSettings.none')}</p>
   return (
     <>

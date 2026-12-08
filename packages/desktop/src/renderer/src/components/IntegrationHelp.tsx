@@ -1,4 +1,4 @@
-import { PROJECT_GITHUB_URL } from '@antumi/protocol'
+import { PROJECT_GITHUB_URL } from '@tutulab/protocol'
 import { contactAuthor } from '../contact-author'
 import { t, useLocale } from '../i18n'
 import { githubIntegrationIssueUrl } from '../support-report'

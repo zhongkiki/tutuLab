@@ -15,7 +15,7 @@ import { describeProjects } from './project-choices'
 import { EMPTY_BASELINE, type SmallModelStore } from './small-model-store'
 import { GitService } from './git-service'
 import type { GitFavoriteStore } from './git-favorite-store'
-import { SourceDeliveryInfo, channelPlatform, DEFAULT_INSTANCE, taskCallOpen, type ChannelInput, type AgentProfileDeletionBlocker, type Conversation, agentDescriptor, agentSupportsReadOnly, canBindWechatAgent, isHome, checkExecutorProfile, isLocked, CORE_FEATURES, PROTOCOL_VERSION, type ChatPermissionMode, type PullRequestLink, type RpcParsedParams } from '@antumi/protocol'
+import { SourceDeliveryInfo, channelPlatform, DEFAULT_INSTANCE, taskCallOpen, type ChannelInput, type AgentProfileDeletionBlocker, type Conversation, agentDescriptor, agentSupportsReadOnly, canBindWechatAgent, isHome, checkExecutorProfile, isLocked, CORE_FEATURES, PROTOCOL_VERSION, type ChatPermissionMode, type PullRequestLink, type RpcParsedParams } from '@tutulab/protocol'
 import packageJson from '../package.json' with { type: 'json' }
 import type { AgentRunStore } from './agent-run-store'
 import type { ChatTurnStore } from './chat-turn-store'
@@ -359,7 +359,7 @@ export function createRpcHandlers(
         kind: 'memory', conversationId: id, baseline: () => conversations.costBaseline(id)
       }, conversations.quickProvider(id))).text
     },
-    failed: (error) => console.error('[antumi-core] memory review failed', error)
+    failed: (error) => console.error('[tutulab-core] memory review failed', error)
   }) : null
   const formatSuggestions = new FormatSuggestions(quick)
   const danmaku = danmakuCorpus ? new DanmakuService({
@@ -395,7 +395,7 @@ export function createRpcHandlers(
   const cliInstaller = new AgentCliInstaller(environment, terminals)
   const ports = new PortService(sessions, () => ({ terminals: terminals.list(), conversations: conversations.listAll(), tasks: service.list() }))
   // An agent's own terminals: run in the conversation's folder unless it names another, and
-  // asked about in the chat where the agent asks nothing for Antumi's MCP tools.
+  // asked about in the chat where the agent asks nothing for tutuLab's MCP tools.
   const agentTerminals = new AgentTerminals(
     (id) => {
       const conversation = conversations.get(id)
@@ -853,7 +853,7 @@ export function createRpcHandlers(
     'channels.taskFeedback': ({ taskId }) => channelService().taskFeedback(taskId),
     'channels.continueTask': ({ taskId }) => userTask(taskId, () => channelService().continueTask(taskId)),
     'channelTools.call': ({ conversationId, tool, arguments: args }, connection) => {
-      // Only Antumi's MCP server for that conversation asks, never a client for another's.
+      // Only tutuLab's MCP server for that conversation asks, never a client for another's.
       if (!ownsChannelTools(connection, conversationId)) throw new Rejection('channel-tools-only', 'only a channel conversation\'s own tools may call this')
       return channelService().callTool(conversationId, tool, args)
     },

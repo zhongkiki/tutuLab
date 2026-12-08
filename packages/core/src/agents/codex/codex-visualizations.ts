@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { MAX_VISUALIZATION_BYTES, visualizationPath, type VisualizationFile } from '@antumi/protocol'
+import { MAX_VISUALIZATION_BYTES, visualizationPath, type VisualizationFile } from '@tutulab/protocol'
 import { Rejection } from '../../rejection'
 import { previewFile, type PreviewRoot } from '../../preview-files'
 import { codexDefaultHome } from './codex-account'

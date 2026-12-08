@@ -64,14 +64,14 @@ describe('Markdown component link filtering', () => {
 
   it('opens only web pages and Obsidian notes, and draws other links as plain text', () => {
     const source = [
-      'Visit [docs](HTTPS://EXAMPLE.COM/Guide), [**call**](tel:10086), [script](javascript:alert(1)), [local](file:///etc/passwd), [entity](&#106;avascript:alert(1)), <tel:10086>, and <https://antumi.app>.',
+      'Visit [docs](HTTPS://EXAMPLE.COM/Guide), [**call**](tel:10086), [script](javascript:alert(1)), [local](file:///etc/passwd), [entity](&#106;avascript:alert(1)), <tel:10086>, and <https://tutulab.app>.',
       '',
       '> Quote with [intent](intent://open), [site](http://localhost:3000) and [note](obsidian://open?vault=notes)',
       '',
       '| Col | Link |',
       '| --- | --- |',
       '| bad | [mail](mailto:a@b.com) |',
-      '| ok | [repo](https://github.com/flyhero/antumi) |'
+      '| ok | [repo](https://github.com/zhongkiki/tutuLab) |'
     ].join('\n')
 
     const tree = Markdown({ text: source })
@@ -80,7 +80,7 @@ describe('Markdown component link filtering', () => {
 
     expect(clickable.map((el) => textContent(el))).toEqual([
       'docs',
-      'https://antumi.app',
+      'https://tutulab.app',
       'site',
       'note',
       'repo'
@@ -91,10 +91,10 @@ describe('Markdown component link filtering', () => {
     }
     expect(openURL.mock.calls.map(([url]) => url)).toEqual([
       'https://EXAMPLE.COM/Guide',
-      'https://antumi.app',
+      'https://tutulab.app',
       'http://localhost:3000',
       'obsidian://open?vault=notes',
-      'https://github.com/flyhero/antumi'
+      'https://github.com/zhongkiki/tutuLab'
     ])
 
     // Downgraded links keep their label and nested styling, without accent color or onPress.

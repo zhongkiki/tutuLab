@@ -29,7 +29,7 @@ export function createQoderDialect(variant: Pick<QoderVariant, 'label' | 'idPref
     modes: { ask: 'default', acceptEdits: 'acceptEdits', auto: 'auto', bypass: 'yolo' },
     readOnlyMode: 'ask',
     // Qoder reports a missing or foreign session ID as "Invalid session identifier ...", which
-    // triggers Antumi's handoff fallback instead of failing the resume permanently.
+    // triggers tutuLab's handoff fallback instead of failing the resume permanently.
     isSessionLostError: (message) => /invalid session identifier/i.test(message),
     toolName: (rawInput, _name, title) => {
       const mcpRaw = formatMcpTool(McpInput.safeParse(rawInput).data?.toolName, orderedServers)

@@ -1,6 +1,6 @@
 import os from 'node:os'
 import path from 'node:path'
-import type { AgentCliInstallation, ChatCatalog } from '@antumi/protocol'
+import type { AgentCliInstallation, ChatCatalog } from '@tutulab/protocol'
 import type { AccountSupport, AgentAdapter } from '../agent-adapter'
 import { AcpDriver } from '../acp/acp-driver'
 import { probeChatCatalog } from '../../chat-catalog'

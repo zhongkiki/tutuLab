@@ -33,7 +33,7 @@ describe('claudeAccounts.prepare', () => {
   const saved = process.env.CLAUDE_CONFIG_DIR
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-claude-account-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-claude-account-'))
     own = path.join(root, 'own')
     home = path.join(root, 'accounts', 'work')
     mkdirSync(path.join(own, 'skills'), { recursive: true })

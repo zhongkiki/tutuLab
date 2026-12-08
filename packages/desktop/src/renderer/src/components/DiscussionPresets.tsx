@@ -8,7 +8,7 @@ import {
   type AgentKind,
   type DiscussionFormat,
   type DiscussionPreset
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { discussionPresetCopySeed } from '../configuration-copy'
 import { askConfirm } from '../confirm-dialog'
 import {

@@ -2,8 +2,8 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { AgentCliStatus, AgentKind, Environment, Terminal } from '@antumi/protocol'
-import { daemonSchemas, type SessionInfo } from '@antumi/protocol/node'
+import type { AgentCliStatus, AgentKind, Environment, Terminal } from '@tutulab/protocol'
+import { daemonSchemas, type SessionInfo } from '@tutulab/protocol/node'
 import { AgentCliMaintenance } from './agent-cli-maintenance'
 import { agentCliAccess } from './agent-cli-access'
 import type { SessionHost } from './daemon-client'
@@ -14,7 +14,7 @@ import type { CliTarget } from './agent-cli-target'
 const cleanups: Array<() => void> = []
 afterEach(() => { for (const cleanup of cleanups.splice(0).reverse()) cleanup() })
 function setup() {
-  const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-cli-test-'))
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-cli-test-'))
   cleanups.push(() => rmSync(dir, { recursive: true, force: true }))
   const file = path.join(dir, 'test.db')
   new TaskStore(file).close()
@@ -63,7 +63,7 @@ function setup() {
 describe('CLI maintenance lifecycle', () => {
   it('refreshes a cached missing status when a finished installation is detected', async () => {
     const { service, deps } = setup()
-    const runtime = '/home/.antumi/runtimes/antigravity-acp/1.4.1/agy_acp_server.par'
+    const runtime = '/home/.tutulab/runtimes/antigravity-acp/1.4.1/agy_acp_server.par'
     const installed: Environment = { checks: [{ tool: 'antigravity', status: 'ok', path: runtime, version: '1.4.1', signedIn: false }], searchPath: [], checkedAt: 2 }
     deps.resolve.mockImplementation(async (_agent, env) => env === installed ? { path: runtime, identity: runtime, version: '1.4.1', channel: 'desktop', command: null, latestUrl: null } : null)
     deps.latest.mockResolvedValue(null)
@@ -84,7 +84,7 @@ describe('CLI maintenance lifecycle', () => {
     expect(deps.latest).toHaveBeenCalledTimes(3)
   })
 
-  it('says when the latest or the installed release is newer than the one Antumi was checked with, still offering it', async () => {
+  it('says when the latest or the installed release is newer than the one tutuLab was checked with, still offering it', async () => {
     const { service, version, checked } = setup()
     expect((await service.list('codex'))[0]?.compatibility).toBeNull()
     checked('1.5.0', { command: 'npm', args: ['install', '-g', '@openai/codex@1.5.0'] })

@@ -92,7 +92,7 @@ describe('pairing codes', () => {
     expect(decodePairingCode(encodePairingCode(code))).toEqual(code)
     expect(decodePairingCode(encodePairingCode({ ...code, v: MOBILE_PROTOCOL_VERSION + 1 }))).toBeNull()
     expect(decodePairingCode('https://example.com')).toBeNull()
-    expect(decodePairingCode('antumi://pair?p=%%%')).toBeNull()
+    expect(decodePairingCode('tutulab://pair?p=%%%')).toBeNull()
     const bridged = { ...code, bridges: ['ws://8.8.8.8:7830/v1/phone/AAAAAAAAAAAAAAAAAAAAAA'] }
     expect(decodePairingCode(encodePairingCode(bridged))).toEqual(bridged)
   })
@@ -100,8 +100,8 @@ describe('pairing codes', () => {
   it('round-trips a chat link, and refuses anything else', () => {
     const link = { computer: 'Ab-_09', conversation: '11111111-1111-4111-8111-111111111111' }
     expect(decodeChatLink(encodeChatLink(link))).toEqual(link)
-    expect(decodeChatLink('antumi://chat?c=Ab')).toBeNull()
-    expect(decodeChatLink('antumi://chat?c=Ab&id=%%')).toBeNull()
+    expect(decodeChatLink('tutulab://chat?c=Ab')).toBeNull()
+    expect(decodeChatLink('tutulab://chat?c=Ab&id=%%')).toBeNull()
     expect(decodeChatLink(encodePairingCode({ v: MOBILE_PROTOCOL_VERSION, name: 'S', key: 'k', pairing: 'p', psk: 'x', port: 1, hosts: [] }))).toBeNull()
   })
 

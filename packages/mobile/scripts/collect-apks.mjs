@@ -1,5 +1,5 @@
 // Copies the release APKs Gradle made, one per architecture, into dist/ under the names a GitHub
-// release carries: Antumi-<version>-android-<abi>.apk (docs/RELEASING.md, Android 手机端).
+// release carries: tutuLab-<version>-android-<abi>.apk (docs/RELEASING.md, Android 手机端).
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -17,9 +17,9 @@ if (apks.length === 0) throw new Error(`No per-architecture APK in ${outputs}: r
 
 // dist/ also holds what `expo export` writes; only an earlier build's APKs go.
 mkdirSync(dist, { recursive: true })
-for (const name of readdirSync(dist)) if (/^Antumi-.+-android.*\.apk$/.test(name)) rmSync(path.join(dist, name))
+for (const name of readdirSync(dist)) if (/^tutuLab-.+-android.*\.apk$/.test(name)) rmSync(path.join(dist, name))
 for (const { name, abi } of apks) {
-  const target = path.join(dist, `Antumi-${version}-android-${abi}.apk`)
+  const target = path.join(dist, `tutuLab-${version}-android-${abi}.apk`)
   copyFileSync(path.join(outputs, name), target)
   console.log(`${path.relative(root, target)}  ${(statSync(target).size / 1048576).toFixed(1)} MB`)
 }

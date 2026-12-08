@@ -7,7 +7,7 @@ import { readCloseBehavior, writeCloseBehavior } from './close-behavior-store'
 describe('close behavior preferences', () => {
   const directories: string[] = []
   function file(): string {
-    const directory = mkdtempSync(join(tmpdir(), 'antumi-close-'))
+    const directory = mkdtempSync(join(tmpdir(), 'tutulab-close-'))
     directories.push(directory)
     return join(directory, 'window-close.json')
   }

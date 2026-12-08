@@ -1,6 +1,6 @@
 import { createPublicKey, verify } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { base64Url } from '@antumi/protocol'
+import { base64Url } from '@tutulab/protocol'
 import { encryptWebPush, generateVapidKey, vapidAuthorization, vapidKeyFromJwk } from './web-push'
 
 describe('web push', () => {
@@ -22,7 +22,7 @@ describe('web push', () => {
     const [, token, k] = /^vapid t=([^,]+), k=(.+)$/.exec(header)!
     expect(k).toBe(key.publicKey)
     const [head, claims, signature] = token!.split('.')
-    expect(JSON.parse(new TextDecoder().decode(base64Url.decode(claims!)))).toEqual({ aud: 'https://ntfy.sh', exp: 1_700_043_200, sub: 'https://github.com/flyhero/antumi' })
+    expect(JSON.parse(new TextDecoder().decode(base64Url.decode(claims!)))).toEqual({ aud: 'https://ntfy.sh', exp: 1_700_043_200, sub: 'https://github.com/zhongkiki/tutuLab' })
     const point = base64Url.decode(k!)
     const publicKey = createPublicKey({ key: { kty: 'EC', crv: 'P-256', x: base64Url.encode(point.slice(1, 33)), y: base64Url.encode(point.slice(33)) }, format: 'jwk' })
     expect(verify('sha256', Buffer.from(`${head}.${claims}`), { key: publicKey, dsaEncoding: 'ieee-p1363' }, Buffer.from(base64Url.decode(signature!)))).toBe(true)

@@ -1,5 +1,5 @@
 import { getLocale, t } from '../i18n'
-import { accountsSupported, activeAccount, agentDescriptor, type AgentAccount, type AgentKind } from '@antumi/protocol'
+import { accountsSupported, activeAccount, agentDescriptor, type AgentAccount, type AgentKind } from '@tutulab/protocol'
 import { setSettingsOpen, useCore } from '../core-store'
 import { accountName, accountsOf } from '../agent-accounts'
 import { ChatPicker, type PickerSize } from './ChatPicker'

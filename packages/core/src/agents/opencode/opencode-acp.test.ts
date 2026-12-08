@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { antumiToolName, ChatItem, CONTEXT_COMPACTED } from '@antumi/protocol'
+import { tutulabToolName, ChatItem, CONTEXT_COMPACTED } from '@tutulab/protocol'
 import type { ChatStageOptions } from '../../chat-driver'
 import { isOpenCodeGoalCommand, OpenCodeAcp } from './opencode-acp'
 import { parseChatRecord } from '../../chat-log'
@@ -24,7 +24,7 @@ const INITIALIZED = {
 const config = (model = 'anthropic/claude-sonnet-5-5', mode = 'build') => [
   { id: 'model', name: 'Model', category: 'model', type: 'select', currentValue: model, options: [{ value: 'anthropic/claude-sonnet-5-5', name: 'anthropic/Claude Sonnet 5.5' }, { value: 'openai/gpt-6', name: 'openai/GPT-6' }] },
   ...(model.startsWith('anthropic/') ? [{ id: 'effort', name: 'Effort', category: 'thought_level', type: 'select', currentValue: 'default', options: [{ value: 'high', name: 'High' }, { value: 'default', name: 'Default' }] }] : []),
-  { id: 'mode', name: 'Session Mode', category: 'mode', type: 'select', currentValue: mode, options: [{ value: 'build', name: 'Build' }, { value: 'plan', name: 'Plan' }, { value: 'antumi-readonly', name: 'antumi-readonly' }] }
+  { id: 'mode', name: 'Session Mode', category: 'mode', type: 'select', currentValue: mode, options: [{ value: 'build', name: 'Build' }, { value: 'plan', name: 'Plan' }, { value: 'tutulab-readonly', name: 'tutulab-readonly' }] }
 ]
 const Request = z.looseObject({ id: z.union([z.string(), z.number()]).optional(), method: z.string().optional(), params: z.unknown().optional() })
 const receive = (driver: OpenCodeAcp, frame: unknown, at = 2) => driver.apply({ dir: 'in', at, frame })
@@ -42,7 +42,7 @@ function opened(options: ChatStageOptions = OPTIONS, initialized: unknown = INIT
   expect(due(driver).map((frame) => frame.method)).toEqual(['authenticate'])
   receive(driver, { id: 'opencode-auth', result: {} })
   const [session] = due(driver)
-  // Antumi's own MCP server rides in its config instead (opencodeConfig), where Code Mode can be off.
+  // tutuLab's own MCP server rides in its config instead (opencodeConfig), where Code Mode can be off.
   expect(session).toMatchObject({ method: 'session/new', params: { cwd: '/work/repo', additionalDirectories: ['/work/other'], mcpServers: [] } })
   receive(driver, { id: 'opencode-session', result: { sessionId: 'ses_1', configOptions: config() } })
   return driver
@@ -65,7 +65,7 @@ describe('OpenCode over ACP', () => {
 
   it('switches mode, model and effort through its config options', () => {
     const driver = opened()
-    expect(Request.parse(driver.setOption('permissionMode', 'readOnly')[0])).toMatchObject({ method: 'session/set_config_option', params: { configId: 'mode', value: 'antumi-readonly' } })
+    expect(Request.parse(driver.setOption('permissionMode', 'readOnly')[0])).toMatchObject({ method: 'session/set_config_option', params: { configId: 'mode', value: 'tutulab-readonly' } })
     expect(Request.parse(driver.setOption('effort', 'high')[0])).toMatchObject({ method: 'session/set_config_option', params: { configId: 'effort', value: 'high' } })
     const [model] = driver.setOption('model', 'openai/gpt-6')
     driver.apply({ dir: 'out', at: 3, frame: model })
@@ -75,7 +75,7 @@ describe('OpenCode over ACP', () => {
     expect(items(driver, 'state').at(-1)).toMatchObject({ model: 'openai/gpt-6', effort: null })
   })
 
-  it('starts a read-only stage in the agent Antumi adds for it', () => {
+  it('starts a read-only stage in the agent tutuLab adds for it', () => {
     const driver = new OpenCodeAcp('stage', { ...OPTIONS, readOnly: true, preferred: { permissionMode: 'readOnly' } })
     due(driver)
     receive(driver, { id: 'opencode-init', result: INITIALIZED })
@@ -84,13 +84,13 @@ describe('OpenCode over ACP', () => {
     due(driver)
     receive(driver, { id: 'opencode-session', result: { sessionId: 'ses_1', configOptions: config() } })
     const [initial] = due(driver)
-    expect(initial).toMatchObject({ method: 'session/set_config_option', params: { configId: 'mode', value: 'antumi-readonly' } })
-    receive(driver, { id: initial!.id, result: { configOptions: config(undefined, 'antumi-readonly') } })
+    expect(initial).toMatchObject({ method: 'session/set_config_option', params: { configId: 'mode', value: 'tutulab-readonly' } })
+    receive(driver, { id: initial!.id, result: { configOptions: config(undefined, 'tutulab-readonly') } })
     expect(driver.ready()).toBe(true)
     expect(items(driver, 'state').at(-1)).toMatchObject({ permissionMode: 'readOnly', permissionModes: ['readOnly'] })
   })
 
-  it('runs a turn: shell by its kind, Antumi\'s tools by Antumi\'s names, others by their own', () => {
+  it('runs a turn: shell by its kind, tutuLab\'s tools by tutuLab\'s names, others by their own', () => {
     const driver = opened()
     const message = driver.send('show me')
     driver.apply({ dir: 'out', at: 3, frame: message.logged })
@@ -103,15 +103,15 @@ describe('OpenCode over ACP', () => {
     update(driver, { sessionUpdate: 'tool_call_update', toolCallId: 'call_1', status: 'in_progress', kind: 'execute', title: 'pnpm test' })
     update(driver, { sessionUpdate: 'tool_call_update', toolCallId: 'call_1', status: 'completed', rawOutput: {} })
 
-    update(driver, { sessionUpdate: 'tool_call', toolCallId: 'call_2', name: 'antumi_show_preview', title: 'antumi_show_preview', kind: 'other', status: 'pending', rawInput: { path: '/work/repo/out.png' } })
+    update(driver, { sessionUpdate: 'tool_call', toolCallId: 'call_2', name: 'tutulab_show_preview', title: 'tutulab_show_preview', kind: 'other', status: 'pending', rawInput: { path: '/work/repo/out.png' } })
     update(driver, { sessionUpdate: 'tool_call_update', toolCallId: 'call_2', status: 'in_progress', kind: 'other' })
     update(driver, { sessionUpdate: 'tool_call', toolCallId: 'call_3', name: 'todowrite', title: 'todowrite', kind: 'other', status: 'pending', rawInput: {} })
     update(driver, { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'Done.' } })
     receive(driver, { id: 'opencode-prompt-1', result: { stopReason: 'end_turn' } })
 
     const tools = items(driver, 'tool')
-    expect(tools.map((tool) => tool.name)).toEqual(['commandExecution', 'antumi.show_preview', 'todowrite'])
-    expect(antumiToolName(tools[1]!.name)).toBe('show_preview')
+    expect(tools.map((tool) => tool.name)).toEqual(['commandExecution', 'tutulab.show_preview', 'todowrite'])
+    expect(tutulabToolName(tools[1]!.name)).toBe('show_preview')
     expect(items(driver, 'turn')[0]).toMatchObject({ state: 'completed', error: null })
   })
 
@@ -181,15 +181,15 @@ describe('OpenCode over ACP', () => {
     return driver
   }
 
-  it('replays a real session: Antumi\'s preview, browser and terminal tools by Antumi\'s names, its own ask answered', () => {
+  it('replays a real session: tutuLab\'s preview, browser and terminal tools by tutuLab\'s names, its own ask answered', () => {
     const driver = replay('opencode-session.jsonl', { ...OPTIONS, extraDirs: [] })
     expect(items(driver, 'turn').map((turn) => turn.state)).toEqual(['completed', 'completed', 'completed'])
     // Its answer's tokens, the cache counted as input; the free model costs nothing.
     expect(items(driver, 'turn')[0]).toMatchObject({ usage: { input: 15232 + 27136, output: 475 }, metering: { reportedCostUsd: 0 } })
     const tools = items(driver, 'tool').map((tool) => tool.name)
-    expect(tools).toEqual(expect.arrayContaining(['fileChange', 'antumi.show_preview', 'antumi.browser_navigate', 'antumi.browser_screenshot', 'antumi.terminal_run', 'antumi.terminal_read']))
+    expect(tools).toEqual(expect.arrayContaining(['fileChange', 'tutulab.show_preview', 'tutulab.browser_navigate', 'tutulab.browser_screenshot', 'tutulab.terminal_run', 'tutulab.terminal_read']))
     expect(tools.filter((name) => name === 'execute')).toEqual([])
-    expect(items(driver, 'approval').find((approval) => approval.tool === 'antumi_terminal_run' || approval.tool === 'antumi.terminal_run')).toMatchObject({ resolution: 'allowed' })
+    expect(items(driver, 'approval').find((approval) => approval.tool === 'tutulab_terminal_run' || approval.tool === 'tutulab.terminal_run')).toMatchObject({ resolution: 'allowed' })
   })
 
   it('replays a real resume: the loaded session goes on under its id', () => {
@@ -446,8 +446,8 @@ describe('OpenCode over ACP', () => {
     }, 9)
     receive(driver, { id: 'opencode-prompt-5', result: { stopReason: 'end_turn' } }, 10)
 
-    driver.apply({ dir: 'out', at: 11, frame: driver.send('/goal antumi ask').logged, ref: 'antumi-ask' })
-    driver.apply({ dir: 'ask', at: 11, requestId: 'antumi:terminal-run:1', ask: { kind: 'terminal-run', command: 'echo hi', cwd: '/work/repo' } })
+    driver.apply({ dir: 'out', at: 11, frame: driver.send('/goal tutulab ask').logged, ref: 'tutulab-ask' })
+    driver.apply({ dir: 'ask', at: 11, requestId: 'tutulab:terminal-run:1', ask: { kind: 'terminal-run', command: 'echo hi', cwd: '/work/repo' } })
     receive(driver, { id: 'opencode-prompt-6', result: { stopReason: 'end_turn' } }, 12)
 
     // Errors, cancellations, non-end_turn stopReason, and non-/goal commands emit no goal notice.

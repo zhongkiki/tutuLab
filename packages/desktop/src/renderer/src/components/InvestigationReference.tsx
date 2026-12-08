@@ -1,4 +1,4 @@
-import type { TaskSource } from '@antumi/protocol'
+import type { TaskSource } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { ExternalIcon } from './icons'
 

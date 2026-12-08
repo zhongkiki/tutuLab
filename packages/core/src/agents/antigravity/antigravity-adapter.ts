@@ -2,7 +2,7 @@ import { rm } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { antigravityTranscripts } from './antigravity-transcripts'
-import type { ChatCatalog } from '@antumi/protocol'
+import type { ChatCatalog } from '@tutulab/protocol'
 import { probeChatCatalog } from '../../chat-catalog'
 import type { AgentAdapter, AgentLaunch } from '../agent-adapter'
 import { antigravityAccounts, antigravityAccountSignedIn } from './antigravity-account'
@@ -28,7 +28,7 @@ const wantAgyBypass = (launch?: AgentLaunch): boolean => Boolean(
   && !launch.lockdown
   && launch.preferred?.permissionMode === 'bypass'
 )
-// Its sign-in goes to a file Antumi can read for usage (antigravity-usage.ts), not the keychain.
+// Its sign-in goes to a file tutuLab can read for usage (antigravity-usage.ts), not the keychain.
 const command = (launch?: AgentLaunch) => {
   if (launch?.provider) return antigravityProviderCommand(launch)
   if (launch?.backend === 'agy-cli') {
@@ -95,7 +95,7 @@ export const antigravity: AgentAdapter = {
   },
   transcripts: antigravityTranscripts(),
   createDriver: (stageId, options) => new AcpDriver(options.providerModels ? antigravityProviderDialect : dialectForBackend(options.backend), stageId, options.providerModels ? antigravityProviderOptions(options) : options),
-  // Antumi's MCP servers and the user's go in session/new; extra projects ride in the first
+  // tutuLab's MCP servers and the user's go in session/new; extra projects ride in the first
   // prompt's note, as its session takes no additional directories.
   command,
   providerModels: antigravityProviderModels,
@@ -110,7 +110,7 @@ export const antigravity: AgentAdapter = {
   session: { preassignedId: false, folderBound: true, nativeFork: 'none' },
   // Its first start unpacks itself, and a first sign-in waits up to five minutes on the browser.
   startTimeoutMs: 360_000,
-  mcpApproval: 'antumi',
+  mcpApproval: 'tutulab',
   catalog: antigravityCatalog,
   partialStageCatalog: true,
   detect: detectAntigravityRuntime,

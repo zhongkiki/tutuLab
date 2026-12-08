@@ -1,5 +1,5 @@
 import { localized, t } from './i18n'
-import { isScheduleOpen, type RequestedTarget, type ScheduledRun, type Task, type UnattendedMode } from '@antumi/protocol'
+import { isScheduleOpen, type RequestedTarget, type ScheduledRun, type Task, type UnattendedMode } from '@tutulab/protocol'
 import type { Notice } from './attention'
 import { perform } from './core-store'
 import { dayAndTime, reasonText } from './labels'

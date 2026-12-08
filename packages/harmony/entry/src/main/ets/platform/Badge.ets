@@ -16,7 +16,7 @@ function show(count: number): void {
   notificationManager.setBadgeNumber(count).catch((error: BusinessError) => {
     // A launcher without badges, or badges off for the app: nothing to show.
     shown = -1;
-    console.info(`[antumi] badge not set: ${error.code}`);
+    console.info(`[tutulab] badge not set: ${error.code}`);
   });
 }
 

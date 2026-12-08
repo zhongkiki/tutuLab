@@ -1,4 +1,4 @@
-import type { PluginPageTheme } from '@antumi/protocol'
+import type { PluginPageTheme } from '@tutulab/protocol'
 
 // The app's own token names, so a page can take the chat's CSS as it is.
 export const PLUGIN_PAGE_COLORS = ['--bg', '--surface', '--fill', '--fill-2', '--border', '--border-2', '--text', '--text-muted', '--text-3', '--accent', '--accent-bg', '--accent-text', '--focus', '--info', '--warning', '--danger'] as const

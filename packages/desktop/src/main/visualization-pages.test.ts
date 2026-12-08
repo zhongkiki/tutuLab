@@ -12,7 +12,7 @@ describe('visualization documents', () => {
     expect(policy).toContain("connect-src blob: data:")
     expect(policy).toContain("frame-src 'none'")
     expect(policy).not.toContain('file:')
-    expect(pages.serve(new Request('antumi-visualization://document/unknown')).status).toBe(404)
+    expect(pages.serve(new Request('tutulab-visualization://document/unknown')).status).toBe(404)
     expect(pages.serve(new Request(url, { method: 'POST' })).status).toBe(404)
   })
 

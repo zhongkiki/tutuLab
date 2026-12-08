@@ -15,7 +15,7 @@ const gitTop = (dir: string) => { try { return realpathSync(git(dir, 'rev-parse'
 
 describe('checkoutKey', () => {
   let root: string
-  beforeEach(() => { root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-checkout-key-'))) })
+  beforeEach(() => { root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-checkout-key-'))) })
   afterEach(() => { rmSync(root, { recursive: true, force: true }) })
 
   it('finds the checkout git would, without git where the layout is plain', async () => {

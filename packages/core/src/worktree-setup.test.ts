@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, 
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Terminal } from '@antumi/protocol'
+import type { Terminal } from '@tutulab/protocol'
 import type { TrustedSetup } from './project-config'
 import { copyListed, runProjectCommand, WorktreeSetup } from './worktree-setup'
 
@@ -13,7 +13,7 @@ describe('copyListed', () => {
   let worktree: string
 
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-copy-'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-copy-'))
     source = path.join(dir, 'app')
     worktree = path.join(dir, 'wt')
     mkdirSync(source)
@@ -135,10 +135,10 @@ describe('WorktreeSetup', () => {
   it('runs setup in each new worktree with the project and worktree in its environment', async () => {
     const terminals = fakeTerminals({ 'pnpm install': 1 })
     const runner = new WorktreeSetup({ requireTrusted: async () => [] }, terminals)
-    const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-setup-'))
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-setup-'))
     try {
       const failures = await runner.setUp('conv', [{ topLevel: dir, dir }], [setup(dir, { setup: 'pnpm install' })])
-      expect(terminals.ran).toEqual([{ cwd: dir, command: 'pnpm install', purpose: 'setup', env: { ANTUMI_ROOT_PATH: dir, ANTUMI_WORKTREE_PATH: dir } }])
+      expect(terminals.ran).toEqual([{ cwd: dir, command: 'pnpm install', purpose: 'setup', env: { TUTULAB_ROOT_PATH: dir, TUTULAB_WORKTREE_PATH: dir } }])
       expect(failures).toHaveLength(1)
       expect(failures[0]).toContain('退出码 1')
       expect(failures[0]).toContain('boom')
@@ -160,7 +160,7 @@ describe('WorktreeSetup', () => {
   it('closes the tab of a run that passed and keeps one that failed', async () => {
     const terminals = fakeTerminals({ 'pnpm test': 1 })
     const runner = new WorktreeSetup({ requireTrusted: async () => [] }, terminals)
-    const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-setup-'))
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-setup-'))
     try {
       await runner.setUp('conv', [{ topLevel: dir, dir }], [setup(dir, { setup: 'pnpm install' })])
       await runner.setUp('conv', [{ topLevel: dir, dir }], [setup(dir, { setup: 'pnpm test' })])

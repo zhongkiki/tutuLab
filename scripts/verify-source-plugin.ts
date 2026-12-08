@@ -9,7 +9,7 @@ const { version } = JSON.parse(await readFile(new URL('../package.json', import.
 const archives = process.argv.slice(2)
 if (!archives.length) throw new Error('Usage: pnpm exec tsx scripts/verify-source-plugin.ts plugin.zip [...]')
 for (const archive of archives) {
-  const directory = await mkdtemp(path.join(os.tmpdir(), 'antumi-plugin-zip-'))
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'tutulab-plugin-zip-'))
   try {
     await extractPlugin(await readFile(archive), directory)
     const manifest = await readManifest(directory, version)

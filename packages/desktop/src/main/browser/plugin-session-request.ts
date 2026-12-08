@@ -1,6 +1,6 @@
 import type { ClientRequestConstructorOptions } from 'electron'
-import type { PluginBrowserResponse } from '@antumi/protocol'
-import type { BrowserHostParsedParams } from '@antumi/protocol/node'
+import type { PluginBrowserResponse } from '@tutulab/protocol'
+import type { BrowserHostParsedParams } from '@tutulab/protocol/node'
 import { HostError } from './host-error'
 
 type Request = Extract<BrowserHostParsedParams<'plugin.session'>['request'], { action: 'request' }>

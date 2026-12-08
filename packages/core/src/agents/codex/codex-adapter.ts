@@ -30,9 +30,9 @@ export const codex: AgentAdapter = {
   // first developer instructions: neither -c developer_instructions, thread/resume's
   // developerInstructions nor a turn's collaborationMode settings replace them (codex-cli 0.173).
   session: { preassignedId: false, folderBound: false, nativeFork: 'any', renewForInstructions: true },
-  // Codex asks only before a tool it reads as acting on the outside world, which Antumi's own are
-  // not marked as, so Antumi asks in the chat.
-  mcpApproval: 'antumi',
+  // Codex asks only before a tool it reads as acting on the outside world, which tutuLab's own are
+  // not marked as, so tutuLab asks in the chat.
+  mcpApproval: 'tutulab',
   signedIn: hasCodexCredentials,
   // The ChatGPT app runs Codex from a CLI inside its bundle, which puts no codex on the PATH.
   discovery: { commands: ['codex'], applications: { darwin: ['ChatGPT.app', 'Codex.app'] } },

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createRpcClient, RpcRequest, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, RpcRequest, type RpcConnection } from '@tutulab/protocol'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 

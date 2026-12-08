@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { AgentWork, Conversation } from '@antumi/protocol'
+import type { AgentWork, Conversation } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { t } from './i18n'
 

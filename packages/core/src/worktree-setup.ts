@@ -1,6 +1,6 @@
 import { cp, lstat, realpath } from 'node:fs/promises'
 import path from 'node:path'
-import type { ProjectConfig } from '@antumi/protocol'
+import type { ProjectConfig } from '@tutulab/protocol'
 import type { ProjectConfigStore, ProjectSetup, TrustedSetup } from './project-config'
 import type { TerminalService } from './terminal-service'
 
@@ -50,7 +50,7 @@ export async function runProjectCommand(
 ): Promise<ProjectRun | null> {
   const command = setup.config[purpose]
   if (!command || signal?.aborted) return null
-  const env = { ANTUMI_ROOT_PATH: setup.topLevel, ANTUMI_WORKTREE_PATH: worktree }
+  const env = { TUTULAB_ROOT_PATH: setup.topLevel, TUTULAB_WORKTREE_PATH: worktree }
   // One left running when core restarted is still in the daemon: wait on it rather than run twice.
   const running = terminals.list?.().find((each) => each.conversationId === conversationId && each.purpose === purpose && each.cwd === worktree && each.command === command && !each.exited)
   const terminal = running ?? await terminals.run(conversationId, worktree, command, { title: `${purpose} · ${path.basename(worktree)}`, env, purpose })

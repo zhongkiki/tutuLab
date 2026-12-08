@@ -25,12 +25,12 @@ export const kimi: AgentAdapter = {
   command: () => ({ command: 'kimi', args: ['acp'] }),
   permissionModes: Object.keys(kimiDialect.modes),
   fallbackMode: 'ask',
-  // Kimi's native fork keeps the source MCP servers, including its old Antumi conversation.
+  // Kimi's native fork keeps the source MCP servers, including its old tutuLab conversation.
   // A handoff instead gives the fork its own tools and authorization scope.
   session: { preassignedId: false, folderBound: true, nativeFork: 'none' },
   startTimeoutMs: 60_000,
-  // Auto and YOLO can approve MCP calls themselves; Antumi keeps its terminal approval policy.
-  mcpApproval: 'antumi',
+  // Auto and YOLO can approve MCP calls themselves; tutuLab keeps its terminal approval policy.
+  mcpApproval: 'tutulab',
   catalog: kimiCatalog,
   detect: detectKimi,
   installation: kimiInstallation,

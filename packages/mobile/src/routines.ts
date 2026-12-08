@@ -1,4 +1,4 @@
-import { conversationAsking, conversationWaiting, type Conversation, type ScheduledRun } from '@antumi/protocol'
+import { conversationAsking, conversationWaiting, type Conversation, type ScheduledRun } from '@tutulab/protocol'
 import { locale, strings, t } from './i18n'
 
 export function groupedUnderRoutine(conversation: Conversation, routineIds: ReadonlySet<string>): boolean {

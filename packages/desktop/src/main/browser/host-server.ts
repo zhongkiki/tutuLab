@@ -11,7 +11,7 @@ import {
   type BrowserHostMethod,
   type BrowserHostParsedParams,
   type BrowserHostResult
-} from '@antumi/protocol/node'
+} from '@tutulab/protocol/node'
 import { HostError } from './host-error'
 
 export type HostHandlers = {

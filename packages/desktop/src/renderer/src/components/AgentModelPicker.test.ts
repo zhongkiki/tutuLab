@@ -1,13 +1,13 @@
 import { isValidElement, type ComponentProps } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import type { ChatCatalog } from '@antumi/protocol'
+import type { ChatCatalog } from '@tutulab/protocol'
 import { resolveModel, type ModelChoice } from '../agent-models'
 import { AgentModelPicker } from './AgentModelPicker'
 import { ChatModelPicker } from './ChatPicker'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 

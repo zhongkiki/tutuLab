@@ -1,4 +1,4 @@
-import { isHelper } from '@antumi/protocol'
+import { isHelper } from '@tutulab/protocol'
 import { actionableItems, type ActionableItem, type Snapshot } from './attention'
 import type { Mood } from './pet-brain'
 

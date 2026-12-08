@@ -10,9 +10,9 @@ import { MarkdownColors, MarkdownThemePack, markdownBaseOf, markdownThemeOf, pic
 // - PALETTE_KEY: the colours; over a background, the page and card colours are see-through.
 // - BACKDROP_KEY: what to paint behind the app (Backdrop below).
 // - MARKDOWN_KEY: the colours replies are drawn in (MarkdownLook below).
-export const PALETTE_KEY = 'antumi.palette';
-export const BACKDROP_KEY = 'antumi.backdrop';
-export const MARKDOWN_KEY = 'antumi.markdown';
+export const PALETTE_KEY = 'tutulab.palette';
+export const BACKDROP_KEY = 'tutulab.backdrop';
+export const MARKDOWN_KEY = 'tutulab.markdown';
 
 // Behind the app: nothing, a gradient, or the user's picture (a file in the app's own storage).
 export interface Backdrop {
@@ -153,7 +153,7 @@ function pinColorMode(context: common.UIAbilityContext): void {
   try {
     context.getApplicationContext().setColorMode(pinned);
   } catch (error) {
-    console.info(`[antumi] colour mode not set: ${JSON.stringify(error)}`);
+    console.info(`[tutulab] colour mode not set: ${JSON.stringify(error)}`);
   }
 }
 

@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
-import { SourceReport, SourceWrite, type SourceUpdateTarget } from '@antumi/protocol'
+import { SourceReport, SourceWrite, type SourceUpdateTarget } from '@tutulab/protocol'
 import type { TaskWriteLink } from './task-store'
 
 const SUSPENDED_AT = Number.MAX_SAFE_INTEGER
@@ -48,7 +48,7 @@ export class SourceWritebackStore {
     return this.db.prepare("SELECT data FROM source_writes WHERE target=? AND json_extract(data,'$.trigger')<>'manual'").all(targetKey(target))
       .map((row) => SourceWrite.parse(JSON.parse(JsonRow.parse(row).data)))
   }
-  // Comment ids Antumi posted on an issue, which comment sync takes as already read.
+  // Comment ids tutuLab posted on an issue, which comment sync takes as already read.
   postedComments(provider: string, instance: string, key: string): Set<string> {
     const rows = this.db.prepare("SELECT json_extract(data,'$.result') AS id FROM source_writes WHERE item=? AND json_extract(data,'$.kind')='comment' AND json_extract(data,'$.state')='sent'").all(itemKey({ provider, instance, key }))
     return new Set(rows.flatMap((row) => (typeof row.id === 'string' ? [row.id] : [])))
@@ -63,7 +63,7 @@ export class SourceWritebackStore {
     const rows = this.db.prepare("SELECT data FROM source_writes WHERE json_extract(data,'$.state')='pending'").all()
     for (const row of rows) {
       const write = SourceWrite.parse(JSON.parse(JsonRow.parse(row).data))
-      this.saveWrite({ ...write, state: 'uncertain', reason: 'Antumi 在写入完成前退出，结果待确认', updatedAt: now })
+      this.saveWrite({ ...write, state: 'uncertain', reason: 'tutuLab 在写入完成前退出，结果待确认', updatedAt: now })
     }
   }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CODEX_IMAGE_GENERATION, type ChatItem } from '@antumi/protocol'
+import { CODEX_IMAGE_GENERATION, type ChatItem } from '@tutulab/protocol'
 import { activityOf } from './chat-activity'
 import type { ChatBlock } from './chat-state'
 
@@ -11,6 +11,6 @@ describe('activityOf', () => {
   it('puts a picture the agent looked at on the rail, and keeps what it made for the user off it', () => {
     expect(activityOf(block(tool('Read', '/tmp/before.png')))).toMatchObject({ kind: 'tool', status: 'done' })
     expect(activityOf(block(tool(CODEX_IMAGE_GENERATION, '/tmp/drawn.png')))).toBeNull()
-    expect(activityOf(block(tool('mcp__antumi__show_preview', '/tmp/page.html')))).toBeNull()
+    expect(activityOf(block(tool('mcp__tutulab__show_preview', '/tmp/page.html')))).toBeNull()
   })
 })

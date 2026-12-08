@@ -1,5 +1,5 @@
 import os from 'node:os'
-import type { AgentKind } from '@antumi/protocol'
+import type { AgentKind } from '@tutulab/protocol'
 import { stripAnsi } from './ansi-text'
 import type { LoggedRecord } from './chat-log'
 
@@ -67,15 +67,15 @@ export function startReport(failure: ChatStartFailure): string {
   const failedAt = snapshot?.at ?? failure.at
   const preferred = failure.preferred ?? {}
   const lines = [
-    'Antumi chat start report',
+    'tutuLab chat start report',
     `Time: ${new Date(failure.at).toISOString()}`,
-    `Antumi: ${failure.version}`,
+    `tutuLab: ${failure.version}`,
     `OS: ${process.platform} ${process.arch} ${os.release()}`,
     `Agent: ${failure.label} (${failure.agent})`,
     `Backend: ${failure.backend ?? 'default'}`,
     `Agent CLI: ${failure.cli ? `${failure.cli.path ?? 'path unknown'} (version ${failure.cli.version ?? 'unknown'})` : 'not detected'}`,
     `Permission mode: ${preferred.permissionMode ?? 'default'} · Model: ${preferred.model ?? 'default'} · Effort: ${preferred.effort ?? 'default'}`,
-    `Proxy set by Antumi: ${proxyOf(failure.env)}`,
+    `Proxy set by tutuLab: ${proxyOf(failure.env)}`,
     '',
     '## Failure',
     `Reason: ${failure.reason}`,
@@ -84,7 +84,7 @@ export function startReport(failure: ChatStartFailure): string {
     '',
     '## Launch',
     `Command: ${failure.command ? commandLine(failure.command.command, failure.command.args) : 'not built'}`,
-    `Environment set by Antumi (names only): ${failure.env ? Object.keys(failure.env).sort().join(', ') || 'none' : 'unknown'}`,
+    `Environment set by tutuLab (names only): ${failure.env ? Object.keys(failure.env).sort().join(', ') || 'none' : 'unknown'}`,
     `Environment removed: ${failure.unsetEnv.length ? [...failure.unsetEnv].sort().join(', ') : 'none'}`,
     '',
     '## Agent stderr',

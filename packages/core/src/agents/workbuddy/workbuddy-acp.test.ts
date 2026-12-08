@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import type { ChatStageOptions } from '../../chat-driver'
 import { AcpDriver } from '../acp/acp-driver'
 import { workbuddyDialect, workbuddyUsageLimit, creditRate } from './workbuddy-dialect'

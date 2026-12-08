@@ -1,4 +1,4 @@
-import type { Conversation } from '@antumi/protocol'
+import type { Conversation } from '@tutulab/protocol'
 import { getLocale } from './i18n'
 import { isListedConversation } from './search-palette'
 

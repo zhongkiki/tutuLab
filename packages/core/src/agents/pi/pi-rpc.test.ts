@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import type { ChatRecord, ChatStageOptions } from '../../chat-driver'
 import { parseChatRecord } from '../../chat-log'
 import { PiRpc } from './pi-rpc'
@@ -45,7 +45,7 @@ function opened(options: ChatStageOptions = OPTIONS, model: object = MODEL): PiR
   frames.forEach((frame) => driver.apply({ dir: 'out', at: 1, frame }))
   driver.apply({ dir: 'in', at: 2, frame: { id: 'pi-state', type: 'response', command: 'get_state', success: true, data: { model, thinkingLevel: 'medium', sessionFile: '/home/user/.pi/agent/sessions/--work-repo--/s.jsonl', sessionId: 's' } } })
   driver.apply({ dir: 'in', at: 2, frame: { id: 'pi-models', type: 'response', command: 'get_available_models', success: true, data: { models: [MODEL, TEXT_MODEL] } } })
-  driver.apply({ dir: 'in', at: 2, frame: { id: 'pi-commands', type: 'response', command: 'get_commands', success: true, data: { commands: [{ name: 'antumi-mode', source: 'extension' }, { name: 'skill:review', description: 'Review a diff\nin detail', source: 'skill' }] } } })
+  driver.apply({ dir: 'in', at: 2, frame: { id: 'pi-commands', type: 'response', command: 'get_commands', success: true, data: { commands: [{ name: 'tutulab-mode', source: 'extension' }, { name: 'skill:review', description: 'Review a diff\nin detail', source: 'skill' }] } } })
   return driver
 }
 
@@ -92,7 +92,7 @@ describe('Pi over RPC', () => {
     expect(state(opened({ ...OPTIONS, planOnly: true }))).toMatchObject({ permissionMode: 'plan', permissionModes: ['plan'] })
   })
 
-  it('lists its commands but Antumi own mode switch', () => {
+  it('lists its commands but tutuLab own mode switch', () => {
     expect(state(opened(OPTIONS))?.commands).toEqual([{ name: 'skill:review', description: 'Review a diff', argumentHint: null, kind: 'skill' }])
   })
 
@@ -110,12 +110,12 @@ describe('Pi over RPC', () => {
     expect(shown(replayed)).toEqual(shown(live))
   })
 
-  it('shows an Antumi tool called through the extension, and a write refused in read-only mode', () => {
-    // Recorded by Antumi on Pi 1.3.0 with its own extension and a one-tool MCP server.
+  it('shows an tutuLab tool called through the extension, and a write refused in read-only mode', () => {
+    // Recorded by tutuLab on Pi 1.3.0 with its own extension and a one-tool MCP server.
     const { live, replayed } = play('pi-mcp-readonly', OPTIONS)
     expect(items(live, 'tool').map((item) => [item.name, item.status, item.output])).toEqual([
-      ['mcp__antumi__echo', 'done', 'ECHO:hi'],
-      ['Write', 'failed', '只读模式下不能运行write：只读代码、搜索文件，不要修改任何东西（Antumi）']
+      ['mcp__tutulab__echo', 'done', 'ECHO:hi'],
+      ['Write', 'failed', '只读模式下不能运行write：只读代码、搜索文件，不要修改任何东西（tutuLab）']
     ])
     expect(items(live, 'assistant').map((item) => item.text)).toEqual(['ECHO:hi', '被拒绝，原因是：只读模式下不能运行write。'])
     expect(items(live, 'turn').map((item) => item.state)).toEqual(['completed', 'completed'])
@@ -124,10 +124,10 @@ describe('Pi over RPC', () => {
   })
 
   it('plans read-only, carries the plan out on approval, and shows each tool as it ended', () => {
-    // Recorded by Antumi on Pi 1.3.0, through this driver: plan mode, the plan approved, then a screenshot.
+    // Recorded by tutuLab on Pi 1.3.0, through this driver: plan mode, the plan approved, then a screenshot.
     const keepImage = (data: string) => ({ id: `${createHash('sha256').update(data).digest('hex')}.png`, width: 1, height: 1 })
     const { live, replayed } = play('pi-plan-tools', { ...OPTIONS, preferred: { permissionMode: 'plan', model: 'bailian/qwen3.7-flash-2026-07-15' }, keepImage })
-    expect(items(live, 'user').map((item) => item.text.slice(0, 10))).toEqual(['src/app.ts', '按这个计划开始执行。', '调用 mcp__an'])
+    expect(items(live, 'user').map((item) => item.text.slice(0, 10))).toEqual(['src/app.ts', '按这个计划开始执行。', '调用 mcp__tu'])
     expect(items(live, 'approval')).toEqual([expect.objectContaining({ tool: 'plan', resolution: 'allowed', mode: 'ask' })])
     const tools = items(live, 'tool')
     // Nothing is left running: each call's end is read, whatever its result carries.
@@ -137,7 +137,7 @@ describe('Pi over RPC', () => {
     expect(tools[2]).toMatchObject({ name: 'commandExecution', status: 'done', execution: { status: 'completed', exitCode: 0 } })
     const edit = tools.find((tool) => tool.name === 'Edit')
     expect(edit?.diffs).toEqual([expect.objectContaining({ path: '/work/repo/src/app.ts', change: 'update', patch: expect.stringMatching(/^@@ -1,4 \+1,3 @@\n export function greet/) })])
-    const screenshot = tools.find((tool) => tool.name === 'mcp__antumi__browser_screenshot')
+    const screenshot = tools.find((tool) => tool.name === 'mcp__tutulab__browser_screenshot')
     expect(screenshot?.images).toHaveLength(1)
     expect(items(live, 'turn').map((turn) => turn.state)).toEqual(['completed', 'completed', 'completed'])
     expect(state(live)?.permissionMode).toBe('ask')
@@ -194,16 +194,16 @@ describe('Pi over RPC', () => {
   })
 
   it('on a model provider offers only its models, and starts on its default one', () => {
-    const providerModels = [{ id: 'antumi-glm/glm-5', label: 'GLM 5', description: null, efforts: ['high'], isDefault: true }]
+    const providerModels = [{ id: 'tutulab-glm/glm-5', label: 'GLM 5', description: null, efforts: ['high'], isDefault: true }]
     const driver = opened({ ...OPTIONS, providerModels })
     expect(state(driver)?.models).toEqual(providerModels)
     expect(driver.ready()).toBe(false)
     const [initial] = driver.due()
-    expect(initial).toEqual({ id: 'pi-initial-model', type: 'set_model', provider: 'antumi-glm', modelId: 'glm-5' })
+    expect(initial).toEqual({ id: 'pi-initial-model', type: 'set_model', provider: 'tutulab-glm', modelId: 'glm-5' })
     driver.apply({ dir: 'out', at: 3, frame: initial })
-    receive(driver, { id: 'pi-initial-model', type: 'response', command: 'set_model', success: true, data: { ...MODEL, provider: 'antumi-glm', id: 'glm-5' } })
+    receive(driver, { id: 'pi-initial-model', type: 'response', command: 'set_model', success: true, data: { ...MODEL, provider: 'tutulab-glm', id: 'glm-5' } })
     expect(driver.ready()).toBe(true)
-    expect(state(driver)?.model).toBe('antumi-glm/glm-5')
+    expect(state(driver)?.model).toBe('tutulab-glm/glm-5')
     // Pi lists the user's own models too; none of them is offered.
     expect(() => driver.setOption('model', 'openai-codex/gpt-5.5')).toThrow(/模型/)
     send(driver, 'hi')
@@ -213,9 +213,9 @@ describe('Pi over RPC', () => {
   })
 
   it('fails the start on a model provider whose model Pi will not take, rather than run on another', () => {
-    const driver = opened({ ...OPTIONS, providerModels: [{ id: 'antumi-glm/glm-5', label: 'GLM 5', description: null, efforts: [], isDefault: true }] })
+    const driver = opened({ ...OPTIONS, providerModels: [{ id: 'tutulab-glm/glm-5', label: 'GLM 5', description: null, efforts: [], isDefault: true }] })
     driver.due().forEach((frame) => driver.apply({ dir: 'out', at: 3, frame }))
-    receive(driver, { id: 'pi-initial-model', type: 'response', command: 'set_model', success: false, error: 'Model not found: antumi-glm/glm-5' })
+    receive(driver, { id: 'pi-initial-model', type: 'response', command: 'set_model', success: false, error: 'Model not found: tutulab-glm/glm-5' })
     expect(driver.ready()).toBe(false)
     expect(driver.failure()).toMatch(/服务商的模型/)
   })
@@ -256,21 +256,21 @@ describe('Pi over RPC', () => {
     tool('3', 'write', { path: 'src/b.ts', content: 'x\ny\n' })
     tool('4', 'grep', { pattern: 'TODO', path: 'src' })
     const screenshot = { content: [{ type: 'image', data: 'cG5n', mimeType: 'image/png' }] }
-    receive(driver, { type: 'tool_execution_start', toolCallId: '5', toolName: 'mcp__antumi__browser_screenshot', args: {} })
-    const end = { type: 'tool_execution_end', toolCallId: '5', toolName: 'mcp__antumi__browser_screenshot', result: screenshot, isError: false }
+    receive(driver, { type: 'tool_execution_start', toolCallId: '5', toolName: 'mcp__tutulab__browser_screenshot', args: {} })
+    const end = { type: 'tool_execution_end', toolCallId: '5', toolName: 'mcp__tutulab__browser_screenshot', result: screenshot, isError: false }
     receive(driver, end)
     expect(items(driver, 'tool').map((item) => [item.name, item.title, item.diffs.map((diff) => diff.patch)])).toEqual([
       ['Read', 'src/a.ts', []],
       ['Edit', 'src/a.ts', ['@@\n-a\n+b']],
       ['Write', 'src/b.ts', ['+x\n+y']],
       ['Grep', 'TODO · src', []],
-      ['mcp__antumi__browser_screenshot', '', []]
+      ['mcp__tutulab__browser_screenshot', '', []]
     ])
     expect(items(driver, 'tool').at(-1)?.images).toEqual([{ id: 'a'.repeat(64) + '.png', width: 4, height: 3 }])
     // The log keeps the marker naming the stored copy, never the bytes.
     const kept = JSON.stringify(driver.logged(end))
     expect(kept).not.toContain('cG5n')
-    expect(kept).toContain('antumi-image')
+    expect(kept).toContain('tutulab-image')
   })
 
   it('refuses images for a model that reads only text', () => {
@@ -304,7 +304,7 @@ describe('Pi over RPC', () => {
     // A model that does not reason takes no effort.
     expect(() => driver.setOption('effort', 'high')).toThrow(/effort/)
     const [mode] = driver.setOption('permissionMode', 'readOnly')
-    expect(mode).toMatchObject({ type: 'prompt', message: '/antumi-mode readOnly' })
+    expect(mode).toMatchObject({ type: 'prompt', message: '/tutulab-mode readOnly' })
     driver.apply({ dir: 'out', at: 5, frame: mode })
     receive(driver, { id: Sent.parse(mode).id, type: 'response', command: 'prompt', success: true, data: { disposition: 'handled' } })
     expect(state(driver)?.permissionMode).toBe('readOnly')
@@ -321,14 +321,14 @@ describe('Pi over RPC', () => {
     const driver = opened({ ...OPTIONS, preferred: { permissionMode: 'plan' } })
     const wire = send(driver, 'add a cache')
     // Pi has no plan mode: the model is told on the wire, the chat shows the message alone.
-    expect(wire.message).toMatch(/^（Antumi 规划模式/)
+    expect(wire.message).toMatch(/^（tutuLab 规划模式/)
     expect(items(driver, 'user').at(-1)?.text).toBe('add a cache')
     reply(driver, '1. Add an LRU\n2. Test it')
     expect(items(driver, 'approval')).toEqual([expect.objectContaining({ tool: 'plan', requestId: 'plan:pi:1', detail: '1. Add an LRU\n2. Test it', resolution: null })])
     expect(driver.waitingPlans()).toEqual(['plan:pi:1'])
     expect(driver.activity()).toBe('awaiting')
     const frames = driver.respond('plan:pi:1', { decision: 'allow' })
-    expect(frames.map((frame) => Sent.parse(frame).message)).toEqual(['/antumi-mode ask', '按这个计划开始执行。'])
+    expect(frames.map((frame) => Sent.parse(frame).message)).toEqual(['/tutulab-mode ask', '按这个计划开始执行。'])
     frames.forEach((frame) => driver.apply({ dir: 'out', at: 6, frame }))
     expect(items(driver, 'approval').at(-1)).toMatchObject({ resolution: 'allowed', mode: 'ask' })
     expect(state(driver)?.permissionMode).toBe('ask')
@@ -340,7 +340,7 @@ describe('Pi over RPC', () => {
     send(driver, 'add a cache')
     reply(driver, 'the plan')
     const frames = driver.respond('plan:pi:1', { decision: 'allowForSession' })
-    expect(Sent.parse(frames[0]).message).toBe('/antumi-mode acceptEdits')
+    expect(Sent.parse(frames[0]).message).toBe('/tutulab-mode acceptEdits')
     frames.forEach((frame) => driver.apply({ dir: 'out', at: 6, frame }))
     expect(items(driver, 'approval').at(-1)).toMatchObject({ resolution: 'allowedForSession', mode: 'acceptEdits' })
   })

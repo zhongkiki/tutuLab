@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { agentDescriptor, quickModel, type ChatCatalog } from '@antumi/protocol'
+import { agentDescriptor, quickModel, type ChatCatalog } from '@tutulab/protocol'
 import type { QuickCommand } from './agents/agent-adapter'
 import { QuickRequests } from './quick-request'
 import { translatePrompt, TranslationService } from './translation-service'

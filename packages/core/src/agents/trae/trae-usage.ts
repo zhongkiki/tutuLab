@@ -2,8 +2,8 @@ import { spawn } from 'node:child_process'
 import os from 'node:os'
 import { StringDecoder } from 'node:string_decoder'
 import { z } from 'zod'
-import type { UsageSubscription, UsageWallet, UsageWindow } from '@antumi/protocol'
-import { planLaunch } from '@antumi/protocol/node'
+import type { UsageSubscription, UsageWallet, UsageWindow } from '@tutulab/protocol'
+import { planLaunch } from '@tutulab/protocol/node'
 import { buildActiveAgentChildEnv, refreshActiveAgentProxy } from '../../agent-proxy'
 import { UsageFetchError, type UsageAccountContext, type UsageReading } from '../../usage-source'
 import { hasTraeCredentials, traeSiteEnv } from './trae-account'
@@ -19,7 +19,7 @@ const READ_ID = 1
 const TIMEOUT_MS = 15_000
 // The tail of stderr is all a failure is told by; the whole of it can run to a log.
 const MAX_STDERR = 8_000
-// One answer is small; a frame larger than this is not one Antumi will hold in memory.
+// One answer is small; a frame larger than this is not one tutuLab will hold in memory.
 const MAX_FRAME = 1_048_576
 const KILL_WAIT_MS = 1_500
 // A server's timestamps are Unix seconds, or already milliseconds. Neither can be earlier than 1970
@@ -55,7 +55,7 @@ const Response = z.looseObject({
 })
 type Snapshot = z.infer<typeof Snapshot>
 
-// Frames the server sends: a response to one of Antumi's request ids, or a notification with a
+// Frames the server sends: a response to one of tutuLab's request ids, or a notification with a
 // method and no id (config warnings, status changes).
 const Frame = z.looseObject({
   id: z.union([z.string(), z.number()]).optional(),
@@ -107,7 +107,7 @@ function percent(value: number): number | null {
 }
 
 // A window only where the service named its own length: without one, calling primary a 5-hour window
-// would be Antumi's guess rather than TRAE's reading, so nothing is shown for it.
+// would be tutuLab's guess rather than TRAE's reading, so nothing is shown for it.
 function windowOf(raw: unknown): UsageWindow | null {
   const parsed = Window.safeParse(raw)
   if (!parsed.success) return null
@@ -168,7 +168,7 @@ function subscriptionOf(plan: z.infer<typeof PersonalPlan> | null | undefined): 
   }
 }
 
-// A response as the reading Antumi shows: the metered windows, the plan's own name, and beside them
+// A response as the reading tutuLab shows: the metered windows, the plan's own name, and beside them
 // the wallet and the subscription, each only where the service reported it.
 export function parseTraeRateLimits(body: unknown): {
   windows: UsageWindow[]
@@ -213,7 +213,7 @@ export function parseTraeRateLimits(body: unknown): {
   }
 }
 
-// The app server as a transport: what Antumi writes into it, its stdout lines, and what it said on
+// The app server as a transport: what tutuLab writes into it, its stdout lines, and what it said on
 // stderr if it stopped before answering.
 export type AppServerIo = {
   send(line: string): void
@@ -297,7 +297,7 @@ function errorOf(frame: Frame): { code: number | null; message: string } | null 
 }
 
 // Holds the handshake (initialize, initialized, account/rateLimits/read), answering only the request
-// id Antumi asked with; notifications in between are the server's own. It reads stdout as UTF-8
+// id tutuLab asked with; notifications in between are the server's own. It reads stdout as UTF-8
 // incrementally, so a character split across chunks survives, and caps one frame so a malformed
 // answer cannot grow without bound. A run that never answers ends at the timeout, and readTraeUsage
 // closes the process either way.
@@ -307,15 +307,15 @@ async function rateLimitsFromAppServer(io: AppServerIo, timeoutMs = TIMEOUT_MS):
     timer = setTimeout(() => reject(new TraeTimeout()), timeoutMs)
   })
   const read = (async (): Promise<unknown> => {
-    io.send(JSON.stringify({ id: INIT_ID, method: 'initialize', params: { clientInfo: { name: 'antumi', version: '0.1.0' }, capabilities: { experimentalApi: true } } }))
+    io.send(JSON.stringify({ id: INIT_ID, method: 'initialize', params: { clientInfo: { name: 'tutulab', version: '0.1.0' }, capabilities: { experimentalApi: true } } }))
     let initialized = false
     let buffer = ''
     const decoder = new StringDecoder('utf8')
-    // null: not Antumi's answer; an object carrying the result otherwise.
+    // null: not tutuLab's answer; an object carrying the result otherwise.
     const consume = (line: string): { value: unknown } | null => {
       let frame: Frame
       try { frame = Frame.parse(JSON.parse(line)) } catch { return null }
-      // A request of the server's own (an id and a method) is none of Antumi's answers.
+      // A request of the server's own (an id and a method) is none of tutuLab's answers.
       if (frame.method !== undefined) return null
       if (!initialized) {
         if (frame.id !== INIT_ID) return null

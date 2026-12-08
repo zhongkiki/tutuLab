@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { DiscussionFormatAsk, type DiscussionFormat } from '@antumi/protocol'
+import { DiscussionFormatAsk, type DiscussionFormat } from '@tutulab/protocol'
 import { adapterOf } from './agents'
 import type { QuickRequests } from './quick-request'
 import { Rejection } from './rejection'

@@ -61,11 +61,11 @@ describe('SessionImports', () => {
 
   beforeEach(() => {
     now = 1_000
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-session-imports-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-session-imports-'))
     project = path.join(root, 'app')
     mkdirSync(project)
     mkdirSync(path.join(root, 'attachments'))
-    const database = path.join(root, 'antumi.db')
+    const database = path.join(root, 'tutulab.db')
     tasks = new TaskStore(database)
     store = new ConversationStore(database)
     projects = new ProjectRegistry(database)
@@ -119,7 +119,7 @@ describe('SessionImports', () => {
     expect(store.sessionImports()).toEqual([])
   })
 
-  it('keeps an imported Antumi conversation when its external session is later archived', async () => {
+  it('keeps an imported tutuLab conversation when its external session is later archived', async () => {
     const [conversation] = await imports.import([{ agent: 'claude', sessionId: SESSION }])
     summaries = []
     expect(await imports.list()).toEqual([])
@@ -218,7 +218,7 @@ describe('SessionImports', () => {
     const ran = service.stages(imported!.id).at(-1)!
     await service.stop(imported!.id)
     const later = Date.now() + 60_000
-    transcripts.set(SESSION, joined(turn('u1', 100, 'Fix the build', 'Fixed.'), turn('here', ran.startedAt, 'Asked in Antumi', 'Answered here'), turn('u2', later, 'Asked in the terminal', 'Answered there')))
+    transcripts.set(SESSION, joined(turn('u1', 100, 'Fix the build', 'Fixed.'), turn('here', ran.startedAt, 'Asked in tutuLab', 'Answered here'), turn('u2', later, 'Asked in the terminal', 'Answered there')))
     summaries = [summary(SESSION, { modifiedAt: later + 1 })]
     expect(await imports.list()).toEqual([expect.objectContaining({ status: 'updated', conversationId: imported!.id })])
 
@@ -233,7 +233,7 @@ describe('SessionImports', () => {
     expect(service.stages(imported!.id)).toHaveLength(3)
   })
 
-  it("leaves out Antumi's own sessions and those in its folders", async () => {
+  it("leaves out tutuLab's own sessions and those in its folders", async () => {
     const own = await service.create('claude', [project])
     const ownSession = service.stages(own.id)[0]!.providerSessionId!
     const home = path.join(root, 'home', 'worktrees', 'x')
@@ -335,7 +335,7 @@ describe('SessionImports', () => {
 
   it('seeds pre-upgrade imports from saved stages without duplicating history', async () => {
     const [imported] = await imports.import([{ agent: 'claude', sessionId: SESSION }])
-    const legacy = new DatabaseSync(path.join(root, 'antumi.db'))
+    const legacy = new DatabaseSync(path.join(root, 'tutulab.db'))
     legacy.exec('DELETE FROM session_import_items')
     legacy.close()
     await imports.import([{ agent: 'claude', sessionId: SESSION }])

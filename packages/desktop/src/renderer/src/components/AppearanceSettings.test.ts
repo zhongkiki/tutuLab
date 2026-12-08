@@ -11,7 +11,7 @@ import { AppearanceSettings } from './AppearanceSettings'
 import { BackdropPicker } from './BackdropPicker'
 
 const captured = vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), addEventListener() {}, removeEventListener() {} })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), addEventListener() {}, removeEventListener() {} })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
   vi.stubGlobal('localStorage', { getItem: () => null, setItem() {} })
   return new Array<unknown>()

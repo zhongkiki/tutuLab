@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, realpathSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { AgentProfile, type ConversationChannel } from '@antumi/protocol'
+import { AgentProfile, type ConversationChannel } from '@tutulab/protocol'
 import { AttachmentStore } from './attachment-store'
 import { openChannelNote } from './channel-prompt'
 import { ConversationService, type ConversationEvent } from './conversation-service'
@@ -30,8 +30,8 @@ describe('a channel conversation', () => {
   const settle = () => new Promise((resolve) => setTimeout(resolve, 0))
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-channel-conversation-'))
-    const database = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-channel-conversation-'))
+    const database = path.join(root, 'tutulab.db')
     tasks = new TaskStore(database)
     store = new ConversationStore(database)
     projects = new ProjectRegistry(database)
@@ -68,7 +68,7 @@ describe('a channel conversation', () => {
     expect(args).toEqual(expect.arrayContaining(['--restricted', '--strict-mcp-config', '--disable-slash-commands', '--no-chrome']))
     expect(args[args.indexOf('--tools') + 1]).toBe('')
     expect(args[args.indexOf('--setting-sources') + 1]).toBe('')
-    expect(args[args.indexOf('--allowedTools') + 1]).toBe('mcp__antumi__project_list,mcp__antumi__project_read')
+    expect(args[args.indexOf('--allowedTools') + 1]).toBe('mcp__tutulab__project_list,mcp__tutulab__project_read')
     expect(args[args.indexOf('--mcp-config') + 1]).toContain('"--tool-set","channel"')
     const said = JSON.stringify(args)
     for (const kept of ['user-mcp', '/skills/bundle', '/vault', '--add-dir', '--plugin-dir', '--append-system-prompt', '--full', 'dangerously']) expect(said, kept).not.toContain(kept)
@@ -111,7 +111,7 @@ describe('a channel conversation', () => {
     const sessionId = service.get(conversation.id).sessionId!
     daemon.reply = () => {}
     await service.send(conversation.id, 'read /etc/passwd', [], false, false, 'r1')
-    daemon.emit(sessionId, { type: 'control_request', request_id: 'ask-1', request: { subtype: 'can_use_tool', tool_name: 'mcp__antumi__browser_navigate', input: { url: 'https://example.com' }, tool_use_id: 'toolu_1' } })
+    daemon.emit(sessionId, { type: 'control_request', request_id: 'ask-1', request: { subtype: 'can_use_tool', tool_name: 'mcp__tutulab__browser_navigate', input: { url: 'https://example.com' }, tool_use_id: 'toolu_1' } })
     await settle()
     const answered = daemon.written(sessionId).map((frame) => JSON.stringify(frame)).find((frame) => frame.includes('"request_id":"ask-1"'))
     expect(answered).toContain('"behavior":"deny"')
@@ -128,7 +128,7 @@ describe('a channel conversation', () => {
     }
     const start = (projects: string[], as: AgentProfile = developer) => service.create('claude', projects, true, { channel: opened, profile: as, permissionMode: 'bypass', title: 'U1: 改一下登录' })
 
-    it('starts as the agent does anywhere else, in the channel\'s projects, with the platform\'s tools beside Antumi\'s', async () => {
+    it('starts as the agent does anywhere else, in the channel\'s projects, with the platform\'s tools beside tutuLab\'s', async () => {
       service.setChannelTools({ mcp: (id) => ({ command: 'node', args: ['mcp.mjs', '--conversation', id, '--tool-set', 'channel'] }), tools: () => ['lark_create_doc'], instructions: () => '你还可以用 lark_ 开头的工具。' })
       const app = project()
       const conversation = await start([app])
@@ -139,9 +139,9 @@ describe('a channel conversation', () => {
       expect(cwd).toBe(app)
       expect(args).toEqual(expect.arrayContaining(['--plugin-dir', '/skills/bundle', 'bypassPermissions']))
       const servers = JSON.parse(args[args.indexOf('--mcp-config') + 1]!).mcpServers
-      expect(Object.keys(servers)).toEqual(['antumi', 'mine', 'antumiChannel'])
-      expect(servers.antumi.args).toContain('--full')
-      expect(servers.antumiChannel.args).toEqual(['mcp.mjs', '--conversation', conversation.id, '--tool-set', 'channel'])
+      expect(Object.keys(servers)).toEqual(['tutulab', 'mine', 'tutulabChannel'])
+      expect(servers.tutulab.args).toContain('--full')
+      expect(servers.tutulabChannel.args).toEqual(['mcp.mjs', '--conversation', conversation.id, '--tool-set', 'channel'])
       for (const gone of ['--restricted', '--system-prompt', '--disable-slash-commands']) expect(args, gone).not.toContain(gone)
       const prompt = args[args.indexOf('--append-system-prompt') + 1]!
       expect(prompt).toContain('你是用户配置的智能体「答疑」。\n回答不超过 100 字。')
@@ -153,7 +153,7 @@ describe('a channel conversation', () => {
       service.setChannelTools({ mcp: () => ({ command: 'node', args: ['mcp.mjs'] }), tools: () => [] })
       const conversation = await start([])
       expect(conversation.workspacePath).toBe(path.join(root, 'sessions', conversation.id, 'workspace'))
-      expect(JSON.stringify(daemon.spawns[0]!.args)).not.toContain('antumiChannel')
+      expect(JSON.stringify(daemon.spawns[0]!.args)).not.toContain('tutulabChannel')
     })
 
     it('only reads where its agent only reads', async () => {

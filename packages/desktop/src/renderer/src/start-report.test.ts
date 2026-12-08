@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createRpcClient, RpcRequest, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, RpcRequest, type RpcConnection } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { briefError, performStart, startReportText, useStartReportOffer } from './start-report'
 
@@ -66,7 +66,7 @@ describe('a failed start\'s report', () => {
     const { reply } = connect()
     const text = startReportText(id, '首条消息未发送：Agent 太久没有完成启动')
     await settle()
-    reply({ text: 'Antumi chat start report\nReason: chat-start-timeout\n' })
+    reply({ text: 'tutuLab chat start report\nReason: chat-start-timeout\n' })
     const copied = await text
     expect(copied).toMatch(/^Desktop: .* · Language: /)
     expect(copied).toContain('Reason: chat-start-timeout')
@@ -75,7 +75,7 @@ describe('a failed start\'s report', () => {
 
     connect([])
     const alone = await startReportText(id, 'Agent 启动失败')
-    expect(alone).toMatch(/^Antumi: /)
+    expect(alone).toMatch(/^tutuLab: /)
     expect(alone).toContain('Agent 启动失败')
     expect(alone).not.toContain('chat start report')
   })

@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { StateCreator } from 'zustand'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createRpcClient, type ChatItem, type ChatQueued, type Conversation, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type ChatItem, type ChatQueued, type Conversation, type RpcConnection } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { EMPTY_DRAFT, saveComposerDraft } from '../composer-drafts'
 import { ChatComposer, queuedText, steerShortcutMode } from './ChatComposer'
@@ -10,7 +10,7 @@ import { ChatPlanCard } from './ChatPlan'
 import { ChatSurfaceContext, conversationSurface } from './chat-surface'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 vi.mock('zustand', async (load) => {
@@ -140,7 +140,7 @@ describe('Mod+Enter shortcut mode', () => {
 
 describe('queued messages', () => {
   it('shows an uploaded file by the name the phone sent, not its stored path', () => {
-    const path = '/home/.antumi/attachments/pasted/c/uploads/abc123-report.pdf'
+    const path = '/home/.tutulab/attachments/pasted/c/uploads/abc123-report.pdf'
     const prefix = '看一下\n\n'
     const entry: ChatQueued = {
       ref: 'queued', text: `${prefix}${path}`, held: false, images: [],

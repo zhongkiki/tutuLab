@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { createRpcClient, type HandedOutItem, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type HandedOutItem, type RpcConnection } from '@tutulab/protocol'
 import { onHand, workToolsOverCore } from './mcp-work-tools'
 import { createMcpHandler } from './mcp-server'
 
@@ -72,7 +72,7 @@ describe('the work list tool', () => {
   it('is listed among the tools only where given', async () => {
     const { withCore } = fakeCore([], {})
     const listed = async (work?: ReturnType<typeof workToolsOverCore>) => JSON.stringify(await createMcpHandler({ preview: async () => {}, ...(work ? { work } : {}) })(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' })))
-    expect(await listed(workToolsOverCore(withCore, id))).toContain('antumi_work_list')
-    expect(await listed()).not.toContain('antumi_work_list')
+    expect(await listed(workToolsOverCore(withCore, id))).toContain('tutulab_work_list')
+    expect(await listed()).not.toContain('tutulab_work_list')
   })
 })

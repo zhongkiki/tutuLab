@@ -1,4 +1,4 @@
-import { RpcError, type ChatQueued, type RpcConnection } from '@antumi/protocol'
+import { RpcError, type ChatQueued, type RpcConnection } from '@tutulab/protocol'
 import { forgetQueuedEdit, queueEditsOf, rememberQueuedEdit } from './composer-drafts'
 import { canEditInComposer, editInComposer } from './composer-insertions'
 import { perform, useCore } from './core-store'

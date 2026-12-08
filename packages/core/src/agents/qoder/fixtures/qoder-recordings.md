@@ -1,14 +1,14 @@
 # Qoder Global & Qoder CN recordings
 
 Captured on 2026-12-04 on Windows 11 from the official installed `qodercli 1.1.105` (Global) and
-`qoderclicn 1.1.105` (CN) binaries driven through Antumi's own `AcpDriver` (`qoder` and `qodercn`
-adapters), so request ids and responses match what Antumi sends.
+`qoderclicn 1.1.105` (CN) binaries driven through tutuLab's own `AcpDriver` (`qoder` and `qodercn`
+adapters), so request ids and responses match what tutuLab sends.
 
 - `qoder-session.jsonl`: initialize (`qoder-cli 1.1.105`), `session/new` with Qoder's modes and
   models, mode switch `default -> acceptEdits -> default`, an approved `Write` (`proceed_once`),
   and a denied `Write` (`cancel`).
 - `qoder-mcp-cancel.jsonl`: `session/new` with a local stdio MCP server (`echo_srv`), MCP tool
-  permission approval and execution (`echo_srv.ping` returning `PONG:hello-antumi`), followed by
+  permission approval and execution (`echo_srv.ping` returning `PONG:hello-tutulab`), followed by
   `session/cancel` interrupting an in-flight turn.
 - `qoder-question.jsonl`: `AskUserQuestion` delivered as ACP `elicitation/create` (`mode: "form"`)
   with `schema.title` header and `schema.description` prompt text, answered `Blue`.

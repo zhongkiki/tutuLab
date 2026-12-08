@@ -1,4 +1,4 @@
-import { AGENT_KINDS, agentReadiness, providerEndpoint, type AgentKind, type DanmakuResolvedRoute, type DanmakuStatusParams, type Environment, type ModelProvider } from '@antumi/protocol'
+import { AGENT_KINDS, agentReadiness, providerEndpoint, type AgentKind, type DanmakuResolvedRoute, type DanmakuStatusParams, type Environment, type ModelProvider } from '@tutulab/protocol'
 import { adapterOf } from './agents'
 import type { QuickProvider } from './quick-request'
 import { Rejection } from './rejection'

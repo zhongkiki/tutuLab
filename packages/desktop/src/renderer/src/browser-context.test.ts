@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { BrowserTab, Conversation, Task } from '@antumi/protocol'
+import { BrowserTab, Conversation, Task } from '@tutulab/protocol'
 import { browserContextText, browserConversationChoices, browserConversationTarget, sendBrowserContextToComposer, shownChoices } from './browser-context'
 import { useCore } from './core-store'
 import { takeComposerInsertions } from './composer-insertions'
@@ -50,7 +50,7 @@ describe('browser feedback in the chat composer', () => {
     vi.stubGlobal('location', { hash: '#panel-browser' })
     let accept: ((value: boolean) => void) | undefined
     const send = vi.fn(() => new Promise<boolean>((resolve) => { accept = resolve }))
-    vi.stubGlobal('window', { antumi: { sendPanelBrowserContext: send } })
+    vi.stubGlobal('window', { tutulab: { sendPanelBrowserContext: send } })
     const images = [{ id: `${'a'.repeat(64)}.jpg`, width: 100, height: 60 }]
     const sending = sendBrowserContextToComposer(tab, 'Feedback', images)
     expect(send).toHaveBeenCalledWith({ tab, text: 'Feedback', images })
@@ -65,7 +65,7 @@ describe('browser feedback in the chat composer', () => {
   it('shows rejected or disconnected chat deliveries instead of reporting success', async () => {
     vi.stubGlobal('location', { hash: '#panel-browser' })
     const send = vi.fn().mockResolvedValueOnce(false).mockRejectedValueOnce(new Error('Disconnected'))
-    vi.stubGlobal('window', { antumi: { sendPanelBrowserContext: send } })
+    vi.stubGlobal('window', { tutulab: { sendPanelBrowserContext: send } })
     expect(await sendBrowserContextToComposer(tab, 'Feedback')).toBe(false)
     expect(useCore.getState().error).toBeTruthy()
     expect(await sendBrowserContextToComposer(tab, 'Feedback')).toBe(false)

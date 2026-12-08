@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { AgentAuthentication, ResetCreditOutcome, ResetCredits, UsageWindow } from '@antumi/protocol'
+import type { AgentAuthentication, ResetCreditOutcome, ResetCredits, UsageWindow } from '@tutulab/protocol'
 import { fetchUsageJson, type UsageReading } from '../../usage-source'
 import { readCodexAuth, type CodexTokens } from './codex-auth'
 

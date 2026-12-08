@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { isPlanApproval, type ChatItem } from '@antumi/protocol'
+import { isPlanApproval, type ChatItem } from '@tutulab/protocol'
 import type { ChatStageOptions } from '../../chat-driver'
 import { PLAN_NOTE, PLAN_RUN, PLAN_SAVED } from '../../plan-replies'
 import { AcpDriver } from '../acp/acp-driver'
@@ -39,7 +39,7 @@ const prompt = (frame: unknown) => z.object({ params: z.object({ prompt: z.array
 const approvalForm = (tool: string, detail: string) => ({ jsonrpc: '2.0', id: 0, method: 'elicitation/create', params: { mode: 'form', sessionId: SESSION, message: `Allow tool: ${tool}\n${detail}`, requestedSchema: { type: 'object', properties: { value: { type: 'string', enum: ['Approve', `Approve ${tool} for this session`, 'Deny'] } }, required: ['value'] } } })
 
 describe('omp ACP', () => {
-  it('opens in the mode Antumi’s extension was started in, and offers its modes, bypass only where allowed', () => {
+  it('opens in the mode tutuLab’s extension was started in, and offers its modes, bypass only where allowed', () => {
     const { driver } = opened()
     expect(driver.ready()).toBe(true)
     expect(state(driver)).toMatchObject({ permissionMode: 'ask', permissionModes: ['ask', 'acceptEdits', 'plan', 'readOnly'], model: 'mock/mock-1' })
@@ -52,7 +52,7 @@ describe('omp ACP', () => {
   it('switches mode with the extension’s command, which is no turn and waits for its answer', () => {
     const { driver } = opened()
     const [command] = driver.setOption('permissionMode', 'acceptEdits')
-    expect(command).toMatchObject({ method: 'session/prompt', params: { sessionId: SESSION, prompt: [{ type: 'text', text: '/antumi-mode acceptEdits' }] } })
+    expect(command).toMatchObject({ method: 'session/prompt', params: { sessionId: SESSION, prompt: [{ type: 'text', text: '/tutulab-mode acceptEdits' }] } })
     expect(driver.turnSignal(command, 'out')).toBeNull()
     send(driver, command)
     expect(items(driver, 'user')).toEqual([])
@@ -74,18 +74,18 @@ describe('omp ACP', () => {
   it('replays a recorded session: approvals asked through the extension, a question, and a refusal in read-only', () => {
     const driver = replayed(session)
     expect(driver.failure()).toBeNull()
-    expect(items(driver, 'user').map((item) => item.text)).toEqual(['hello', 'WRITE_THEN', 'BASH_DENY', 'BASH_FAIL', 'ANTUMI_ECHO', 'ASK_Q', 'WRITE_IN'])
+    expect(items(driver, 'user').map((item) => item.text)).toEqual(['hello', 'WRITE_THEN', 'BASH_DENY', 'BASH_FAIL', 'TUTULAB_ECHO', 'ASK_Q', 'WRITE_IN'])
     expect(items(driver, 'approval').map(({ tool, title, resolution }) => ({ tool, title, resolution }))).toEqual([
       { tool: 'fileChange', title: 'new.txt', resolution: 'allowed' },
       { tool: 'commandExecution', title: 'echo hi > b.txt', resolution: 'denied' },
       { tool: 'commandExecution', title: 'echo oops; exit 3', resolution: 'allowedForSession' },
-      { tool: 'antumi.echo', title: 'antumi.echo', resolution: 'allowed' }
+      { tool: 'tutulab.echo', title: 'tutulab.echo', resolution: 'allowed' }
     ])
     expect(items(driver, 'tool')).toMatchObject([
       { name: 'fileChange', title: 'new.txt', status: 'done' },
-      { name: 'commandExecution', title: 'echo hi > b.txt', status: 'failed', output: '用户拒绝了这次调用（Antumi）' },
+      { name: 'commandExecution', title: 'echo hi > b.txt', status: 'failed', output: '用户拒绝了这次调用（tutuLab）' },
       { name: 'commandExecution', status: 'failed', output: 'oops', execution: { exitCode: 3 } },
-      { name: 'antumi.echo', status: 'done', output: 'echo: hi' },
+      { name: 'tutulab.echo', status: 'done', output: 'echo: hi' },
       { name: 'ask', status: 'done' },
       { name: 'fileChange', status: 'failed', output: expect.stringContaining('只读模式下不能运行write') }
     ])
@@ -93,7 +93,7 @@ describe('omp ACP', () => {
     expect(items(driver, 'turn').map((turn) => turn.state)).toEqual(Array(7).fill('completed'))
     expect(items(driver, 'turn')[1]).toMatchObject({ usage: { input: 200, output: 40 }, metering: { reportedCostUsd: 0.0012 } })
     expect(state(driver)?.permissionMode).toBe('readOnly')
-    // Its mode command is Antumi's alone, never offered with omp's own.
+    // Its mode command is tutuLab's alone, never offered with omp's own.
     expect(state(driver)?.commands.map((command) => command.name)).toEqual(['model', 'compact', 'init'])
   })
 
@@ -157,8 +157,8 @@ describe('omp ACP', () => {
     expect(driver.respond(approval.requestId, { decision: 'deny' })).toEqual([{ jsonrpc: '2.0', id: 0, result: { action: 'accept', content: { value: 'Deny' } } }])
     expect(driver.interrupt()).toEqual([{ jsonrpc: '2.0', id: 0, result: { action: 'cancel' } }, { jsonrpc: '2.0', method: 'session/cancel', params: { sessionId: SESSION } }])
     // omp's own approval names an MCP tool its way, and shows its arguments.
-    receive(driver, { ...approvalForm(ompMcpToolName('antumi', 'antumi_agent_list'), 'Arguments:\n{}'), id: 1 })
-    expect(items(driver, 'approval')[1]).toMatchObject({ tool: 'antumi.antumi_agent_list', detail: 'Arguments:\n{}' })
+    receive(driver, { ...approvalForm(ompMcpToolName('tutulab', 'tutulab_agent_list'), 'Arguments:\n{}'), id: 1 })
+    expect(items(driver, 'approval')[1]).toMatchObject({ tool: 'tutulab.tutulab_agent_list', detail: 'Arguments:\n{}' })
   })
 
   it('asks a form with plain choices that is no approval as a question', () => {
@@ -236,12 +236,12 @@ describe('omp ACP', () => {
     expect(prompt(driver.send('hi').wire)).toBe('hi')
   })
 
-  it('sends the MCP servers omp’s own config names, beside the user’s picked in Antumi, which win a name', () => {
-    const dialect: AcpDialect = { ...ompDialect, ownMcpServers: () => [{ name: 'docs', type: 'http', url: 'https://docs.example/mcp', headers: { Authorization: 'Bearer x' } }, { name: 'shared', type: 'stdio', command: 'own', args: [] }, { name: 'antumi', type: 'stdio', command: 'fake', args: [] }] }
-    const { frames } = opened({ mcp: { command: 'antumi-mcp', args: [] }, userMcp: [{ name: 'shared', type: 'stdio', command: 'picked', args: [] }] }, dialect)
+  it('sends the MCP servers omp’s own config names, beside the user’s picked in tutuLab, which win a name', () => {
+    const dialect: AcpDialect = { ...ompDialect, ownMcpServers: () => [{ name: 'docs', type: 'http', url: 'https://docs.example/mcp', headers: { Authorization: 'Bearer x' } }, { name: 'shared', type: 'stdio', command: 'own', args: [] }, { name: 'tutulab', type: 'stdio', command: 'fake', args: [] }] }
+    const { frames } = opened({ mcp: { command: 'tutulab-mcp', args: [] }, userMcp: [{ name: 'shared', type: 'stdio', command: 'picked', args: [] }] }, dialect)
     const opening = frames.find((frame) => frame.method === 'session/new')
     expect(opening?.params).toMatchObject({ mcpServers: [
-      { name: 'antumi', command: 'antumi-mcp' },
+      { name: 'tutulab', command: 'tutulab-mcp' },
       { name: 'shared', command: 'picked' },
       { type: 'http', name: 'docs', url: 'https://docs.example/mcp', headers: [{ name: 'Authorization', value: 'Bearer x' }] }
     ] })

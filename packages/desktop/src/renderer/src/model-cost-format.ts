@@ -1,5 +1,5 @@
 import { localized, t } from './i18n'
-import { ratesAt, type SmallModelCost, type SmallModelKind, type SmallModelTotals } from '@antumi/protocol'
+import { ratesAt, type SmallModelCost, type SmallModelKind, type SmallModelTotals } from '@tutulab/protocol'
 
 export const SMALL_MODEL_LABELS: Record<SmallModelKind, string> = localized(() => ({ translation: t('ChatContextMenu.translate'), commitMessage: t('modelCostFormat.commitMessage'), pullRequest: t('modelCostFormat.pullRequest'), memory: t('modelCostFormat.memory'), helper: t('HelperPanel.helper'), title: t('ConversationList.conversationTitle'), danmaku: t('modelCostFormat.danmaku') }))
 

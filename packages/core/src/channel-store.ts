@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
-import { ChannelFields, ChannelPlatform, ChannelRequest, ChannelRequestState, ChannelTaskFeedback, ChannelTaskReport, TaskCards, type ChannelTaskReportState, type ChannelToolCall } from '@antumi/protocol'
+import { ChannelFields, ChannelPlatform, ChannelRequest, ChannelRequestState, ChannelTaskFeedback, ChannelTaskReport, TaskCards, type ChannelTaskReportState, type ChannelToolCall } from '@tutulab/protocol'
 import { WecomPost, WecomReply } from './channel-gateway-ipc'
 import type { TaskWriteLink } from './task-store'
 

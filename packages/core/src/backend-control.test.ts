@@ -6,13 +6,13 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { antumiPaths, writeCoreEndpoint } from '@antumi/protocol/node'
+import { tutulabPaths, writeCoreEndpoint } from '@tutulab/protocol/node'
 import { BACKEND_CONTROL_USAGE, backendControl, coreRuns } from './backend-control'
 
 let home = ''
 const cleanup: (() => unknown)[] = []
 beforeEach(async () => {
-  home = await mkdtemp(path.join(tmpdir(), 'antumi-backend-control-'))
+  home = await mkdtemp(path.join(tmpdir(), 'tutulab-backend-control-'))
 })
 afterEach(async () => {
   for (const each of cleanup.splice(0).reverse()) await each()
@@ -46,7 +46,7 @@ async function fakeDaemon(version: string): Promise<void> {
       }
     })
   })
-  server.listen(antumiPaths(home).daemonSocket)
+  server.listen(tutulabPaths(home).daemonSocket)
   await once(server, 'listening')
   cleanup.push(() => new Promise((resolve) => server.close(() => resolve(undefined))))
 }
@@ -122,7 +122,7 @@ describe('backend-control process', () => {
   const entry = fileURLToPath(new URL('./backend-control-main.ts', import.meta.url))
 
   async function run(args: string[]): Promise<{ code: number | null; stdout: string; stderr: string }> {
-    const child = spawn(process.execPath, ['--import', loader, entry, ...args], { env: { ...process.env, ANTUMI_HOME: home }, stdio: ['ignore', 'pipe', 'pipe'] })
+    const child = spawn(process.execPath, ['--import', loader, entry, ...args], { env: { ...process.env, TUTULAB_HOME: home }, stdio: ['ignore', 'pipe', 'pipe'] })
     let stdout = ''
     let stderr = ''
     child.stdout.on('data', (chunk: Buffer) => (stdout += chunk.toString()))
@@ -140,7 +140,7 @@ describe('backend-control process', () => {
     const { code, stdout, stderr } = await run(['prepare', '2.0.0'])
     expect(code).toBe(0)
     expect(stdout).toBe('{"start":["daemon","core"]}\n')
-    expect(stderr).toContain('[antumi] core 1.0.0 is older than this app (2.0.0); replacing it')
+    expect(stderr).toContain('[tutulab] core 1.0.0 is older than this app (2.0.0); replacing it')
   }, 30_000)
 
   it('prints no daemon to start while one of this version runs', async () => {
@@ -163,6 +163,6 @@ describe('backend-control process', () => {
     const { code, stdout, stderr } = await run(['prepare'])
     expect(code).toBe(1)
     expect(stdout).toBe('')
-    expect(stderr).toBe(`[antumi-backend-control] ${BACKEND_CONTROL_USAGE}\n`)
+    expect(stderr).toBe(`[tutulab-backend-control] ${BACKEND_CONTROL_USAGE}\n`)
   }, 30_000)
 })

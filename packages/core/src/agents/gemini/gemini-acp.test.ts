@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { isPlanApproval, type ChatItem } from '@antumi/protocol'
+import { isPlanApproval, type ChatItem } from '@tutulab/protocol'
 import { AcpDriver } from '../acp/acp-driver'
 import type { ChatStageOptions } from '../../chat-driver'
 import { geminiDialect } from './gemini-dialect'
@@ -36,9 +36,9 @@ describe('Gemini CLI ACP', () => {
     expect(items(driver, 'assistant').map((item) => item.text)).toEqual(['Gemini ACP smoke OK'])
     expect(items(driver, 'user')).toHaveLength(1)
     expect(items(driver, 'tool')).toMatchObject([
-      { name: 'commandExecution', input: 'printf antumi-gemini-smoke', status: 'done' },
+      { name: 'commandExecution', input: 'printf tutulab-gemini-smoke', status: 'done' },
       { name: 'fileChange', status: 'done', diffs: [{ path: '/work/smoke.txt' }] },
-      { name: 'antumi.show_preview', output: 'Preview shown', status: 'done' }
+      { name: 'tutulab.show_preview', output: 'Preview shown', status: 'done' }
     ])
     expect(items(driver, 'approval').every((item) => item.resolution === 'allowed')).toBe(true)
     expect(items(driver, 'turn')).toMatchObject([{ state: 'completed', usage: { input: 400, output: 100 }, metering: { reportedCostUsd: null, models: [{ input: 400, cacheRead: 120, output: 100, costUsd: null }] } }])

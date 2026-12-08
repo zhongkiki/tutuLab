@@ -11,7 +11,7 @@ describe('ProjectConfigStore', () => {
   let store: ProjectConfigStore
 
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-project-config-'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-project-config-'))
     repo = path.join(dir, 'app')
     execFileSync('git', ['init', '-q', repo])
     store = new ProjectConfigStore(path.join(dir, 'project-trust.json'))
@@ -19,13 +19,13 @@ describe('ProjectConfigStore', () => {
   afterEach(() => rmSync(dir, { recursive: true, force: true }))
 
   const write = (content: unknown) => {
-    mkdirSync(path.join(repo, '.antumi'), { recursive: true })
-    writeFileSync(path.join(repo, '.antumi', 'project.json'), typeof content === 'string' ? content : JSON.stringify(content))
+    mkdirSync(path.join(repo, '.tutulab'), { recursive: true })
+    writeFileSync(path.join(repo, '.tutulab', 'project.json'), typeof content === 'string' ? content : JSON.stringify(content))
   }
 
   it('writes what the user filled in, tidied, its commands allowed as written', async () => {
     const info = await store.write(path.join(repo), { copy: [' .env ', '.env'], setup: 'go mod download', check: '  go test ./...  ' })
-    expect(readFileSync(path.join(repo, '.antumi', 'project.json'), 'utf8')).toBe('{\n  "copy": [\n    ".env"\n  ],\n  "setup": "go mod download",\n  "check": "go test ./..."\n}\n')
+    expect(readFileSync(path.join(repo, '.tutulab', 'project.json'), 'utf8')).toBe('{\n  "copy": [\n    ".env"\n  ],\n  "setup": "go mod download",\n  "check": "go test ./..."\n}\n')
     expect(info).toMatchObject({ trusted: true, config: { setup: 'go mod download' } })
     expect(await store.requireTrusted([repo])).toHaveLength(1)
   })
@@ -34,7 +34,7 @@ describe('ProjectConfigStore', () => {
     write('{ "setup": ')
     expect(await store.write(repo, { check: 'make test' })).toMatchObject({ config: { check: 'make test' } })
     expect(await store.write(repo, {})).toBeNull()
-    expect(existsSync(path.join(repo, '.antumi', 'project.json'))).toBe(false)
+    expect(existsSync(path.join(repo, '.tutulab', 'project.json'))).toBe(false)
   })
 
   it('writes nothing for a folder outside git', async () => {

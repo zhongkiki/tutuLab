@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
-import type { ConversationSearchHit, ProjectFileMatch } from '@antumi/protocol'
+import type { ConversationSearchHit, ProjectFileMatch } from '@tutulab/protocol'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { closeSearch, selectConversation, selectDiscussion, selectTask, useCore, useFilesScope } from '../core-store'
 import { revealFilesFolder, showResolvedFile } from '../file-actions'

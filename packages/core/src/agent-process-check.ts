@@ -1,5 +1,5 @@
-import { processOwner } from '@antumi/protocol'
-import type { DaemonParams, DaemonResult } from '@antumi/protocol/node'
+import { processOwner } from '@tutulab/protocol'
+import type { DaemonParams, DaemonResult } from '@tutulab/protocol/node'
 import { Rejection } from './rejection'
 
 // Whether pid runs under an agent process the daemon started for the conversation and still runs.

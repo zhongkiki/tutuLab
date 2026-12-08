@@ -6,7 +6,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { AgentProfile, heldMode, type AgentPermissions, type Task, type Terminal } from '@antumi/protocol'
+import { AgentProfile, heldMode, type AgentPermissions, type Task, type Terminal } from '@tutulab/protocol'
 import { UNATTENDED_NOTE, UNATTENDED_WAITS_NOTE } from './agent-prompt'
 import { AgentRunStore } from './agent-run-store'
 import { claudeEditDenials, claudeReadRules } from './agents/claude/claude-command'
@@ -56,8 +56,8 @@ describe('TaskService', () => {
   const settle = () => new Promise((resolve) => setTimeout(resolve, 0))
 
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-test-'))
-    const database = path.join(dir, 'antumi.db')
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-test-'))
+    const database = path.join(dir, 'tutulab.db')
     store = new TaskStore(database)
     conversationsStore = new ConversationStore(database)
     projects = new ProjectRegistry(database)
@@ -90,7 +90,7 @@ describe('TaskService', () => {
     const repo = initRepo('repair-repo')
     const before = git(repo, 'rev-parse', 'HEAD')
     const branch = git(repo, 'branch', '--show-current')
-    const fixes = new SourceFixStore(path.join(dir, 'antumi.db'))
+    const fixes = new SourceFixStore(path.join(dir, 'tutulab.db'))
     try {
       const started: Task[] = []
       for (const key of ['D-1', 'D-2']) {
@@ -178,7 +178,7 @@ describe('TaskService', () => {
   }
 
   function automaticQueue(): ScheduleService {
-    schedules = new ScheduleService(path.join(dir, 'antumi.db'), {
+    schedules = new ScheduleService(path.join(dir, 'tutulab.db'), {
       tasks: {
         get: (id) => store.get(id),
         autoRuns: () => store.list('pending').filter((task) => task.autoRun),
@@ -440,7 +440,7 @@ describe('TaskService', () => {
     expect(running.repos).toEqual([{
       path: repo,
       worktreePath: path.join(dir, 'worktrees', short, 'app'),
-      branch: `antumi/${short}-add-dark-mode`,
+      branch: `tutulab/${short}-add-dark-mode`,
       startRef: null,
       // No origin here: the branch starts from what the repo has checked out, and says why.
       start: { ref: git(repo, 'symbolic-ref', '--short', 'HEAD'), commit: git(repo, 'rev-parse', 'HEAD'), note: 'no-remote-default', at: expect.any(Number) }
@@ -763,7 +763,7 @@ describe('TaskService', () => {
     service.update({ id: task.id, repos: [repo] })
 
     const running = await service.start(task.id)
-    expect(running.repos[0]?.branch).toBe(`antumi/PROJ-7-${task.id.slice(0, 8)}`)
+    expect(running.repos[0]?.branch).toBe(`tutulab/PROJ-7-${task.id.slice(0, 8)}`)
     expect(told(task.id)).toContain('这个任务来自 Jira PROJ-7')
   })
 
@@ -790,7 +790,7 @@ describe('TaskService', () => {
     await settle()
     answer('fix-logout')
     const running = await starting
-    expect(running.repos[0]?.branch).toBe(`antumi/${task.id.slice(0, 8)}-fix-logout`)
+    expect(running.repos[0]?.branch).toBe(`tutulab/${task.id.slice(0, 8)}-fix-logout`)
     expect(asked).toEqual(['claude:修复登录超时', 'claude:修复登出'])
   })
 
@@ -895,7 +895,7 @@ describe('TaskService', () => {
     const task = readyTask('Primary', [api, web])
     const updated = service.update({ id: task.id, repos: [web, api] })
     expect(updated.repos.map((repo) => repo.path)).toEqual([web, api])
-    const reopened = new TaskStore(path.join(dir, 'antumi.db'))
+    const reopened = new TaskStore(path.join(dir, 'tutulab.db'))
     try {
       expect(reopened.get(task.id)?.repos).toEqual(updated.repos)
     } finally {
@@ -941,9 +941,9 @@ describe('TaskService', () => {
     const codexSession = `pipe-${daemon.spawns.length + 1}`
     const asked = (method: string) => daemon.written(codexSession).some((frame) => JSON.stringify(frame).includes(`"method":"${method}"`))
     while (!asked('initialize')) await settle()
-    daemon.emit(codexSession, { id: 'antumi-init', result: {} })
+    daemon.emit(codexSession, { id: 'tutulab-init', result: {} })
     while (!asked('thread/start')) await settle()
-    daemon.emit(codexSession, { id: 'antumi-thread', result: { thread: { id: 'thread-1' } } })
+    daemon.emit(codexSession, { id: 'tutulab-thread', result: { thread: { id: 'thread-1' } } })
     const handed = await handing
     expect(handed).toMatchObject({ agent: 'codex', status: status === 'pending' ? 'pending' : 'running' })
     expect(conversations.get(handed.conversationId ?? '').agent).toBe('codex')
@@ -1006,7 +1006,7 @@ describe('TaskService', () => {
     })
     expect(git(worktree, 'rev-parse', 'HEAD')).toBe(git(repo, 'rev-parse', 'HEAD'))
     expect(git(worktree, 'status', '--porcelain')).toBe('')
-    expect(git(repo, 'log', '-2', '--format=%s', `${branch}-try1`)).toBe('Antumi：第 1 次尝试里没提交的改动\nfirst go')
+    expect(git(repo, 'log', '-2', '--format=%s', `${branch}-try1`)).toBe('tutuLab：第 1 次尝试里没提交的改动\nfirst go')
     expect(service.get(dependent.id).dependsOn).toEqual([task.id])
     await expect(service.redo(task.id, undefined)).rejects.toMatchObject({ reason: 'not-done' })
   })
@@ -1099,7 +1099,7 @@ describe('TaskService', () => {
     git(repo, 'commit', '-q', '--allow-empty', '-m', 'mine')
     const dependency = service.create({ title: 'First' })
     const task = service.update({ id: readyTask('Plan it', [repo]).id, dependsOn: [dependency.id] })
-    const taskBranches = () => git(repo, 'branch', '--list', 'antumi/*')
+    const taskBranches = () => git(repo, 'branch', '--list', 'tutulab/*')
 
     await service.start(task.id)
     const checkout = path.join(dir, 'worktrees', task.id.slice(0, 8), '.planning', 'clone')
@@ -1250,9 +1250,9 @@ describe('TaskService', () => {
     const codexSession = `pipe-${daemon.spawns.length + 1}`
     const asked = (method: string) => daemon.written(codexSession).some((frame) => JSON.stringify(frame).includes(`"method":"${method}"`))
     while (!asked('initialize')) await settle()
-    daemon.emit(codexSession, { id: 'antumi-init', result: {} })
+    daemon.emit(codexSession, { id: 'tutulab-init', result: {} })
     while (!asked('thread/start')) await settle()
-    daemon.emit(codexSession, { id: 'antumi-thread', result: { thread: { id: 'thread-1' } } })
+    daemon.emit(codexSession, { id: 'tutulab-thread', result: { thread: { id: 'thread-1' } } })
     const handed = await handing
     expect(conversations.get(handed.conversationId ?? '')).toMatchObject({ agent: 'codex', modelProvider: null, route: null })
     expect(Object.values(daemon.spawns.at(-1)?.env ?? {})).not.toContain('sk-task-key')
@@ -1560,7 +1560,7 @@ describe('TaskService', () => {
     const task = service.update({ id: second.id, details: 'x', repos: [repo], agent: 'claude', dependsOn: [dependency.id] })
     const planning = await service.start(task.id)
     expect(planning).toMatchObject({ status: 'pending', repos: [{ worktreePath: null, branch: null }] })
-    expect(git(repo, 'branch', '--list', 'antumi/*')).toBe('')
+    expect(git(repo, 'branch', '--list', 'tutulab/*')).toBe('')
     expect(daemon.spawns.at(-1)).toMatchObject({ cwd: realpathSync(repo) })
     expect(daemon.spawns.at(-1)?.args).toEqual(expect.arrayContaining(['--disallowedTools']))
     expect(told(task.id)).toContain('这次只读代码、讨论和规划')
@@ -1628,8 +1628,8 @@ describe('TaskService', () => {
 
     function configured(name: string): string {
       const repo = initRepo(name)
-      mkdirSync(path.join(repo, '.antumi'))
-      writeFileSync(path.join(repo, '.antumi', 'project.json'), JSON.stringify({ copy: ['.env'], setup: 'pnpm install', check: 'pnpm test' }))
+      mkdirSync(path.join(repo, '.tutulab'))
+      writeFileSync(path.join(repo, '.tutulab', 'project.json'), JSON.stringify({ copy: ['.env'], setup: 'pnpm install', check: 'pnpm test' }))
       writeFileSync(path.join(repo, '.env'), 'TOKEN=1')
       return repo
     }

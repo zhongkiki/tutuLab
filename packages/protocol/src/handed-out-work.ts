@@ -71,7 +71,7 @@ function toldItems(told: string | null): Set<string> {
   }
 }
 
-const PREFIX = '（派出的活现在的情况，由 Antumi 附上，不是用户说的话：\n'
+const PREFIX = '（派出的活现在的情况，由 tutuLab 附上，不是用户说的话：\n'
 const END = '\n对还开着的活的后续要求，发给原来的成员或任务；情况说明到此为止。）'
 
 // The note ahead of the message; clients show the message without it (withoutMessageNotes).

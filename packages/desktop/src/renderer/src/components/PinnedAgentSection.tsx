@@ -1,5 +1,5 @@
 import { useState, type MouseEvent, type ReactNode } from 'react'
-import type { AgentProfile, Conversation } from '@antumi/protocol'
+import type { AgentProfile, Conversation } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { getLocale, t } from '../i18n'
 import { shortTimeAgo } from '../conversation-state'

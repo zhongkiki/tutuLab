@@ -1,4 +1,4 @@
-import type { Task } from '@antumi/protocol'
+import type { Task } from '@tutulab/protocol'
 
 export type DependencyRect = { left: number; right: number; top: number; bottom: number }
 export type DependencyCard = { rect: DependencyRect; column: DependencyRect; index: number }

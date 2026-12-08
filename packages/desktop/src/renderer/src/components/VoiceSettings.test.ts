@@ -8,7 +8,7 @@ import { VoiceSettings } from './VoiceSettings'
 
 vi.hoisted(() => {
   vi.stubGlobal('window', {
-    antumi: {
+    tutulab: {
       platform: 'win32',
       voiceTranscribe: async () => ({ ok: true, text: '', durationMs: 0 }),
       voiceInstallState: async () => null,

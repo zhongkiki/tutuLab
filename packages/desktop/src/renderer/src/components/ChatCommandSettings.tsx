@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n'
 import { useEffect, useId, useState, type FormEvent } from 'react'
-import { CHAT_COMMAND_ARGUMENTS, ChatCommandFields, MAX_PINNED_CHAT_COMMANDS, type SavedChatCommand } from '@antumi/protocol'
+import { CHAT_COMMAND_ARGUMENTS, ChatCommandFields, MAX_PINNED_CHAT_COMMANDS, type SavedChatCommand } from '@tutulab/protocol'
 import { deleteChatCommand, perform, pinChatCommand, saveChatCommand, useCore } from '../core-store'
 import { isShortcut, useShortcutLabel } from '../keyboard-shortcuts'
 import { projectName } from './ProjectPicker'
@@ -153,7 +153,7 @@ export function ChatCommandSettings() {
     if (connected) void perform((rpc) => rpc.call('projects.recent', {})).then((recent) => setProjects(recent ?? []))
   }, [connected])
 
-  if (!connected) return <p className="settings-empty">{t('ChatCommandSettings.connectToAntumiCoreToView')}</p>
+  if (!connected) return <p className="settings-empty">{t('ChatCommandSettings.connectToTutuLabCoreToView')}</p>
   if (draft) return <SettingsGroup title={draft.id ? t('chatTools.edit') : t('ChatCommandSettings.newCommand')} icon={<PencilIcon />}><CommandForm key={draft.id ?? 'new'} draft={draft} projects={projects} onDone={() => setDraft(null)} /></SettingsGroup>
   return (
     <>

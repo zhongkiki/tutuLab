@@ -119,7 +119,7 @@ export struct MarkdownView {
     const target = safeMarkdownLink(link);
     if (target === null) return;
     const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-    context.openLink(target).catch((error: Error) => console.error(`[antumi] open link failed: ${error.message}`));
+    context.openLink(target).catch((error: Error) => console.error(`[tutulab] open link failed: ${error.message}`));
   }
 
   @Builder

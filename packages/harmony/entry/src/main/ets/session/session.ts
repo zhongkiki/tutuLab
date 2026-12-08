@@ -202,7 +202,7 @@ export class Session {
       try {
         listener()
       } catch (error) {
-        console.error(`[antumi] a session listener failed: ${String(error)}`)
+        console.error(`[tutulab] a session listener failed: ${String(error)}`)
       }
     })
   }
@@ -225,7 +225,7 @@ export class Session {
     } catch (error) {
       // Not the same as none: a new key now would cut this phone off from every computer it
       // paired with. Nothing connects this run; the next start reads again.
-      console.error(`[antumi] the phone's key is unreadable: ${String(error)}`)
+      console.error(`[tutulab] the phone's key is unreadable: ${String(error)}`)
       unreadable = true
     }
     let key: NoiseKeyPair | null = null
@@ -515,7 +515,7 @@ export class Session {
       if (token === null || this.rpc !== rpc) return
       await rpc.call('mobile.setPush', { subscription: { harmony: token } })
     } catch (error) {
-      console.error(`[antumi] push token not handed in: ${String(error)}`)
+      console.error(`[tutulab] push token not handed in: ${String(error)}`)
     }
   }
 
@@ -640,7 +640,7 @@ export class Session {
     try {
       this.platform.store.writeFile(cacheName(current), JSON.stringify({ v: 1, conversations: conversations, chats: chats }))
     } catch (error) {
-      console.error(`[antumi] cache not saved: ${String(error)}`)
+      console.error(`[tutulab] cache not saved: ${String(error)}`)
     }
   }
 
@@ -798,7 +798,7 @@ export class Session {
     try {
       return await rpc.call(method, params)
     } catch (error) {
-      console.info(`[antumi] ${method} unanswered: ${String(error)}`)
+      console.info(`[tutulab] ${method} unanswered: ${String(error)}`)
       return null
     }
   }
@@ -1044,7 +1044,7 @@ export class Session {
       this.changed()
     } catch (error) {
       // A list that cannot be read is no list: the chat itself is what the page is for.
-      console.error(`[antumi] to-dos not read: ${asError(error).message}`)
+      console.error(`[tutulab] to-dos not read: ${asError(error).message}`)
     }
   }
 

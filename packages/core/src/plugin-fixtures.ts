@@ -1,6 +1,6 @@
 import { copyFile, mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import { PluginManifest } from '@antumi/protocol'
+import { PluginManifest } from '@tutulab/protocol'
 
 export async function pluginFixture(directory: string, options: { id?: string; version?: string; source?: string | null; pages?: { id: string; label: string; entry: string }[]; behavior?: Record<string, unknown>; env?: string[] } = {}) {
   await mkdir(directory, { recursive: true })

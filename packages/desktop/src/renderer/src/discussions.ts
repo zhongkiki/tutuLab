@@ -1,6 +1,6 @@
 import { localized, t } from './i18n'
 import { create } from 'zustand'
-import { checkDiscussionProfile, researchRound, reviewRound, type AgentKind, type AgentProfile, type Discussion, type DiscussionAction, type DiscussionAttachmentInput, type DiscussionCreate, type DiscussionFormat, type DiscussionMemberFields, type DiscussionMemberStatus, type DiscussionPost, type DiscussionPreset, type DiscussionPresetFields, type DiscussionState } from '@antumi/protocol'
+import { checkDiscussionProfile, researchRound, reviewRound, type AgentKind, type AgentProfile, type Discussion, type DiscussionAction, type DiscussionAttachmentInput, type DiscussionCreate, type DiscussionFormat, type DiscussionMemberFields, type DiscussionMemberStatus, type DiscussionPost, type DiscussionPreset, type DiscussionPresetFields, type DiscussionState } from '@tutulab/protocol'
 import { perform, useCore } from './core-store'
 import type { FormatChoice } from './discussion-formats'
 import { agentLabel } from './labels'

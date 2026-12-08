@@ -1,6 +1,6 @@
 import { localized, t, tr } from '../i18n'
 import { useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { RpcError, type ChangedFile, type Commit, type FileDiff, type FolderChanges, type RepoChanges, type RpcConnection } from '@antumi/protocol'
+import { RpcError, type ChangedFile, type Commit, type FileDiff, type FolderChanges, type RepoChanges, type RpcConnection } from '@tutulab/protocol'
 import { revealChatEdit, useCore } from '../core-store'
 import type { ChatEdit } from '../inspector-file'
 import { changedFileTree, type ChangedFileNode } from '../changed-file-tree'

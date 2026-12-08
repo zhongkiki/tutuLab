@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { caretOutside, fileTarget, insertMention, markedRuns, matchConversations, matchProjects, mentionBeside, mentionLabel, mentionQuery, mentionText, pathTarget, placeMention, placeTargets, shiftMentions, writeMentions, writeMentionedText, messageReferences, readMentionedText, type Mention, type MentionTarget } from './chat-mentions'
-import { conversationReference, type Conversation } from '@antumi/protocol'
+import { conversationReference, type Conversation } from '@tutulab/protocol'
 
 describe('mentionQuery', () => {
   it('reads the @word up to the caret, leaving text to the right untouched', () => {
@@ -115,7 +115,7 @@ describe('mentionLabel', () => {
   })
 
   it('names a file picked on the phone by the name the phone sent', () => {
-    expect(mentionLabel({ kind: 'file', path: '/home/.antumi/attachments/pasted/c/uploads/abc123-report.pdf', relative: null, uploaded: { name: '季度报告.pdf', size: 2048 } })).toBe('季度报告.pdf')
+    expect(mentionLabel({ kind: 'file', path: '/home/.tutulab/attachments/pasted/c/uploads/abc123-report.pdf', relative: null, uploaded: { name: '季度报告.pdf', size: 2048 } })).toBe('季度报告.pdf')
   })
 })
 
@@ -275,7 +275,7 @@ describe('placeTargets', () => {
 })
 
 describe('a long paste kept as a file', () => {
-  const pasted: MentionTarget = { kind: 'file', path: '/home/me/.antumi/attachments/pasted/c/pasted-1.txt', relative: null, pasted: { lines: 120 } }
+  const pasted: MentionTarget = { kind: 'file', path: '/home/me/.tutulab/attachments/pasted/c/pasted-1.txt', relative: null, pasted: { lines: 120 } }
 
   it('shows its size, and goes to every agent as a bare path it reads when it needs to', () => {
     expect(mentionLabel(pasted)).toBe('粘贴的文本 · 120 行')
@@ -289,7 +289,7 @@ it('keeps the exact team identity through serialization and draft restore', () =
   const id = '11111111-1111-4111-8111-111111111111'
   const value = { text: '@Team', mentions: [{ start: 0, end: 5, target: { kind: 'squad' as const, id, name: 'Team [special]' } }] }
   const written = writeMentionedText(value, 'claude')
-  expect(written.text).toContain(`antumi://squad/${id}`)
+  expect(written.text).toContain(`tutulab://squad/${id}`)
   const restored = readMentionedText(written.text, written.references)
   expect(restored.mentions[0]?.target).toEqual(value.mentions[0]!.target)
 })

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { PluginBrowserRequest, type PluginManifest } from '@antumi/protocol'
+import { PluginBrowserRequest, type PluginManifest } from '@tutulab/protocol'
 
 const HEADERS = new Set(['accept', 'content-type', 'x-csrf-token', 'x-requested-with', 'x-shared-session-key', 'discourse-present', 'dont-chunk'])
 

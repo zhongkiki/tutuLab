@@ -3,7 +3,7 @@ import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Task } from '@antumi/protocol'
+import { Task } from '@tutulab/protocol'
 import { GitFavoriteStore } from './git-favorite-store'
 import { GitService } from './git-service'
 import { GitHubClient } from './github-client'
@@ -37,12 +37,12 @@ describe('PullRequestService on GitLab', () => {
 
   const mr = () => ({
     iid: 3, project_id: 9, source_project_id: 9, web_url: `${ORIGIN}/team/sub/app/-/merge_requests/3`, state, draft: false, title: 'Add MRs',
-    sha: head, source_branch: 'antumi/abc', target_branch: 'main', has_conflicts: false, detailed_merge_status: 'mergeable',
+    sha: head, source_branch: 'tutulab/abc', target_branch: 'main', has_conflicts: false, detailed_merge_status: 'mergeable',
     merged_at: state === 'merged' ? '2026-11-08T00:00:00Z' : null, updated_at: '2026-11-07T10:00:00Z', head_pipeline: { id: 50 }
   })
 
   beforeEach(() => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-gitlab-mr-')))
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-gitlab-mr-')))
     repo = path.join(root, 'repo'); remote = path.join(root, 'origin.git'); worktree = path.join(root, 'wt')
     git(root, 'init', '-q', '--bare', '-b', 'main', remote)
     git(root, 'init', '-q', '-b', 'main', repo)
@@ -52,16 +52,16 @@ describe('PullRequestService on GitLab', () => {
     writeFileSync(path.join(repo, 'base.txt'), 'base\n'); git(repo, 'add', '--', 'base.txt'); git(repo, 'commit', '-q', '-m', 'initial')
     const start = git(repo, 'rev-parse', 'HEAD')
     git(repo, 'push', '-q', '-u', 'origin', 'main')
-    git(repo, 'worktree', 'add', '-q', '-b', 'antumi/abc', worktree)
+    git(repo, 'worktree', 'add', '-q', '-b', 'tutulab/abc', worktree)
     git(worktree, 'config', 'user.name', 'T'); git(worktree, 'config', 'user.email', 't@example.com')
     writeFileSync(path.join(worktree, 'work.txt'), 'work\n'); git(worktree, 'add', '--', 'work.txt'); git(worktree, 'commit', '-q', '-m', 'do the work')
     head = git(worktree, 'rev-parse', 'HEAD')
     state = 'opened'
-    const database = path.join(root, 'antumi.db')
+    const database = path.join(root, 'tutulab.db')
     tasks = new TaskStore(database)
     favorites = new GitFavoriteStore(database)
     store = new PullRequestStore(database)
-    task = Task.parse({ ...tasks.create('Add MRs'), status: 'review', conversationId: 'c1', repos: [{ path: repo, worktreePath: worktree, branch: 'antumi/abc', startRef: 'refs/remotes/origin/main', start: { ref: 'origin/main', commit: start, note: null, at: 0 } }], dependsOn: [], agent: 'claude', createdAt: 0, updatedAt: 0 })
+    task = Task.parse({ ...tasks.create('Add MRs'), status: 'review', conversationId: 'c1', repos: [{ path: repo, worktreePath: worktree, branch: 'tutulab/abc', startRef: 'refs/remotes/origin/main', start: { ref: 'origin/main', commit: start, note: null, at: 0 } }], dependsOn: [], agent: 'claude', createdAt: 0, updatedAt: 0 })
     const taskService = { get: (id: string) => { if (id !== task.id) throw new Error('task missing'); return task } }
     const gitService = new GitService({ ...taskService, list: () => [task], isLaunching: () => false }, { get: () => { throw new Error('no conversation') }, listAll: () => [], recordGitChange: () => {}, isGitPending: () => false }, favorites)
     calls = []
@@ -92,11 +92,11 @@ describe('PullRequestService on GitLab', () => {
 
   it('checks, pushes, opens, follows, hands back and merges a merge request', async () => {
     const [eligibility] = await service.check(task.id)
-    expect(eligibility).toMatchObject({ repo: { host: 'gitlab', owner: 'team/sub', name: 'app', origin: ORIGIN }, headBranch: 'antumi/abc', base: 'main', needsPush: true, blocker: null })
+    expect(eligibility).toMatchObject({ repo: { host: 'gitlab', owner: 'team/sub', name: 'app', origin: ORIGIN }, headBranch: 'tutulab/abc', base: 'main', needsPush: true, blocker: null })
 
-    const link = await service.create({ taskId: task.id, repoPath: repo, base: 'main', title: 'Add MRs', body: 'Why.', draft: false, from: 'antumi/abc' })
-    expect(git(remote, 'rev-parse', 'refs/heads/antumi/abc')).toBe(head)
-    expect(calls.find((call) => call.method === 'POST')).toMatchObject({ path: `${PROJECT}/merge_requests`, body: { source_branch: 'antumi/abc', target_branch: 'main', title: 'Add MRs', description: 'Why.' } })
+    const link = await service.create({ taskId: task.id, repoPath: repo, base: 'main', title: 'Add MRs', body: 'Why.', draft: false, from: 'tutulab/abc' })
+    expect(git(remote, 'rev-parse', 'refs/heads/tutulab/abc')).toBe(head)
+    expect(calls.find((call) => call.method === 'POST')).toMatchObject({ path: `${PROJECT}/merge_requests`, body: { source_branch: 'tutulab/abc', target_branch: 'main', title: 'Add MRs', description: 'Why.' } })
     expect(link).toMatchObject({ number: 3, url: `${ORIGIN}/team/sub/app/-/merge_requests/3`, repo: { host: 'gitlab' } })
 
     const [fresh] = await service.refresh(task.id, repo, true)
@@ -124,8 +124,8 @@ describe('PullRequestService on GitLab', () => {
   })
 
   it('refuses a client that does not read GitLab before pushing anything', async () => {
-    await expect(service.create({ taskId: task.id, repoPath: repo, base: 'main', title: 'T', body: '', draft: false, from: 'antumi/abc' }, { hosts: ['github'] })).rejects.toMatchObject({ reason: 'pull-request-not-github' })
-    expect(git(remote, 'branch', '--list', 'antumi/abc')).toBe('')
+    await expect(service.create({ taskId: task.id, repoPath: repo, base: 'main', title: 'T', body: '', draft: false, from: 'tutulab/abc' }, { hosts: ['github'] })).rejects.toMatchObject({ reason: 'pull-request-not-github' })
+    expect(git(remote, 'branch', '--list', 'tutulab/abc')).toBe('')
   })
 
   it('is on no host without a GitLab client, as before', async () => {

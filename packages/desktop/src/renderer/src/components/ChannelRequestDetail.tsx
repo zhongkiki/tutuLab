@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { ChannelRequest, ChannelToolCall } from '@antumi/protocol'
+import type { ChannelRequest, ChannelToolCall } from '@tutulab/protocol'
 import { perform, useCore } from '../core-store'
 import { t } from '../i18n'
 import { channelProblemText, reasonText } from '../labels'

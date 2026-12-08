@@ -1,4 +1,4 @@
-import type { ModelProviderPreset } from '@antumi/protocol'
+import type { ModelProviderPreset } from '@tutulab/protocol'
 import { readGlmPlanUsage } from './glm-plan-usage'
 import { readMiniMaxPlanUsage } from './minimax-plan-usage'
 import type { PlanUsageReader } from './plan-usage-reader'

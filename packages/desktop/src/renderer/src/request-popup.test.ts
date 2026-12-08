@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Squad, SquadRun, type Conversation, type ConversationRequest, type Task } from '@antumi/protocol'
+import { Squad, SquadRun, type Conversation, type ConversationRequest, type Task } from '@tutulab/protocol'
 import { followPopupComposition, islandActivity, newlyWaiting, popupKey, popupLabel, popupQueue } from './request-popup'
 
 const request = (requestId: string, patch: Partial<ConversationRequest> = {}): ConversationRequest => ({

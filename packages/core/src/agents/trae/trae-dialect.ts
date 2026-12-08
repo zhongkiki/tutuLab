@@ -40,7 +40,7 @@ export const traeDialect: AcpDialect = {
   modes: { acceptEdits: 'default', plan: 'plan', auto: 'auto', bypass: 'bypass_permissions' },
   toolName: (_input, _name, title, toolCallId) => {
     const mcp = title?.match(MCP_TOOL)
-    // Antumi knows an MCP tool as <server>.<tool>, as it does Codex's and Cursor's.
+    // tutuLab knows an MCP tool as <server>.<tool>, as it does Codex's and Cursor's.
     if (mcp) return `${mcp[1]}.${mcp[2]}`
     // The question form and the plan review each close a call of their own: name them as Claude's are.
     if (title === 'Ask User Question') return 'AskUserQuestion'
@@ -56,7 +56,7 @@ export const traeDialect: AcpDialect = {
     if (!result || !('exit_code' in (rawOutput as object))) return undefined
     return { text: result.aggregated_output || result.formatted_output || result.stderr || '', exitCode: result.exit_code ?? null }
   },
-  // Both are the plan's review in Antumi: approved, it runs in Workspace Edit; a plan-only stage
+  // Both are the plan's review in tutuLab: approved, it runs in Workspace Edit; a plan-only stage
   // refuses to leave Plan, as it does any plan, so neither leaves a turn waiting unanswered.
   permissionPrompt: (request) => {
     const plan = PlanReview.safeParse(request).data?.toolCall.rawInput.proposed_plan

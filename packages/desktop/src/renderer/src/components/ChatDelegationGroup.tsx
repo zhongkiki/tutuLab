@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { AgentCall } from '@antumi/protocol'
+import type { AgentCall } from '@tutulab/protocol'
 import { DelegationParticles, fanoutMood, lineOver, lineState, type FanoutLayout } from '../delegation-particles'
 import { t } from '../i18n'
 import { messageTime } from '../labels'

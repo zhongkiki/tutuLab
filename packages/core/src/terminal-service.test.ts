@@ -2,9 +2,9 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AgentProxySettings, type Terminal } from '@antumi/protocol'
+import { AgentProxySettings, type Terminal } from '@tutulab/protocol'
 import { AgentProxyService, setActiveAgentProxy } from './agent-proxy'
-import type { DaemonMethod, DaemonParams, DaemonResult } from '@antumi/protocol/node'
+import type { DaemonMethod, DaemonParams, DaemonResult } from '@tutulab/protocol/node'
 import type { SessionHost } from './daemon-client'
 import { TaskStore } from './task-store'
 import { commandShell, plainOutput, TerminalService, userShell, webAddressIn } from './terminal-service'
@@ -59,8 +59,8 @@ describe('TerminalService', () => {
   let service: TerminalService
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-terminals-'))
-    database = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-terminals-'))
+    database = path.join(root, 'tutulab.db')
     tasks = new TaskStore(database)
     daemon = fakeDaemon()
     emitted = []
@@ -105,7 +105,7 @@ describe('TerminalService', () => {
     expect(opened).toMatchObject({ cwd: root, title: path.basename(root), sessionId: 'session-1' })
     expect(daemon.spawns[0]).toMatchObject({ ...userShell(), cwd: root })
     // What it starts carries the tab, to find a server the shell outlives.
-    expect(daemon.spawns[0]?.env).toMatchObject({ ANTUMI_OWNER: `terminal:${opened.id}` })
+    expect(daemon.spawns[0]?.env).toMatchObject({ TUTULAB_OWNER: `terminal:${opened.id}` })
     expect((await service.open(path.join(root, 'missing'))).cwd).toBe(os.homedir())
     expect((await service.open('relative/dir')).cwd).toBe(os.homedir())
     expect(emitted.at(-1)).toHaveLength(3)
@@ -153,14 +153,14 @@ describe('TerminalService', () => {
   })
 
   it('says the terminal takes colour, and asks for a prompt in colour only when the client does', async () => {
-    const prompt = { env: async () => ({ ZDOTDIR: '/antumi/shell/zsh' }) }
+    const prompt = { env: async () => ({ ZDOTDIR: '/tutulab/shell/zsh' }) }
     service.close()
     service = new TerminalService(database, daemon, () => {}, Date.now, prompt)
     await service.open(root)
     await service.open(root, true)
-    expect(daemon.spawns[0]?.env).toMatchObject({ COLORTERM: 'truecolor', TERM_PROGRAM: 'Antumi' })
+    expect(daemon.spawns[0]?.env).toMatchObject({ COLORTERM: 'truecolor', TERM_PROGRAM: 'tutuLab' })
     expect(daemon.spawns[0]?.env).not.toHaveProperty('ZDOTDIR')
-    expect(daemon.spawns[1]?.env).toMatchObject({ COLORTERM: 'truecolor', ZDOTDIR: '/antumi/shell/zsh' })
+    expect(daemon.spawns[1]?.env).toMatchObject({ COLORTERM: 'truecolor', ZDOTDIR: '/tutulab/shell/zsh' })
   })
 
   it('keeps its terminals across a core restart', async () => {
@@ -187,7 +187,7 @@ describe('TerminalService', () => {
     const run = await service.run('conv-1', root, 'pnpm dev')
     expect(run).toMatchObject({ conversationId: 'conv-1', command: 'pnpm dev', title: 'pnpm dev', cwd: root, exited: false })
     expect(daemon.spawns[0]).toMatchObject({ ...commandShell('pnpm dev'), cwd: root })
-    expect(daemon.spawns[0]?.env).toMatchObject({ ANTUMI_OWNER: 'conversation:conv-1' })
+    expect(daemon.spawns[0]?.env).toMatchObject({ TUTULAB_OWNER: 'conversation:conv-1' })
     daemon.buffers.set(run.sessionId, '\x1b[32mready\x1b[0m on http://localhost:5173\r\n')
     expect(await service.read('conv-1', run.id)).toMatchObject({ command: 'pnpm dev', output: 'ready on http://localhost:5173', running: true, exitCode: null })
     service.handleExit(run.sessionId, 130)
@@ -200,9 +200,9 @@ describe('TerminalService', () => {
   })
 
   it('runs a project command with its own title and environment, and says when it ends', async () => {
-    const run = await service.run('conv-1', root, 'pnpm install', { title: 'setup · app', env: { ANTUMI_ROOT_PATH: '/code/app' }, purpose: 'setup' })
+    const run = await service.run('conv-1', root, 'pnpm install', { title: 'setup · app', env: { TUTULAB_ROOT_PATH: '/code/app' }, purpose: 'setup' })
     expect(run).toMatchObject({ title: 'setup · app', purpose: 'setup' })
-    expect(daemon.spawns[0]?.env).toMatchObject({ ANTUMI_ROOT_PATH: '/code/app' })
+    expect(daemon.spawns[0]?.env).toMatchObject({ TUTULAB_ROOT_PATH: '/code/app' })
     const ended = service.waitForExit(run.id)
     service.handleExit(run.sessionId, 1)
     expect(await ended).toBe(1)

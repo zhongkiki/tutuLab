@@ -1,9 +1,9 @@
 import { z } from 'zod'
-import { handedOutItems, WORK_LIST_TOOL, type AgentWork, type HandedOutItem, type RpcConnection } from '@antumi/protocol'
+import { handedOutItems, WORK_LIST_TOOL, type AgentWork, type HandedOutItem, type RpcConnection } from '@tutulab/protocol'
 
 // Ended ones beyond this many, newest first, are left out: the list is for what is on hand.
 const ENDED_SHOWN = 10
-const description = '查看这条会话派出去的活：委派（kind agent）、团队（team）和任务（task），以及每一项现在在等谁（waits）：owner 在等用户处理（确认操作或只有用户能答的问题，你答不了），caller 在等你回答（用 antumi_agent_reply），running 在进行，review 交回了、等用户验收，ended 已经结束。以智能体身份运行的会话还会返回它自己手上的工作（agentWork：交给它的任务、派给它的委派、例程最近的运行，以及它别的会话派出去、还没结束的活 handedOutElsewhere）。只读，不消耗结果的交回。用户问「现在手上有什么」时用它，不要靠记忆回答。'
+const description = '查看这条会话派出去的活：委派（kind agent）、团队（team）和任务（task），以及每一项现在在等谁（waits）：owner 在等用户处理（确认操作或只有用户能答的问题，你答不了），caller 在等你回答（用 tutulab_agent_reply），running 在进行，review 交回了、等用户验收，ended 已经结束。以智能体身份运行的会话还会返回它自己手上的工作（agentWork：交给它的任务、派给它的委派、例程最近的运行，以及它别的会话派出去、还没结束的活 handedOutElsewhere）。只读，不消耗结果的交回。用户问「现在手上有什么」时用它，不要靠记忆回答。'
 
 // What the caller has on hand, read as the user sees it: nothing here marks a result as handed back.
 export function workToolsOverCore(withCore: <T>(action: (rpc: RpcConnection) => Promise<T>) => Promise<T>, id: string) {

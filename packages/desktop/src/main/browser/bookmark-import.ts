@@ -1,7 +1,7 @@
 import { readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
-import { BookmarkUrl, MAX_BOOKMARKS, type BookmarkFields } from '@antumi/protocol'
+import { BookmarkUrl, MAX_BOOKMARKS, type BookmarkFields } from '@tutulab/protocol'
 import { browserDataRoot, CHROMIUM_BROWSERS, validBrowserProfileDir, type BrowserPlaces } from './browser-profiles'
 
 // A browser profile on this machine whose bookmarks can be brought in.

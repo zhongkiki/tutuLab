@@ -1,4 +1,4 @@
-import { DEFAULT_INVESTIGATION_PROMPT, SOURCE_REPORT_TOOL, SOURCE_TASK_CREATE_TOOL, SOURCE_TASK_READ_TOOLS, untrustedSource, type AgentProfile, type SnapshotImagePath, type SourceSnapshot, type TaskSource } from '@antumi/protocol'
+import { DEFAULT_INVESTIGATION_PROMPT, SOURCE_REPORT_TOOL, SOURCE_TASK_CREATE_TOOL, SOURCE_TASK_READ_TOOLS, untrustedSource, type AgentProfile, type SnapshotImagePath, type SourceSnapshot, type TaskSource } from '@tutulab/protocol'
 
 // What a conversation opened from an inbox issue reads first: the issue, fenced off as the
 // tracker's words, and what to do with it. Opened by hand it starts read-only, so it stops at a
@@ -19,16 +19,16 @@ export function investigationBrief(source: TaskSource, snapshot: SourceSnapshot,
   ].join('\n\n')
 }
 
-// An automatic investigation's first message: the user's prompt, then how it works with Antumi,
+// An automatic investigation's first message: the user's prompt, then how it works with tutuLab,
 // which the user does not edit so that it always matches what core does. executors: the saved
 // agents the hub may give the task to (sourceExecutors); none for a bare hub.
 export function automaticInstructions(prompt: string, tasks: boolean, executors: readonly Pick<AgentProfile, 'id' | 'name' | 'description' | 'agent'>[] = []): string {
   const rules = tasks
-    ? `需要走任务流程时，先用 ${SOURCE_TASK_READ_TOOLS[0]} 查已登记的项目、可用的执行 Agent 和服务商，用 ${SOURCE_TASK_READ_TOOLS[1]} 查模型和推理强度，再用 ${SOURCE_TASK_CREATE_TOOL} 提交执行方案。分析结束后，Antumi 会为任务创建 worktree，并在独立工作区继续使用这条会话。方案被退回时按错误修正后再试。`
+    ? `需要走任务流程时，先用 ${SOURCE_TASK_READ_TOOLS[0]} 查已登记的项目、可用的执行 Agent 和服务商，用 ${SOURCE_TASK_READ_TOOLS[1]} 查模型和推理强度，再用 ${SOURCE_TASK_CREATE_TOOL} 提交执行方案。分析结束后，tutuLab 会为任务创建 worktree，并在独立工作区继续使用这条会话。方案被退回时按错误修正后再试。`
     : `这个来源由用户在会话里确认后才开始执行。确认需要修复的 Bug 可以先用 ${SOURCE_TASK_READ_TOOLS[0]} 选项目和执行 Agent，再用 ${SOURCE_TASK_CREATE_TOOL} 保存执行方案。只有工具返回方案待确认时，才提示用户可在结论下点「开始执行」。`
   return [
     prompt.trim() || DEFAULT_INVESTIGATION_PROMPT['zh-CN'],
-    '## 和 Antumi 的配合',
+    '## 和 tutuLab 的配合',
     'PR 类事项按用户授权在本会话审查、修复、验证和合并，无需新建任务。需要隔离时可以使用独立的 Git worktree，并在本会话继续。',
     '用户明确要求在本会话直接处理或不建任务时，按当前权限在本会话继续。不要提交建任务方案或要求用户点「开始执行」。',
     rules,
@@ -37,6 +37,6 @@ export function automaticInstructions(prompt: string, tasks: boolean, executors:
       `执行方案可以交给下面的智能体：在 ${SOURCE_TASK_CREATE_TOOL} 里 profileId 填它的 id，agent 填它所用的外部智能体，模型和服务商用它自己的，不用填。不填 profileId 就按 agent 执行。`,
       ...executors.map((each) => `- ${each.name}（profileId：${each.id}，agent：${each.agent}）${each.description ? `：${each.description}` : ''}`)
     ].join('\n')] : []),
-    `事项的状态和评论由 Antumi 按回写规则处理，不要自己去改。结束前用 ${SOURCE_REPORT_TOOL} 写一条结论；仅需回答或审查时用 answered，缺少信息时用 needs_input。最终回复直接说明结论和用户需要关注的事项，省略工具调用和内部结果字段。`
+    `事项的状态和评论由 tutuLab 按回写规则处理，不要自己去改。结束前用 ${SOURCE_REPORT_TOOL} 写一条结论；仅需回答或审查时用 answered，缺少信息时用 needs_input。最终回复直接说明结论和用户需要关注的事项，省略工具调用和内部结果字段。`
   ].join('\n\n')
 }

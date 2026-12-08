@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { MODEL_PROVIDER_PRESETS, ModelProviderInput } from '@antumi/protocol'
+import { MODEL_PROVIDER_PRESETS, ModelProviderInput } from '@tutulab/protocol'
 import { CredentialStore } from './credential-store'
 import { QuotaAlerts } from './quota-alerts'
 import { ModelProviderStore } from './model-providers'
@@ -27,7 +27,7 @@ describe('ModelProviderStore', () => {
   let store: ModelProviderStore
   let seq: number
   beforeEach(async () => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-providers-'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-providers-'))
     file = path.join(dir, 'model-providers.json')
     credentials = new CredentialStore(path.join(dir, 'credentials.json'))
     await credentials.load()

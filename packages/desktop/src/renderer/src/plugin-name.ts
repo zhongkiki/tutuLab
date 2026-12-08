@@ -1,4 +1,4 @@
-import type { PluginInfo } from '@antumi/protocol'
+import type { PluginInfo } from '@tutulab/protocol'
 import { getLocale } from './i18n'
 import { pluginPageLabel } from './plugin-pages'
 

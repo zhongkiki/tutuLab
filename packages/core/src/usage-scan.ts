@@ -4,7 +4,7 @@ import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { createZstdDecompress } from 'node:zlib'
 import { z } from 'zod'
-import { type UsageEvent } from '@antumi/protocol'
+import { type UsageEvent } from '@tutulab/protocol'
 import { findFiles } from './agent-transcripts'
 import { emptyParser, fingerprint, ParserState, parseUsageLine, usageEvent } from './usage-events'
 

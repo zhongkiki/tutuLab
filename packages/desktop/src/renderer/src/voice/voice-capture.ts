@@ -81,7 +81,7 @@ export async function startMicrophoneCapture(options: AudioCaptureCallbacks): Pr
         throw new Error('audioworklet-unavailable')
       }
       await context.audioWorklet.addModule(WORKLET_URL)
-      workletNode = new AudioWorkletNode(context, 'antumi-voice-capture', {
+      workletNode = new AudioWorkletNode(context, 'tutulab-voice-capture', {
         numberOfInputs: 1,
         numberOfOutputs: 1,
         channelCount: 1

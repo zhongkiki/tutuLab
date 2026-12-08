@@ -6,11 +6,11 @@ import { getLocale, t, tr } from '../i18n'
 import { HelperStartOptions } from './HelperModelPicker'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import type { EditorView } from '@codemirror/view'
-import { hasReadOnlyFence, chatReferencesIn, chatReferencesFor, hasLeadingChatReference, commandOf, type ChatReference, agentDescriptor, canReuseConversation, channelPlatform, isLocked, type ChatImage, type ChatItem, type ChatQueued, type Conversation, type SavedChatCommand } from '@antumi/protocol'
+import { hasReadOnlyFence, chatReferencesIn, chatReferencesFor, hasLeadingChatReference, commandOf, type ChatReference, agentDescriptor, canReuseConversation, channelPlatform, isLocked, type ChatImage, type ChatItem, type ChatQueued, type Conversation, type SavedChatCommand } from '@tutulab/protocol'
 import { perform, useChatImagesSupported, useChatOptionsSupported, useCore, useFileMentionsSupported, usePastedTextSupported, useScheduleImagesSupported, useSchedulesSupported } from '../core-store'
 import { useComposerFiles } from '../composer-files'
 import { useComposerHistory } from '../composer-history'
-import { agentEntries, antumiEntries, commandQuery, expandPrompt, isAgentCommand, takesArguments } from '../chat-commands'
+import { agentEntries, tutulabEntries, commandQuery, expandPrompt, isAgentCommand, takesArguments } from '../chat-commands'
 import { useAgentCommands } from '../agent-command-catalog'
 import { composeMessage, parseQuotes, readQuotes, removeQuote, replaceQuotes, setQuoteNote, setQuotes, useQuotes, type ChatQuote } from '../chat-quotes'
 import { takeDraft } from '../chat-drafts'
@@ -506,7 +506,7 @@ function ComposerBody({ conversation, state, onSendNow, repairPermission, compac
   // What the last run offered stays on offer until a read of the agent as it is now comes back.
   const commands = (stopped && discoverable ? discoveredCommands.commands : null) ?? state?.commands ?? builtInCommands
   const commandEntries = useMemo(
-    () => [...antumiEntries(chatCommands, conversation.projectPaths), ...agentEntries(commands ?? [], builtInCommands)],
+    () => [...tutulabEntries(chatCommands, conversation.projectPaths), ...agentEntries(commands ?? [], builtInCommands)],
     [chatCommands, conversation.projectPaths, commands, builtInCommands, getLocale()]
   )
   // Look at the written offsets: a short label can spell a command once written as a path.

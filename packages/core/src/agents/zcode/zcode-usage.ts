@@ -6,7 +6,7 @@ import { GLM_QUOTA_HOSTS, glmQuotaUrl, parseGlmQuota } from '../../plan-usage/gl
 import { zcodeHome } from './zcode-cli'
 
 // The GLM Coding Plan's quota, read with the plan key ZCode is set up with. A ZCode account sign-in
-// (zcode login) keeps its token encrypted, which Antumi leaves alone: only a key the user set up is used.
+// (zcode login) keeps its token encrypted, which tutuLab leaves alone: only a key the user set up is used.
 // Coding-plan templates ZCode's provider file names instead of an address.
 const TEMPLATES: Readonly<Record<string, string>> = { 'zai-api': 'https://api.z.ai', 'bigmodel-api': 'https://open.bigmodel.cn' }
 

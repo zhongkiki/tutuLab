@@ -1,6 +1,6 @@
 import { SupportActions } from './ContactAuthor'
 import { useEffect, useId, useState } from 'react'
-import { comparePetVersions, RpcError, type PetMetadata } from '@antumi/protocol'
+import { comparePetVersions, RpcError, type PetMetadata } from '@tutulab/protocol'
 import type { PetMode } from '../../../shared/desktop-pet'
 import { canShowDesktopPet, resetDesktopPetPosition } from '../desktop-bridge'
 import { getLocale, t, useLocale } from '../i18n'
@@ -41,7 +41,7 @@ function builtinEntry(): PetMetadata {
     version: BUILTIN_PET.manifest.version,
     name: BUILTIN_PET.manifest.name,
     description: BUILTIN_PET.manifest.description,
-    format: 'antumi',
+    format: 'tutulab',
     source: 'builtin'
   }
 }
@@ -65,7 +65,7 @@ export function PetStylePicker({ labelId }: { labelId: string }) {
   const builtin = builtinEntry()
   const officialEntries: PetMetadata[] = [
     builtin,
-    ...state.catalog.map((item) => ({ ...item, format: item.format ?? ('antumi' as const), source: item.source ?? ('official' as const) }))
+    ...state.catalog.map((item) => ({ ...item, format: item.format ?? ('tutulab' as const), source: item.source ?? ('official' as const) }))
   ]
   const myEntries: PetMetadata[] = [
     builtin,
@@ -137,7 +137,7 @@ export function PetStylePicker({ labelId }: { labelId: string }) {
     const installedVersion = installedRecord?.version
     const update = Boolean(catalog && installedVersion && comparePetVersions(catalog.version, installedVersion) > 0)
     const active = selected === entry.id
-    const format = installedRecord?.format ?? entry.format ?? 'antumi'
+    const format = installedRecord?.format ?? entry.format ?? 'tutulab'
     const spriteVersion = installedRecord?.spriteVersion ?? entry.spriteVersion
     const source = isBuiltin ? 'builtin' : (installedRecord?.source ?? entry.source ?? 'official')
     const author = installedRecord?.author ?? entry.author

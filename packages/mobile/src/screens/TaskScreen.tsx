@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Alert, StyleSheet, Text, View } from 'react-native'
 import { Check, ClipboardList, ListTodo, MessageSquare, Play, Search, X, type LucideIcon } from 'lucide-react-native'
-import { checkCancel, checkMove, type ChatPermissionMode, type StartBlocker, type TaskStatus } from '@antumi/protocol'
+import { checkCancel, checkMove, type ChatPermissionMode, type StartBlocker, type TaskStatus } from '@tutulab/protocol'
 import { Markdown } from '../components/markdown'
 import { Button, Card, EmptyState, Muted, Screen, StatusPill, confirmTap } from '../components/ui'
 import { strings, t } from '../i18n'

@@ -1,6 +1,6 @@
 import { localized, t, tr } from '../i18n'
 import { useEffect, useRef, useState } from 'react'
-import { tidyProjectConfig, type ProjectConfig } from '@antumi/protocol'
+import { tidyProjectConfig, type ProjectConfig } from '@tutulab/protocol'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { perform, useCore } from '../core-store'
 import { CloseIcon, SparkIcon } from './icons'
@@ -39,7 +39,7 @@ export function configOf(draft: Draft): ProjectConfig {
   return tidyProjectConfig({ copy: draft.copy.split('\n'), setup: draft.setup, check: draft.check })
 }
 
-// A project's .antumi/project.json as a form: what a new worktree copies from the project, the
+// A project's .tutulab/project.json as a form: what a new worktree copies from the project, the
 // command that readies it, and the one a task's work must pass before review. Saving writes the
 // file in the project, where it is meant to be committed.
 export function ProjectConfigDialog({ projectPath, onClose, onSaved }: { projectPath: string; onClose: () => void; onSaved?: (config: ProjectConfig | null) => void }) {
@@ -59,7 +59,7 @@ export function ProjectConfigDialog({ projectPath, onClose, onSaved }: { project
     rpc.call('projects.config', { path: projectPath }).then(
       (info) => {
         if (!current) return
-        setLoaded({ state: 'ready', file: info ? `${info.path}/.antumi/project.json` : null, config: info?.config ?? {} })
+        setLoaded({ state: 'ready', file: info ? `${info.path}/.tutulab/project.json` : null, config: info?.config ?? {} })
         setDraft(draftOf(info?.config ?? {}))
       },
       (error: unknown) => {
@@ -105,7 +105,7 @@ export function ProjectConfigDialog({ projectPath, onClose, onSaved }: { project
     <form className="modal-body" onSubmit={(event) => { event.preventDefault(); void save() }}>
       <header className="modal-header"><h2 id="project-config-title">{t('ProjectConfigDialog.projectConfiguration')}</h2><button type="button" className="icon-button modal-close" aria-label={t('BackdropPicker.close')} onClick={onClose}><CloseIcon /></button></header>
       <div className="project-config-source">
-        <p className="project-trust-path">{loaded.state === 'ready' && loaded.file ? loaded.file : `${projectPath}/.antumi/project.json`}</p>
+        <p className="project-trust-path">{loaded.state === 'ready' && loaded.file ? loaded.file : `${projectPath}/.tutulab/project.json`}</p>
         <button type="button" className="button" disabled={loaded.state === 'loading' || suggesting} onClick={() => void suggest()}>
           <SparkIcon />{suggesting ? t('ProjectConfigDialog.inspectingProject') : t('ProjectConfigDialog.suggestFromProject')}
         </button>

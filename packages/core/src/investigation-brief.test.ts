@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_INVESTIGATION_PROMPT } from '@antumi/protocol'
+import { DEFAULT_INVESTIGATION_PROMPT } from '@tutulab/protocol'
 import { automaticInstructions, investigationBrief } from './investigation-brief'
 
 const source = { provider: 'demo', instance: 'default', name: 'Demo', key: 'D-1', url: 'https://example.test/D-1' }

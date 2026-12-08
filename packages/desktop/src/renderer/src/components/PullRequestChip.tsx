@@ -1,4 +1,4 @@
-import type { PullRequestLink } from '@antumi/protocol'
+import type { PullRequestLink } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { checksSummary, openPullRequest, pullRequestState, type ChecksSummary, type PullRequestState } from '../pull-requests'
 

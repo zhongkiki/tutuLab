@@ -12,7 +12,7 @@ const exec = promisify(execFile)
 // Substitute two plain Node processes for the packaged ACP executable and its worker. The
 // worker inherits both pipe ends; killing only its launcher cannot close those handles.
 async function simulate(mode: string) {
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-acp-exit-'))
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-acp-exit-'))
   const launcher = path.join(dir, 'launcher.cjs')
   const worker = path.join(dir, 'worker.cjs')
   const marker = (name: string) => path.join(dir, name)

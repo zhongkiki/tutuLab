@@ -1,5 +1,5 @@
 import { useContext, useState } from 'react'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { backgroundLabel, canStop, StopBackground } from '../background-work'
 

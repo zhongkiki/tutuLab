@@ -10,7 +10,7 @@ import { CloseIcon } from './icons'
 export function useSupportIssueUrl(error = ''): string {
   const version = useContactAuthor((state) => state.version)
   const locale = useLocale((state) => state.locale)
-  const platform = typeof window !== 'undefined' ? window.antumi?.platform ?? navigator.platform : 'unknown'
+  const platform = typeof window !== 'undefined' ? window.tutulab?.platform ?? navigator.platform : 'unknown'
   return useMemo(() => githubIssueUrl(supportReport(error, version, platform, locale), error, locale), [error, version, platform, locale])
 }
 
@@ -42,7 +42,7 @@ function ContactForm({ error }: { error: string }) {
   const version = useContactAuthor((state) => state.version)
   const [copying, setCopying] = useState(false)
   const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle')
-  const report = supportReport(error, version, window.antumi?.platform ?? navigator.platform, getLocale())
+  const report = supportReport(error, version, window.tutulab?.platform ?? navigator.platform, getLocale())
   useEffect(() => {
     const element = dialog.current
     const previousFocus = document.activeElement

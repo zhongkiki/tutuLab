@@ -54,7 +54,7 @@ describe('wallpaper magic bytes', () => {
   it('validates asset metadata and escapes only the cache version in its URL', () => {
     const asset = { ext: 'png' as const, version: '1 &?#/雪', size: png.length }
     expect(WallpaperAsset.safeParse(asset).success).toBe(true)
-    expect(wallpaperUrl(asset)).toBe('antumi-wallpaper://current/image?v=1%20%26%3F%23%2F%E9%9B%AA')
+    expect(wallpaperUrl(asset)).toBe('tutulab-wallpaper://current/image?v=1%20%26%3F%23%2F%E9%9B%AA')
     for (const patch of [{ ext: 'svg' }, { version: '' }, { version: 'x'.repeat(81) }, { size: 0 }, { size: MAX_WALLPAPER_BYTES + 1 }]) {
       expect(WallpaperAsset.safeParse({ ...asset, ...patch }).success).toBe(false)
     }
@@ -65,7 +65,7 @@ describe('wallpaper store', () => {
   let dir: string
   let store: WallpaperStore
   beforeEach(async () => {
-    dir = await mkdtemp(join(tmpdir(), 'antumi-wallpaper-'))
+    dir = await mkdtemp(join(tmpdir(), 'tutulab-wallpaper-'))
     store = new WallpaperStore(join(dir, 'wallpaper'))
   })
   afterEach(async () => {
@@ -171,7 +171,7 @@ describe('wallpaper store', () => {
       throw error
     }
     expect(await store.getState()).toBeNull()
-    expect((await store.serve(new Request('antumi-wallpaper://current/image'))).status).toBe(404)
+    expect((await store.serve(new Request('tutulab-wallpaper://current/image'))).status).toBe(404)
     const replacement = png.slice()
     replacement[15] = 1
     expect(await store.setFromBytes(replacement)).toMatchObject({ ok: true })
@@ -186,7 +186,7 @@ describe('wallpaper store', () => {
     await writeFile(huge, png)
     await truncate(huge, MAX_WALLPAPER_BYTES + 1)
     expect(await store.getState()).toBeNull()
-    expect((await store.serve(new Request('antumi-wallpaper://current/image'))).status).toBe(404)
+    expect((await store.serve(new Request('tutulab-wallpaper://current/image'))).status).toBe(404)
   })
 
   it('cleans up a temporary file on replacement failure and retains the previous image', async () => {
@@ -208,32 +208,32 @@ describe('wallpaper store', () => {
     expect(response.headers.get('x-content-type-options')).toBe('nosniff')
     expect(response.headers.get('referrer-policy')).toBe('no-referrer')
     expect(response.headers.get('cache-control')).toBe('private, max-age=3600')
-    expect((await store.serve(new Request('antumi-wallpaper://current/'))).headers.get('cache-control')).toBe('no-store')
+    expect((await store.serve(new Request('tutulab-wallpaper://current/'))).headers.get('cache-control')).toBe('no-store')
   })
 
   it('rejects non-GET methods and hosts, schemes, filenames, and traversal paths', async () => {
     await store.setFromBytes(png)
     for (const method of ['POST', 'PUT', 'DELETE', 'HEAD', 'OPTIONS']) {
-      expect((await store.serve(new Request('antumi-wallpaper://current/image', { method }))).status).toBe(404)
+      expect((await store.serve(new Request('tutulab-wallpaper://current/image', { method }))).status).toBe(404)
     }
     for (const url of [
-      'https://current/image', 'antumi-wallpaper://other/image', 'antumi-wallpaper://current:80/image',
-      'antumi-wallpaper://current.evil/image', 'antumi-wallpaper://user@current/image',
-      'antumi-wallpaper://current/current.png', 'antumi-wallpaper://current/image/extra',
-      'antumi-wallpaper://current/%2e%2e', 'antumi-wallpaper://current/%2Fimage', 'antumi-wallpaper://current/%5cimage',
-      'antumi-wallpaper://current/../image', 'antumi-wallpaper://current/a/../../image',
-      'antumi-wallpaper://current/%2E%2e/image', 'antumi-wallpaper://current/..\\image', 'invalid url'
+      'https://current/image', 'tutulab-wallpaper://other/image', 'tutulab-wallpaper://current:80/image',
+      'tutulab-wallpaper://current.evil/image', 'tutulab-wallpaper://user@current/image',
+      'tutulab-wallpaper://current/current.png', 'tutulab-wallpaper://current/image/extra',
+      'tutulab-wallpaper://current/%2e%2e', 'tutulab-wallpaper://current/%2Fimage', 'tutulab-wallpaper://current/%5cimage',
+      'tutulab-wallpaper://current/../image', 'tutulab-wallpaper://current/a/../../image',
+      'tutulab-wallpaper://current/%2E%2e/image', 'tutulab-wallpaper://current/..\\image', 'invalid url'
     ]) {
       // Preserve the transport spelling: Request/URL normally normalize dot segments first.
-      const request = new Request('antumi-wallpaper://current/image')
+      const request = new Request('tutulab-wallpaper://current/image')
       Object.defineProperty(request, 'url', { value: url })
       const response = await store.serve(request)
       expect(response.status, url).toBe(404)
       expect(response.headers.get('cache-control')).toBe('no-store')
       expect(response.headers.get('x-content-type-options')).toBe('nosniff')
     }
-    expect((await store.serve(new Request('antumi-wallpaper://current/image?v=%2e%2f%5c'))).status).toBe(200)
+    expect((await store.serve(new Request('tutulab-wallpaper://current/image?v=%2e%2f%5c'))).status).toBe(200)
     await store.clear()
-    expect((await store.serve(new Request('antumi-wallpaper://current/image'))).status).toBe(404)
+    expect((await store.serve(new Request('tutulab-wallpaper://current/image'))).status).toBe(404)
   })
 })

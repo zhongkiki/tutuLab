@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, it, expect, vi } from 'vitest'
-import { AGENT_KINDS, agentDescriptor, DSH_MODES, DSH_RUNTIME_VERSION, type AgentKind, type ChatReference } from '@antumi/protocol'
+import { AGENT_KINDS, agentDescriptor, DSH_MODES, DSH_RUNTIME_VERSION, type AgentKind, type ChatReference } from '@tutulab/protocol'
 import { adapterOf } from './agents'
 import { ChatHost } from './chat-host'
 import { ChatLog, parseChatRecord } from './chat-log'
@@ -27,10 +27,10 @@ function bootstrap(kind: AgentKind, options: ChatStageOptions): ChatRecord[] {
     const model = JSON.stringify(['test', 'model'])
     const configs = [
       { id: 'model', category: 'model', name: 'Model', currentValue: model, options: [{ value: model, name: 'Test model' }] },
-      { id: 'antumi.permissionMode', category: 'mode', name: 'Mode', currentValue: 'ask', options: DSH_MODES.map((value) => ({ value, name: value })) }
+      { id: 'tutulab.permissionMode', category: 'mode', name: 'Mode', currentValue: 'ask', options: DSH_MODES.map((value) => ({ value, name: value })) }
     ]
     due()
-    receive({ id: 'dsh-init', result: { protocolVersion: 1, _meta: { antumiDshRuntime: DSH_RUNTIME_VERSION } } })
+    receive({ id: 'dsh-init', result: { protocolVersion: 1, _meta: { tutulabDshRuntime: DSH_RUNTIME_VERSION } } })
     due()
     receive({ id: 'dsh-session', result: { sessionId: 'session', configOptions: configs } })
     due()
@@ -59,9 +59,9 @@ function bootstrap(kind: AgentKind, options: ChatStageOptions): ChatRecord[] {
 }
 
 async function opened(kind: AgentKind) {
-  const root = mkdtempSync(path.join(tmpdir(), 'antumi-send-recovery-'))
+  const root = mkdtempSync(path.join(tmpdir(), 'tutulab-send-recovery-'))
   mkdirSync(path.join(root, 'attachments'))
-  const options: ChatStageOptions = { cwd: '/work/repo', extraDirs: [], resume: null, mcp: { command: 'node', args: ['/antumi/mcp.mjs'] } }
+  const options: ChatStageOptions = { cwd: '/work/repo', extraDirs: [], resume: null, mcp: { command: 'node', args: ['/tutulab/mcp.mjs'] } }
   const stage = { conversationId: 'probe', stageId: 'stage', agent: kind, options }
   const initial = bootstrap(kind, options)
   ChatLog.of(root, stage.conversationId, stage.stageId).append(initial)
@@ -86,10 +86,10 @@ describe('provider agents share reliable failure handling', () => {
     const { root, stage, daemon, host, sessionId, cleanup } = await opened('codex')
     try {
       await host.send(stage.conversationId, 'first')
-      daemon.emit(sessionId, { id: 'antumi-turn-1', result: { turn: { id: 'turn-1' } } })
+      daemon.emit(sessionId, { id: 'tutulab-turn-1', result: { turn: { id: 'turn-1' } } })
       await host.send(stage.conversationId, 'steer', [], false, true, 'steer')
       expect(ChatLog.of(root, stage.conversationId, stage.stageId).read().records.filter((record) => record.dir === 'receipt' && record.ref === 'steer')).toEqual([])
-      daemon.emit(sessionId, { id: 'antumi-steer-1', error: { code: -32600, message: 'no active turn' } })
+      daemon.emit(sessionId, { id: 'tutulab-steer-1', error: { code: -32600, message: 'no active turn' } })
       const records = ChatLog.of(root, stage.conversationId, stage.stageId).read().records
       expect(records.filter((record) => record.dir === 'undelivered' && record.ref === 'steer')).toMatchObject([{ requeued: true }])
       host.forget(sessionId, stage.stageId)
@@ -113,9 +113,9 @@ describe('provider agents share reliable failure handling', () => {
     const { stage, daemon, host, sessionId, cleanup } = await opened('codex')
     try {
       await host.send(stage.conversationId, 'first')
-      daemon.emit(sessionId, { id: 'antumi-turn-1', result: { turn: { id: 'turn-1' } } })
+      daemon.emit(sessionId, { id: 'tutulab-turn-1', result: { turn: { id: 'turn-1' } } })
       await host.send(stage.conversationId, 'steer', [], false, true, 'steer')
-      daemon.emit(sessionId, { id: 'antumi-steer-1', error: { code: -32600, message: 'no active turn' } })
+      daemon.emit(sessionId, { id: 'tutulab-steer-1', error: { code: -32600, message: 'no active turn' } })
       expect(host.items(stage).find((item) => item.kind === 'state')).toMatchObject({ queue: [{ ref: 'steer' }] })
       vi.spyOn(daemon, 'request').mockRejectedValueOnce(new Rejection('session-not-found'))
       if (now) await expect(host.sendQueued(stage.conversationId, 'steer', true)).rejects.toMatchObject({ reason: 'session-not-found' })
@@ -133,7 +133,7 @@ describe('provider agents share reliable failure handling', () => {
     const { stage, daemon, host, sessionId, cleanup } = await opened('codex')
     try {
       await host.send(stage.conversationId, 'first')
-      daemon.emit(sessionId, { id: 'antumi-turn-1', result: { turn: { id: 'turn-1' } } })
+      daemon.emit(sessionId, { id: 'tutulab-turn-1', result: { turn: { id: 'turn-1' } } })
       await host.send(stage.conversationId, 'steer', [], false, true, 'steer')
       expect(host.items(stage).find((item) => item.id === 'u:steer')).toBeUndefined()
       expect(host.deliveryReceipt(stage, 'steer')).toBe('uncertain')
@@ -145,7 +145,7 @@ describe('provider agents share reliable failure handling', () => {
       await host.open(stage, sessionId, 0, true)
       await expect(repeat()).rejects.toMatchObject({ reason: 'delivery-uncertain' })
       expect(daemon.written(sessionId)).toHaveLength(writes)
-      daemon.emit(sessionId, { id: 'antumi-steer-1', result: { turnId: 'turn-1' } })
+      daemon.emit(sessionId, { id: 'tutulab-steer-1', result: { turnId: 'turn-1' } })
       expect(host.submitted(stage, 'steer')).toBe(true)
       await repeat()
       expect(daemon.written(sessionId)).toHaveLength(writes)
@@ -178,7 +178,7 @@ describe('provider agents share reliable failure handling', () => {
     const { stage, daemon, host, sessionId, cleanup } = await opened('codex')
     try {
       await host.send(stage.conversationId, 'first')
-      daemon.emit(sessionId, { id: 'antumi-turn-1', result: { turn: { id: 'turn-1' } } })
+      daemon.emit(sessionId, { id: 'tutulab-turn-1', result: { turn: { id: 'turn-1' } } })
       if (queued) await host.send(stage.conversationId, 'steer', [], true, false, 'steer')
       const request = daemon.request
       vi.spyOn(daemon, 'request').mockImplementationOnce(async (method, params) => {
@@ -195,7 +195,7 @@ describe('provider agents share reliable failure handling', () => {
         expect(host.items(stage).find((item) => item.kind === 'state')).toMatchObject({ queue: [{ ref: 'steer', held: true }] })
       }
       expect(daemon.written(sessionId)).toHaveLength(before)
-      daemon.emit(sessionId, { id: 'antumi-steer-1', result: {} })
+      daemon.emit(sessionId, { id: 'tutulab-steer-1', result: {} })
       expect(() => host.assertDelivery(stage, 'steer')).not.toThrow()
       expect(host.items(stage).find((item) => item.id === 'u:steer')).toMatchObject({ delivery: 'submitted' })
     } finally { cleanup() }

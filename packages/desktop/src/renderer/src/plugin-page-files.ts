@@ -1,4 +1,4 @@
-import type { PluginPageFiles, RpcConnection } from '@antumi/protocol'
+import type { PluginPageFiles, RpcConnection } from '@tutulab/protocol'
 import type { PluginPageRef } from './plugin-pages'
 
 // A page's files, kept so that coming back to the page (from settings, say) frames it again without

@@ -1,4 +1,4 @@
-import { isHome, type AgentProfile, type Conversation } from '@antumi/protocol'
+import { isHome, type AgentProfile, type Conversation } from '@tutulab/protocol'
 import { askConfirm } from './confirm-dialog'
 import { perform, selectConversation, useCore } from './core-store'
 import { t } from './i18n'

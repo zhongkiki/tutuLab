@@ -32,7 +32,7 @@ describe('ClaudeTasks', () => {
     ])
   })
 
-  it('commits Antumi step_progress updates on successful results and ignores malformed or failed concurrent calls', () => {
+  it('commits tutuLab step_progress updates on successful results and ignores malformed or failed concurrent calls', () => {
     const tasks = new ClaudeTasks()
     tasks.call(CLAUDE_STEP_PROGRESS_TOOL, 'toolu_base', {
       steps: [

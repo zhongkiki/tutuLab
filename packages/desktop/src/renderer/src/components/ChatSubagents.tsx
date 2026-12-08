@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n'
 import { useContext, useId, useState } from 'react'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import { ChatFindExpansion, useChosen } from '../chat-disclosure'
 import { itemKey } from '../chat-state'
 import { formatTokens, subagentBrief } from '../chat-tools'

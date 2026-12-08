@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { closeSync, mkdirSync, openSync } from 'node:fs'
 import { rm, stat } from 'node:fs/promises'
 import path from 'node:path'
-import type { BrowserDownload } from '@antumi/protocol'
+import type { BrowserDownload } from '@tutulab/protocol'
 import { HostError } from './host-error'
 
 // What of Electron's DownloadItem the list uses, so a test can stand in for one.

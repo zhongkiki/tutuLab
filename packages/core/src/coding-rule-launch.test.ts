@@ -33,9 +33,9 @@ describe('the coding rules a conversation\'s agent is started with', () => {
   const shown = async (id: string) => (await rules.conversationSnapshots(chats.get(id))).stages.map((stage) => stage.applied.map((rule) => rule.content))
 
   beforeEach(() => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-rule-launch-')))
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-rule-launch-')))
     project = path.join(root, 'project'); mkdirSync(project)
-    const db = path.join(root, 'antumi.db')
+    const db = path.join(root, 'tutulab.db')
     tasks = new TaskStore(db); conversations = new ConversationStore(db); registry = new ProjectRegistry(db)
     store = new CodingRuleStore(db)
     rules = new CodingRuleService(store, { changed: () => {}, snapshotsChanged: () => {}, resolveProject: async (folder) => folder, discoverNative: async () => [] })
@@ -83,7 +83,7 @@ describe('the coding rules a conversation\'s agent is started with', () => {
     await chats.stop(created.id)
     await chats.continue(created.id)
     expect(daemon.spawns.at(-1)!.args).toContain('--resume')
-    expect(told()).not.toContain('antumi_rules')
+    expect(told()).not.toContain('tutulab_rules')
     expect(await shown(created.id)).toEqual([])
   })
 })

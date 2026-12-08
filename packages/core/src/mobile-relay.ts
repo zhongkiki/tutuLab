@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { mkdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
-import type { MobileRelay as MobileRelayStatus, MobileRelaySetup, MobileRelayState } from '@antumi/protocol'
+import type { MobileRelay as MobileRelayStatus, MobileRelaySetup, MobileRelayState } from '@tutulab/protocol'
 import { RELAY_COMPUTER_ADDRESS, computerTunnelConfig, phoneTunnelConfig, relayKeys, relayServerScript, type RelayConfig } from './relay-config'
 import { WireproxyUnavailable, freeLoopbackPort, lastHandshake, launchWireproxy, obtainWireproxy, type WireproxyProcess } from './wireproxy'
 
@@ -137,8 +137,8 @@ export class MobileRelay {
       await writeFile(this.tunnelFile(), computerTunnelConfig(config, gatewayPort), { mode: 0o600 })
     } catch (error) {
       if (run !== this.run) return
-      if (!(error instanceof WireproxyUnavailable)) console.error('[antumi-core] phone relay could not start:', error)
-      else console.error(`[antumi-core] phone relay: ${error.message}`)
+      if (!(error instanceof WireproxyUnavailable)) console.error('[tutulab-core] phone relay could not start:', error)
+      else console.error(`[tutulab-core] phone relay: ${error.message}`)
       this.state = 'failed'
       this.error = error instanceof WireproxyUnavailable ? error.reason : error instanceof Error ? error.message : String(error)
       this.options.changed()

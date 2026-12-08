@@ -1,14 +1,14 @@
 import { ClaudeTokenUsage, claudeMetering, withoutCost } from '../../model-metering'
-import type { ChatModelRequest, FileRewind, ModelMetering } from '@antumi/protocol'
+import type { ChatModelRequest, FileRewind, ModelMetering } from '@tutulab/protocol'
 import { createRequestDraft, finalizeRequestDraft, recordVisibleText, visibleOutputTokens, type RequestDraft } from '../../turn-requests'
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
-import { addedPatch, browserToolKind, ChatPermissionMode, CONTEXT_COMPACTED, editPatch, RESERVED_MCP_SERVER_NAME, takeImageMarkers, toolImagePath, type ChatCommand, type ChatDiff, type ChatImage, type ChatModel, type ChatOption, type ChatTurnActivity, type ChatTurnState } from '@antumi/protocol'
+import { addedPatch, browserToolKind, ChatPermissionMode, CONTEXT_COMPACTED, editPatch, RESERVED_MCP_SERVER_NAME, takeImageMarkers, toolImagePath, type ChatCommand, type ChatDiff, type ChatImage, type ChatModel, type ChatOption, type ChatTurnActivity, type ChatTurnState } from '@tutulab/protocol'
 import { offeredCommand } from '../../agent-commands'
 import { claudeBashRules, claudeChoices, claudeGrants } from '../../approval-choices'
 import { describeBrowserTool, showBrowserInput } from '../../browser-tools'
 import { keepImageBlocks, markKeptImages, stripImageBytes } from '../../image-frames'
-import { AntumiRequests } from '../../antumi-requests'
+import { TutuLabRequests } from '../../tutulab-requests'
 import { messageText, type ChatAnswer, type ChatDriver, type ChatImageFile, type ChatOutgoing, type ChatRecord, type ChatStageOptions, type StageMessage } from '../../chat-driver'
 import { ChatItems, clip, type UsageLimitHit } from '../../chat-items'
 import { ChatQueue } from '../../chat-queue'
@@ -23,13 +23,13 @@ import { mergeUsageReports, type UsageReport } from '../../usage-source'
 // stream-json`), as Claude Code 2.1.282 speaks it. It is only partly documented, so every frame is
 // read loosely and anything unrecognized is ignored rather than trusted.
 
-const INIT_ID = 'antumi-init'
-const SETTINGS_ID = 'antumi-settings'
-const INTERRUPT_PREFIX = 'antumi-interrupt-'
-const SUGGESTIONS_PREFIX = 'antumi-suggestions-'
-const OPTION_PREFIX = 'antumi-option-'
-const STOP_PREFIX = 'antumi-stop-'
-const REWIND_PREFIX = 'antumi-rewind-'
+const INIT_ID = 'tutulab-init'
+const SETTINGS_ID = 'tutulab-settings'
+const INTERRUPT_PREFIX = 'tutulab-interrupt-'
+const SUGGESTIONS_PREFIX = 'tutulab-suggestions-'
+const OPTION_PREFIX = 'tutulab-option-'
+const STOP_PREFIX = 'tutulab-stop-'
+const REWIND_PREFIX = 'tutulab-rewind-'
 const MAX_PATCH = 50_000
 // The API's limit for one image; the store takes twice that.
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
@@ -44,7 +44,7 @@ export const HIDDEN_TOOLS: ReadonlySet<string> = new Set(['AskUserQuestion', 'To
 const FILE_TOOLS: ReadonlySet<string> = new Set(['Write', 'Edit', 'MultiEdit'])
 // Plan mode drafts its plan in a file of its own (~/.claude/plans/<name>.md) before proposing it.
 const PLAN_FILE = /\/plans\/[^/]+\.md$/
-// Claude Code's permission modes by Antumi's names for them; manual is what newer versions call default.
+// Claude Code's permission modes by tutuLab's names for them; manual is what newer versions call default.
 const PERMISSION_MODES: Record<string, string> = {
   default: 'ask',
   manual: 'ask',
@@ -53,7 +53,7 @@ const PERMISSION_MODES: Record<string, string> = {
   auto: 'auto',
   bypassPermissions: 'bypass'
 }
-// And back: the mode set_permission_mode takes for each of Antumi's names.
+// And back: the mode set_permission_mode takes for each of tutuLab's names.
 export const CLAUDE_MODE_NAMES: Record<string, string> = {
   ask: 'default',
   acceptEdits: 'acceptEdits',
@@ -92,11 +92,11 @@ const SystemFrame = z.looseObject({
   // compact_boundary: how much of the context the summary left filled.
   compact_metadata: z.looseObject({ post_tokens: z.number().optional() }).optional().catch(undefined),
   skills: z.array(z.string()).optional().catch(undefined),
-  // init: the MCP servers and how starting each went; dynamic ones came in --mcp-config, from Antumi.
+  // init: the MCP servers and how starting each went; dynamic ones came in --mcp-config, from tutuLab.
   mcp_servers: z.array(z.looseObject({ name: z.string(), status: z.string().optional(), source: z.string().optional() }).catch({ name: '' })).optional().catch(undefined)
 })
 
-// The servers Antumi handed Claude that did not start, Antumi's own aside: the user's.
+// The servers tutuLab handed Claude that did not start, tutuLab's own aside: the user's.
 function unreachableMcp(servers: z.infer<typeof SystemFrame>['mcp_servers']) {
   return (servers ?? []).filter((server) => server.status === 'failed' && server.source === 'dynamic' && server.name && server.name !== RESERVED_MCP_SERVER_NAME)
 }
@@ -396,7 +396,7 @@ function resultText(content: unknown): string {
 
 export class ClaudeStream implements ChatDriver {
   readonly items: ChatItems
-  private readonly antumi: AntumiRequests
+  private readonly tutulab: TutuLabRequests
   private initSent = false
   private initialized = false
   private initError: string | null = null
@@ -429,7 +429,7 @@ export class ClaudeStream implements ChatDriver {
   private agentsCompleted = 0
   private readonly subagentText = new Map<string, string>()
   private readonly pending = new Map<string, Pending>()
-  // Control requests Antumi does not handle, still owed an error reply.
+  // Control requests tutuLab does not handle, still owed an error reply.
   private readonly unanswered = new Set<string>()
   private readonly denied = new Set<string>()
   // Calls with no tool card of their own (see HIDDEN_TOOLS), and plan mode's drafts of its plan,
@@ -476,7 +476,7 @@ export class ClaudeStream implements ChatDriver {
 
   constructor(stageId: string, private readonly options: ChatStageOptions) {
     this.items = new ChatItems(stageId)
-    this.antumi = new AntumiRequests(this.items)
+    this.tutulab = new TutuLabRequests(this.items)
     this.state = new StageState(this.items)
     this.sessionId = options.resume
     if (options.providerModels) this.catalog = providerRows(options.providerModels)
@@ -516,7 +516,7 @@ export class ClaudeStream implements ChatDriver {
         break
       case 'ask':
       case 'answer':
-        this.antumi.apply(record)
+        this.tutulab.apply(record)
     }
     this.refreshOptions()
     this.state.publish(record.at)
@@ -534,7 +534,7 @@ export class ClaudeStream implements ChatDriver {
       frames.push({ type: 'control_request', request_id: INIT_ID, request: { subtype: 'initialize', perTaskStopAffordance: true, ...suggestions } })
     }
     for (const requestId of this.unanswered) {
-      frames.push({ type: 'control_response', response: { subtype: 'error', request_id: requestId, error: 'Antumi does not handle this request' } })
+      frames.push({ type: 'control_response', response: { subtype: 'error', request_id: requestId, error: 'tutuLab does not handle this request' } })
     }
     // The effort is the one setting nothing else reports.
     if (this.initialized && !this.settingsSent) {
@@ -557,7 +557,7 @@ export class ClaudeStream implements ChatDriver {
   activeTurnRef(): string | null { return this.turn?.ref ?? null }
 
   activity(): ChatTurnActivity {
-    if (this.antumi.pending > 0) return 'awaiting'
+    if (this.tutulab.pending > 0) return 'awaiting'
     if (!this.turn) return this.backgroundAgents() + this.backgroundCommands() > 0 ? 'running' : 'idle'
     return this.pending.size > 0 ? 'awaiting' : 'running'
   }
@@ -724,7 +724,7 @@ export class ClaudeStream implements ChatDriver {
         return { ...assistant.data, type: 'assistant', message: { ...assistant.data.message, content } }
       }
       case 'control_response': {
-        // Only the answers to Antumi's own requests matter; the CLI also echoes Antumi's answers back.
+        // Only the answers to tutuLab's own requests matter; the CLI also echoes tutuLab's answers back.
         const response = ControlResponse.safeParse(frame)
         if (!response.success || !this.ownRequest(response.data.response.request_id)) return null
         const { subtype, request_id, error } = response.data.response
@@ -768,7 +768,7 @@ export class ClaudeStream implements ChatDriver {
     return [{ type: 'control_request', request_id: `${SUGGESTIONS_PREFIX}${this.suggestionPauses + 1}`, request: { subtype: 'set_prompt_suggestions_paused', paused } }]
   }
 
-  // What of an answer to Antumi's request to keep: the models, mode and commands initialize reports
+  // What of an answer to tutuLab's request to keep: the models, mode and commands initialize reports
   // (it also carries the account and more, none of which belongs in a log), and the effort.
   private keptAnswer(response: { request_id: string; response?: unknown }): { response?: unknown } {
     if (response.request_id === INIT_ID) {
@@ -820,7 +820,7 @@ export class ClaudeStream implements ChatDriver {
     })
   }
 
-  // The permission modes this stage offers, by Antumi's names: auto where the model has it, bypass
+  // The permission modes this stage offers, by tutuLab's names: auto where the model has it, bypass
   // where the stage was started to allow it, and only planning in a stage that may only plan.
   private offeredModes(): string[] {
     if (this.options.planOnly) return ['plan']
@@ -1397,7 +1397,7 @@ export class ClaudeStream implements ChatDriver {
       this.pending.set(requestId, { kind: 'question', tool, itemId, toolItemId, input, suggestions: [] })
       return
     }
-    // A command is remembered by Antumi's short rules, the same as Codex's are; other tools by
+    // A command is remembered by tutuLab's short rules, the same as Codex's are; other tools by
     // what Claude suggests, which already goes by the tool.
     const suggestions = tool === 'Bash' ? claudeBashRules(str(input.command) ?? '') : (request.permission_suggestions ?? [])
     const itemId = `a:${requestId}`
@@ -1593,7 +1593,7 @@ export class ClaudeStream implements ChatDriver {
     this.items.settleTools('interrupted', at)
     this.finishStreaming(at)
     for (const requestId of [...this.pending.keys()]) this.resolve(requestId, 'cancelled', null, at)
-    this.antumi.cancelAll(at)
+    this.tutulab.cancelAll(at)
     this.exited = true
     const tail = stderr.trim().split('\n').slice(-20).join('\n')
     if (!this.initialized) {
@@ -1604,7 +1604,7 @@ export class ClaudeStream implements ChatDriver {
   }
 }
 
-// The user's own words in a denial Antumi sent, apart from the wording it adds or uses without them.
+// The user's own words in a denial tutuLab sent, apart from the wording it adds or uses without them.
 export function denialNote(tool: string | undefined, message: string | undefined): string | null {
   if (!message) return null
   if (tool === 'ExitPlanMode') return message.startsWith(KEEP_PLANNING) ? message.slice(KEEP_PLANNING.length).trim() || null : null

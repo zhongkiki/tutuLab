@@ -8,7 +8,7 @@ import {
   connectRpc,
   DEFAULT_DISCUSSION_REQUIREMENTS,
   type DiscussionPreset
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { AttachmentStore } from './attachment-store'
 import { ConversationService } from './conversation-service'
 import { ConversationStore } from './conversation-store'
@@ -63,8 +63,8 @@ describe('DiscussionPresetStore & DiscussionPresetService', () => {
   }
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-discussion-presets-'))
-    dbFile = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-discussion-presets-'))
+    dbFile = path.join(root, 'tutulab.db')
     now = 1_700_000_000_000
     tasks = new TaskStore(dbFile)
     buildDiscussions()

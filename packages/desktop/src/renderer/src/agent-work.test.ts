@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AgentWork, Conversation } from '@antumi/protocol'
+import { AgentWork, Conversation } from '@tutulab/protocol'
 import { hasWork, openThreadsKey, workCallText, workCounts, workRunText } from './agent-work'
 
 const id = (n: number) => `00000000-0000-4000-8000-00000000000${n}`

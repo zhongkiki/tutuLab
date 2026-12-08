@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_DISCUSSION_REQUIREMENTS, type Discussion, type DiscussionPost } from '@antumi/protocol'
+import { DEFAULT_DISCUSSION_REQUIREMENTS, type Discussion, type DiscussionPost } from '@tutulab/protocol'
 import { draftPrompt, holdsPosition, openingPrompt, replyPrompt, reportPrompt, researchPrompt, reviewPrompt, reviewVerdict, revisePrompt, roundPrompt, speakerName, splitPrompt, summaryPrompt, topicPrompt } from './discussion-prompt'
 
 const ID = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`
@@ -127,9 +127,9 @@ describe('discussion prompts', () => {
     expect(revisePrompt(review, 2, [post(reviewer.id, 'fix the TTL')])).toContain('## 修订说明')
   })
 
-  it("names Antumi's own records as such, not as the user", () => {
+  it("names tutuLab's own records as such, not as the user", () => {
     const notice = { ...post(null, '计票结果'), kind: 'summary' as const }
-    expect(roundPrompt(discussion(false), 2, [notice])).toContain('Antumi 记录：')
+    expect(roundPrompt(discussion(false), 2, [notice])).toContain('tutuLab 记录：')
     expect(roundPrompt(discussion(false), 2, [post(null, 'hi')])).toContain('用户说：')
   })
 })

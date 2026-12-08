@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { UsageForecast } from '@antumi/protocol'
+import type { UsageForecast } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { getLocale, t } from './i18n'
 

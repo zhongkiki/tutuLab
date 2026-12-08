@@ -1,4 +1,4 @@
-import { AGENT_CALL_TOOLS, SQUAD_CALL_TOOLS, TASK_CALL_TOOLS, type SquadCall, type AgentCall, type ChatItem, type TaskCall } from '@antumi/protocol'
+import { AGENT_CALL_TOOLS, SQUAD_CALL_TOOLS, TASK_CALL_TOOLS, type SquadCall, type AgentCall, type ChatItem, type TaskCall } from '@tutulab/protocol'
 import type { ChatBlock } from './chat-state'
 import { agentResultCallIds } from './delegation-delivery'
 

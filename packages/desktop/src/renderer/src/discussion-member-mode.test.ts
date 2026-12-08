@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { startModes } from '@antumi/protocol'
+import { startModes } from '@tutulab/protocol'
 import { initialMemberMode, memberMode } from './discussion-member-mode'
 
 describe('group chat member modes', () => {

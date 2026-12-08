@@ -1,6 +1,6 @@
 import { realpath, stat } from 'node:fs/promises'
 import path from 'node:path'
-import type { ProjectChoice } from '@antumi/protocol'
+import type { ProjectChoice } from '@tutulab/protocol'
 import { checkoutKey } from './git-repository'
 import { gitWorkspaces } from './git-workspaces'
 

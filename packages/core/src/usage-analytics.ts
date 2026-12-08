@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { Worker } from 'node:worker_threads'
 import { z } from 'zod'
 import { UsageEvent, UsageScanStatus, forecastUsage, type AgentAccounts, type AgentUsage, type ChatItem, type ConversationStage,
-  type UsageFilter, type UsageHistory, type UsageTotals, type QuotaSample } from '@antumi/protocol'
+  type UsageFilter, type UsageHistory, type UsageTotals, type QuotaSample } from '@tutulab/protocol'
 import { ScanCheckpoint, type ScanRequest, type ScanRoot } from './usage-scan'
 import { meteredModels, usageEvent } from './usage-events'
 import type { QuickDeps } from './quick-request'
@@ -61,7 +61,7 @@ export class UsageAnalytics {
     if (previous) return
     const events = meteredModels(facts.metering).map((tokens, index) => {
       const event = usageEvent(facts.agent, `${origin}:${id}/${index}`, facts.endedAt ?? this.now(), { session: null, model: tokens.model, cwd: null, turn: null }, tokens,
-        { origin, source: 'antumi', account: facts.account, identity: facts.identity, startedAt: facts.startedAt })
+        { origin, source: 'tutulab', account: facts.account, identity: facts.identity, startedAt: facts.startedAt })
       return facts.unpriced ? { ...event, costUsd: null, costKind: null } : event
     })
     this.put(`${origin}:${id}`, events); this.deps.changed()
@@ -103,7 +103,7 @@ export class UsageAnalytics {
     const candidates = this.deps.stages(event.session).filter((stage) => stage.agent === event.agent && stage.providerSessionId === event.session &&
       event.at >= stage.startedAt && event.at <= (stage.endedAt ?? Infinity))
     const stage = candidates.length === 1 ? candidates[0] : undefined
-    return stage ? { ...event, source: 'antumi', account: stage.account ?? (event.origin === 'cursor' ? 'default' : null), identity: this.identity(stage) ?? event.identity,
+    return stage ? { ...event, source: 'tutulab', account: stage.account ?? (event.origin === 'cursor' ? 'default' : null), identity: this.identity(stage) ?? event.identity,
       ...(stage.route ? { costUsd: null, costKind: null } : {}) } : event
   }
 
@@ -128,7 +128,7 @@ export class UsageAnalytics {
       const events = meteredModels(item.metering).map((tokens, index) => {
         const event = usageEvent(stage.agent, `live:${stage.id}/${item.id}/${index}`, item.at,
         { session: stage.providerSessionId, model: tokens.model, cwd: null, turn: item.providerRef ?? item.id }, tokens, {
-          origin: 'live', source: 'antumi', account: stage.account ?? null, identity: this.identity(stage),
+          origin: 'live', source: 'tutulab', account: stage.account ?? null, identity: this.identity(stage),
           startedAt: item.durationMs === null ? this.starts.get(stage.id) ?? stage.startedAt : item.at - item.durationMs
         })
         return stage.route ? { ...event, costUsd: null, costKind: null } : event

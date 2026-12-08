@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { RESERVED_MCP_SERVER_NAME } from '@antumi/protocol'
+import { RESERVED_MCP_SERVER_NAME } from '@tutulab/protocol'
 import type { AcpDialect } from '../acp/acp-dialect'
 import { AntigravityTodos } from './antigravity-todos'
 
@@ -47,7 +47,7 @@ const toolDescription: AcpDialect['toolDescription'] = (rawInput, context) => co
 const previousTitle = (context: { title?: string; previousTitle?: string }) => context.previousTitle && /^(?:Run(?:ning)?\b|MCP Tool\b|File\s+[\\/])/i.test(context.title ?? '') ? context.previousTitle : null
 
 const fileTool = (name: string | undefined, kind?: string) => name === 'read' || name === 'fileChange' || ['read', 'edit', 'delete', 'move'].includes(kind ?? '')
-const antumiPrefix = `mcp_${RESERVED_MCP_SERVER_NAME}_`
+const tutulabPrefix = `mcp_${RESERVED_MCP_SERVER_NAME}_`
 // The chat names, counts and draws these kinds itself; any other kind leaves a named tool its name.
 const namedKinds = new Set(['read', 'edit', 'delete', 'move', 'search', 'execute', 'fetch'])
 
@@ -93,7 +93,7 @@ export const antigravityAgyCliDialect: AcpDialect = {
       return server && tool ? `${server}.${tool}` : previous ?? 'call_mcp_tool'
     }
     if (!name || (previous && !context?.kind)) return previous ?? null
-    if (name.startsWith(antumiPrefix)) return `${RESERVED_MCP_SERVER_NAME}.${name.slice(antumiPrefix.length)}`
+    if (name.startsWith(tutulabPrefix)) return `${RESERVED_MCP_SERVER_NAME}.${name.slice(tutulabPrefix.length)}`
     if (name === 'invoke_subagent') return 'Task'
     if (name === 'ask_question') return 'AskUserQuestion'
     if (name === 'search_web') return 'webSearch'

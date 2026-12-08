@@ -1,4 +1,4 @@
-import { agentDescriptor, leastAskingMode, type AgentKind, type ChatPermissionMode } from '@antumi/protocol'
+import { agentDescriptor, leastAskingMode, type AgentKind, type ChatPermissionMode } from '@tutulab/protocol'
 
 // What a group chat member starts in until the user picks: the mode its agent asks least in, so the
 // discussion does not keep stopping for approval. Staying read-only is the discussion's rule. Core

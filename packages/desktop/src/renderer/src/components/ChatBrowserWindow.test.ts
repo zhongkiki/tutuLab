@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { describeBrowserPage, describeClosedTab, type BrowserTab, type ChatItem, type ChatToolStatus } from '@antumi/protocol'
+import { describeBrowserPage, describeClosedTab, type BrowserTab, type ChatItem, type ChatToolStatus } from '@tutulab/protocol'
 import { ChatBrowserWindow } from './ChatBrowserWindow'
 import { ChatBrowserTabs } from '../browser-state'
 
@@ -14,13 +14,13 @@ const click: ToolItem = { kind: 'tool', id: 'click', stageId: 'stage', revision:
   name: 'mcp__claude_in_chrome__computer', title: 'Click', input: '{"action":"left_click"}',
   output: null, status: 'running', diffs: [] }
 const page = (id: string, tab: string, title: string): ToolItem => ({ kind: 'tool', id, stageId: 'stage', revision: 1, at: 0,
-  name: 'antumi.browser_navigate', title: 'http://localhost/', input: null, status: 'done', diffs: [],
+  name: 'tutulab.browser_navigate', title: 'http://localhost/', input: null, status: 'done', diffs: [],
   output: describeBrowserPage({ id: tab, title, url: `http://localhost/${id}` }, 'snapshot') })
-const close = (id: string, tab: string): ToolItem => ({ ...page(id, tab, ''), name: 'antumi.browser_tabs', output: describeClosedTab(tab) })
+const close = (id: string, tab: string): ToolItem => ({ ...page(id, tab, ''), name: 'tutulab.browser_tabs', output: describeClosedTab(tab) })
 const render = (tools: ToolItem[], live?: readonly BrowserTab[]) => renderToStaticMarkup(createElement(ChatBrowserTabs.Provider, { value: live }, createElement(ChatBrowserWindow, { tools })))
 
 describe('the browser window', () => {
-  it('follows the running action, and offers no way to open a browser that is not Antumi\'s', () => {
+  it('follows the running action, and offers no way to open a browser that is not tutuLab\'s', () => {
     const html = render([click])
     expect(html).toContain('data-action="click"')
     expect(html).toContain('正在操作页面…')

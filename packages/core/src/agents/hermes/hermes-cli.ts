@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
-import type { ChatCatalog } from '@antumi/protocol'
-import { launchFile } from '@antumi/protocol/node'
+import type { ChatCatalog } from '@tutulab/protocol'
+import { launchFile } from '@tutulab/protocol/node'
 import { buildActiveAgentChildEnv, refreshActiveAgentProxy } from '../../agent-proxy'
 import { findOnPath, parseVersion } from '../../environment-check'
 import { probeChatCatalog } from '../../chat-catalog'
@@ -13,7 +13,7 @@ import { hermesDialect } from './hermes-dialect'
 
 const execute = promisify(execFile)
 
-// `hermes acp` as Antumi speaks it: 0.23 on, tested with 0.23.5.
+// `hermes acp` as tutuLab speaks it: 0.23 on, tested with 0.23.5.
 export function hermesCompatible(version: string | null): boolean {
   if (!version) return false
   const [major = 0, minor = 0] = version.split('.').map(Number)

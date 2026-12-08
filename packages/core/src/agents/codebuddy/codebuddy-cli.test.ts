@@ -9,7 +9,7 @@ import { writeTestNodeCommand } from '../../test-node-command'
 
 let root: string
 beforeEach(() => {
-  root = mkdtempSync(path.join(os.tmpdir(), 'antumi-codebuddy-cli-'))
+  root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-codebuddy-cli-'))
   vi.spyOn(os, 'homedir').mockReturnValue(root)
   vi.stubEnv('HOME', root)
   vi.stubEnv('USERPROFILE', root)

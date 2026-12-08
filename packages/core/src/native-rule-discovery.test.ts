@@ -11,7 +11,7 @@ afterEach(async () => {
 
 describe('discoverNativeRuleFiles', () => {
   it('discovers project and user-level native rule files and deduplicates shared user files', async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), 'antumi-native-rules-'))
+    const root = await mkdtemp(path.join(os.tmpdir(), 'tutulab-native-rules-'))
     dirs.push(root)
     const project = path.join(root, 'repo')
     const home = path.join(root, 'home')
@@ -58,7 +58,7 @@ describe('discoverNativeRuleFiles', () => {
   })
 
   it('ignores symlinks inside a project that escape the project root', async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), 'antumi-native-escape-'))
+    const root = await mkdtemp(path.join(os.tmpdir(), 'tutulab-native-escape-'))
     dirs.push(root)
     const project = path.join(root, 'repo')
     const outside = path.join(root, 'secret.md')

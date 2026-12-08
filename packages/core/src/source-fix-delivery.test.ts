@@ -1,17 +1,17 @@
 import { describe, expect, it, vi } from 'vitest'
-import { Task, type PullRequestEligibility, type PullRequestLink } from '@antumi/protocol'
+import { Task, type PullRequestEligibility, type PullRequestLink } from '@tutulab/protocol'
 import { deliverSourceFix } from './source-fix-delivery'
 
 const link = (repoPath: string, number: number): PullRequestLink => ({
-  taskId: 't', repoPath, repo: { host: 'github', owner: 'o', name: 'r' }, number, url: `https://github.com/o/r/pull/${number}`, headBranch: 'antumi/fix', base: 'main',
+  taskId: 't', repoPath, repo: { host: 'github', owner: 'o', name: 'r' }, number, url: `https://github.com/o/r/pull/${number}`, headBranch: 'tutulab/fix', base: 'main',
   status: null, problem: null, fetchedAt: null, refreshing: false
 })
 const eligible = (repoPath: string, patch: Partial<PullRequestEligibility> = {}): PullRequestEligibility => ({
-  repoPath, repo: { host: 'github', owner: 'o', name: 'r' }, headBranch: 'antumi/fix', base: 'main', baseFallback: null, needsPush: true, blocker: null, existing: null, ...patch
+  repoPath, repo: { host: 'github', owner: 'o', name: 'r' }, headBranch: 'tutulab/fix', base: 'main', baseFallback: null, needsPush: true, blocker: null, existing: null, ...patch
 })
 const task = Task.parse({ id: '20000000-0000-4000-8000-000000000001', title: 'Fix redirect', details: '', status: 'running', repos: [
-  { path: '/api', worktreePath: '/wt/api', branch: 'antumi/fix', startRef: null, start: { ref: 'origin/main', commit: 'c0', note: null, at: 0 } },
-  { path: '/web', worktreePath: '/wt/web', branch: 'antumi/fix', startRef: null, start: { ref: 'origin/main', commit: 'c0', note: null, at: 0 } }
+  { path: '/api', worktreePath: '/wt/api', branch: 'tutulab/fix', startRef: null, start: { ref: 'origin/main', commit: 'c0', note: null, at: 0 } },
+  { path: '/web', worktreePath: '/wt/web', branch: 'tutulab/fix', startRef: null, start: { ref: 'origin/main', commit: 'c0', note: null, at: 0 } }
 ], dependsOn: [], agent: 'codex', createdAt: 0, updatedAt: 0 })
 
 describe('deliverSourceFix', () => {
@@ -33,7 +33,7 @@ describe('deliverSourceFix', () => {
     expect(await run()).toEqual({ urls: ['https://github.com/o/r/pull/7', 'https://github.com/o/r/pull/9'], local: [] })
     expect(prs.push).toHaveBeenCalledWith(task.id, '/api', { verify, opening: { title: task.title, body: 'Why.', draft: false } })
     expect(prs.create).toHaveBeenCalledOnce()
-    expect(prs.create.mock.calls[0]?.[0]).toMatchObject({ repoPath: '/web', from: 'antumi/fix', base: 'main', body: 'Why.' })
+    expect(prs.create.mock.calls[0]?.[0]).toMatchObject({ repoPath: '/web', from: 'tutulab/fix', base: 'main', body: 'Why.' })
   })
 
   it('leaves a pull request with nothing new as it is', async () => {
@@ -50,7 +50,7 @@ describe('deliverSourceFix', () => {
   })
 
   it('names the branch where there is no GitHub, and refuses a task with nothing to deliver', async () => {
-    expect(await deliver([eligible('/api', { blocker: 'not-github', repo: null })]).run()).toEqual({ urls: [], local: ['api 的 antumi/fix'] })
+    expect(await deliver([eligible('/api', { blocker: 'not-github', repo: null })]).run()).toEqual({ urls: [], local: ['api 的 tutulab/fix'] })
     await expect(deliver([eligible('/api', { blocker: 'no-commits' })]).run()).rejects.toThrow('任务没有可交付的提交')
   })
 })

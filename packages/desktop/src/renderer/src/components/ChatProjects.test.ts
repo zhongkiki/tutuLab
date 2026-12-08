@@ -1,6 +1,6 @@
 import { Children, isValidElement, type ReactNode } from 'react'
 import { beforeEach, expect, it, vi } from 'vitest'
-import { Conversation, createRpcClient, RpcRequest, type ProjectChoice, type RpcConnection } from '@antumi/protocol'
+import { Conversation, createRpcClient, RpcRequest, type ProjectChoice, type RpcConnection } from '@tutulab/protocol'
 import { ChatProjects } from './ChatProjects'
 
 const hooks = vi.hoisted(() => {
@@ -12,7 +12,7 @@ const hooks = vi.hoisted(() => {
 })
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 vi.mock('react', async (load) => {

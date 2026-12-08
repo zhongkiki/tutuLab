@@ -5,10 +5,10 @@ import {
   createLineDecoder,
   daemonSchemas,
   isDaemonMethod,
-  antumiPaths,
+  tutulabPaths,
   type DaemonMethod,
   type DaemonResult
-} from '@antumi/protocol/node'
+} from '@tutulab/protocol/node'
 import packageJson from '../package.json' with { type: 'json' }
 import { claimEndpoint } from './endpoint-claim'
 import { createSessionHost } from './session-host'
@@ -19,12 +19,12 @@ import { AwakeService } from './awake-service'
 // an agent starts into a Node interpreter.
 delete process.env.ELECTRON_RUN_AS_NODE
 
-const paths = antumiPaths()
+const paths = tutulabPaths()
 await mkdir(paths.home, { recursive: true, mode: 0o700 })
 // The app starts a daemon whenever it starts core, trusting one already there to keep the socket:
 // the one started beside it says so in a line and leaves.
 await claimEndpoint(paths.daemonSocket).catch((error: unknown) => {
-  console.error(`[antumi-daemon] ${error instanceof Error ? error.message : String(error)}`)
+  console.error(`[tutulab-daemon] ${error instanceof Error ? error.message : String(error)}`)
   process.exit(1)
 })
 
@@ -72,7 +72,7 @@ const server = net.createServer((socket) => {
 // shows up only here: leave as the claim does elsewhere.
 server.on('error', (error: NodeJS.ErrnoException) => {
   if (error.code !== 'EADDRINUSE') throw error
-  console.error(`[antumi-daemon] another Antumi daemon is already serving ${paths.daemonSocket}`)
+  console.error(`[tutulab-daemon] another tutuLab daemon is already serving ${paths.daemonSocket}`)
   process.exit(1)
 })
 
@@ -80,7 +80,7 @@ server.listen(paths.daemonSocket, async () => {
   if (process.platform !== 'win32') {
     await chmod(paths.daemonSocket, 0o600)
   }
-  console.log(`[antumi-daemon] listening on ${paths.daemonSocket}`)
+  console.log(`[tutulab-daemon] listening on ${paths.daemonSocket}`)
 })
 
 function shutdown(): void {

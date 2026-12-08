@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import type { AgentAccount, AgentAccounts } from '@antumi/protocol'
+import type { AgentAccount, AgentAccounts } from '@tutulab/protocol'
 import { accountName, shownAccountName } from './agent-accounts'
 
 const account = (id: string, changes: Partial<AgentAccount> = {}): AgentAccount => ({

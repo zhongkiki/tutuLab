@@ -1,5 +1,5 @@
 import { t } from './i18n'
-import { DEFAULT_ACCOUNT, type AgentAccount, type AgentAccounts, type AgentKind } from '@antumi/protocol'
+import { DEFAULT_ACCOUNT, type AgentAccount, type AgentAccounts, type AgentKind } from '@tutulab/protocol'
 
 // What the user calls an account: their name for it, else who signed in, else which it is.
 export function accountName(account: Pick<AgentAccount, 'id' | 'label' | 'email'>): string {

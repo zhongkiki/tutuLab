@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react'
-import { AGENT_KINDS, type AgentKind, type DashboardStats, type RpcConnection, type UsageFilter, type UsageHistory, type UsageTotals } from '@antumi/protocol'
+import { AGENT_KINDS, type AgentKind, type DashboardStats, type RpcConnection, type UsageFilter, type UsageHistory, type UsageTotals } from '@tutulab/protocol'
 import { perform, useCore } from './core-store'
 import type { DashboardRange } from './dashboard-model'
 

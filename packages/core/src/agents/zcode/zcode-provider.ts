@@ -1,6 +1,6 @@
 import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
-import type { ChatModel, ProviderModel } from '@antumi/protocol'
+import type { ChatModel, ProviderModel } from '@tutulab/protocol'
 import { PROVIDER_MARK_ENV, providerChatModels, type ProviderLaunch } from '../../provider-launch'
 import { anthropicBaseUrl } from '../../provider-request'
 import { launchDir, launchRoot, privateDir, writePrivateFile, type StageRef } from '../../stage-launch'
@@ -12,7 +12,7 @@ import { launchDir, launchRoot, privateDir, writePrivateFile, type StageRef } fr
 // settings and logs under the user's home as ever, and core removes the folder once the process
 // exits. The folder also hides the user's own providers and Z.ai sign-in from that process.
 
-const providerId = (provider: Pick<ProviderLaunch, 'providerId'>) => `antumi-${provider.providerId}`
+const providerId = (provider: Pick<ProviderLaunch, 'providerId'>) => `tutulab-${provider.providerId}`
 
 export function zcodeProviderModels(provider: Pick<ProviderLaunch, 'providerId' | 'models' | 'defaultModel'>): ChatModel[] {
   // Its guarded mode asks only where there is risk, whatever the model.

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { ApprovalChoice, ApprovalGrant, ApprovalScope, ChatDecision } from '@antumi/protocol'
+import type { ApprovalChoice, ApprovalGrant, ApprovalScope, ChatDecision } from '@tutulab/protocol'
 import { commandPrefixes, wrappedShellScript } from './command-rules'
 
 // Where Claude writes a permission update: session lasts the CLI's run, as does a cliArg one.
@@ -21,8 +21,8 @@ const ClaudeUpdate = z.looseObject({
 })
 
 // What Claude's suggested permission updates would do, read as Claude writes them; one it does not
-// describe in a way Antumi knows still counts, as other, so the card never makes it look like less.
-// modes: Claude's permission modes by Antumi's names.
+// describe in a way tutuLab knows still counts, as other, so the card never makes it look like less.
+// modes: Claude's permission modes by tutuLab's names.
 export function claudeGrants(suggestions: readonly unknown[], modes: Readonly<Record<string, string>>): ApprovalGrant[] {
   return suggestions.map((suggestion): ApprovalGrant => {
     const parsed = ClaudeUpdate.safeParse(suggestion)
@@ -39,7 +39,7 @@ export function claudeGrants(suggestions: readonly unknown[], modes: Readonly<Re
   })
 }
 
-// What a Bash call is remembered by, in Claude's own permission update: Antumi's short rules (see
+// What a Bash call is remembered by, in Claude's own permission update: tutuLab's short rules (see
 // command-rules) for this project's local settings, in place of Claude's suggestion, which is the
 // command whole; none for a command that may not be remembered.
 export function claudeBashRules(command: string): unknown[] {
@@ -71,10 +71,10 @@ const NetworkPolicy = z.looseObject({
   })
 })
 
-// A Codex answer as it is sent back, with Antumi's choice for it.
+// A Codex answer as it is sent back, with tutuLab's choice for it.
 export type CodexChoice = ApprovalChoice & { raw: unknown }
 
-// Whether Codex's proposed execpolicy argv starts with Antumi's short prefix, token for token.
+// Whether Codex's proposed execpolicy argv starts with tutuLab's short prefix, token for token.
 function startsWithWords(words: readonly string[], prefix: readonly string[]): boolean {
   return prefix.length > 0 && words.length >= prefix.length && prefix.every((word, index) => words[index] === word)
 }
@@ -83,8 +83,8 @@ function startsWithWords(words: readonly string[], prefix: readonly string[]): b
 // command or files again this run, commands starting the same way from now on (Codex keeps those
 // in its rules), a host let through or kept out. Of decline and cancel, only the one that stands
 // for no. Older servers list none: then once, this run, and no. what: the command, or the files.
-// When Codex proposes a parsed command argv that starts with Antumi's short prefix (command-rules),
-// Antumi sends that short prefix in its place. When Codex falls back to a shell-wrapped command
+// When Codex proposes a parsed command argv that starts with tutuLab's short prefix (command-rules),
+// tutuLab sends that short prefix in its place. When Codex falls back to a shell-wrapped command
 // (e.g. redirections or nested syntax Codex did not unwrap), replacing it with a bare prefix would
 // never match future shell-wrapped calls, so Codex's own proposal is kept and shown as remembering
 // only this command; commands that may not be remembered are not offered.
@@ -131,7 +131,7 @@ export function codexChoices(
 }
 
 // The choice an answer sent to Codex was, read back off the answer, as a replay reads it. An
-// amendment sent before Antumi chose the prefix is Codex's own, and still the same choice.
+// amendment sent before tutuLab chose the prefix is Codex's own, and still the same choice.
 export function codexChoiceOf(choices: readonly CodexChoice[], decision: unknown): CodexChoice | undefined {
   const sent = JSON.stringify(decision)
   return choices.find((choice) => JSON.stringify(choice.raw) === sent)

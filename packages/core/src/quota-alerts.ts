@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { agentDescriptor, QUOTA_STALE_MS, usageAccount, usageLevel, quotaTarget, type NewApiQuota, type ModelProvider, type AgentUsage, type QuotaAlert } from '@antumi/protocol'
+import { agentDescriptor, QUOTA_STALE_MS, usageAccount, usageLevel, quotaTarget, type NewApiQuota, type ModelProvider, type AgentUsage, type QuotaAlert } from '@tutulab/protocol'
 
 type Reading = 'normal' | 'low' | 'exhausted'
 type Sample = Omit<QuotaAlert, 'id' | 'level'>

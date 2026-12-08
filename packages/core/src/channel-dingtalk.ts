@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { WebSocket } from 'ws'
 import { z } from 'zod'
-import { ATTACHMENT_CHUNK_BYTES, MAX_ATTACHMENT_BYTES } from '@antumi/protocol'
+import { ATTACHMENT_CHUNK_BYTES, MAX_ATTACHMENT_BYTES } from '@tutulab/protocol'
 import { deliveryFailed, httpRefused, type ChannelConnector, type ConnectorEmit, type Delivered } from './channel-connector'
 import type { ChannelDelivery, ChannelEventImage, GatewayChannel } from './channel-gateway-ipc'
 
@@ -145,7 +145,7 @@ export function dingtalkConnector(channel: GatewayChannel, emit: ConnectorEmit, 
   async function connect(): Promise<void> {
     if (stopped) return
     try {
-      const opened = await post(`${api}/v1.0/gateway/connections/open`, { clientId: appId, clientSecret: appSecret, ua: 'antumi', subscriptions: [{ type: 'CALLBACK', topic: TOPIC }] }, Opened)
+      const opened = await post(`${api}/v1.0/gateway/connections/open`, { clientId: appId, clientSecret: appSecret, ua: 'tutulab', subscriptions: [{ type: 'CALLBACK', topic: TOPIC }] }, Opened)
       // Refused outright (a wrong id or secret): trying again changes nothing until the user gives another.
       if (opened.status >= 400 && opened.status < 500 && opened.status !== 429) return state('failed', `Client ID / Client Secret: ${opened.reply?.message ?? opened.reply?.code ?? `http ${opened.status}`}`)
       const { endpoint, ticket } = opened.reply ?? {}

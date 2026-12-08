@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { writePrivateJson } from '@antumi/protocol/node'
+import { writePrivateJson } from '@tutulab/protocol/node'
 import { AttachmentStore } from '../../attachment-store'
 import { ConversationService } from '../../conversation-service'
 import { ConversationStore } from '../../conversation-store'
@@ -33,8 +33,8 @@ function serve() {
   return next
 }
 beforeEach(() => {
-  root = mkdtempSync(path.join(os.tmpdir(), 'antumi-gemini-conversation-'))
-  const database = path.join(root, 'antumi.db')
+  root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-gemini-conversation-'))
+  const database = path.join(root, 'tutulab.db')
   tasks = new TaskStore(database); store = new ConversationStore(database); projects = new ProjectRegistry(database)
   mkdirSync(path.join(root, 'attachments'))
   daemon = fakeChatDaemon(); sessions = 0; failNext = false

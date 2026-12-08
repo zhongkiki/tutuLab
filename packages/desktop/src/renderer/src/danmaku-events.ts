@@ -2,7 +2,7 @@ import {
   isHelper, isLocked, squadWorkActive,
   type AgentKind, type Conversation, type DanmakuEventKind, type DanmakuMode,
   type DanmakuSnapshot, type Discussion, type SquadRun, type Task
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { doingText, memberProgress } from './squad-progress'
 import { agentLabel } from './labels'
 import type { DanmakuScope } from './danmaku-preferences'
@@ -351,7 +351,7 @@ export class DanmakuActivityTracker {
     this.latest = current
     const running = [...current.values()].filter((item) => item.state === 'running' || item.state === 'awaiting')
 
-    // First snapshot primes baseline so opening Antumi never blasts historical finished tasks.
+    // First snapshot primes baseline so opening tutuLab never blasts historical finished tasks.
     if (!this.primed) {
       this.primed = true
       for (const [key, item] of current) {

@@ -45,7 +45,7 @@ describe('SherpaRunner', () => {
     expect(parseSherpaStdout('non-json log\n{"text":"second line"}\n')).toBe('second line')
     expect(parseSherpaStdout('no json here')).toBeNull()
 
-    const tempDir = await mkdtemp(path.join(os.tmpdir(), 'antumi-runner-'))
+    const tempDir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-runner-'))
     dirs.push(tempDir)
     const exec = vi.fn(async (_exe, args) => {
       expect(args.at(-1)?.startsWith(tempDir)).toBe(true)

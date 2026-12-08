@@ -6,13 +6,13 @@ import path from 'node:path'
 import { PassThrough, type Readable, type Writable } from 'node:stream'
 import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { connectTunnelHelper, type TunnelHelperConfig } from '@antumi/protocol/node'
+import { connectTunnelHelper, type TunnelHelperConfig } from '@tutulab/protocol/node'
 import { parseTunnelHelperConfig, startTunnelHelper } from './backend-tunnel'
 
 let dir = ''
 const cleanup: (() => unknown)[] = []
 beforeEach(async () => {
-  dir = await mkdtemp(path.join(tmpdir(), 'antumi-backend-tunnel-'))
+  dir = await mkdtemp(path.join(tmpdir(), 'tutulab-backend-tunnel-'))
 })
 afterEach(async () => {
   for (const each of cleanup.splice(0)) await each()
@@ -63,8 +63,8 @@ describe('parseTunnelHelperConfig', () => {
   })
 
   it('reads both directions', () => {
-    expect(parseTunnelHelperConfig('{"listen":{"endpointFile":"/h/.antumi/browser/host.json","endpoint":{"token":"t","protocolVersion":3}},"dial":{"port":51234}}')).toEqual({
-      listen: { endpointFile: '/h/.antumi/browser/host.json', endpoint: { token: 't', protocolVersion: 3 } },
+    expect(parseTunnelHelperConfig('{"listen":{"endpointFile":"/h/.tutulab/browser/host.json","endpoint":{"token":"t","protocolVersion":3}},"dial":{"port":51234}}')).toEqual({
+      listen: { endpointFile: '/h/.tutulab/browser/host.json', endpoint: { token: 't', protocolVersion: 3 } },
       dial: { port: 51234 }
     })
     expect(parseTunnelHelperConfig('{"listen":{}}')).toEqual({ listen: {} })
@@ -222,7 +222,7 @@ describe('tunnel helper process', () => {
     child.stdout.on('data', (chunk: Buffer) => stdout.push(chunk))
     child.stdin.end('{"listen":"yes"}\n')
     expect(await exited).toBe(1)
-    expect(stderr()).toMatch(/^\[antumi-tunnel\] listen is not an object\n$/)
+    expect(stderr()).toMatch(/^\[tutulab-tunnel\] listen is not an object\n$/)
     expect(Buffer.concat(stdout).length).toBe(0)
   }, 30_000)
 })

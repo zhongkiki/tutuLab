@@ -2,12 +2,12 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, expect, it, vi } from 'vitest'
 import type { StateCreator } from 'zustand'
-import { AgentProfile, Conversation, createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { AgentProfile, Conversation, createRpcClient, type RpcConnection } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { AgentsView, editAgentProfile, openAgentProfile } from './AgentProfiles'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 vi.mock('zustand', async (original) => {

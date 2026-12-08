@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import type { ChatRecord, ChatStageOptions } from '../../chat-driver'
 import { parseChatRecord } from '../../chat-log'
 import { ClaudeStream } from './claude-stream'
@@ -77,7 +77,7 @@ describe('ClaudeStream', () => {
   it('says which of the user\'s MCP servers did not start, once, the same when rebuilt from its log', () => {
     const at = 1_790_000_000_000
     const init = { type: 'system', subtype: 'init', session_id: 's-1', mcp_servers: [
-      { name: 'antumi', status: 'failed', source: 'dynamic' },
+      { name: 'tutulab', status: 'failed', source: 'dynamic' },
       { name: 'github', status: 'failed', source: 'dynamic' },
       { name: 'docs', status: 'connected', source: 'dynamic' },
       { name: 'own', status: 'failed', source: 'user' }
@@ -398,13 +398,13 @@ describe('ClaudeStream state', () => {
       { id: 'm[1m]', label: 'Model (1M)', description: null, efforts: [], isDefault: true }
     ]
     const driver = replay([
-      { dir: 'out', at: 1, frame: { type: 'control_request', request_id: 'antumi-init', request: { subtype: 'initialize' } } }
+      { dir: 'out', at: 1, frame: { type: 'control_request', request_id: 'tutulab-init', request: { subtype: 'initialize' } } }
     ], { ...OPTIONS, providerModels })
     expect(stateOf(driver)).toMatchObject({ model: 'm[1m]', models: providerModels })
     driver.apply({ dir: 'in', at: 2, frame: { type: 'system', subtype: 'init', model: 'm' } })
     expect(stateOf(driver)).toMatchObject({ model: 'm[1m]', billingModel: 'm', models: providerModels })
-    driver.apply({ dir: 'out', at: 3, frame: { type: 'control_request', request_id: 'antumi-option-1', request: { subtype: 'set_model', model: 'm' } } })
-    driver.apply({ dir: 'in', at: 4, frame: { type: 'control_response', response: { subtype: 'success', request_id: 'antumi-option-1' } } })
+    driver.apply({ dir: 'out', at: 3, frame: { type: 'control_request', request_id: 'tutulab-option-1', request: { subtype: 'set_model', model: 'm' } } })
+    driver.apply({ dir: 'in', at: 4, frame: { type: 'control_response', response: { subtype: 'success', request_id: 'tutulab-option-1' } } })
     driver.apply({ dir: 'in', at: 5, frame: { type: 'system', subtype: 'init', model: 'm' } })
     expect(stateOf(driver)).toMatchObject({ model: 'm', billingModel: 'm', models: providerModels })
   })
@@ -425,7 +425,7 @@ describe('ClaudeStream state', () => {
   })
 
   it('reports the effort it was started with, which the settings leave out', () => {
-    const settled = records.findIndex((record) => record.dir === 'in' && JSON.stringify(record.frame).includes('"request_id":"antumi-settings"'))
+    const settled = records.findIndex((record) => record.dir === 'in' && JSON.stringify(record.frame).includes('"request_id":"tutulab-settings"'))
     const before = records.slice(0, settled + 1)
     expect(stateOf(replay(before))?.effort).toBeNull()
     expect(stateOf(replay(before, { ...OPTIONS, preferred: { effort: 'low' } }))?.effort).toBe('low')
@@ -465,7 +465,7 @@ describe('ClaudeStream state', () => {
     const driver = new ClaudeStream('stage-1', OPTIONS)
     const kept = driver.logged({
       type: 'control_response',
-      response: { subtype: 'success', request_id: 'antumi-init', response: { account: { email: 'someone@example.com' }, commands: [{ name: 'x' }], current_permission_mode: 'default', models: [] } }
+      response: { subtype: 'success', request_id: 'tutulab-init', response: { account: { email: 'someone@example.com' }, commands: [{ name: 'x' }], current_permission_mode: 'default', models: [] } }
     })
     expect(JSON.stringify(kept)).not.toContain('example.com')
   })
@@ -473,11 +473,11 @@ describe('ClaudeStream state', () => {
 
 describe('ClaudeStream slash commands', () => {
   const stateOf = (driver: ClaudeStream) => ofKind(driver.items.list(), 'state')[0]
-  const init: ChatRecord = { dir: 'out', at: 1, frame: { type: 'control_request', request_id: 'antumi-init', request: { subtype: 'initialize' } } }
+  const init: ChatRecord = { dir: 'out', at: 1, frame: { type: 'control_request', request_id: 'tutulab-init', request: { subtype: 'initialize' } } }
   const answer = (commands: unknown[]): ChatRecord => ({
     dir: 'in',
     at: 2,
-    frame: { type: 'control_response', response: { subtype: 'success', request_id: 'antumi-init', response: { commands, models: [], account: { email: 'someone@example.com' } } } }
+    frame: { type: 'control_response', response: { subtype: 'success', request_id: 'tutulab-init', response: { commands, models: [], account: { email: 'someone@example.com' } } } }
   })
   const skill = { name: 'review-pr', description: `Review a pull request.\n${'More detail. '.repeat(40)}`, argumentHint: '<pr#>', aliases: ['rp'] }
 
@@ -534,7 +534,7 @@ describe('ClaudeStream options', () => {
   it('switches the permission mode, even mid-turn, to one the stage offers', () => {
     const driver = live()
     expect(driver.setOption('permissionMode', 'ask')).toEqual([
-      { type: 'control_request', request_id: 'antumi-option-2', request: { subtype: 'set_permission_mode', mode: 'default' } }
+      { type: 'control_request', request_id: 'tutulab-option-2', request: { subtype: 'set_permission_mode', mode: 'default' } }
     ])
     expect(() => driver.setOption('permissionMode', 'bypass')).toThrow(expect.objectContaining({ reason: 'chat-option-invalid' }))
     expect(() => driver.setOption('permissionMode', 'readOnly')).toThrow(expect.objectContaining({ reason: 'chat-option-invalid' }))
@@ -548,7 +548,7 @@ describe('ClaudeStream options', () => {
     // Haiku takes no effort at all.
     expect(() => driver.setOption('effort', 'high')).toThrow(expect.objectContaining({ reason: 'chat-option-invalid' }))
     driver.apply({ dir: 'out', at, frame })
-    driver.apply({ dir: 'in', at, frame: { type: 'control_response', response: { subtype: 'success', request_id: 'antumi-option-2' } } })
+    driver.apply({ dir: 'in', at, frame: { type: 'control_response', response: { subtype: 'success', request_id: 'tutulab-option-2' } } })
     const state = ofKind(driver.items.list(), 'state')[0]
     expect(state?.model).toBe('sonnet')
     const [effort] = driver.setOption('effort', 'high')
@@ -560,7 +560,7 @@ describe('ClaudeStream options', () => {
   it('says so when the CLI refuses a switch', () => {
     const driver = live()
     driver.apply({ dir: 'out', at, frame: driver.setOption('model', 'sonnet')[0] })
-    driver.apply({ dir: 'in', at, frame: { type: 'control_response', response: { subtype: 'error', request_id: 'antumi-option-2', error: "Model 'sonnet' not found" } } })
+    driver.apply({ dir: 'in', at, frame: { type: 'control_response', response: { subtype: 'error', request_id: 'tutulab-option-2', error: "Model 'sonnet' not found" } } })
     expect(ofKind(driver.items.list(), 'notice').at(-1)?.text).toContain("Model 'sonnet' not found")
     expect(ofKind(driver.items.list(), 'state')[0]?.model).toBe('haiku')
   })
@@ -568,8 +568,8 @@ describe('ClaudeStream options', () => {
   it("shows the user's note with a denial as their message, and nothing for a bare one", () => {
     const start = () => {
       const driver = new ClaudeStream('stage-1', OPTIONS)
-      driver.apply({ dir: 'out', at, frame: { type: 'control_request', request_id: 'antumi-init', request: { subtype: 'initialize' } } })
-      driver.apply({ dir: 'in', at, frame: { type: 'control_response', response: { subtype: 'success', request_id: 'antumi-init' } } })
+      driver.apply({ dir: 'out', at, frame: { type: 'control_request', request_id: 'tutulab-init', request: { subtype: 'initialize' } } })
+      driver.apply({ dir: 'in', at, frame: { type: 'control_response', response: { subtype: 'success', request_id: 'tutulab-init' } } })
       driver.apply({ dir: 'out', at, frame: driver.send('plan it').wire, ref: 'ref-1' })
       driver.apply({ dir: 'in', at, frame: { type: 'control_request', request_id: 'plan-1', request: { subtype: 'can_use_tool', tool_name: 'ExitPlanMode', input: { plan: '# Plan' }, tool_use_id: 'toolu_p' } } })
       driver.apply({ dir: 'in', at, frame: { type: 'control_request', request_id: 'bash-1', request: { subtype: 'can_use_tool', tool_name: 'Bash', input: { command: 'rm -rf build' }, tool_use_id: 'toolu_b' } } })
@@ -592,8 +592,8 @@ describe('ClaudeStream options', () => {
 
   it('carries out an approved plan asking each edit, or taking edits as they come', () => {
     const driver = new ClaudeStream('stage-1', OPTIONS)
-    driver.apply({ dir: 'out', at, frame: { type: 'control_request', request_id: 'antumi-init', request: { subtype: 'initialize' } } })
-    driver.apply({ dir: 'in', at, frame: { type: 'control_response', response: { subtype: 'success', request_id: 'antumi-init' } } })
+    driver.apply({ dir: 'out', at, frame: { type: 'control_request', request_id: 'tutulab-init', request: { subtype: 'initialize' } } })
+    driver.apply({ dir: 'in', at, frame: { type: 'control_response', response: { subtype: 'success', request_id: 'tutulab-init' } } })
     driver.apply({ dir: 'out', at, frame: driver.send('plan it').wire, ref: 'ref-1' })
     driver.apply({ dir: 'in', at, frame: { type: 'control_request', request_id: 'plan-1', request: { subtype: 'can_use_tool', tool_name: 'ExitPlanMode', input: { plan: '# Plan' }, tool_use_id: 'toolu_p' } } })
     expect(driver.items.get('a:plan-1')).toMatchObject({ detail: '# Plan', decisions: ['allow', 'allowForSession', 'deny'] })
@@ -613,9 +613,9 @@ describe('ClaudeStream commands', () => {
     const driver = new ClaudeStream('stage-1', options)
     const [init] = driver.due()
     driver.apply({ dir: 'out', at, frame: init })
-    driver.apply({ dir: 'in', at, frame: { type: 'control_response', response: { subtype: 'success', request_id: 'antumi-init' } } })
+    driver.apply({ dir: 'in', at, frame: { type: 'control_response', response: { subtype: 'success', request_id: 'tutulab-init' } } })
     const [settings] = driver.due()
-    expect(settings).toMatchObject({ request_id: 'antumi-settings', request: { subtype: 'get_settings' } })
+    expect(settings).toMatchObject({ request_id: 'tutulab-settings', request: { subtype: 'get_settings' } })
     driver.apply({ dir: 'out', at, frame: settings })
     return driver
   }
@@ -633,7 +633,7 @@ describe('ClaudeStream commands', () => {
 
   it('initializes before anything else and refuses a message until the agent answers', () => {
     const driver = new ClaudeStream('stage-1', OPTIONS)
-    expect(driver.due()).toEqual([{ type: 'control_request', request_id: 'antumi-init', request: { subtype: 'initialize', perTaskStopAffordance: true } }])
+    expect(driver.due()).toEqual([{ type: 'control_request', request_id: 'tutulab-init', request: { subtype: 'initialize', perTaskStopAffordance: true } }])
     driver.apply({ dir: 'out', at, frame: driver.due()[0] })
     expect(driver.due()).toEqual([])
     expect(() => driver.send('hi').wire).toThrow(expect.objectContaining({ reason: 'chat-starting' }))
@@ -670,7 +670,7 @@ describe('ClaudeStream commands', () => {
   it('says what remembering a call would let through, and answers by the choice picked', () => {
     const driver = started()
     driver.apply({ dir: 'out', at, frame: driver.send('fetch').wire, ref: 'ref-1' })
-    // Claude suggests the command whole; Antumi keeps it by what it does, for this project.
+    // Claude suggests the command whole; tutuLab keeps it by what it does, for this project.
     const claudes = [{ type: 'addRules', rules: [{ toolName: 'Bash', ruleContent: 'git fetch origin main --prune' }], behavior: 'allow', destination: 'localSettings' }]
     const suggestions = [{ type: 'addRules', rules: [{ toolName: 'Bash', ruleContent: 'git fetch *' }], behavior: 'allow', destination: 'localSettings' }]
     const request = canUseTool('req-2')
@@ -719,10 +719,10 @@ describe('ClaudeStream commands', () => {
     const frames = driver.interrupt()
     expect(frames).toEqual([
       { type: 'control_response', response: { subtype: 'success', request_id: 'req-2', response: { behavior: 'deny', message: 'The user interrupted the turn.', interrupt: true } } },
-      { type: 'control_request', request_id: 'antumi-interrupt-1', request: { subtype: 'interrupt' } }
+      { type: 'control_request', request_id: 'tutulab-interrupt-1', request: { subtype: 'interrupt' } }
     ])
     frames.forEach((frame) => driver.apply({ dir: 'out', at, frame }))
-    expect(driver.interrupt().at(-1)).toMatchObject({ request_id: 'antumi-interrupt-2' })
+    expect(driver.interrupt().at(-1)).toMatchObject({ request_id: 'tutulab-interrupt-2' })
     // Stopping decided nothing about the call itself.
     expect(driver.items.get('a:req-2')).toMatchObject({ resolution: 'cancelled' })
   })
@@ -750,7 +750,7 @@ describe('ClaudeStream commands', () => {
 
   it('asks for suggestions at initialize when the user has them on', () => {
     const driver = new ClaudeStream('stage-1', { ...OPTIONS, promptSuggestions: true })
-    expect(driver.due()).toEqual([{ type: 'control_request', request_id: 'antumi-init', request: { subtype: 'initialize', perTaskStopAffordance: true, promptSuggestions: true } }])
+    expect(driver.due()).toEqual([{ type: 'control_request', request_id: 'tutulab-init', request: { subtype: 'initialize', perTaskStopAffordance: true, promptSuggestions: true } }])
   })
 
   it('offers the suggested next message from the end of a turn until the next message', () => {
@@ -774,13 +774,13 @@ describe('ClaudeStream commands', () => {
     const driver = started({ ...OPTIONS, promptSuggestions: true })
     driver.apply({ dir: 'in', at, frame: { type: 'prompt_suggestion', suggestion: 'commit this', uuid: 'u-1', session_id: 's-1' } })
     const [pause] = driver.pauseSuggestions(true)
-    expect(pause).toEqual({ type: 'control_request', request_id: 'antumi-suggestions-1', request: { subtype: 'set_prompt_suggestions_paused', paused: true } })
+    expect(pause).toEqual({ type: 'control_request', request_id: 'tutulab-suggestions-1', request: { subtype: 'set_prompt_suggestions_paused', paused: true } })
     driver.apply({ dir: 'out', at, frame: pause })
     expect(driver.suggestion()).toBeNull()
-    expect(driver.pauseSuggestions(false)).toEqual([expect.objectContaining({ request_id: 'antumi-suggestions-2' })])
-    // The CLI's answer is Antumi's own, so it is kept rather than treated as a stranger's.
-    expect(driver.logged({ type: 'control_response', response: { subtype: 'success', request_id: 'antumi-suggestions-1' } })).toEqual({
-      type: 'control_response', response: { subtype: 'success', request_id: 'antumi-suggestions-1' }
+    expect(driver.pauseSuggestions(false)).toEqual([expect.objectContaining({ request_id: 'tutulab-suggestions-2' })])
+    // The CLI's answer is tutuLab's own, so it is kept rather than treated as a stranger's.
+    expect(driver.logged({ type: 'control_response', response: { subtype: 'success', request_id: 'tutulab-suggestions-1' } })).toEqual({
+      type: 'control_response', response: { subtype: 'success', request_id: 'tutulab-suggestions-1' }
     })
   })
 
@@ -895,17 +895,17 @@ describe('ClaudeStream usage limits', () => {
     expect(driver.items.get('t:t2')).toMatchObject({ output: '[图片]' })
     expect(driver.items.get('t:t2')).not.toHaveProperty('images')
     expect(JSON.stringify(logged)).not.toContain('AAAA')
-    expect(JSON.stringify(logged[1])).toContain(`[antumi-image ${id} 8x6]`)
+    expect(JSON.stringify(logged[1])).toContain(`[tutulab-image ${id} 8x6]`)
 
     const replayed = replay(logged.flatMap((frame) => (frame === null ? [] : [{ dir: 'in' as const, at: 1, frame }])))
     expect(replayed.items.get('t:t1')).toMatchObject({ output: 'saved', images: [{ id, width: 8, height: 6 }] })
   })
 
-  it("shows Antumi's own screenshot once, from its image block like any tool's picture", () => {
+  it("shows tutuLab's own screenshot once, from its image block like any tool's picture", () => {
     const id = `${'c'.repeat(64)}.jpg`
     const taken: string[] = []
     const driver = new ClaudeStream('stage-1', { ...OPTIONS, keepImage: (data) => { taken.push(data); return { id, width: 1400, height: 1100 } } })
-    const call = { type: 'assistant', message: { id: 'm-shot', content: [{ type: 'tool_use', id: 'shot', name: 'mcp__antumi__browser_screenshot', input: {} }] }, parent_tool_use_id: null }
+    const call = { type: 'assistant', message: { id: 'm-shot', content: [{ type: 'tool_use', id: 'shot', name: 'mcp__tutulab__browser_screenshot', input: {} }] }, parent_tool_use_id: null }
     const result = { type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'shot', content: [
       { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: 'AAAA' } },
       { type: 'text', text: '截图已保存，用户在对话里能看到这张图。' }
@@ -916,7 +916,7 @@ describe('ClaudeStream usage limits', () => {
     })
     expect(taken).toEqual(['AAAA'])
     expect(driver.items.get('t:shot')).toMatchObject({ output: '截图已保存，用户在对话里能看到这张图。', images: [{ id, width: 1400, height: 1100 }] })
-    expect(JSON.stringify(logged).split('[antumi-image').length - 1).toBe(1)
+    expect(JSON.stringify(logged).split('[tutulab-image').length - 1).toBe(1)
     expect(JSON.stringify(logged)).not.toContain('AAAA')
   })
 })
@@ -931,7 +931,7 @@ describe('ClaudeStream stopping background work', () => {
     const driver = replay(records.slice(0, asked))
     const [command] = ofKind(driver.items.list(), 'tool')
     expect(command).toMatchObject({ name: 'Bash', status: 'running', background: true, stoppable: true })
-    expect(driver.stopBackground(command!.id)).toEqual([{ type: 'control_request', request_id: 'antumi-stop-1', request: { subtype: 'stop_task', task_id: 'b4o6yi9l9' } }])
+    expect(driver.stopBackground(command!.id)).toEqual([{ type: 'control_request', request_id: 'tutulab-stop-1', request: { subtype: 'stop_task', task_id: 'b4o6yi9l9' } }])
     expect(() => driver.stopBackground('t:nothing')).toThrow('not running in the background')
   })
 
@@ -957,16 +957,16 @@ describe('ClaudeStream stopping background work', () => {
   it('numbers its stops past those in the log, and says when the CLI could not stop one', () => {
     const before = records.slice(0, asked)
     const driver = replay([...before, records[asked]!])
-    expect(driver.logged({ type: 'control_response', response: { subtype: 'success', request_id: 'antumi-stop-1', response: {} } })).not.toBeNull()
-    driver.apply({ dir: 'in', at: 9_000, frame: { type: 'control_response', response: { subtype: 'error', request_id: 'antumi-stop-1', error: 'stop_task is not supported' } } })
+    expect(driver.logged({ type: 'control_response', response: { subtype: 'success', request_id: 'tutulab-stop-1', response: {} } })).not.toBeNull()
+    driver.apply({ dir: 'in', at: 9_000, frame: { type: 'control_response', response: { subtype: 'error', request_id: 'tutulab-stop-1', error: 'stop_task is not supported' } } })
     expect(ofKind(driver.items.list(), 'notice').map((notice) => notice.text)).toEqual(['没能停止后台任务：stop_task is not supported'])
-    expect(driver.stopBackground(ofKind(driver.items.list(), 'tool')[0]!.id)).toMatchObject([{ request_id: 'antumi-stop-2' }])
+    expect(driver.stopBackground(ofKind(driver.items.list(), 'tool')[0]!.id)).toMatchObject([{ request_id: 'tutulab-stop-2' }])
   })
 })
 
 describe('ClaudeStream background tasks, as recorded', () => {
   // Claude Code 2.1.288: a command run with run_in_background, the turn ending while it runs, its
-  // task reporting, and the turn the CLI then starts for it, as Antumi logged them.
+  // task reporting, and the turn the CLI then starts for it, as tutuLab logged them.
   const records = fixture('claude-background-command.jsonl')
   const reported = records.findIndex((record) => record.dir === 'in' && JSON.stringify(record.frame).includes('task_notification'))
 
@@ -1053,8 +1053,8 @@ describe('ClaudeStream step_progress checklist', () => {
       if (kept) replayed.apply({ dir: 'in', at, frame: kept })
     }
 
-    send({ type: 'control_request', request_id: 'antumi-init', request: { subtype: 'initialize' } })
-    receive({ type: 'control_response', response: { subtype: 'success', request_id: 'antumi-init', response: { current_permission_mode: 'default', models: [], commands: [] } } })
+    send({ type: 'control_request', request_id: 'tutulab-init', request: { subtype: 'initialize' } })
+    receive({ type: 'control_response', response: { subtype: 'success', request_id: 'tutulab-init', response: { current_permission_mode: 'default', models: [], commands: [] } } })
 
     send(live.send('Clean up disk in 5 steps').wire, 'ref-1')
     receive({ type: 'system', subtype: 'init', session_id: 's-1', model: 'claude-sonnet-5-5', permissionMode: 'default' })
@@ -1073,7 +1073,7 @@ describe('ClaudeStream step_progress checklist', () => {
         type: 'assistant',
         message: {
           id: `msg_${step}`,
-          content: [{ type: 'tool_use', id: callId, name: 'mcp__antumi__step_progress', input: { steps: progressAt(step) } }]
+          content: [{ type: 'tool_use', id: callId, name: 'mcp__tutulab__step_progress', input: { steps: progressAt(step) } }]
         }
       })
       receive({
@@ -1102,7 +1102,7 @@ describe('ClaudeStream step_progress checklist', () => {
       type: 'assistant',
       message: {
         id: 'msg_fail_step',
-        content: [{ type: 'tool_use', id: 'toolu_fail_2', name: 'mcp__antumi__step_progress', input: { steps: [{ content: 'Rejected', status: 'in_progress' }] } }]
+        content: [{ type: 'tool_use', id: 'toolu_fail_2', name: 'mcp__tutulab__step_progress', input: { steps: [{ content: 'Rejected', status: 'in_progress' }] } }]
       }
     })
     receive({

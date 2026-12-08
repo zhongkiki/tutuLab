@@ -1,4 +1,4 @@
-import type { ModelProvider, ModelProviderPreset, ProviderPlanUsage } from '@antumi/protocol'
+import type { ModelProvider, ModelProviderPreset, ProviderPlanUsage } from '@tutulab/protocol'
 import { UsageFetchError } from '../usage-source'
 import type { PlanUsageReader } from './plan-usage-reader'
 
@@ -98,7 +98,7 @@ export class PlanUsageService {
     try {
       reading = await reader(target.provider, target.apiKey)
     } catch (error) {
-      console.error(`[antumi-core] ${target.provider.name} plan usage refresh failed:`, error instanceof Error ? error.message : error)
+      console.error(`[tutulab-core] ${target.provider.name} plan usage refresh failed:`, error instanceof Error ? error.message : error)
       reading = error instanceof UsageFetchError ? error : new UsageFetchError('request-failed', String(error))
     }
     const slot = this.slots.get(id)

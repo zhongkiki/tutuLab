@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { createRpcClient, Squad, SquadRun, Task, type Conversation } from '@antumi/protocol'
+import { createRpcClient, Squad, SquadRun, Task, type Conversation } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { desktopPetHandlesPermissions, startNotifications } from './notifications'
 import { usePreferences } from './preferences'
@@ -9,7 +9,7 @@ afterEach(() => vi.unstubAllGlobals())
 it('sends the live failure through the system notification bridge once and honors focus and preference', () => {
   const notify = vi.fn(async () => {})
   const focused = vi.fn(() => false)
-  vi.stubGlobal('window', { antumi: { notify, setBadge: vi.fn(async () => {}), onNotificationClick: vi.fn() } })
+  vi.stubGlobal('window', { tutulab: { notify, setBadge: vi.fn(async () => {}), onNotificationClick: vi.fn() } })
   vi.stubGlobal('document', { hasFocus: focused })
   startNotifications()
   usePreferences.setState({ notifications: true })
@@ -28,12 +28,12 @@ it('sends the live failure through the system notification bridge once and honor
   usePreferences.setState({ notifications: false })
   event('c'.repeat(64))
   expect(notify).toHaveBeenCalledExactlyOnceWith({
-    title: 'Antumi', body: expect.stringMatching(/团队成员工作失败 · 模型服务不可用|team member’s work failed · Model service unavailable/), target: { kind: 'conversation', id: conversationId }
+    title: 'tutuLab', body: expect.stringMatching(/团队成员工作失败 · 模型服务不可用|team member’s work failed · Model service unavailable/), target: { kind: 'conversation', id: conversationId }
   })
 })
 
 it('lets the desktop pet replace request popups only with its active permission bubble', () => {
-  vi.stubGlobal('window', { antumi: { desktopPetSync: vi.fn() } })
+  vi.stubGlobal('window', { tutulab: { desktopPetSync: vi.fn() } })
   const before = usePreferences.getState()
   usePreferences.setState({ petMode: 'desktop', petShowPermissionBubble: true, petDnd: false, island: 'requests' })
   expect(desktopPetHandlesPermissions()).toBe(true)
@@ -46,7 +46,7 @@ it('lets the desktop pet replace request popups only with its active permission 
 
 it('suppresses duplicate request popups and preserves the DND fallback', () => {
   const requestPopup = vi.fn(async () => {})
-  vi.stubGlobal('window', { antumi: { desktopPetSync: vi.fn(async () => {}), requestPopup } })
+  vi.stubGlobal('window', { tutulab: { desktopPetSync: vi.fn(async () => {}), requestPopup } })
   vi.stubGlobal('document', { hasFocus: () => false })
   const beforePreferences = usePreferences.getState()
   const conversation: Conversation = { id: 'pending', title: 'Pending', titleLocked: false, agent: 'claude', sessionId: 's', workspacePath: '/w', projectPaths: [], managedWorkspace: true, createdAt: 1, updatedAt: 1, chat: { turn: 'idle' } }
@@ -92,7 +92,7 @@ it('routes squad member blocking requests to the request popup when enabled and 
   const notify = vi.fn(async () => {})
   const requestPopup = vi.fn(async () => {})
   const setBadge = vi.fn(async () => {})
-  vi.stubGlobal('window', { antumi: { notify, setBadge, onNotificationClick: vi.fn(), requestPopup, requestPopupMode: vi.fn(async () => {}), requestPopupAttention: vi.fn() } })
+  vi.stubGlobal('window', { tutulab: { notify, setBadge, onNotificationClick: vi.fn(), requestPopup, requestPopupMode: vi.fn(async () => {}), requestPopupAttention: vi.fn() } })
   vi.stubGlobal('document', { hasFocus: () => false })
 
   freshPreferences.setState({ notifications: true, island: 'requests', petMode: 'off' })

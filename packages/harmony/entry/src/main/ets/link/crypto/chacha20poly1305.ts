@@ -1,4 +1,4 @@
-// ChaCha20-Poly1305 (RFC 8439), the AEAD of Antumi's Noise suite. Plain TypeScript the ArkTS
+// ChaCha20-Poly1305 (RFC 8439), the AEAD of tutuLab's Noise suite. Plain TypeScript the ArkTS
 // compiler accepts; held to @noble/ciphers by the Node tests.
 
 export const TAG_BYTES = 16

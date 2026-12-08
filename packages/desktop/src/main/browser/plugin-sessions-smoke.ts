@@ -10,7 +10,7 @@ import { startBrowserHost } from './browser-host'
 import { WindowSlot } from './window-slot'
 
 async function run() {
-  const home = process.env.ANTUMI_PLUGIN_SMOKE_HOME
+  const home = process.env.TUTULAB_PLUGIN_SMOKE_HOME
   if (!home) throw new Error('Run with pnpm test:plugin-sessions')
   app.setPath('userData', path.join(home, 'user-data'))
   app.commandLine.appendSwitch('ignore-certificate-errors')

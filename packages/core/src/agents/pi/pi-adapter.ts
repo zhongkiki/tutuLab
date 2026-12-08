@@ -1,6 +1,6 @@
 import os from 'node:os'
 import path from 'node:path'
-import { cleanEnv } from '@antumi/protocol/node'
+import { cleanEnv } from '@tutulab/protocol/node'
 import { piTranscripts } from './pi-transcripts'
 import { Rejection } from '../../rejection'
 import type { AgentAdapter, AgentStage } from '../agent-adapter'
@@ -49,12 +49,12 @@ export const pi: AgentAdapter = {
   session: { preassignedId: false, folderBound: true, nativeFork: 'latest' },
   // It loads its extensions and starts its MCP servers before it answers.
   startTimeoutMs: 60_000,
-  // Pi asks nothing, Antumi's terminal tools included, so Antumi asks in the chat.
-  mcpApproval: 'antumi',
+  // Pi asks nothing, tutuLab's terminal tools included, so tutuLab asks in the chat.
+  mcpApproval: 'tutulab',
   catalog: piCatalog,
   detect: detectPi,
   installation: piInstallation,
-  // Antumi's MCP server and modes come with its extension, which this start writes. The server
+  // tutuLab's MCP server and modes come with its extension, which this start writes. The server
   // reports once Pi has listed its tools, which the first message waits for.
   launch: {
     mcp: (server, stage) => mcpServerReporting(server, readyFile(stage), stage.planOnly, true),
@@ -70,7 +70,7 @@ export const pi: AgentAdapter = {
     },
     ready: async (stage, signal) => {
       if (!await mcpReadyWithin(readyFile(stage), MCP_WAIT_MS, signal)) {
-        throw new Rejection('pi-mcp-unavailable', 'Pi 启动时未能连接 Antumi MCP。可在「设置 → 调试」开启原始数据记录后重试')
+        throw new Rejection('pi-mcp-unavailable', 'Pi 启动时未能连接 tutuLab MCP。可在「设置 → 调试」开启原始数据记录后重试')
       }
     },
     recovery: {

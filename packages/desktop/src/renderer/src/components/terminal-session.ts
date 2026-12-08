@@ -1,4 +1,4 @@
-import type { RpcConnection } from '@antumi/protocol'
+import type { RpcConnection } from '@tutulab/protocol'
 import type { Terminal } from '@xterm/xterm'
 import { t } from '../i18n'
 import { quietReplay } from './terminal-replay'

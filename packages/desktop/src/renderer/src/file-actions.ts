@@ -1,5 +1,5 @@
 import { t } from './i18n'
-import type { ResolvedFile } from '@antumi/protocol'
+import type { ResolvedFile } from '@tutulab/protocol'
 import { perform, showFilesPanel, showError, useCore } from './core-store'
 import { canRevealFile, focusPanelWindow, openFile, revealFile, sendPanelCommand } from './desktop-bridge'
 import { fileCandidates, type FileReference } from './file-links'
@@ -7,7 +7,7 @@ import { fileScopeKey, fileScopeParams, openedFile, revealedFolder, updateFileTa
 
 // A chat's files: its conversation's folders, and the inspector beside it.
 export type ChatFileScope = FileScope & { conversationId: string; inspector: 'task' | 'conversation' }
-export const FILE_MANAGER = () => window.antumi?.platform === 'darwin' ? t('fileActions.finder') : window.antumi?.platform === 'win32' ? t('fileActions.fileExplorer') : t('fileActions.fileManager')
+export const FILE_MANAGER = () => window.tutulab?.platform === 'darwin' ? t('fileActions.finder') : window.tutulab?.platform === 'win32' ? t('fileActions.fileExplorer') : t('fileActions.fileManager')
 
 export function filePreviewSupported(): boolean {
   return useCore.getState().rpc?.features.includes('file-preview') ?? false

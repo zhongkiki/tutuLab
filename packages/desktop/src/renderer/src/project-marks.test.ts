@@ -12,7 +12,7 @@ beforeEach(() => {
 describe('suggestProjectMonogram', () => {
   it('takes the first and last words\' initials, or a word\'s first two letters, or one CJK character', () => {
     expect(suggestProjectMonogram('todo-web')).toBe('TW')
-    expect(suggestProjectMonogram('antumi-launch-film')).toBe('AF')
+    expect(suggestProjectMonogram('tutulab-launch-film')).toBe('TF')
     expect(suggestProjectMonogram('orca')).toBe('OR')
     expect(suggestProjectMonogram('CodePilot')).toBe('CP')
     expect(suggestProjectMonogram('OpenMausBot')).toBe('OB')

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { LaunchHost } from '@antumi/protocol/node'
+import type { LaunchHost } from '@tutulab/protocol/node'
 import { Rejection } from '../rejection'
 import { checkCliVersion } from './cli-version-check'
 
@@ -26,7 +26,7 @@ describe('checkCliVersion', () => {
     expect(reason(() => checkCliVersion('C:\\bin\\tool.exe', null, false, upgrade, {}, host))).toBe('cli-version-unreadable')
   })
 
-  it('says a shim Antumi cannot start needs cmd, not an upgrade', () => {
+  it('says a shim tutuLab cannot start needs cmd, not an upgrade', () => {
     const host = windows({ 'C:\\bin\\tool.cmd': '@echo off\r\nset X=1\r\ntool.exe %*' })
     expect(reason(() => checkCliVersion('C:\\bin\\tool.cmd', null, false, upgrade, {}, host))).toBe('command-needs-shell')
   })

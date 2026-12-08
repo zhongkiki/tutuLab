@@ -3,7 +3,7 @@ import { readdir, rm, stat } from 'node:fs/promises'
 import path from 'node:path'
 import readline from 'node:readline'
 import { DatabaseSync } from 'node:sqlite'
-import { ATTACHMENT_ID_PATTERN, DISCUSSION_TEXT_ID_PATTERN } from '@antumi/protocol'
+import { ATTACHMENT_ID_PATTERN, DISCUSSION_TEXT_ID_PATTERN } from '@tutulab/protocol'
 
 // Letting go of stored images nothing refers to any more (docs/ARCHITECTURE.md, 附件). A reference is
 // any mention of an image's id in what core keeps: a row of any table, or a conversation's logs. What
@@ -18,7 +18,7 @@ export const FREED_ATTACHMENT_GRACE_MS = 60 * 60_000
 const STORE_IDS = [ATTACHMENT_ID_PATTERN, DISCUSSION_TEXT_ID_PATTERN]
 const MENTION = new RegExp(STORE_IDS.map((pattern) => pattern.source.slice(1, -1)).join('|'), 'g')
 const EXTENSIONS = ['.png', '.jpg', '.gif', '.webp', '.discussion-text']
-// A conversation's folder also holds a workspace Antumi made and MCP configs: only its logs are read.
+// A conversation's folder also holds a workspace tutuLab made and MCP configs: only its logs are read.
 const LOG_FOLDERS = ['stages', 'wire', 'handoffs']
 
 export type AttachmentUsage = { files: number; bytes: number; unusedFiles: number; unusedBytes: number }

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, type TextInputProps } from 'react-native'
-import type { AgentKind, ChatCommand, ChatPermissionMode, RpcResult } from '@antumi/protocol'
+import type { AgentKind, ChatCommand, ChatPermissionMode, RpcResult } from '@tutulab/protocol'
 import { agentPicks, commandPicks, expandSaved, filePicks, placeSuggestion, rankPicks, savedCommands, squadPicks, triggerAt,
   type SavedCommand, type Suggestion } from '../../../harmony/entry/src/main/ets/model/mentions'
 import { t } from '../i18n'

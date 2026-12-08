@@ -7,7 +7,7 @@ import type { JsonRecord, JsonValue } from './json'
 // packages/protocol/src/mobile.ts, checked by hand since zod does not run under ArkTS.
 
 export const MOBILE_PROTOCOL_VERSION = 1
-const PAIR_PREFIX = 'antumi://pair?p='
+const PAIR_PREFIX = 'tutulab://pair?p='
 
 // What the QR code carries; binary fields stay base64url as given.
 export interface PairingCode {
@@ -28,7 +28,7 @@ export interface MobileHello {
 }
 
 export interface MobileOpening {
-  antumi: string
+  tutulab: string
   v: number
   mode: string
   pairing?: string
@@ -99,7 +99,7 @@ export interface ChatLink {
   conversation: string
 }
 
-const CHAT_PREFIX = 'antumi://chat?'
+const CHAT_PREFIX = 'tutulab://chat?'
 
 export function decodeChatLink(text: string): ChatLink | null {
   const trimmed = text.trim()
@@ -119,11 +119,11 @@ export function decodeChatLink(text: string): ChatLink | null {
 }
 
 export function mobilePrologue(opening: MobileOpening): Uint8Array {
-  return utf8Encode(`antumi-mobile/${opening.v}/${opening.mode}/${opening.pairing ?? ''}`)
+  return utf8Encode(`tutulab-mobile/${opening.v}/${opening.mode}/${opening.pairing ?? ''}`)
 }
 
 export function openingJson(opening: MobileOpening): string {
-  const out: Record<string, string | number> = { antumi: opening.antumi, v: opening.v, mode: opening.mode }
+  const out: Record<string, string | number> = { tutulab: opening.tutulab, v: opening.v, mode: opening.mode }
   if (opening.pairing !== undefined) out['pairing'] = opening.pairing
   return JSON.stringify(out)
 }

@@ -1,4 +1,4 @@
-import type { ChatCatalog, ChatModel, ModelProvider } from '@antumi/protocol'
+import type { ChatCatalog, ChatModel, ModelProvider } from '@tutulab/protocol'
 import { resolveModel } from '../agent-models'
 import { t } from '../i18n'
 import { effortLabel } from './ChatOptionsBar'

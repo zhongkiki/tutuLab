@@ -1,4 +1,4 @@
-import { editPatch } from '@antumi/protocol'
+import { editPatch } from '@tutulab/protocol'
 
 export const LONG_DOCUMENT_LINES = 6
 export const LONG_DOCUMENT_CHARS = 240

@@ -2,13 +2,13 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import type { PullRequestLink } from '@antumi/protocol'
+import type { PullRequestLink } from '@tutulab/protocol'
 import { PullRequestStore } from './pull-request-store'
 import { TaskStore } from './task-store'
 
 const link = (taskId: string, repoPath: string, number: number, state: 'open' | 'merged' | null = 'open'): PullRequestLink => ({
-  taskId, repoPath, repo: { host: 'github', owner: 'flyhero', name: 'antumi' }, number, url: `https://github.com/flyhero/antumi/pull/${number}`,
-  headBranch: 'antumi/abc', base: 'main', problem: null, fetchedAt: null, refreshing: false,
+  taskId, repoPath, repo: { host: 'github', owner: 'flyhero', name: 'tutulab' }, number, url: `https://github.com/flyhero/tutulab/pull/${number}`,
+  headBranch: 'tutulab/abc', base: 'main', problem: null, fetchedAt: null, refreshing: false,
   status: state === null ? null : { state, draft: false, title: 'T', headSha: 'a'.repeat(40), base: 'main', mergeable: 'unknown', checks: [], reviews: [], comments: [], mergedAt: null, updatedAt: 0 }
 })
 
@@ -17,8 +17,8 @@ describe('PullRequestStore', () => {
   let tasks: TaskStore
   let store: PullRequestStore
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-pull-requests-'))
-    const file = path.join(dir, 'antumi.db')
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-pull-requests-'))
+    const file = path.join(dir, 'tutulab.db')
     tasks = new TaskStore(file)
     store = new PullRequestStore(file)
   })

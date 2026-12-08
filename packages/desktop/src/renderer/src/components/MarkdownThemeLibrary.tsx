@@ -12,7 +12,7 @@ function download(pack: MarkdownThemePack) {
   const url = URL.createObjectURL(new Blob([exportMarkdownTheme(pack)], { type: 'application/json' }))
   const link = document.createElement('a')
   link.href = url
-  link.download = `${pack.name.replace(/[^\p{L}\p{N}_-]/gu, '_') || 'theme'}.antumi-theme.json`
+  link.download = `${pack.name.replace(/[^\p{L}\p{N}_-]/gu, '_') || 'theme'}.tutulab-theme.json`
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
@@ -43,7 +43,7 @@ export function MarkdownThemeLibrary({ onPreview }: { onPreview: (pack: Markdown
   useEffect(() => { onPreview(valid?.success ? valid.data : null) }, [valid, onPreview])
   const create = (manifest?: MarkdownThemeManifest) => {
     setMessage('')
-    const template = manifest ?? selected.pack ?? { format: 'antumi-markdown-theme', version: 1, name: t('MarkdownTheme.newName'), base: selected.base }
+    const template = manifest ?? selected.pack ?? { format: 'tutulab-markdown-theme', version: 1, name: t('MarkdownTheme.newName'), base: selected.base }
     setDraft(MarkdownThemePack.parse({ ...template, id: crypto.randomUUID(), communityId: undefined }))
   }
   const save = () => {
@@ -96,7 +96,7 @@ export function MarkdownThemeLibrary({ onPreview }: { onPreview: (pack: Markdown
     </div>
     {message && <p role="status" className="settings-note">{message}</p>}
     {tab === 'community' ? <>
-      <p className="settings-note">{t(MARKDOWN_COMMUNITY_THEMES.length > 0 ? 'MarkdownTheme.communityAvailable' : 'MarkdownTheme.communityHint')} <a href="https://github.com/flyhero/antumi/tree/main/community/markdown-themes" target="_blank" rel="noreferrer">{t('MarkdownTheme.contribute')}</a></p>
+      <p className="settings-note">{t(MARKDOWN_COMMUNITY_THEMES.length > 0 ? 'MarkdownTheme.communityAvailable' : 'MarkdownTheme.communityHint')} <a href="https://github.com/zhongkiki/tutuLab/tree/main/community/markdown-themes" target="_blank" rel="noreferrer">{t('MarkdownTheme.contribute')}</a></p>
       {MARKDOWN_COMMUNITY_THEMES.map((each) => {
         const installed = packs.find((pack) => pack.communityId === each.id)
         const update = communityThemeUpdate(each, installed)

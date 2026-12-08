@@ -22,14 +22,14 @@ function target(answer: (run: Run) => Partial<LinuxResult>) {
   return { linux, runs }
 }
 
-const NODE = `/home/dev/.antumi/node/${MANAGED_NODE.version}/node`
+const NODE = `/home/dev/.tutulab/node/${MANAGED_NODE.version}/node`
 
 describe('ensureManagedNode', () => {
   it('has the machine download the pinned archive from each source in turn, checked by its hash', async () => {
     const { linux, runs } = target(() => ({ stdout: `${NODE}\n` }))
     expect(await ensureManagedNode(linux, '/home/dev', 'x64', null)).toEqual({ ok: true, node: NODE })
     const args = runs[0]?.argv ?? []
-    expect(args.slice(4, 7)).toEqual([`/home/dev/.antumi/node/${MANAGED_NODE.version}`, MANAGED_NODE.files.x64.name, MANAGED_NODE.files.x64.sha256])
+    expect(args.slice(4, 7)).toEqual([`/home/dev/.tutulab/node/${MANAGED_NODE.version}`, MANAGED_NODE.files.x64.name, MANAGED_NODE.files.x64.sha256])
     expect(args.slice(7)).toEqual(NODE_SOURCES.map((source) => `${source}/${MANAGED_NODE.version}/${MANAGED_NODE.files.x64.name}`))
   })
 
@@ -50,7 +50,7 @@ describe('ensureManagedNode', () => {
 
 describe('fetchNodeInto', () => {
   it('keeps an archive only when its hash is the pinned one, and reads it from the cache next time', async () => {
-    const cache = mkdtempSync(join(tmpdir(), 'antumi-node-'))
+    const cache = mkdtempSync(join(tmpdir(), 'tutulab-node-'))
     const good = Buffer.from('pretend archive')
     const pinned = createHash('sha256').update(good).digest('hex')
     const asked: string[] = []

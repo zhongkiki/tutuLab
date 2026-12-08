@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import { activatedSkillNames, type SkillRef, type SkillRepo, type SkillUpdateCheck } from '@antumi/protocol'
+import { activatedSkillNames, type SkillRef, type SkillRepo, type SkillUpdateCheck } from '@tutulab/protocol'
 import { perform } from '../core-store'
 import { t, tr } from '../i18n'
 import { Toggle } from './SettingsControls'

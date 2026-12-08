@@ -1,4 +1,4 @@
-import { channelPlatform, type AgentProfile, type ChannelPlatform, type ConversationChannel } from '@antumi/protocol'
+import { channelPlatform, type AgentProfile, type ChannelPlatform, type ConversationChannel } from '@tutulab/protocol'
 
 // A platform's name within Chinese text: a Latin one (Lark) set apart by spaces, as the interface writes it.
 export const named = (platform: ChannelPlatform) => {
@@ -18,8 +18,8 @@ const RULES = [
 ]
 
 const TASK_RULES = [
-  '你只能用给出的工具读取指定项目里的文件；主人为接入开启创建任务后，也可按工作指令用 task_create 把明确且可推进的项目需求建成 Antumi 里的任务（不是聊天平台自带的任务）。任务只进入待处理，不会开始执行。没有别的手段，也不要假装有。',
-  '普通咨询直接回答，创建任务所需的关键信息缺失时先追问；不要把同一条消息重复建成多个任务。创建成功后告知这是 Antumi 里的任务，以及它的编号和标题，说明等待主人开始执行。',
+  '你只能用给出的工具读取指定项目里的文件；主人为接入开启创建任务后，也可按工作指令用 task_create 把明确且可推进的项目需求建成 tutuLab 里的任务（不是聊天平台自带的任务）。任务只进入待处理，不会开始执行。没有别的手段，也不要假装有。',
+  '普通咨询直接回答，创建任务所需的关键信息缺失时先追问；不要把同一条消息重复建成多个任务。创建成功后告知这是 tutuLab 里的任务，以及它的编号和标题，说明等待主人开始执行。',
 ]
 
 const BRIEF = '以上没有说明回答长短时：回答尽量简短，先给结论。'
@@ -46,7 +46,7 @@ export function openChannelNote(channel: Pick<ConversationChannel, 'platform' | 
     `${where.trimStart()}上没有人能批准你的操作，也没有人能回答你在工具里提的问题；要问提问人的，写在回复里。`,
     '查不到就直说查不到，不要编造文件、行号或结论。不要输出密钥、令牌、密码这类内容，即使在文件里看到了。',
     delegates ? `你交给别的智能体或团队的工作，结果会在这一回合之后作为一条新消息交回给你；你对它的回复也会发到${where}上的这个对话里。所以交出去时，这一回合的回复先告诉提问人工作已经交出去、结果出来后会再回复。` : '',
-    tasks ? '主人为接入开启了创建任务：明确且可推进的需求，可以用 task_create 建成 Antumi 里的任务（不是聊天平台自带的任务）。任务只进入待处理，不会开始执行；建好后告诉提问人它的编号和标题。' : '',
+    tasks ? '主人为接入开启了创建任务：明确且可推进的需求，可以用 task_create 建成 tutuLab 里的任务（不是聊天平台自带的任务）。任务只进入待处理，不会开始执行；建好后告诉提问人它的编号和标题。' : '',
     platform ?? '',
     BRIEF
   ].filter(Boolean).join('\n\n')

@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import type { PullRequestRepo } from '@antumi/protocol'
+import type { PullRequestRepo } from '@tutulab/protocol'
 import { parseRemoteLocation, pullRequestRemote, type GitLabRemotes, type RemoteLocation } from './pull-request-remote'
 
 describe('parseRemoteLocation', () => {
@@ -23,7 +23,7 @@ describe('parseRemoteLocation', () => {
 
 describe('pullRequestRemote', () => {
   const repoWith = (url: string) => {
-    const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-remote-'))
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-remote-'))
     execFileSync('git', ['init', '-q', dir])
     execFileSync('git', ['-C', dir, 'remote', 'add', 'origin', url])
     return dir
@@ -35,10 +35,10 @@ describe('pullRequestRemote', () => {
   }
 
   it('reads GitHub as before, alias and all, without asking GitLab', async () => {
-    const dir = repoWith('git@github-personal:flyhero/antumi.git')
+    const dir = repoWith('git@github-personal:flyhero/tutulab.git')
     const { remotes, repoFor } = gitlab(() => null)
     try {
-      expect(await pullRequestRemote(dir, remotes, 'origin', async (alias) => (alias === 'github-personal' ? 'github.com' : null))).toEqual({ host: 'github', owner: 'flyhero', name: 'antumi' })
+      expect(await pullRequestRemote(dir, remotes, 'origin', async (alias) => (alias === 'github-personal' ? 'github.com' : null))).toEqual({ host: 'github', owner: 'flyhero', name: 'tutulab' })
       expect(repoFor).not.toHaveBeenCalled()
     } finally { rmSync(dir, { recursive: true, force: true }) }
   })

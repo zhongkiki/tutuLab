@@ -1,6 +1,6 @@
 import { ConversationSourceFix } from './SourceFixStatus'
 import { useEffect, useId, useState } from 'react'
-import { MAX_WRITEBACK_COMMENT, SOURCE_WRITE_QUESTION, type SourceTransitions, type SourceUpdateTarget, type SourceWrite, type SourceWritePlan, type TaskStatus } from '@antumi/protocol'
+import { MAX_WRITEBACK_COMMENT, SOURCE_WRITE_QUESTION, type SourceTransitions, type SourceUpdateTarget, type SourceWrite, type SourceWritePlan, type TaskStatus } from '@tutulab/protocol'
 import { perform, useCore } from '../core-store'
 import { t } from '../i18n'
 import { dayAndTime } from '../labels'

@@ -8,7 +8,7 @@ describe('Kiro CLI V3 transcripts', () => {
   let root: string
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-kiro-transcripts-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-kiro-transcripts-'))
   })
 
   afterEach(() => {

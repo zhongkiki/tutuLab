@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
-import { BROWSER_HISTORY_DAYS, BrowserHistoryEntry, MAX_BROWSER_HISTORY, type BrowserTab } from '@antumi/protocol'
+import { BROWSER_HISTORY_DAYS, BrowserHistoryEntry, MAX_BROWSER_HISTORY, type BrowserTab } from '@tutulab/protocol'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 // A page the agent's click or navigation started can land after its call returns (a redirect, a

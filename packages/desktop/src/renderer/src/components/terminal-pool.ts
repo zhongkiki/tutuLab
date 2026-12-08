@@ -1,4 +1,4 @@
-import type { RpcConnection } from '@antumi/protocol'
+import type { RpcConnection } from '@tutulab/protocol'
 import type { FitAddon } from '@xterm/addon-fit'
 import type { Terminal } from '@xterm/xterm'
 import { useCore } from '../core-store'

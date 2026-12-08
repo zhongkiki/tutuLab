@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AgentProfile, Squad, SquadRun, Task, type Conversation } from '@antumi/protocol'
+import { AgentProfile, Squad, SquadRun, Task, type Conversation } from '@tutulab/protocol'
 import { companionMood, computeInAppOverlayBounds, deriveCompanionState, resolveEffectiveMiniEdge, selectDesktopPetPendingRequests, type CompanionSnapshot } from './pet-companion-state'
 import { popupKey } from './request-popup'
 

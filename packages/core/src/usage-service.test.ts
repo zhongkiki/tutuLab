@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AgentUsage, ResetCreditOutcome, UsageWindow } from '@antumi/protocol'
+import type { AgentUsage, ResetCreditOutcome, UsageWindow } from '@tutulab/protocol'
 import { readableUsage, UsageService } from './usage-service'
 import { UsageFetchError, type UsageIdentity, type UsageReading } from './usage-source'
 

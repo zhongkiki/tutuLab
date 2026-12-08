@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import type { TodoGroup } from '@antumi/protocol'
+import type { TodoGroup } from '@tutulab/protocol'
 import { TaskStore } from './task-store'
 import { TodoStore } from './todo-store'
 
@@ -14,8 +14,8 @@ describe('TodoStore', () => {
   let clock: number
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-todos-'))
-    const file = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-todos-'))
+    const file = path.join(root, 'tutulab.db')
     tasks = new TaskStore(file)
     told = []
     clock = 100
@@ -38,7 +38,7 @@ describe('TodoStore', () => {
     expect(todos.list('c2')).toEqual([])
     // Restarted, it still holds them.
     todos.close()
-    todos = new TodoStore(path.join(root, 'antumi.db'))
+    todos = new TodoStore(path.join(root, 'tutulab.db'))
     expect(texts(todos.list('c1'))).toEqual([['真机验证', ['加载已解压', '重载后自动恢复']]])
   })
 

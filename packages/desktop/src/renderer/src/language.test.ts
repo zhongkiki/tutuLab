@@ -9,7 +9,7 @@ const environment = vi.hoisted(() => {
   vi.stubGlobal('navigator', { languages })
   vi.stubGlobal('document', { documentElement: { lang: '' } })
   vi.stubGlobal('window', {
-    antumi: { setLanguage },
+    tutulab: { setLanguage },
     addEventListener: (event: string, callback: (event: { key?: string }) => void) => listeners.set(event, [...(listeners.get(event) ?? []), callback]),
     removeEventListener: (event: string, callback: (event: { key?: string }) => void) => listeners.set(event, (listeners.get(event) ?? []).filter((known) => known !== callback))
   })
@@ -40,7 +40,7 @@ describe('desktop language preference', () => {
     setPreference('language', 'zh-CN')
     expect(getLocale()).toBe('zh-CN')
     expect(document.documentElement.lang).toBe('zh-CN')
-    expect(JSON.parse(environment.stored.get('antumi.preferences') ?? '{}').language).toBe('zh-CN')
+    expect(JSON.parse(environment.stored.get('tutulab.preferences') ?? '{}').language).toBe('zh-CN')
     expect(usePreferences.getState().translateTo).toBe('zh-CN')
     expect(usePreferences.getState().autoTranslate).toBe(false)
   })
@@ -60,8 +60,8 @@ describe('desktop language preference', () => {
   it('follows another window without resetting other preferences or translation settings', () => {
     stop = startUiLanguage()
     followPreferences()
-    environment.stored.set('antumi.preferences', JSON.stringify({ ...DEFAULT_PREFERENCES, language: 'zh-CN', theme: 'dark', translateTo: 'ja' }))
-    for (const listener of environment.listeners.get('storage') ?? []) listener({ key: 'antumi.preferences' })
+    environment.stored.set('tutulab.preferences', JSON.stringify({ ...DEFAULT_PREFERENCES, language: 'zh-CN', theme: 'dark', translateTo: 'ja' }))
+    for (const listener of environment.listeners.get('storage') ?? []) listener({ key: 'tutulab.preferences' })
     expect(getLocale()).toBe('zh-CN')
     expect(usePreferences.getState()).toMatchObject({ language: 'zh-CN', theme: 'dark', translateTo: 'ja' })
   })
@@ -70,8 +70,8 @@ describe('desktop language preference', () => {
     stop = startUiLanguage()
     followPreferences()
     for (const saved of [{ theme: 'dark' }, { theme: 'dark', language: 'fr' }]) {
-      environment.stored.set('antumi.preferences', JSON.stringify(saved))
-      for (const listener of environment.listeners.get('storage') ?? []) listener({ key: 'antumi.preferences' })
+      environment.stored.set('tutulab.preferences', JSON.stringify(saved))
+      for (const listener of environment.listeners.get('storage') ?? []) listener({ key: 'tutulab.preferences' })
       expect(usePreferences.getState()).toMatchObject({ language: 'system', theme: 'dark' })
       expect(getLocale()).toBe('en')
     }

@@ -1,4 +1,4 @@
-import { channelPlatform, type Conversation } from '@antumi/protocol'
+import { channelPlatform, type Conversation } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { ChannelPlatformIcon } from './icons'
 

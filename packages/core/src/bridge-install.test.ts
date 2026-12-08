@@ -1,6 +1,6 @@
 import { gunzipSync } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
-import { MOBILE_BRIDGE_DEFAULT_PORT } from '@antumi/protocol'
+import { MOBILE_BRIDGE_DEFAULT_PORT } from '@tutulab/protocol'
 import { bridgeInstallScript } from './bridge-install'
 import { BRIDGE_DEFAULT_PORT } from './bridge-protocol'
 
@@ -15,8 +15,8 @@ describe('the bridge\'s install script', () => {
     const packed = /<<'BUNDLE' \| gunzip > [^\n]+\n([\s\S]*?)\nBUNDLE\n/.exec(script)?.[1] ?? ''
     expect(packed.split('\n').every((line) => line.length <= 76)).toBe(true)
     expect(gunzipSync(Buffer.from(packed.replace(/\n/g, ''), 'base64'))).toEqual(bundle)
-    expect(script).toContain('--port 7830 --data /var/lib/antumi-bridge')
+    expect(script).toContain('--port 7830 --data /var/lib/tutulab-bridge')
     expect(script).toContain('DynamicUser=yes')
-    expect(script).toMatch(/^bash <<'ANTUMI_BRIDGE'\n[\s\S]*\nANTUMI_BRIDGE\n$/)
+    expect(script).toMatch(/^bash <<'TUTULAB_BRIDGE'\n[\s\S]*\nTUTULAB_BRIDGE\n$/)
   })
 })

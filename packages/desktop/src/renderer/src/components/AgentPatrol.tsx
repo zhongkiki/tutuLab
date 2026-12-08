@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { routineReads, type AgentProfile } from '@antumi/protocol'
+import { routineReads, type AgentProfile } from '@tutulab/protocol'
 import { patrolBlocker, patrolBlockerText, patrolRoutine, setPatrol } from '../agent-patrol'
 import { useAgentHomeSupported } from '../agent-home'
 import { setRoutinesOpen, useCore } from '../core-store'

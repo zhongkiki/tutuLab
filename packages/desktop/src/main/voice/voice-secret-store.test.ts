@@ -20,7 +20,7 @@ function xorCipher(available: boolean): SecretCipher {
 
 describe('VoiceSecretStore', () => {
   it('encrypts keys with safeStorage when available and never writes plaintext to disk', async () => {
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-voice-sec-'))
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-voice-sec-'))
     dirs.push(dir)
     const file = path.join(dir, 'secrets.json')
     const store = new VoiceSecretStore(file, xorCipher(true))
@@ -40,7 +40,7 @@ describe('VoiceSecretStore', () => {
   })
 
   it('keeps presets isolated and falls back cleanly when safeStorage is unavailable', async () => {
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-voice-sec-'))
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-voice-sec-'))
     dirs.push(dir)
     const store = new VoiceSecretStore(path.join(dir, 'secrets.json'), xorCipher(false))
 

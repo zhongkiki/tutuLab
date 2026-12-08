@@ -47,8 +47,8 @@ import {
   type TaskCall,
   type ModelProvider,
   AGENT_KINDS, agentReadiness, isLocked
-} from '@antumi/protocol'
-import { connectMobile, MobileConnectError, type MobileConnection, type MobileWelcome, type NoiseKeyPair } from '@antumi/protocol/mobile'
+} from '@tutulab/protocol'
+import { connectMobile, MobileConnectError, type MobileConnection, type MobileWelcome, type NoiseKeyPair } from '@tutulab/protocol/mobile'
 import { clock, t } from './i18n'
 import { requestModelCatalog } from './model-catalog'
 import { androidNotices, backgroundService, computerNotices, networkChanges, networkNow, scheduleLink, type NetworkSnapshot } from './android-connection'
@@ -1347,7 +1347,7 @@ export async function composerLookup<M extends ComposerMethod>(method: M, params
     const result = await link.call(method, params)
     return connection === link ? result : null
   } catch (error) {
-    console.info('[antumi] composer lookup failed', method, failure(error))
+    console.info('[tutulab] composer lookup failed', method, failure(error))
     return null
   }
 }

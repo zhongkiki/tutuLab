@@ -23,7 +23,7 @@ const MAX_FRAME_BYTES = 1024 * 1024
 const DATA_SLICE_BYTES = 256 * 1024
 
 // The helper's first line on stdout, after which both directions carry only frames.
-export const TUNNEL_SENTINEL = 'ANTUMI-TUNNEL 1 '
+export const TUNNEL_SENTINEL = 'TUTULAB-TUNNEL 1 '
 
 // Streams are named by the end that dials them: the helper's listening port reaches the app, the
 // app's listening port reaches the helper's dial target.

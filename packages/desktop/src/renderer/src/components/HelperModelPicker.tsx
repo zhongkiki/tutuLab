@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useEffect, useState } from 'react'
-import { helperAllowsMode, type AgentKind, type ChatCatalog, type ChatPermissionMode, type Conversation } from '@antumi/protocol'
+import { helperAllowsMode, type AgentKind, type ChatCatalog, type ChatPermissionMode, type Conversation } from '@tutulab/protocol'
 import { perform, useCore } from '../core-store'
 import { helperProvider } from '../helper-conversations'
 import { ChatModelPicker, ChatPicker } from './ChatPicker'

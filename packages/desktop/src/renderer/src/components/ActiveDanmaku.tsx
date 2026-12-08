@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react'
-import { danmakuPersonaKey, MAX_DANMAKU_CORPUS_LINES } from '@antumi/protocol'
+import { danmakuPersonaKey, MAX_DANMAKU_CORPUS_LINES } from '@tutulab/protocol'
 import { useBackgroundRest } from '../background-rest'
 import {
   generateDanmaku,

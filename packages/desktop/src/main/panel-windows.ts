@@ -66,7 +66,7 @@ export class PanelWindows {
       event.preventDefault()
       if (this.handing.has(kind)) return
       this.handing.add(kind)
-      if (this.ready.has(kind)) window.webContents.send('antumi:panel-request-close')
+      if (this.ready.has(kind)) window.webContents.send('tutulab:panel-request-close')
     })
     window.once('closed', () => {
       if (this.windows.get(kind) === window) this.finish(kind)
@@ -83,7 +83,7 @@ export class PanelWindows {
       this.pending.set(kind, queued)
       return
     }
-    window.webContents.send('antumi:panel-command', command)
+    window.webContents.send('tutulab:panel-command', command)
   }
 
   announce(): void {
@@ -155,8 +155,8 @@ export class PanelWindows {
     this.ready.add(kind)
     const commands = coalesce(this.pending.get(kind) ?? [])
     this.pending.delete(kind)
-    for (const command of commands) window.webContents.send('antumi:panel-command', command)
-    if (this.handing.has(kind)) window.webContents.send('antumi:panel-request-close')
+    for (const command of commands) window.webContents.send('tutulab:panel-command', command)
+    if (this.handing.has(kind)) window.webContents.send('tutulab:panel-request-close')
   }
 
   private queue(action: PanelDelivery['action'], receipt?: (accepted: boolean) => void): void {

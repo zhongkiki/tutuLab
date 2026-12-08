@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Environment } from '@antumi/protocol'
+import type { Environment } from '@tutulab/protocol'
 import { cliCommandText, cliTargetHost, cliVersion, compareCliVersions, desktopCli, inside, latestCliVersion, resolveCliTarget, type CliTargetHost } from './agent-cli-target'
 
 const environment: Environment = { checks: [{ tool: 'codex', status: 'ok', version: '1.0.0', path: '/bin/codex', signedIn: true }], searchPath: [], checkedAt: 0 }
@@ -12,7 +12,7 @@ function host(overrides: Partial<CliTargetHost> = {}): CliTargetHost {
 
 describe('CLI install identity and release versions', () => {
   it('uses the detected Antigravity runtime version without launching it to check for updates', async () => {
-    const runtime = '/home/.antumi/runtimes/antigravity-acp/1.4.1/agy_acp_server.par'
+    const runtime = '/home/.tutulab/runtimes/antigravity-acp/1.4.1/agy_acp_server.par'
     const installed: Environment = { ...environment, checks: [{ tool: 'antigravity', status: 'ok', path: runtime, version: '1.4.1', signedIn: false }] }
     let launched = false
     const info = await resolveCliTarget('antigravity', installed, host({ platform: 'linux', run: async () => { launched = true; throw new Error('must not launch') } }))

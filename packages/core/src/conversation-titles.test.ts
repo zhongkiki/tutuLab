@@ -4,7 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { ChatItem, Conversation, TitleNaming } from '@antumi/protocol'
+import type { ChatItem, Conversation, TitleNaming } from '@tutulab/protocol'
 import { ConversationStore } from './conversation-store'
 import { MIGRATIONS, TaskStore } from './task-store'
 import { applyLegacyMigrations } from './legacy-database'
@@ -21,8 +21,8 @@ describe('conversation titles', () => {
   let index: number
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-titles-'))
-    const db = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-titles-'))
+    const db = path.join(root, 'tutulab.db')
     tasks = new TaskStore(db)
     store = new ConversationStore(db)
     conversation = store.create('claude', root, [])

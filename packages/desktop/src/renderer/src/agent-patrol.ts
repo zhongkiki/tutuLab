@@ -1,4 +1,4 @@
-import { checkRoutineProfile, type AgentProfile, type Routine, type RoutineFields, type RoutineProfileBlocker, type RoutineProfileTarget } from '@antumi/protocol'
+import { checkRoutineProfile, type AgentProfile, type Routine, type RoutineFields, type RoutineProfileBlocker, type RoutineProfileTarget } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { t } from './i18n'
 import { createRoutine, updateRoutine } from './routines'
@@ -17,7 +17,7 @@ export const PATROL_PROMPT = [
   '- 失败的定时任务运行：history_list 里「定时任务的一次运行」，需要时用 history_read 看它是不是失败了。',
   '- 收件箱里指派给我的事项。',
   '- 常驻项目里失败的检查：最近的 CI、测试或构建结果。',
-  '有 antumi_work_list 的话，也看看你自己手上的工作。',
+  '有 tutulab_work_list 的话，也看看你自己手上的工作。',
   '',
   '记之前先用 user_todo_list 看已有的待办，已经记过的不再记。',
   '最多记 5 条，用 user_todo_add 记在一组「巡视」下，每条一句话，写清是什么、在哪里、为什么值得我看。',

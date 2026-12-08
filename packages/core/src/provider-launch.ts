@@ -1,4 +1,4 @@
-import type { ChatModel, ProviderEndpoint, ProviderModel } from '@antumi/protocol'
+import type { ChatModel, ProviderEndpoint, ProviderModel } from '@tutulab/protocol'
 
 // A stage on a model provider, as its agent is started: the endpoint this agent speaks to, the
 // key, and the provider's models by their ids at the provider. The key goes into the process
@@ -15,11 +15,11 @@ export type ProviderLaunch = {
   apiKey: string
 }
 
-// Marks a process as running on a provider, so Antumi's MCP launcher keeps the key from the
+// Marks a process as running on a provider, so tutuLab's MCP launcher keeps the key from the
 // user's servers. The provider's id, nothing secret.
-export const PROVIDER_MARK_ENV = 'ANTUMI_MODEL_PROVIDER'
+export const PROVIDER_MARK_ENV = 'TUTULAB_MODEL_PROVIDER'
 // The key, for an agent whose config names the variable to read it from.
-export const PROVIDER_KEY_ENV = 'ANTUMI_MODEL_PROVIDER_KEY'
+export const PROVIDER_KEY_ENV = 'TUTULAB_MODEL_PROVIDER_KEY'
 
 // The provider's models as an agent's catalog, each under the id the agent takes it by.
 export function providerChatModels(provider: Pick<ProviderLaunch, 'models' | 'defaultModel'>, agentId: (model: ProviderModel) => string): ChatModel[] {

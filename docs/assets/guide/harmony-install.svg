@@ -21,7 +21,7 @@
   </defs>
 
   <rect width="1120" height="760" fill="#ffffff"/>
-  <text x="40" y="44" font-size="22" font-weight="700" fill="#111827">Antumi 鸿蒙版：怎么下载、怎么签名安装</text>
+  <text x="40" y="44" font-size="22" font-weight="700" fill="#111827">tutuLab 鸿蒙版：怎么下载、怎么签名安装</text>
   <text x="40" y="70" class="s">鸿蒙手机只装「给这部手机签过名」的包。我们发的是未签名的 HAP，每个用户用自己的华为账号签名后装到自己手机上。</text>
 
   <!-- Lanes -->
@@ -40,7 +40,7 @@
 
   <rect class="box" x="350" y="134" width="250" height="86" rx="10"/>
   <text class="t" x="366" y="162">未签名 HAP</text>
-  <text class="s" x="366" y="184">Antumi-X.Y.Z-harmony-unsigned.hap</text>
+  <text class="s" x="366" y="184">tutuLab-X.Y.Z-harmony-unsigned.hap</text>
   <text class="s" x="366" y="204">+ SHA256SUMS-harmony</text>
 
   <rect class="key" x="660" y="134" width="400" height="86" rx="10"/>
@@ -75,13 +75,13 @@
   <rect class="hw" x="590" y="430" width="470" height="134" rx="10"/>
   <text class="t" x="606" y="458">华为 AppGallery Connect 在背后做的事</text>
   <text class="s" x="606" y="482">• 给你的账号签发调试证书（14 天；实名认证后更长）</text>
-  <text class="s" x="606" y="504">• 生成调试 profile：包名 app.antumi.harmony，登记这部手机的 UDID</text>
+  <text class="s" x="606" y="504">• 生成调试 profile：包名 app.tutulab.harmony，登记这部手机的 UDID</text>
   <text class="s" x="606" y="526">• 一个 profile 最多登记 100 部手机，只有登记过的手机装得上</text>
   <text class="s" x="606" y="548">• 不关联任何人的应用，所以谁都能用自己的账号签</text>
   <path class="line" d="M825,396 L825,426"/>
 
   <rect class="key" x="60" y="430" width="490" height="134" rx="10"/>
-  <text class="t" x="76" y="458">4. 手机上出现 Antumi，扫电脑上的二维码配对</text>
+  <text class="t" x="76" y="458">4. 手机上出现 tutuLab，扫电脑上的二维码配对</text>
   <text class="s" x="76" y="482">看会话、回答确认、发消息和图片、看任务</text>
   <text class="s" x="76" y="504">Agent 仍在电脑上运行</text>
   <text class="s" x="76" y="526">限制：App 关着收不到提醒（下载的包没有推送登记；</text>

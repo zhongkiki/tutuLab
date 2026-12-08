@@ -23,7 +23,7 @@ describe('renaming a folder just written', () => {
   afterEach(() => { attempts.length = 0; for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true }) })
 
   it('waits out a scanner holding it on Windows', async () => {
-    const root = mkdtempSync(path.join(tmpdir(), 'antumi-rename-')); dirs.push(root)
+    const root = mkdtempSync(path.join(tmpdir(), 'tutulab-rename-')); dirs.push(root)
     mkdirSync(path.join(root, 'held'))
     await renameWhenFree(path.join(root, 'held'), path.join(root, 'done'), 'win32')
     expect(attempts).toHaveLength(3)
@@ -31,7 +31,7 @@ describe('renaming a folder just written', () => {
   })
 
   it('fails at once elsewhere, where EPERM means what it says', async () => {
-    const root = mkdtempSync(path.join(tmpdir(), 'antumi-rename-')); dirs.push(root)
+    const root = mkdtempSync(path.join(tmpdir(), 'tutulab-rename-')); dirs.push(root)
     mkdirSync(path.join(root, 'held'))
     await expect(renameWhenFree(path.join(root, 'held'), path.join(root, 'done'), 'darwin')).rejects.toThrow('operation not permitted')
     expect(attempts).toHaveLength(1)

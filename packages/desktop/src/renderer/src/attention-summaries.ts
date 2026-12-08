@@ -1,4 +1,4 @@
-import type { Conversation, RpcConnection } from '@antumi/protocol'
+import type { Conversation, RpcConnection } from '@tutulab/protocol'
 
 export type AttentionSummaryMode = 'complete' | 'limited'
 

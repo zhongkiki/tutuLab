@@ -1,4 +1,4 @@
-import { cursorProviderError, formatTokens, formatTps, formatTtfb, turnPerformance, turnPerformanceVisibility, type ChatItem, type TurnMetricsCapability } from '@antumi/protocol'
+import { cursorProviderError, formatTokens, formatTps, formatTtfb, turnPerformance, turnPerformanceVisibility, type ChatItem, type TurnMetricsCapability } from '@tutulab/protocol'
 import { locale, t } from './i18n'
 
 // How the chat's own lines read (desktop ConversationChat, chat-notices and ChatUsageLimit), in this

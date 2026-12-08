@@ -1,6 +1,6 @@
 import { localized, t, tr } from '../i18n'
 import { useEffect, useId, useRef, useState } from 'react'
-import { isScheduleOpen, type Routine, type ScheduledRun } from '@antumi/protocol'
+import { isScheduleOpen, type Routine, type ScheduledRun } from '@tutulab/protocol'
 import { selectConversation, setAwakeMode, useCore } from '../core-store'
 import { reasonText } from '../labels'
 import { deleteRoutine, fetchRoutineRuns, isUnread, markRoutineAllSeen, nextRunText, pausedText, routineRunnerLabel, runOutcomeText, runRoutineNow, scheduleText, updateRoutine } from '../routines'

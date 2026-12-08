@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AGENT_KINDS, agentDescriptor, agentReadiness, agentSetupIdentity, isAgentKind } from '@antumi/protocol'
+import { AGENT_KINDS, agentDescriptor, agentReadiness, agentSetupIdentity, isAgentKind } from '@tutulab/protocol'
 import { agentReadinessText } from '../agent-readiness-text'
 import { refreshEnvironment, setSettingsOpen, useCore } from '../core-store'
 import { getLocale, t, useLocale } from '../i18n'

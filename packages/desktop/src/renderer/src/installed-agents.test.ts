@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AGENT_KINDS, createRpcClient, RpcRequest, type Environment, type EnvironmentCheck, type RpcConnection } from '@antumi/protocol'
+import { AGENT_KINDS, createRpcClient, RpcRequest, type Environment, type EnvironmentCheck, type RpcConnection } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { detectedAgents, installedAgents, otherInstalledAgent, startDisabledAgentsMirror } from './installed-agents'
 import { usePreferences } from './preferences'

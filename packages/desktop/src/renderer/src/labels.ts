@@ -1,5 +1,5 @@
 import { getLocale, localized, t } from './i18n'
-import { MAX_MEMORY_CHARS, MAX_PENDING_MEMORIES, agentDescriptor, type AgentKind, type ChannelProfileBlocker, type MemoryOrigin, type PullRequestBlocker, type PullRequestEligibility, type PullRequestFailure, type PullRequestHostKind, type PullRequestProblem, type SourceFailure, type SourceProblem, type TaskStatus } from '@antumi/protocol'
+import { MAX_MEMORY_CHARS, MAX_PENDING_MEMORIES, agentDescriptor, type AgentKind, type ChannelProfileBlocker, type MemoryOrigin, type PullRequestBlocker, type PullRequestEligibility, type PullRequestFailure, type PullRequestHostKind, type PullRequestProblem, type SourceFailure, type SourceProblem, type TaskStatus } from '@tutulab/protocol'
 
 export const STATUS_LABEL: Record<TaskStatus, string> = localized(() => ({
   pending: t('labels.pending'),
@@ -200,7 +200,7 @@ const REASON_TEXT: Record<string, string> = localized(() => ({
   'port-process-changed': t('labels.serviceStoppedOrPortOwnershipChangedRefreshAnd'),
   'port-process-protected': t('PortsPanel.thisIsAnAgentProcessAndCannotBe'),
   'command-not-found': t('labels.agentCommandClaudeOrCodexNotFoundInstall'),
-  'command-needs-shell': t('labels.thisWindowsCommandRequiresCmdAntumiStartsAgents'),
+  'command-needs-shell': t('labels.thisWindowsCommandRequiresCmdTutuLabStartsAgents'),
   'opencode-upgrade-required': t('labels.openCodeUpgradeRequired'),
   'run-in-progress': t('labels.taskIsStartingPleaseWait'),
   'task-not-found': t('labels.taskNotFound'),
@@ -256,8 +256,8 @@ const REASON_TEXT: Record<string, string> = localized(() => ({
   'chat-idle': t('labels.noTurnIsCurrentlyRunning'),
   'chat-request-gone': t('labels.thisRequestIsNoLongerAwaitingAnAnswer'),
   'browser-unavailable': t('labels.browserIsNotRunning'),
-  'browser-app-closed': t('labels.theBrowserRunsInTheAntumiAppOpen'),
-  'browser-app-outdated': t('labels.antumiAppAndCoreVersionsDifferUpdateThem'),
+  'browser-app-closed': t('labels.theBrowserRunsInTheTutuLabAppOpen'),
+  'browser-app-outdated': t('labels.tutulabAppAndCoreVersionsDifferUpdateThem'),
   'browser-tab-not-found': t('labels.tabHasBeenClosed'),
   'browser-not-watching': t('labels.openThisConversationSBrowserPanelFirst'),
   'browser-user-driving': t('labels.youAreControllingThisTab'),
@@ -295,7 +295,7 @@ const REASON_TEXT: Record<string, string> = localized(() => ({
   'not-cancelled': t('labels.onlyCancelledTasksCanBeReopened'),
   'task-redone': t('labels.aSuccessorTaskAlreadyContinuesThisTaskIt'),
   'task-conversation': t('labels.thisConversationBelongsToATaskContinueFrom'),
-  'managed-workspace': t('labels.conversationsWithoutAProjectRunInAntumiS'),
+  'managed-workspace': t('labels.conversationsWithoutAProjectRunInTutuLabS'),
   'conversation-project-fixed': t('labels.conversationProjectFixed'),
   'chat-unavailable': t('labels.thisCoreDoesNotSupportChat'),
   'dependencies-unfinished': t('labels.dependenciesAreUnfinishedOnlyPlanningIsAvailable'),
@@ -394,7 +394,7 @@ const REASON_WITH_DETAIL: Record<string, string> = localized(() => ({
   'git-push-rejected': t('labels.pushRejected'),
   'git-operation-failed': t('labels.gitOperationFailed'),
   // Which file and what is wrong with it.
-  'project-config-invalid': t('labels.invalidProjectConfigurationAntumiProjectJson')
+  'project-config-invalid': t('labels.invalidProjectConfigurationTutuLabProjectJson')
 }))
 
 export function reasonText(reason: string, fallback: string): string {

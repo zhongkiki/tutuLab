@@ -17,7 +17,7 @@ import { ContextMenu, type MenuPoint } from './ContextMenu'
 import { CheckIcon, ChevronDownIcon, CopyIcon, DownloadIcon } from './icons'
 import { createSchedule } from '../schedules'
 import { modeLabel } from './ChatOptionsBar'
-import { agentDescriptor, hasReadOnlyFence, type AgentKind } from '@antumi/protocol'
+import { agentDescriptor, hasReadOnlyFence, type AgentKind } from '@tutulab/protocol'
 
 // Approving later, once the quota is back: an empty scheduled message approves the plan waiting.
 function SchedulePlanButton({ conversationId }: { conversationId: string }) {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { AgentKind } from '@antumi/protocol'
+import type { AgentKind } from '@tutulab/protocol'
 import { setSettingsOpen, useCore } from '../core-store'
 import { checkStatusText } from '../environment-text'
 import { t } from '../i18n'

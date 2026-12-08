@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { MAX_DANMAKU_CUSTOM_PROMPT, type DanmakuCorpusInfo, type DanmakuEventKind, type DanmakuVariant } from '@antumi/protocol'
+import { MAX_DANMAKU_CUSTOM_PROMPT, type DanmakuCorpusInfo, type DanmakuEventKind, type DanmakuVariant } from '@tutulab/protocol'
 import { clearDanmakuCorpus, loadDanmakuCorpus, useDanmakuSupported } from '../core-store'
 import type { DanmakuActivity } from '../danmaku-events'
 import { pickDanmakuSkin } from '../danmaku-lanes'

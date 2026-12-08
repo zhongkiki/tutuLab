@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Conversation, ScheduledRun, Task } from '@antumi/protocol'
+import type { Conversation, ScheduledRun, Task } from '@tutulab/protocol'
 import { actionableItems, attentionCount, noticesBetween, quickApproval, tasksWaitingOnUser, unseenConversations, type Snapshot } from './attention'
 
 const conversation = (id: string, patch: Partial<Conversation> = {}): Conversation => ({
@@ -312,7 +312,7 @@ describe('noticesBetween', () => {
   })
 
   it('shows the name in a team mention even when a saved chat title clipped the link', () => {
-    const title = '[@GPT开发团队](antumi://squad/6525ec85-ade1-'
+    const title = '[@GPT开发团队](tutulab://squad/6525ec85-ade1-'
     const running = conversation('a', { title, chat: { turn: 'running' } })
     expect(noticesBetween(snapshot([running]), snapshot([{ ...running, chat: { turn: 'idle' } }]))[0]?.title).toBe('@GPT开发团队')
   })

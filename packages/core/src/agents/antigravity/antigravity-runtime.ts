@@ -1,13 +1,13 @@
 import { access, constants } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import path from 'node:path'
-import type { AgentCliInstallation } from '@antumi/protocol'
-import { antumiHome } from '@antumi/protocol/node'
+import type { AgentCliInstallation } from '@tutulab/protocol'
+import { tutulabHome } from '@tutulab/protocol/node'
 import { Rejection } from '../../rejection'
 import type { AgentDetection } from '../agent-adapter'
 
 // Google publishes the server only as a zip in the ACP registry (agentclientprotocol/registry,
-// antigravity-acp), with no checksums: each archive is pinned by the hash Antumi verified. The
+// antigravity-acp), with no checksums: each archive is pinned by the hash tutuLab verified. The
 // server finds its harness, localharness_external, beside itself.
 export const ANTIGRAVITY_VERSION = '1.4.1'
 const RELEASES = 'https://dl.google.com/agy-extensions/releases'
@@ -23,7 +23,7 @@ const PINS: Record<string, Pin> = {
 }
 
 type Host = { platform: NodeJS.Platform; arch: string; home: string }
-const thisHost = (): Host => ({ platform: process.platform, arch: process.arch, home: antumiHome() })
+const thisHost = (): Host => ({ platform: process.platform, arch: process.arch, home: tutulabHome() })
 const pinOf = (host: Host): Pin | null => PINS[`${host.platform}-${host.arch}`] ?? null
 const pathFor = (host: Host) => host.platform === 'win32' ? path.win32 : path.posix
 
@@ -47,7 +47,7 @@ async function installed(host: Host): Promise<string | null> {
   return whole ? server : null
 }
 
-// Antumi starts the server keeping its Google sign-in in a file (AGY_ACP_FORCE_FILE_STORAGE) rather
+// tutuLab starts the server keeping its Google sign-in in a file (AGY_ACP_FORCE_FILE_STORAGE) rather
 // than the macOS keychain, where reading it for usage would prompt every time.
 export async function antigravitySignedIn(file = antigravityTokenFile()): Promise<boolean> {
   return access(file).then(() => true, () => false)

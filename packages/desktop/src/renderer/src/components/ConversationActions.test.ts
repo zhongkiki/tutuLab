@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StateCreator } from 'zustand'
-import { agentDescriptor, AgentProfile, createRpcClient, type AgentAccounts, type Conversation, type ConversationConfiguration, type RpcConnection } from '@antumi/protocol'
+import { agentDescriptor, AgentProfile, createRpcClient, type AgentAccounts, type Conversation, type ConversationConfiguration, type RpcConnection } from '@tutulab/protocol'
 import { conversationDraftKey, openConversationDraft, useCore } from '../core-store'
 import { composerDraft, EMPTY_DRAFT, saveComposerDraft } from '../composer-drafts'
 import { useInitialMessages } from '../initial-messages'
@@ -11,7 +11,7 @@ import { ConversationDraft } from './ConversationDraft'
 import { ConversationView } from './ConversationView'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 

@@ -1,5 +1,5 @@
-appId: dev.antumi.desktop
-productName: Antumi
+appId: dev.tutulab.desktop
+productName: tutuLab
 directories:
   output: dist
 # Everything the renderer and main need is compiled into out/; the backend ships as plain files
@@ -32,8 +32,8 @@ afterPack: scripts/mac-adhoc-sign.mjs
 mac:
   category: public.app-category.developer-tools
   extendInfo:
-    NSMicrophoneUsageDescription: Antumi uses the microphone for built-in voice input in chat composers.
-  # From docs/branding/antumi-icon-neural.png, laid on macOS's icon grid: an 824px rounded square on a
+    NSMicrophoneUsageDescription: tutuLab uses the microphone for built-in voice input in chat composers.
+  # From docs/branding/tutulab-icon-neural.png, laid on macOS's icon grid: an 824px rounded square on a
   # 1024px canvas, with room for its shadow.
   icon: build/icon.png
   # Every installer is named <version>-<os>-<arch>, so a download says which system it is for. The
@@ -62,7 +62,7 @@ nsis:
 # AppImage runs without installing; the deb sets up chrome-sandbox, which Electron needs where
 # unprivileged user namespaces are off (Ubuntu 23.10 and later). Built on Linux: see bundle-backend.
 linux:
-  executableName: antumi
+  executableName: tutulab
   icon: build/icon-win.png
   category: Development
   maintainer: flyhero

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { Task, type BrowserTab } from '@antumi/protocol'
+import { Task, type BrowserTab } from '@tutulab/protocol'
 import { ALL_TABS, browserPanelScope, dockScope, fileUrl, firstBrowserCall, focusBrowserTab, receiveAllBrowserTabs, receiveBrowserTabs, selectAfter, selectBrowserTab, useBrowserDetour, useBrowserTabs, USER_TABS } from './browser-state'
 import { openConversationDraft, selectConversation, selectTask, useCore } from './core-store'
 
@@ -94,8 +94,8 @@ describe('the docked browser follows navigation', () => {
 
 describe('firstBrowserCall', () => {
   it('names the first browser call still running, and nothing for finished history', () => {
-    expect(firstBrowserCall([{ kind: 'tool', name: 'mcp__antumi__browser_navigate', status: 'done', stageId: 's', id: 't:1' }])).toBeNull()
-    expect(firstBrowserCall([{ kind: 'tool', name: 'Bash', status: 'running', stageId: 's', id: 't:1' }, { kind: 'tool', name: 'antumi.browser_click', status: 'running', stageId: 's', id: 't:2' }])).toBe('s/t:2')
+    expect(firstBrowserCall([{ kind: 'tool', name: 'mcp__tutulab__browser_navigate', status: 'done', stageId: 's', id: 't:1' }])).toBeNull()
+    expect(firstBrowserCall([{ kind: 'tool', name: 'Bash', status: 'running', stageId: 's', id: 't:1' }, { kind: 'tool', name: 'tutulab.browser_click', status: 'running', stageId: 's', id: 't:2' }])).toBe('s/t:2')
   })
 })
 

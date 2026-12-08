@@ -1,6 +1,6 @@
 import { setPreference, usePreferences } from '../preferences'
 import { t } from '../i18n'
-import { agentDescriptor, MODEL_PROVIDER_PRESETS, type AgentKind } from '@antumi/protocol'
+import { agentDescriptor, MODEL_PROVIDER_PRESETS, type AgentKind } from '@tutulab/protocol'
 import { setSettingsOpen, useCore } from '../core-store'
 import { agentLabel } from '../labels'
 import { servingProviders } from '../model-provider-choice'

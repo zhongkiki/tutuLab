@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useEffect, useMemo, useState } from 'react'
-import { teamCallsStopped, teamCallsWaitingOnUser, type AgentKind, type ChatItem, type Conversation, type Discussion, type DiscussionMember } from '@antumi/protocol'
+import { teamCallsStopped, teamCallsWaitingOnUser, type AgentKind, type ChatItem, type Conversation, type Discussion, type DiscussionMember } from '@tutulab/protocol'
 import type { AskedCall } from '../agent-requests'
 import { openAgentCall, useAgentCalls, useAgentCallsSupported } from '../agent-calls'
 import { tasksWaitingOnYou, useTaskCalls } from '../task-calls'

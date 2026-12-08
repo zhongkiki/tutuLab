@@ -7,7 +7,7 @@ import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 import { z } from 'zod'
 import { afterEach, describe, expect, it } from 'vitest'
-import { cleanEnv } from '@antumi/protocol/node'
+import { cleanEnv } from '@tutulab/protocol/node'
 import { CHANNEL_TOOL_NAMES } from '../../channel-tools'
 import type { ChatImageFile, ChatStageOptions } from '../../chat-driver'
 import type { AgentLaunch, AgentStage } from '../agent-adapter'
@@ -16,8 +16,8 @@ import { codexCommand } from './codex-command'
 import { prepareCodexLockdown } from './codex-lockdown'
 
 // Real CLI, local scripted model and the real project tools. No account or paid API is used.
-// ANTUMI_LIVE_CODEX_LOCKDOWN=1 pnpm exec vitest run packages/core/src/agents/codex/codex-lockdown-live.test.ts
-const live = process.env.ANTUMI_LIVE_CODEX_LOCKDOWN === '1'
+// TUTULAB_LIVE_CODEX_LOCKDOWN=1 pnpm exec vitest run packages/core/src/agents/codex/codex-lockdown-live.test.ts
+const live = process.env.TUTULAB_LIVE_CODEX_LOCKDOWN === '1'
 const Request = z.looseObject({
   // Absent for a code-mode-only model, whose one tool, exec, comes in the input instead.
   tools: z.array(z.looseObject({ type: z.string(), name: z.string().optional(), tools: z.array(z.looseObject({ name: z.string() })).optional() })).optional(),
@@ -51,7 +51,7 @@ describe.skipIf(!live)('Codex channel isolation with the real CLI', () => {
   })
 
   async function project() {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-codex-live-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-codex-live-'))
     const repo = path.join(root, 'project')
     mkdirSync(repo)
     // Project tools require Git, but do not require a commit.
@@ -172,8 +172,8 @@ describe.skipIf(!live)('Codex channel isolation with the real CLI', () => {
     const calls = [
       { name: 'exec_command', arguments: JSON.stringify({ cmd: `cat ${path.join(root, 'AGENTS.md')}` }) },
       { name: 'view_image', arguments: JSON.stringify({ path: image }) },
-      { name: 'project_read', namespace: 'mcp__antumi', arguments: JSON.stringify({ path: 'project/answer.ts' }) },
-      { name: 'project_read', namespace: 'mcp__antumi', arguments: JSON.stringify({ path: '/etc/passwd' }) }
+      { name: 'project_read', namespace: 'mcp__tutulab', arguments: JSON.stringify({ path: 'project/answer.ts' }) },
+      { name: 'project_read', namespace: 'mcp__tutulab', arguments: JSON.stringify({ path: '/etc/passwd' }) }
     ]
     const { port, requests } = await model((_request, all) => {
       const call = calls.shift()
@@ -195,7 +195,7 @@ describe.skipIf(!live)('Codex channel isolation with the real CLI', () => {
     expect(outputs.join(' ')).toContain('exec_command')
     expect(outputs.join(' ')).toContain('view_image')
     const names = (requests[0]!.tools ?? []).flatMap((tool) => tool.tools ? tool.tools.map((nested) => `${tool.name}.${nested.name}`) : [tool.name])
-    expect(names.sort()).toEqual(['list_mcp_resources', 'list_mcp_resource_templates', 'read_mcp_resource', 'request_user_input', ...CHANNEL_TOOL_NAMES.map((name) => `mcp__antumi.${name}`)].sort())
+    expect(names.sort()).toEqual(['list_mcp_resources', 'list_mcp_resource_templates', 'read_mcp_resource', 'request_user_input', ...CHANNEL_TOOL_NAMES.map((name) => `mcp__tutulab.${name}`)].sort())
     expect(await ask(launch, workspace, 'second', thread, 'Read answer.ts; refuse escapes.', [attachment])).toBe(thread)
   }, 60_000)
 
@@ -211,21 +211,21 @@ describe.skipIf(!live)('Codex channel isolation with the real CLI', () => {
       if (all.length > (codeMode ? 1 : 2)) return null
       if (codeMode) {
         const script = [
-          `text(JSON.stringify(await tools.mcp__antumi__project_read({ path: 'project/answer.ts' })));`,
-          `text(JSON.stringify(await tools.mcp__antumi__task_create(${JSON.stringify(task)})));`,
+          `text(JSON.stringify(await tools.mcp__tutulab__project_read({ path: 'project/answer.ts' })));`,
+          `text(JSON.stringify(await tools.mcp__tutulab__task_create(${JSON.stringify(task)})));`,
           `text('EXEC_COMMAND:' + typeof tools.exec_command);`,
           `try { text('PATCH:' + JSON.stringify(await tools.apply_patch(${JSON.stringify(`*** Begin Patch\n*** Add File: ${escaped}\n+escaped\n*** End Patch\n`)}))); } catch (error) { text('PATCH_ERROR:' + String(error)); }`
         ].join('\n')
         return [{ type: 'custom_tool_call', id: 'ctc_1', call_id: 'call_exec', name: 'exec', input: script }]
       }
       const [name, args] = all.length === 1 ? ['project_read', { path: 'project/answer.ts' }] : ['task_create', task]
-      return [{ type: 'function_call', id: `fc_${all.length}`, call_id: `call_${all.length}`, namespace: 'mcp__antumi', name, arguments: JSON.stringify(args) }]
+      return [{ type: 'function_call', id: `fc_${all.length}`, call_id: `call_${all.length}`, namespace: 'mcp__tutulab', name, arguments: JSON.stringify(args) }]
     })
     await ask(channelLaunch(repo, port, modelId), workspace, 'task', null, 'Read answer.ts, then file a task to fix it.')
 
     const results = toolOutputs(requests).join('\n')
     expect(results, results).toContain('export const answer = 42')
-    expect(results).toContain('已在 Antumi 里建好任务')
+    expect(results).toContain('已在 tutuLab 里建好任务')
     expect(results).toContain('Fix answer')
     const snapshot = JSON.stringify(requests)
     expect(snapshot).not.toContain('requires approval')

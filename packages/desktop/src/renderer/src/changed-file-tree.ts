@@ -1,4 +1,4 @@
-import type { ChangedFile } from '@antumi/protocol'
+import type { ChangedFile } from '@tutulab/protocol'
 
 export type ChangedFileNode =
   | { kind: 'folder'; name: string; path: string; children: ChangedFileNode[] }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AgentCall, type ChatItem } from '@antumi/protocol'
+import { AgentCall, type ChatItem } from '@tutulab/protocol'
 import { chatBlocks, type ChatBlock } from './chat-state'
 import { agentResultCallIds } from './delegation-delivery'
 import { withDelegations } from './delegation-timeline'
@@ -12,7 +12,7 @@ const call = AgentCall.parse({ result: null, error: null, delivered: false,
 const base = { stageId: 'stage', revision: 1 }
 const user = (id: string, at: number): ChatItem => ({ ...base, kind: 'user', id, at, text: 'work', images: [] })
 const reply = (id: string, at: number): ChatItem => ({ ...base, kind: 'assistant', id, at, text: 'answer', streaming: false })
-const dispatch = (output: string | null = null): Extract<ChatItem, { kind: 'tool' }> => ({ ...base, kind: 'tool', id: 'dispatch', at: 10, name: 'mcp__antumi__antumi_agent_dispatch', title: 'Delegate', input: JSON.stringify({ ref: 'review' }), output, status: 'done', diffs: [] })
+const dispatch = (output: string | null = null): Extract<ChatItem, { kind: 'tool' }> => ({ ...base, kind: 'tool', id: 'dispatch', at: 10, name: 'mcp__tutulab__tutulab_agent_dispatch', title: 'Delegate', input: JSON.stringify({ ref: 'review' }), output, status: 'done', diffs: [] })
 const grouped = (items: ChatItem[], foldTurns = true) => chatBlocks(items.map((item) => ({ kind: 'item' as const, item })), { foldTurns })
 const cards = (blocks: ChatBlock[]) => blocks.filter((block) => block.kind === 'delegation')
 const itemsIn = (block: ChatBlock): ChatItem[] => block.kind === 'entry' ? (block.entry.kind === 'item' ? [block.entry.item] : []) : block.kind === 'fold' ? block.blocks.flatMap(itemsIn) : 'tools' in block ? [...block.tools] : []

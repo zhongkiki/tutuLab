@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useRef, useState } from 'react'
-import { canAddConversationProject, checkEditAdditionalProjects, checkSwitchBranch, MAX_TASK_REPOS, type Conversation, type ProjectChoice } from '@antumi/protocol'
+import { canAddConversationProject, checkEditAdditionalProjects, checkSwitchBranch, MAX_TASK_REPOS, type Conversation, type ProjectChoice } from '@tutulab/protocol'
 import { perform, useCore } from '../core-store'
 import { askConfirm } from '../confirm-dialog'
 import { canPickFolder, pickFolder } from '../desktop-bridge'

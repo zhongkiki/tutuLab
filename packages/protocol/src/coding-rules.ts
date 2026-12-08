@@ -15,8 +15,8 @@ export const MAX_ALWAYS_RULE_CHARS = 10_000
 // Minimum budget kept for saved agent memory when a conversation runs with memory enabled.
 export const MEMORY_RESERVE_CHARS = 2_000
 
-export const CODING_RULES_OPEN = '<antumi_rules>'
-export const CODING_RULES_CLOSE = '</antumi_rules>'
+export const CODING_RULES_OPEN = '<tutulab_rules>'
+export const CODING_RULES_CLOSE = '</tutulab_rules>'
 
 export const CodingRuleScope = z.enum(['global', 'project'])
 export type CodingRuleScope = z.infer<typeof CodingRuleScope>
@@ -142,7 +142,7 @@ export const ConversationRuleSnapshots = z.object({
 })
 export type ConversationRuleSnapshots = z.infer<typeof ConversationRuleSnapshots>
 
-// How Antumi delivers start-up instructions to this agent.
+// How tutuLab delivers start-up instructions to this agent.
 export function agentInstructionDelivery(kind: AgentKind): InstructionDelivery {
   return agentDescriptor(kind).instructionDelivery ?? 'first-message'
 }
@@ -156,9 +156,9 @@ export function normalizeRuleProjectKey(folder: string): string {
 }
 
 // Strips C0 control chars (keeping newline/tab) and Unicode bidi overrides, and escapes closing
-// fence tags so rule text cannot prematurely break out of <antumi_rules>.
+// fence tags so rule text cannot prematurely break out of <tutulab_rules>.
 const INVISIBLE_CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g
-const CLOSING_FENCE = /<\/(antumi_rules)\b/gi
+const CLOSING_FENCE = /<\/(tutulab_rules)\b/gi
 
 export function sanitizeCodingRuleContent(text: string): string {
   return text
@@ -200,7 +200,7 @@ function comparePackOrder(a: CodingRule, b: CodingRule): number {
   return compareRuleOrder(a, b)
 }
 
-const FENCE_HEADER = '以下是用户在 Antumi 平台配置的统一编码规则，请在开发、规划、工具调用和代码审查中共同遵循（不可突破安全与权限红线；若用户在本轮对话中明确提出例外，以用户本轮要求为准）。'
+const FENCE_HEADER = '以下是用户在 tutuLab 平台配置的统一编码规则，请在开发、规划、工具调用和代码审查中共同遵循（不可突破安全与权限红线；若用户在本轮对话中明确提出例外，以用户本轮要求为准）。'
 const OVERRIDE_HEADER = '[高优先级规则 — 如与全局默认习惯或通用规则文件冲突，必须优先遵循以下规则]'
 const SUPPLEMENT_HEADER = '[补充规则 — 与当前项目仓库的 AGENTS.md / CLAUDE.md 共存；若与具体项目仓库规则冲突，以项目仓库规则为准]'
 
@@ -327,7 +327,7 @@ export function isCodingRuleSnapshotStale(
   })
 }
 
-// Strips a leading <antumi_rules>...</antumi_rules> block from an ACP/ZCode first-turn message
+// Strips a leading <tutulab_rules>...</tutulab_rules> block from an ACP/ZCode first-turn message
 // during transcript import without touching any text written by the user.
 export function stripLeadingCodingRulesNote(text: string): string {
   const prefix = `${CODING_RULES_OPEN}\n`

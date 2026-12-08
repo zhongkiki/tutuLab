@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { channelPlatform, type ChannelPlatform, type ChannelToolSpec, type DocLocation } from '@antumi/protocol'
+import { channelPlatform, type ChannelPlatform, type ChannelToolSpec, type DocLocation } from '@tutulab/protocol'
 
 // The platform's own tools a channel gives its agent, used as the bot through the platform's hosted
 // MCP (docs/CHANNEL-LOOP.md, 三). Core runs every call: the agent names the tool, core checks the

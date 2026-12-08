@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { ModelProviderProbe } from '@antumi/protocol'
+import type { ModelProviderProbe } from '@tutulab/protocol'
 import { perform, useCore } from './core-store'
 
 type Probe = { revision: number; result: ModelProviderProbe | 'running' }

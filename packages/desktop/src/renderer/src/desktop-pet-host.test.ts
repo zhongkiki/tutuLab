@@ -122,7 +122,7 @@ it('validates desktop bridge payloads and removes incoming IPC listeners', async
   let receive: (value: unknown) => void = () => {}
   const unsubscribe = vi.fn()
   const subscribe = (listener: typeof receive) => { receive = listener; return unsubscribe }
-  vi.stubGlobal('window', { antumi: {
+  vi.stubGlobal('window', { tutulab: {
     desktopPetSync: invoke, desktopPetAttention: send, desktopPetViewing: send, desktopPetOverlay: send, desktopPetInteractive: send,
     desktopPetDrag: send, desktopPetSetMini: invoke, desktopPetResetPosition: invoke, desktopPetAction: invoke,
     onDesktopPetGeometry: subscribe, onDesktopPetAttention: subscribe, onDesktopPetViewing: subscribe, onDesktopPetPositionSaved: subscribe,
@@ -167,12 +167,12 @@ it('honors platform support and forwards main window state through the desktop b
   const actual = await vi.importActual<typeof import('./desktop-bridge')>('./desktop-bridge')
   const desktopPetSync = vi.fn(async () => {})
   for (const supported of [undefined, true, false]) {
-    vi.stubGlobal('window', { antumi: { desktopPetSync, desktopPetSupported: supported } })
+    vi.stubGlobal('window', { tutulab: { desktopPetSync, desktopPetSupported: supported } })
     expect(actual.canShowDesktopPet()).toBe(supported !== false)
   }
   let receive: (alive: boolean) => void = () => {}
   const unsubscribe = vi.fn()
-  vi.stubGlobal('window', { antumi: { desktopPetSync, onDesktopPetMainState: (listener: typeof receive) => { receive = listener; return unsubscribe } } })
+  vi.stubGlobal('window', { tutulab: { desktopPetSync, onDesktopPetMainState: (listener: typeof receive) => { receive = listener; return unsubscribe } } })
   const listener = vi.fn()
   const stopListening = actual.onDesktopPetMainState(listener)
   receive(false)

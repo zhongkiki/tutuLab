@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { ChangedFile } from '@antumi/protocol'
+import type { ChangedFile } from '@tutulab/protocol'
 import {
   createDiffFileNavigation,
   flattenInspectorChanges,

@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import type { ChannelRequest } from '@antumi/protocol'
+import type { ChannelRequest } from '@tutulab/protocol'
 import { ChannelRequestDetailContent } from './ChannelRequestDetail'
 
 const request: ChannelRequest = {
@@ -28,16 +28,16 @@ describe('channel question details', () => {
 
   it('explains a failure core named in the owner\'s language instead of its diagnostic', () => {
     const html = renderToStaticMarkup(createElement(ChannelRequestDetailContent, { request: { ...request, error: 'the running daemon predates chat mode; restart it', errorReason: 'daemon-outdated' }, detail: null, error: null }))
-    expect(html).toContain('Antumi 后台（daemon）是旧版本')
+    expect(html).toContain('tutuLab 后台（daemon）是旧版本')
     expect(html).not.toContain('predates chat mode')
   })
 
   it('shows the answer and file reads of the selected question', () => {
     const html = renderToStaticMarkup(createElement(ChannelRequestDetailContent, {
       request: { ...request, state: 'answered', conversationId: 'conversation' }, error: null,
-      detail: { answer: '可以读取 Antumi。', reads: [{ tool: 'project_read', target: 'docs/CHANNELS.md', bytes: 100, at: 1 }] }
+      detail: { answer: '可以读取 tutuLab。', reads: [{ tool: 'project_read', target: 'docs/CHANNELS.md', bytes: 100, at: 1 }] }
     }))
-    expect(html).toContain('可以读取 Antumi。')
+    expect(html).toContain('可以读取 tutuLab。')
     expect(html).toContain('project_read  docs/CHANNELS.md')
     expect(html).not.toContain('没有生成回答')
   })

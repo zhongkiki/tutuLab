@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { SourceComment, SourceUpdateTarget, SourceUpdates, TaskSource } from '@antumi/protocol'
+import type { SourceComment, SourceUpdateTarget, SourceUpdates, TaskSource } from '@tutulab/protocol'
 import { perform, showSourceUpdates, useCore } from '../core-store'
 import { askConfirm } from '../confirm-dialog'
 import { t } from '../i18n'

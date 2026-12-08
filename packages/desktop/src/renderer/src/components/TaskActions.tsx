@@ -22,7 +22,7 @@ import {
   type ChatTurnActivity,
   type Task,
   type TaskStatus
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { openChatWhileStarting, perform, selectTask, setInspectorOpen, setSchedulesOpen, showTaskChanges, showView, updateTask, useChatOptionsSupported, useCodingRulesEnabled, useConversationRuleSnapshots, useCore, useSchedulesSupported, useTaskCancelSupported, useTaskLaunchSupported, useTaskRedoInPlace, useTaskRowsSupported, useWireLogShown, useWorktreesSupported, type TaskView } from '../core-store'
 import { performStart } from '../start-report'
 import { summarizeConversationRules } from '../coding-rules-presentation'

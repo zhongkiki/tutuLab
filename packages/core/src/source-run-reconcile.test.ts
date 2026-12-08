@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SourceRunStop, type SourceTransitions } from '@antumi/protocol'
+import { SourceRunStop, type SourceTransitions } from '@tutulab/protocol'
 import { RECONCILE_INTERVAL_MS, SourceRunChecks, assigneeNames, reconcile, runFacts, sendSourceRunMessage, sourceRunSent, type SourceRunFacts } from './source-run-reconcile'
 import { Rejection } from './rejection'
 

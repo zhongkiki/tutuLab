@@ -67,7 +67,7 @@ function Stop-AcpWorkers([Diagnostics.Process] $parent, [string] $image) {
     finally { if ($worker) { $worker.Dispose() } }
   }
 }
-$root = [Diagnostics.Process]::GetProcessById([int]$env:ANTUMI_ACP_LAUNCHER_PID)
+$root = [Diagnostics.Process]::GetProcessById([int]$env:TUTULAB_ACP_LAUNCHER_PID)
 try { $null = $root.Handle; Stop-AcpWorkers $root $root.MainModule.FileName } finally { $root.Dispose() }
 `
 
@@ -93,7 +93,7 @@ function stopOwnedServer() {
     if (process.platform === 'win32') {
       const shell = require('node:path').join(process.env.SystemRoot || 'C:/Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
       const stopped = spawnSync(shell, ['-NoProfile', '-NonInteractive', '-Command', ${JSON.stringify(stopWindowsAcpWorkers)}], {
-        windowsHide: true, stdio: 'ignore', timeout: 5000, env: { ...childEnv, ANTUMI_ACP_LAUNCHER_PID: String(child.pid) }
+        windowsHide: true, stdio: 'ignore', timeout: 5000, env: { ...childEnv, TUTULAB_ACP_LAUNCHER_PID: String(child.pid) }
       });
       if (stopped.status !== 0) report('Could not confirm Antigravity worker cleanup.');
       child.kill('SIGKILL');
@@ -141,7 +141,7 @@ createInterface({ input: child.stdout }).on('line', (line) => {
     send(2, 'authenticate', { methodId: 'oauth-personal' });
   } else { say('Google sign-in complete.'); finish(0); }
 });
-send(1, 'initialize', { protocolVersion: 1, clientInfo: { name: 'antumi', version: '1' }, clientCapabilities: {} });
+send(1, 'initialize', { protocolVersion: 1, clientInfo: { name: 'tutulab', version: '1' }, clientCapabilities: {} });
 `
 
 export const antigravityAccounts: AccountSupport = {

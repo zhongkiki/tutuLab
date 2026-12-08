@@ -1,4 +1,4 @@
-import type { ModelProviderPresetId } from '@antumi/protocol'
+import type { ModelProviderPresetId } from '@tutulab/protocol'
 
 // Who sells each plan, and the logo its preset is marked with (ProviderMark). Zhipu sells the same
 // plan as Z.ai abroad, under Z.ai's own logo.

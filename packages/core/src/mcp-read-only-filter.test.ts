@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { userMcpServer } from './antumi-mcp-server'
+import { userMcpServer } from './tutulab-mcp-server'
 import { ReadOnlyToolFilter } from './mcp-read-only-filter'
 
 const list = (id: number | string) => ({ jsonrpc: '2.0', id, method: 'tools/list' })

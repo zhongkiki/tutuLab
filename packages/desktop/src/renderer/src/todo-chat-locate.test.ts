@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import { findTodoChatTool, type TodoLocateQuery, type TodoToolItem } from './todo-chat-locate'
 
 const addCall = (id: string, at: number, input: unknown, output: string | null, status: TodoToolItem['status'] = 'done'): TodoToolItem => ({
@@ -8,7 +8,7 @@ const addCall = (id: string, at: number, input: unknown, output: string | null, 
   revision: 1,
   at,
   kind: 'tool',
-  name: 'mcp__antumi__user_todo_add',
+  name: 'mcp__tutulab__user_todo_add',
   title: 'add todo',
   input: input === null ? null : JSON.stringify(input),
   status,

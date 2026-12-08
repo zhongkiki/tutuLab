@@ -4,8 +4,8 @@ import { createServer } from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
 import WebSocket from 'ws'
-import { PROTOCOL_VERSION, base64Url, coreUrl, rpcSchemas, type MobileAccess, type RpcMethod } from '@antumi/protocol'
-import { keyPairFromPrivate as protocolKeyPair } from '@antumi/protocol/mobile'
+import { PROTOCOL_VERSION, base64Url, coreUrl, rpcSchemas, type MobileAccess, type RpcMethod } from '@tutulab/protocol'
+import { keyPairFromPrivate as protocolKeyPair } from '@tutulab/protocol/mobile'
 import type { SocketFactory } from '../entry/src/main/ets/link/socket'
 import { Gateway } from '../../core/src/gateway'
 import type { GatewayLauncher } from '../../core/src/mobile-service'
@@ -89,7 +89,7 @@ function inProcess(onPort: (port: number) => void): GatewayLauncher {
 }
 
 // A port nothing listens on: the pairing code carries the configured port, and the default one
-// may be the real Antumi's on this machine.
+// may be the real tutuLab's on this machine.
 async function freePort(): Promise<number> {
   const probe = createServer()
   await new Promise<void>((resolve) => probe.listen(0, '127.0.0.1', resolve))
@@ -110,10 +110,10 @@ export interface TestComputer {
 // harmonyPush: the computer pushes to HarmonyOS phones through it, and says so in its features;
 // features: what else it says it does.
 export async function startComputer(implemented: Partial<RpcHandlers>, harmonyPush: HarmonyPushSender | null = null, features: string[] = []): Promise<TestComputer> {
-  const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-harmony-'))
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-harmony-'))
   // The task store migrates the database the mobile store shares.
-  const tasks = new TaskStore(path.join(dir, 'antumi.db'))
-  const store = new MobileStore(path.join(dir, 'antumi.db'))
+  const tasks = new TaskStore(path.join(dir, 'tutulab.db'))
+  const store = new MobileStore(path.join(dir, 'tutulab.db'))
   let mobile: MobileService
   let port = 0
   const all: Partial<RpcHandlers> = {

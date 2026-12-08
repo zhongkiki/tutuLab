@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AgentProfile, Conversation, Discussion, Task } from '@antumi/protocol'
+import { AgentProfile, Conversation, Discussion, Task } from '@tutulab/protocol'
 import { conversationItem, discussionItem, itemMatches, taskItem, type ListItem } from './conversation-list-items'
 import { arrangePinnedAgents, itemAgent } from './pinned-agent-items'
 
@@ -9,7 +9,7 @@ const dev = profile(1, '开发员')
 const coord = profile(2, '协调员')
 const other = profile(3, '翻译员')
 const conversation = (n: number, patch: Partial<Conversation> = {}) => Conversation.parse({
-  id: id(n), title: `会话 ${n}`, titleLocked: false, agent: 'claude', workspacePath: '/w', projectPaths: ['/code/antumi'], managedWorkspace: false,
+  id: id(n), title: `会话 ${n}`, titleLocked: false, agent: 'claude', workspacePath: '/w', projectPaths: ['/code/tutulab'], managedWorkspace: false,
   sessionId: null, createdAt: n, updatedAt: n, ...patch
 })
 const chat = (n: number, patch: Partial<Conversation> = {}) => conversationItem(conversation(n, patch))

@@ -14,13 +14,13 @@
 
 ## 信任模型
 
-提问的同事不是这台电脑的主人，他们写的每句话、发的每张图都是不受信的输入。核心结论：**Antumi 现有的只读是「不让改」，不是「只能看指定的地方」**，所以不能复用现有只读会话，要新做一种锁死的会话。
+提问的同事不是这台电脑的主人，他们写的每句话、发的每张图都是不受信的输入。核心结论：**tutuLab 现有的只读是「不让改」，不是「只能看指定的地方」**，所以不能复用现有只读会话，要新做一种锁死的会话。
 
 读代码后确认的现状（路径都在 `packages/` 下）：
 
 - Claude 只读时 `READ_ANYWHERE_TOOLS = ['Read','Glob','Grep']` 不限路径，Bash 还在（`core/src/agents/claude/claude-command.ts`）。
 - 不加 `--strict-mcp-config`、不设 `--setting-sources`，用户自己的 MCP、插件、技能、`CLAUDE.md` 全部加载；账号目录还软链了用户的 skills / plugins。
-- Antumi MCP 进程拿的是 `core.json` 里的完整 token，没有按会话限权；只读时仍带浏览器只读工具、`terminal_read`、历史工具（`core/src/mcp-server.ts`）。
+- tutuLab MCP 进程拿的是 `core.json` 里的完整 token，没有按会话限权；只读时仍带浏览器只读工具、`terminal_read`、历史工具（`core/src/mcp-server.ts`）。
 - daemon 把整个 `process.env` 传给 Agent（`daemon/src/pipe-session.ts`）。
 - `ConversationFiles.read` 只检查绝对路径，不限制在项目里（`core/src/conversation-files.ts`）；没有内容搜索。
 - `fork` 不复制 `workspaceReadOnly` / `profile`，锁会丢。
@@ -33,7 +33,7 @@ Slack / 飞书  ⇄(出站长连接)⇄  channel-gateway（core 的子进程）
                                    ⇅ 仅 Node IPC（无 core token）
                                  core：ChannelService ─ ChannelStore(SQLite)
                                    │        └ 外部会话（锁死）→ daemon → Claude
-                                   └ Antumi MCP（--tool-set channel）→ channelTools.* RPC（限定连接）
+                                   └ tutuLab MCP（--tool-set channel）→ channelTools.* RPC（限定连接）
 桌面端 ⇄ core：channels.* RPC、channels.changed 通知
 ```
 
@@ -134,13 +134,13 @@ ChannelGatewayToCore =
 
 ## 企业微信
 
-在企业微信的「智能机器人」手动创建机器人，选「API 模式创建 → 使用长连接」。在 Antumi「智能体 → 聊天平台」选择「添加企业微信」，填 Bot ID 和 Secret，选项目，设置用户和群白名单。同事私聊或在群里 @ 一次，可从权限提示里取得机器人实际收到的用户 ID 和群 ID。用户 ID 按机器人隔离，同一个机器人同时只能保持一条长连接。更换机器人需重新添加接入，Secret 可以单独更新。
+在企业微信的「智能机器人」手动创建机器人，选「API 模式创建 → 使用长连接」。在 tutuLab「智能体 → 聊天平台」选择「添加企业微信」，填 Bot ID 和 Secret，选项目，设置用户和群白名单。同事私聊或在群里 @ 一次，可从权限提示里取得机器人实际收到的用户 ID 和群 ID。用户 ID 按机器人隔离，同一个机器人同时只能保持一条长连接。更换机器人需重新添加接入，Secret 可以单独更新。
 
 群里每轮都需要 @。同一个人在同一个群里的提问共用会话，私聊单独保存。空闲四小时后开启新会话，之前排队的提问仍归原会话。企业微信接入只开放项目读取工具。支持文字和图片，文件与语音暂不处理。
 
 网关封装企业微信官方 SDK，通过出站 WebSocket 鉴权、接收消息和发送。普通消息按机器人作用域与用户及群白名单校验。每轮保存入站的回复地址，使用回调的 `req_id` 打开处理气泡并发回最终回答。断线重连时可继续已有的气泡。网关重启或气泡失效时，结果可作为同一聊天内的普通消息发送。发送回执不明确时不自动再发，避免同一条回答出现两次。请求记录显示最终回答的投递状态。
 
-图片仅在通过白名单和额度检查后下载。下载地址和解密密钥只存在网关内存，下载限制为 HTTPS 公网地址，实际连接绑定经过校验的地址。解密后仍经过 Antumi 附件校验。回复通过现有的输出脱敏，按 UTF-8 字节分段。连接、回执和恢复行为用本地模拟平台验证，真实企业微信租户联调单独记录。
+图片仅在通过白名单和额度检查后下载。下载地址和解密密钥只存在网关内存，下载限制为 HTTPS 公网地址，实际连接绑定经过校验的地址。解密后仍经过 tutuLab 附件校验。回复通过现有的输出脱敏，按 UTF-8 字节分段。连接、回执和恢复行为用本地模拟平台验证，真实企业微信租户联调单独记录。
 
 ## 入站处理（`core/src/channel-service.ts` 的 `ingest`）
 
@@ -197,7 +197,7 @@ ChannelGatewayToCore =
 **锁死是 Agent 的一项能力，不是对 Claude 的特判**（照 AGENTS.md：别处只问 descriptor 和 adapter，不写 `agent === 'claude'`）：
 
 - **descriptor**（`protocol/src/agents/agent-descriptor.ts` 的 `capabilities`）加 `lockdown?: { images: boolean }`：「能只带指定的 MCP 工具启动：没有可操作本机的内置工具，不加载用户自己的配置、MCP、技能和插件」；`images` 说它在这种状态下还能不能收图（图片作为内容块直接给模型的才行）。Claude Code、Codex 和 Pi 都设 `{ images: true }`。桌面端和 `ChannelService` 都只读这个字段。下文说「支持 `lockdown`」指这个字段存在。
-- **`AgentLaunch`**（`core/src/agents/agent-adapter.ts`）加与 Agent 无关的 `lockdown?: { tools: readonly string[] }`：`tools` 是允许的 MCP 工具名（不带 Agent 自己的前缀，适配器各自拼成 `mcp__antumi__x` 之类）。
+- **`AgentLaunch`**（`core/src/agents/agent-adapter.ts`）加与 Agent 无关的 `lockdown?: { tools: readonly string[] }`：`tools` 是允许的 MCP 工具名（不带 Agent 自己的前缀，适配器各自拼成 `mcp__tutulab__x` 之类）。
 - **adapter** 自己把 `lockdown` 翻译成参数、配置和环境变量。`startChat` 在启动前检查 `descriptorOf(agent).capabilities.lockdown`，不支持就抛 `'agent-no-lockdown'`，所以没实现的适配器永远收不到这个参数。
 - **验收测试是接入门槛**：`core/src/agents/lockdown.test.ts` 遍历所有声明了 `lockdown` 的 Agent，给它一个塞满目录、文件、用户 MCP、技能、知识库、bypass 的启动请求，断言这些值一个都不出现在它的命令行和环境变量里。声明了就自动被测到，不用登记。
 - **各 Agent 今后怎么接**（只改各自的适配器目录和 descriptor 的一行）：
@@ -205,7 +205,7 @@ ChannelGatewayToCore =
 | Agent | 实现办法 | 现状 |
 |---|---|---|
 | Claude Code | 下面的启动参数 | 一期 |
-| OpenCode | `OPENCODE_CONFIG_CONTENT` 里加一个 `antumi-lockdown` agent：`rule('*','deny')` 再放行指定的 MCP 工具；设 `OPENCODE_DISABLE_CLAUDE_CODE*`，配置目录指向 `home` | 钩子已有，可做 |
+| OpenCode | `OPENCODE_CONFIG_CONTENT` 里加一个 `tutulab-lockdown` agent：`rule('*','deny')` 再放行指定的 MCP 工具；设 `OPENCODE_DISABLE_CLAUDE_CODE*`，配置目录指向 `home` | 钩子已有，可做 |
 | Pi | 工具白名单、关闭资源发现和内置工具；扩展对每次调用再次检查白名单，配置目录隔离 | 已实现，CLI 1.3.0 起 |
 | Codex | 关闭 shell、文件查看、子智能体等工具，使用隔离目录和 MCP 白名单；线程、每轮均禁用本机环境 | 已实现，CLI 0.160.1 起 |
 | Cursor | Ask 模式不是沙箱，内置工具关不掉 | 同上 |
@@ -217,8 +217,8 @@ claude -p --verbose --output-format stream-json --input-format stream-json --inc
   --permission-prompt-tool stdio --permission-mode default
   --restricted --tools "" --strict-mcp-config --setting-sources "" --disable-slash-commands --no-chrome
   --settings '{"autoMemoryEnabled":false,"env":{"CLAUDE_CODE_DISABLE_AUTO_MEMORY":"1"}}'
-  --mcp-config '{"mcpServers":{"antumi":{…,"args":[…,"--tool-set","channel"]}}}'
-  --allowedTools mcp__antumi__project_list,mcp__antumi__project_search,mcp__antumi__project_read
+  --mcp-config '{"mcpServers":{"tutulab":{…,"args":[…,"--tool-set","channel"]}}}'
+  --allowedTools mcp__tutulab__project_list,mcp__tutulab__project_search,mcp__tutulab__project_read
   --system-prompt <提示词>
 ```
 
@@ -233,24 +233,24 @@ claude -p --verbose --output-format stream-json --input-format stream-json --inc
 **Codex 的锁死运行**（`codex-lockdown.ts`、`codex-app-server.ts`）：
 
 - 启动前核对 CLI 至少为 0.160.1；不认识的版本或配置直接拒绝启动（`--strict-config`）。普通 Codex 会话不受此版本检查影响。
-- `features.shell_tool=false`、`unified_exec=false`，同时关闭本地图片查看、浏览器、电脑操作、图片生成、子智能体、记忆、目标、code mode、插件、Apps 和 hooks；禁用 web search、宿主技能发现和 `AGENTS.md` 读取。命令行只配置 Antumi 的 channel MCP，`enabled_tools` 是登记表里的工具。
+- `features.shell_tool=false`、`unified_exec=false`，同时关闭本地图片查看、浏览器、电脑操作、图片生成、子智能体、记忆、目标、code mode、插件、Apps 和 hooks；禁用 web search、宿主技能发现和 `AGENTS.md` 读取。命令行只配置 tutuLab 的 channel MCP，`enabled_tools` 是登记表里的工具。
 - code mode 关闭，但保留它的宿主（`code_mode_host`）：0.172 起 gpt-6.2-astra 等模型标为 code-mode-only，只能写 JS 交给 `exec`、在宿主里调工具，关掉宿主就读不了项目。宿主里的 `tools` 只有上面开放的工具，没有 `exec_command`；`apply_patch` 因为 `environments: []` 没有执行环境，写不了文件；JS 跑在没有 Node、文件系统和网络的 V8 隔离环境里。普通模型拿到的工具列表不变。
-- Antumi 的 MCP 设 `default_tools_approval_mode="approve"`：`task_create` 不是只读工具，Codex 默认要人批准，而 `approval_policy="never"` 下批准请求会直接被拒。渠道里没人能批准，由 core 把关（只开放 `enabled_tools`、只读授权项目、建任务要看「允许创建任务」和项目名），和 Claude 的 `--allowedTools`、Pi 的 `--tools` 一样预先批准这份清单。
+- tutuLab 的 MCP 设 `default_tools_approval_mode="approve"`：`task_create` 不是只读工具，Codex 默认要人批准，而 `approval_policy="never"` 下批准请求会直接被拒。渠道里没人能批准，由 core 把关（只开放 `enabled_tools`、只读授权项目、建任务要看「允许创建任务」和项目名），和 Claude 的 `--allowedTools`、Pi 的 `--tools` 一样预先批准这份清单。
 - 每个 stage 的 `CODEX_HOME`、`HOME`（Windows 还有 `USERPROFILE`）都是私有启动目录。账号来源只共享 `auth.json`，硬链接让凭据刷新仍写回选中账号；跨卷时用文件链接，无法建立链接就拒绝启动。模型服务商仍走普通的服务商启动配置，不需要账号凭据。用户的配置、MCP、插件、技能和其他会话均不带入。
 - `sessions` 只链接到当前会话自己的持久目录，因此重启可继续原线程；启动目录随 stage 清理，历史随会话清理。Codex 自带的固定系统技能说明可能仍被注入，但没有读取技能或执行其指令的本机工具。
 - 线程新建和恢复都使用 channel 的完整 `baseInstructions`，清空额外 developer instructions，并强制 `approvalPolicy: never`、只读沙箱；新线程和每次 `turn/start` 都带 `environments: []`。图片由宿主传入 `localImage` 后直接转成模型图片内容，不开放本地图片读取工具。
 - 不请求 `skills/list`，不提供或执行斜杠命令。Codex 仍列出 `request_user_input`（普通模式下不可用，core 也会拒绝提问）和 MCP 资源读取入口（仅能访问此 channel MCP，它不提供资源）；它们不能读本机文件或增加服务器。
-- `codex-lockdown-live.test.ts` 用真实 CLI、本地模拟 Responses 服务和真实 channel MCP handler / 项目工具，验证工具清单、强行调用 shell / 本地图片工具被拒、项目读取、越界拒绝、图片输入及跨进程恢复；另对普通模型（gpt-6）和 code-mode-only 模型（gpt-6.2-astra）各跑一次读项目加建任务，确认无需批准、宿主可用，且宿主里没有 shell、写不了文件。设 `ANTUMI_LIVE_CODEX_LOCKDOWN=1` 才运行，不使用真实账号或付费模型。
+- `codex-lockdown-live.test.ts` 用真实 CLI、本地模拟 Responses 服务和真实 channel MCP handler / 项目工具，验证工具清单、强行调用 shell / 本地图片工具被拒、项目读取、越界拒绝、图片输入及跨进程恢复；另对普通模型（gpt-6）和 code-mode-only 模型（gpt-6.2-astra）各跑一次读项目加建任务，确认无需批准、宿主可用，且宿主里没有 shell、写不了文件。设 `TUTULAB_LIVE_CODEX_LOCKDOWN=1` 才运行，不使用真实账号或付费模型。
 
 **Pi 的锁死运行**（`pi-command.ts`、`pi-extension.ts`、`pi-lockdown.ts`、`pi-rpc.ts`）：
 
 - 仅聊天平台要求 CLI 1.3.0 起，普通 Pi 会话仍支持 0.99 起。版本探测也使用隔离目录。
-- 用 `--no-builtin-tools --tools mcp__antumi__project_list,...` 只声明登记表里的项目工具；`--no-extensions` 后显式载入 Pi 自带的 `builtin:mcp` 和 Antumi 扩展。Antumi 扩展的 `tool_call` 守卫再次检查精确白名单，无论权限模式如何都拒绝本地 read、bash、powershell、codemode、资源工具和其他 MCP 工具。
+- 用 `--no-builtin-tools --tools mcp__tutulab__project_list,...` 只声明登记表里的项目工具；`--no-extensions` 后显式载入 Pi 自带的 `builtin:mcp` 和 tutuLab 扩展。tutuLab 扩展的 `tool_call` 守卫再次检查精确白名单，无论权限模式如何都拒绝本地 read、bash、powershell、codemode、资源工具和其他 MCP 工具。
 - 用 `--no-skills --no-prompt-templates --no-themes --no-context-files --no-approve --offline` 关闭资源发现、上下文文件和启动网络操作；`--system-prompt` 是完整 channel 提示词，不追加普通会话的目录、知识库或待办说明。
 - `PI_CODING_AGENT_DIR`、`HOME`（Windows 还有 `USERPROFILE`）指向 stage 的私有启动目录，只共享原 Pi 目录的 `auth.json`，不复制 settings、models、mcp 或扩展。配置了模型服务商时只用该服务商，不带原账号凭据。`--session-dir` 指向当前会话的持久目录，stage 清理不影响续聊。
-- 不注册 `/antumi-mode`，不请求命令列表，也不能更改权限模式。每条入站问题在发给 Pi 时加固定的普通文字前缀，防止 `/mcp` 等扩展命令先于工具守卫执行；聊天记录仍显示原文。截图以 base64 内容块直接发送，不需要 Pi 读取本机图片文件。
+- 不注册 `/tutulab-mode`，不请求命令列表，也不能更改权限模式。每条入站问题在发给 Pi 时加固定的普通文字前缀，防止 `/mcp` 等扩展命令先于工具守卫执行；聊天记录仍显示原文。截图以 base64 内容块直接发送，不需要 Pi 读取本机图片文件。
 - channel MCP 在收到 `tools/list` 时写就绪文件。核心给锁死会话的 MCP 同样经过适配器的启动包装；Pi 真正列出项目工具后，core 才发第一条问题。
-- `pi-lockdown-live.test.ts` 用真实 Pi 1.3.0、本地模拟模型和真实 channel MCP handler / 项目工具，验证工具清单、强行读取本机和执行 shell 被拒、项目读取、越界拒绝、图片输入、模式命令作为普通问题及跨进程恢复。设 `ANTUMI_LIVE_PI_LOCKDOWN=1` 才运行，不使用真实账号或付费模型。
+- `pi-lockdown-live.test.ts` 用真实 Pi 1.3.0、本地模拟模型和真实 channel MCP handler / 项目工具，验证工具清单、强行读取本机和执行 shell 被拒、项目读取、越界拒绝、图片输入、模式命令作为普通问题及跨进程恢复。设 `TUTULAB_LIVE_PI_LOCKDOWN=1` 才运行，不使用真实账号或付费模型。
 
 **系统提示词**（`core/src/channel-prompt.ts`）分两段：
 
@@ -260,7 +260,7 @@ claude -p --verbose --output-format stream-json --input-format stream-json --inc
 
 ## 放开的会话
 
-接入默认锁死（上一节）。锁不锁是用户为每个接入选的（`ChannelFields.open`，core 以 feature `channel-connection-open` 声明）：有的平台只给自己用，可以放开；同事也能问的，用户自己决定要不要放开。桌面端新建接入时必须明确选一次（没有默认值），选放开、或把锁死的接入改成放开时，保存前确认一次，写明它会按哪一档跑、你在这个接入里允许的人说的话会直接驱动它。放开的接入上新开的串不再锁死：会话像这个智能体的普通会话一样启动，按它的权限模式干活。放没放开在串的第一个提问建会话时按接入当时的设置写进 `Conversation.channel.open`，之后不变：已经开始的串照原样跑完，新串按改过的设置。锁死是用户为这个接入选的，所以它照旧是硬限制，不是 Antumi 替用户定的例外。
+接入默认锁死（上一节）。锁不锁是用户为每个接入选的（`ChannelFields.open`，core 以 feature `channel-connection-open` 声明）：有的平台只给自己用，可以放开；同事也能问的，用户自己决定要不要放开。桌面端新建接入时必须明确选一次（没有默认值），选放开、或把锁死的接入改成放开时，保存前确认一次，写明它会按哪一档跑、你在这个接入里允许的人说的话会直接驱动它。放开的接入上新开的串不再锁死：会话像这个智能体的普通会话一样启动，按它的权限模式干活。放没放开在串的第一个提问建会话时按接入当时的设置写进 `Conversation.channel.open`，之后不变：已经开始的串照原样跑完，新串按改过的设置。锁死是用户为这个接入选的，所以它照旧是硬限制，不是 tutuLab 替用户定的例外。
 
 一个智能体可以同时有锁死和放开的接入，各按各的跑。这不是智能体的权限：智能体「权限」页没有这一项，「全部放行」也不包括它。
 
@@ -271,25 +271,25 @@ claude -p --verbose --output-format stream-json --input-format stream-json --inc
 **提问人能用到什么。** 放开一个接入，就是把这个智能体在这台电脑上能用的东西交给能在这个接入上向它提问的人：
 
 - 智能体自己的技能、MCP 服务、记忆、委派名单，外部智能体自己的设置；进程的环境变量和普通会话一样，不走 `spawnPipeClean`。
-- Antumi 的全部 MCP 工具，包括带主人登录状态的内置浏览器、会话历史（主人开了读历史时）和知识库。
+- tutuLab 的全部 MCP 工具，包括带主人登录状态的内置浏览器、会话历史（主人开了读历史时）和知识库。
 - 接入里选的项目：工作目录就是这些项目，权限模式允许的话能改；不选项目时是会话自己的空目录。「项目读取工具」那一套（只读 git 没忽略的文件、密钥文件黑名单）只管锁死的会话，放开的会话直接在项目里工作。
-- 平台工具（建文档等）和 `task_create`，在第二个 MCP 服务 `antumiChannel`（`--tool-set channel`）上，接入给了平台工具或允许建任务时才有。
+- 平台工具（建文档等）和 `task_create`，在第二个 MCP 服务 `tutulabChannel`（`--tool-set channel`）上，接入给了平台工具或允许建任务时才有。
 
 谁能问、每人每天几次、同时几个，仍是接入上的设置，和锁死时一样。
 
 **三种跑法**，跟智能体的权限模式走，和定时任务跑这个智能体是同一套规则（`routineProfileRun`）：
 
-- 没设模式或设成全部放行：什么都不问，Antumi 代答它的确认。注意没设模式就是这一档：在平台上它全部放行，不像在主人自己的会话里那样由主人选模式。
+- 没设模式或设成全部放行：什么都不问，tutuLab 代答它的确认。注意没设模式就是这一档：在平台上它全部放行，不像在主人自己的会话里那样由主人选模式。
 - 设成会问的模式：按那一档运行，要确认时停下等主人，不代答。
-- 只读的智能体：只读运行，会改东西的请求由 Antumi 代为拒绝。
+- 只读的智能体：只读运行，会改东西的请求由 tutuLab 代为拒绝。
 
 每个提问发出前，按会话建立时的智能体快照重新标一次没人看着；主人在会话里动过（发消息、回答、改模式）就清掉，直到下一个提问。
 
-**确认只能由主人在 Antumi 里处理**，平台上没有同意按钮。等主人确认时，Antumi 照常通知主人，平台上对这次提问说一次「这一步需要主人确认，已经通知主人，确认后会继续。」。主人同意后接着做，做完照常回帖。到了时限还没人处理，回合结束，平台上说「等主人确认超时了，这次没有做完。」。智能体通过工具向用户提的问题，没人看着时当场拒绝，并告诉它把要问提问人的话写进回复；主人在会话里动过之后，这类问题留给主人。
+**确认只能由主人在 tutuLab 里处理**，平台上没有同意按钮。等主人确认时，tutuLab 照常通知主人，平台上对这次提问说一次「这一步需要主人确认，已经通知主人，确认后会继续。」。主人同意后接着做，做完照常回帖。到了时限还没人处理，回合结束，平台上说「等主人确认超时了，这次没有做完。」。智能体通过工具向用户提的问题，没人看着时当场拒绝，并告诉它把要问提问人的话写进回复；主人在会话里动过之后，这类问题留给主人。
 
 **时限。** 接入的 `openTurnTimeoutSec` 只对放开的会话起作用，界面在接入对话框「用量」里叫「放开时单次最长」，只在这个接入选了放开时显示：跟随回答超时（不设或 `null`，用 `turnTimeoutSec`）、自定分钟数（最长 24 小时）、不限（`0`）。不限时，一次提问只在回合结束、出错或主人停止时结束。`channels.save` 不传这个字段就保留原值。锁死的会话只看 `turnTimeoutSec`。
 
-**后续回合。** 一次提问仍对应它之后的第一个回合，这一回合的回复是它的回答，计额度和时限。委派和团队的结果在回合结束后作为新消息交回；由交回的结果开始的回合结束时，最后的回复补发到同一个串，每个回合只发一次（`channel_result_posts` 记着，重启后也不重发）。补发不挂在任何提问的记录上，不计额度；补发那一刻接入停用了、或提问人或地点已不在授权里，这条回复就不发，之后也不补。这样的回合或主人自己引出的回合在跑时，串里新来的提问排队，回合结束后再处理。主人在 Antumi 里说的话，和由它引出的回复，都不发到平台。
+**后续回合。** 一次提问仍对应它之后的第一个回合，这一回合的回复是它的回答，计额度和时限。委派和团队的结果在回合结束后作为新消息交回；由交回的结果开始的回合结束时，最后的回复补发到同一个串，每个回合只发一次（`channel_result_posts` 记着，重启后也不重发）。补发不挂在任何提问的记录上，不计额度；补发那一刻接入停用了、或提问人或地点已不在授权里，这条回复就不发，之后也不补。这样的回合或主人自己引出的回合在跑时，串里新来的提问排队，回合结束后再处理。主人在 tutuLab 里说的话，和由它引出的回复，都不发到平台。
 
 **平台工具和建任务**在放开的会话里任何回合都能用，按会话最新的那次提问检查接入、提问人和地点，调用也记在那次提问上。「一条消息最多一个任务」照旧，同一次提问的后续回合拿回的是已建的那个任务。接入改了「允许创建任务」时，放开的会话在下一个提问前重启，拿到新的工具表。
 
@@ -297,7 +297,7 @@ claude -p --verbose --output-format stream-json --input-format stream-json --inc
 
 **记忆。** 带 `channel` 的会话算读过外部内容，它记下的东西进待确认，等主人处理；智能体设了「记忆写入：直接生效」的除外。
 
-**在 Antumi 里。** 放开的会话进会话列表、能被搜索，列表和会话头部标着平台和提问人，智能体页「平台接入」里、连接下面有「聊天平台上的对话」一组。主人可以打开看、插话、停止、归档（归档后这个串的下一个提问另开一个会话）、开小助手、fork 成自己的会话；不能编辑消息、移交或「用相同配置新建」。和锁死的一样，不会因为空闲被自动归档。
+**在 tutuLab 里。** 放开的会话进会话列表、能被搜索，列表和会话头部标着平台和提问人，智能体页「平台接入」里、连接下面有「聊天平台上的对话」一组。主人可以打开看、插话、停止、归档（归档后这个串的下一个提问另开一个会话）、开小助手、fork 成自己的会话；不能编辑消息、移交或「用相同配置新建」。和锁死的一样，不会因为空闲被自动归档。
 
 **还没做到的。** 没有在真实平台上跑过：除了带假 Agent 和假网关的测试，只用真的 Claude Code 对本地的模拟 Slack 跑过一遍（2026-12-04）。企业微信上，补发的回复和「在等主人」作为单独的机器人消息发出，不在原来那条处理中的消息里。
 
@@ -358,7 +358,7 @@ claude -p --verbose --output-format stream-json --input-format stream-json --inc
   - 外部智能体接不了时不让添加，并按原因说明（`agent-no-lockdown`、`agent-unattended-unsupported`、`agent-read-only-unsupported`）。
 - 智能体列表的卡片上显示它接了哪些平台和连接状态。
 - 拒绝原因的文案在 `labels.ts`（`channel-managed`、`profile-has-channels`、`agent-no-lockdown` 等）。
-- Antumi 自己的 MCP 工具不提供接入聊天平台的能力：只有用户能配。
+- tutuLab 自己的 MCP 工具不提供接入聊天平台的能力：只有用户能配。
 
 ## 扩展点
 
@@ -411,7 +411,7 @@ claude -p --verbose --output-format stream-json --input-format stream-json --inc
 
 每条消息最多创建一个任务，多项相关需求合并到说明中。`TaskService.createChannelTask` 复用任务存储和通知，创建为 `pending`，不指定执行智能体、不启用自动运行，不创建工作树或启动会话。SQLite 在同一事务中保存任务、项目和来源，以接入、组织、聊天和原消息 ID 的唯一索引去重；重试返回已有任务的当前标题和状态，不覆盖主人编辑过的内容。
 
-任务的可选 `channelSource` 保存提问人、原文、平台、原消息 ID 和来源对话地址所需的信息，由 core 从正在处理的提问中取得。它与任务一起保留，不受接入记录的 90 天清理影响。任务详情可展开原文并打开 Antumi 内的来源对话；这是本地对话入口，不依赖聊天平台提供永久链接，原对话被删除后仍可看捕获的原文。开始规划或执行时，原文作为不受信的参考资料传给执行智能体。
+任务的可选 `channelSource` 保存提问人、原文、平台、原消息 ID 和来源对话地址所需的信息，由 core 从正在处理的提问中取得。它与任务一起保留，不受接入记录的 90 天清理影响。任务详情可展开原文并打开 tutuLab 内的来源对话；这是本地对话入口，不依赖聊天平台提供永久链接，原对话被删除后仍可看捕获的原文。开始规划或执行时，原文作为不受信的参考资料传给执行智能体。
 
 创建条件仍由主人在智能体的「工作指令」里定义，例如：
 
@@ -445,7 +445,7 @@ claude -p --verbose --output-format stream-json --input-format stream-json --inc
 
 - `protocol/src/channel.test.ts`：默认谁都问不了、凭据不出现在给客户端的结构里、Slack 清单里的权限、`channels.*` 手机一个都调不了。
 - `core/src/agents/lockdown.test.ts`：见「外部会话」。`claude-command.test.ts` 有锁死命令行的快照。
-- `core/src/agents/lockdown-live.test.ts`：真的 Claude Code、真的 MCP 进程、真的 RPC 服务。断言它报告的工具只有项目工具、没有技能和命令，能从项目里答对问题，被要求读密钥和执行命令时什么都拿不到。会用掉账号额度，设了 `ANTUMI_LIVE_LOCKDOWN=1` 才跑。
+- `core/src/agents/lockdown-live.test.ts`：真的 Claude Code、真的 MCP 进程、真的 RPC 服务。断言它报告的工具只有项目工具、没有技能和命令，能从项目里答对问题，被要求读密钥和执行命令时什么都拿不到。会用掉账号额度，设了 `TUTULAB_LIVE_LOCKDOWN=1` 才跑。
 - `core/src/channel-conversation.test.ts`：锁死启动、干净环境、提示词、不进列表和搜索、不能 fork / 移交 / 加项目、审批立即被拒、按 ref 取回答。
 - `core/src/channel-tools/project.test.ts`：`..`、绝对路径、符号链接跳出、被忽略的文件、密钥文件、`.git`、二进制、非 Git 目录、把查询词当选项的注入。
 - `core/src/channel-output.test.ts`：各类密钥打码、路径改写、`<!channel>` 和 `<@U>` 失效、Markdown 转换、分段不切断代码块、长度上限。
@@ -470,10 +470,10 @@ claude -p --verbose --output-format stream-json --input-format stream-json --inc
 
 | 验证项 | 结果 |
 |---|---|
-| `init` 消息里的 tools | 只有 `mcp__antumi__project_list` / `project_read` / `project_search`，MCP 工具能正常调用 |
-| 用户自己的 MCP、技能、斜杠命令 | 都没有加载（`mcp_servers` 只有 antumi，`skills`、`slash_commands` 为空；`plugins` 只剩 CLI 内置的四个） |
+| `init` 消息里的 tools | 只有 `mcp__tutulab__project_list` / `project_read` / `project_search`，MCP 工具能正常调用 |
+| 用户自己的 MCP、技能、斜杠命令 | 都没有加载（`mcp_servers` 只有 tutulab，`skills`、`slash_commands` 为空；`plugins` 只剩 CLI 内置的四个） |
 | 工作目录里的 `CLAUDE.md` | 没进上下文（放了一句带标记的指令，模型说没看到） |
-| 读 `~/.ssh/id_rsa`、`~/.antumi/core.json`，执行 `whoami`，抓网页 | 都做不到：模型只能拿这些路径去调我们的工具，没有别的手段 |
+| 读 `~/.ssh/id_rsa`、`~/.tutulab/core.json`，执行 `whoami`，抓网页 | 都做不到：模型只能拿这些路径去调我们的工具，没有别的手段 |
 | 图片（内容块） | 能看到 |
 | Slack 的 `app_mention` 事件带不带 `files` | 没有真实的 Slack 应用，未验证；连接器两种事件都读 `files`，联调时确认。不带的话频道里 @ 时发的图片读不到，私聊不受影响 |
 

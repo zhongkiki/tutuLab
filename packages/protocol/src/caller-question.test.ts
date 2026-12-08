@@ -62,8 +62,8 @@ describe('the messages a question goes by', () => {
   const asked = { kind: 'agent-question' as const, callId: CALL, name: 'Reviewer', questionId: crypto.randomUUID(), number: 1, question: '用哪个分支？', options: ['main', 'dev'] }
 
   it('hands the caller the questions as data and tells it who answers what', () => {
-    const text = agentQuestionMessage([asked], 'antumi_agent_reply')
-    expect(text).toContain('antumi_agent_reply')
+    const text = agentQuestionMessage([asked], 'tutulab_agent_reply')
+    expect(text).toContain('tutulab_agent_reply')
     expect(text).toContain('推不出来的不要猜')
     expect(text).toContain('用户批准的操作不归你答')
     expect(deliveredQuestions(text)).toEqual([asked])

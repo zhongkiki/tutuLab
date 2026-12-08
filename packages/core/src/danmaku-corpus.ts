@@ -8,7 +8,7 @@ import {
   MAX_DANMAKU_CORPUS_LINES,
   type DanmakuCorpusParams,
   type DanmakuTone
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 
 const CorpusFile = z.object({
   version: z.literal(1),
@@ -26,7 +26,7 @@ function sameLine(entry: Pick<DanmakuCorpusEntry, 'text' | 'persona'>): string {
   return `${entry.persona ?? ''}\n${entry.text.trim().toLowerCase()}`
 }
 
-// Danmaku lines kept to play again at no cost, one file per tone under ~/.antumi/danmaku, each the
+// Danmaku lines kept to play again at no cost, one file per tone under ~/.tutulab/danmaku, each the
 // newest MAX_DANMAKU_CORPUS_LINES, oldest first. Changes run one at a time.
 export class DanmakuCorpusStore {
   private chain: Promise<unknown> = Promise.resolve()

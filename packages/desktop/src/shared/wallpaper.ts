@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-export const WALLPAPER_SCHEME = 'antumi-wallpaper'
+export const WALLPAPER_SCHEME = 'tutulab-wallpaper'
 export const MAX_WALLPAPER_BYTES = 20 * 1024 * 1024
 export const WALLPAPER_EXTENSIONS = ['png', 'jpg', 'webp', 'gif', 'avif'] as const
 export type WallpaperExtension = (typeof WALLPAPER_EXTENSIONS)[number]

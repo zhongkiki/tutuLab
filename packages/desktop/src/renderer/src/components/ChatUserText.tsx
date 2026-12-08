@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { conversationReferenceParts, validChatReferences, type ChatReference } from '@antumi/protocol'
+import { conversationReferenceParts, validChatReferences, type ChatReference } from '@tutulab/protocol'
 import { textLinks } from '../text-links'
 import { ConversationReferenceLink } from './ConversationReferenceLink'
 import { ChatReferenceLink, LinkMark } from './ChatReference'

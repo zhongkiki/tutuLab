@@ -1,1 +1,1 @@
-export const AGENT_PREVIEW_SCHEME = 'antumi-agent-preview'
+export const AGENT_PREVIEW_SCHEME = 'tutulab-agent-preview'

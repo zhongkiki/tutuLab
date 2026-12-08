@@ -1525,7 +1525,7 @@ struct ChatPage {
     return found !== undefined ? found.name : say('provider_unavailable');
   }
 
-  // A provider is picked while the agent is between turns, and never for one Antumi manages.
+  // A provider is picked while the agent is between turns, and never for one tutuLab manages.
   private providerLocked(): boolean {
     const conversation = this.conversation();
     if (conversation === null) return true;

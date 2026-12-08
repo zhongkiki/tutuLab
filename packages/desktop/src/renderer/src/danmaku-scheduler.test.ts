@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { DEFAULT_DANMAKU_HOURLY_REQUESTS } from '@antumi/protocol'
+import { DEFAULT_DANMAKU_HOURLY_REQUESTS } from '@tutulab/protocol'
 import type { DanmakuActivity, DanmakuEvent } from './danmaku-events'
 import { DEFAULT_DANMAKU_PREFERENCES, type DanmakuPreferences } from './danmaku-preferences'
 import { DanmakuScheduler, nextClockHour, pickDanmakuPresentation, type DanmakuContext } from './danmaku-scheduler'

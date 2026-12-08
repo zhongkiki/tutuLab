@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react'
-import { ChatPermissionMode, checkStartMode, defaultStartMode, sourceStartMode, squadModes, startModes, type SourceTaskDraft, type TaskSource } from '@antumi/protocol'
+import { ChatPermissionMode, checkStartMode, defaultStartMode, sourceStartMode, squadModes, startModes, type SourceTaskDraft, type TaskSource } from '@tutulab/protocol'
 import { resolveModel, useProviderCatalog } from '../agent-models'
 import { perform, selectTask, setNewTaskOpen, useCore } from '../core-store'
 import { t } from '../i18n'

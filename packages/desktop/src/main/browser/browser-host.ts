@@ -2,8 +2,8 @@ import { mkdir, rm } from 'node:fs/promises'
 import path from 'node:path'
 import { app, net, session, shell, WebContentsView, type DownloadItem, type Event, type Session, type WebContents } from 'electron'
 import { chromium } from 'playwright-core'
-import { BROWSER_HOST_PROTOCOL_VERSION, writePrivateJson, type BrowserHostResult } from '@antumi/protocol/node'
-import { BROWSER_VIEWPORT, normalizeBrowserUrl, type BrowserNavigateTo, type BrowserStatus, type BrowserViewport } from '@antumi/protocol'
+import { BROWSER_HOST_PROTOCOL_VERSION, writePrivateJson, type BrowserHostResult } from '@tutulab/protocol/node'
+import { BROWSER_VIEWPORT, normalizeBrowserUrl, type BrowserNavigateTo, type BrowserStatus, type BrowserViewport } from '@tutulab/protocol'
 import * as actions from './actions'
 import { HostError } from './host-error'
 import { HostGate } from './host-gate'
@@ -20,7 +20,7 @@ import { UserInputs } from './user-input'
 import { pluginSessionRequest } from './plugin-session-request'
 
 // One session for every tab: cookies and logins outlive the app, apart from its own UI's.
-const PARTITION = 'persist:antumi-browser'
+const PARTITION = 'persist:tutulab-browser'
 // Longer than the gate's wait, so a navigation held for the user is not a timeout.
 const NAVIGATION_TIMEOUT_MS = 35_000
 const READY: BrowserStatus = { state: 'ready', running: true }
@@ -113,7 +113,7 @@ export async function startBrowserHost(slot: WindowSlot, hostFile: string, confi
   let closing = false
 
   const registry = new TabRegistry(() => server?.emit({ event: 'tabs', tabs: registry.list() }))
-  const downloads = new BrowserDownloads(path.join(app.getPath('downloads'), 'Antumi'), (downloads) => server?.emit({ event: 'downloads', downloads }), remote?.mirror ?? null)
+  const downloads = new BrowserDownloads(path.join(app.getPath('downloads'), 'tutuLab'), (downloads) => server?.emit({ event: 'downloads', downloads }), remote?.mirror ?? null)
   const tabOf = (webContentsId: number) => registry.all().find((tab) => views.get(tab.id)?.webContents.id === webContentsId) ?? null
   const onDownload = (_event: Event, item: DownloadItem, contents: WebContents) => {
     const tab = tabOf(contents.id)
@@ -258,8 +258,8 @@ export async function startBrowserHost(slot: WindowSlot, hostFile: string, confi
     contents.on('will-prevent-unload', (event) => {
       if (confirmLeave()) event.preventDefault()
     })
-    contents.on('focus', () => slot.sendToRenderer('antumi:browser-focused', { tabId: tab.id, focused: true }))
-    contents.on('blur', () => slot.sendToRenderer('antumi:browser-focused', { tabId: tab.id, focused: false }))
+    contents.on('focus', () => slot.sendToRenderer('tutulab:browser-focused', { tabId: tab.id, focused: true }))
+    contents.on('blur', () => slot.sendToRenderer('tutulab:browser-focused', { tabId: tab.id, focused: false }))
     return tab
   }
 
@@ -311,7 +311,7 @@ export async function startBrowserHost(slot: WindowSlot, hostFile: string, confi
 
   server = await startHostServer({
     'plugin.session': async ({ key, site, request }) => {
-      const partition = `persist:antumi-plugin-${key}`
+      const partition = `persist:tutulab-plugin-${key}`
       const current = session.fromPartition(partition)
       siteUserAgents(current)
       if (request.action === 'disconnect') {

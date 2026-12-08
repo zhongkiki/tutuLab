@@ -1,4 +1,4 @@
-import type { ChatImage, ChatItem, ChatReference } from '@antumi/protocol'
+import type { ChatImage, ChatItem, ChatReference } from '@tutulab/protocol'
 
 export type ChatDelivery = {
   ref: string

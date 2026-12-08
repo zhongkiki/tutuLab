@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n'
 import { useContext, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
-import { isPreviewPage, previewLayout, type ChatImage, type ChatToolStatus, type PreviewFile, type PreviewLayout } from '@antumi/protocol'
+import { isPreviewPage, previewLayout, type ChatImage, type ChatToolStatus, type PreviewFile, type PreviewLayout } from '@tutulab/protocol'
 import { useImageUrl } from '../attachment-images'
 import { openFileInBrowser } from '../browser-state'
 import { useBrowserSupported } from '../core-store'

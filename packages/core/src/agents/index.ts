@@ -1,4 +1,4 @@
-import { agentDescriptor, type AgentKind } from '@antumi/protocol'
+import { agentDescriptor, type AgentKind } from '@tutulab/protocol'
 import { Rejection } from '../rejection'
 import type { AgentAdapter } from './agent-adapter'
 import { claude } from './claude/claude-adapter'

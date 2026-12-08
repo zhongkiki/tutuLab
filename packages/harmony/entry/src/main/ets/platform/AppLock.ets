@@ -9,7 +9,7 @@ import { say } from '../model/words';
 
 // Whether the app is locked, for what draws above the lock screen (sheets, the picture viewer) to
 // close: they sit in a layer over the pages, which the lock screen cannot cover.
-export const LOCKED_KEY = 'antumi.locked';
+export const LOCKED_KEY = 'tutulab.locked';
 
 const KINDS: userAuth.UserAuthType[] = [userAuth.UserAuthType.FINGERPRINT, userAuth.UserAuthType.FACE, userAuth.UserAuthType.PIN];
 
@@ -42,7 +42,7 @@ export function askToUnlock(): Promise<boolean> {
       });
       instance.start();
     } catch (error) {
-      console.error(`[antumi] unlock prompt failed: ${(error as BusinessError).message}`);
+      console.error(`[tutulab] unlock prompt failed: ${(error as BusinessError).message}`);
       resolve(false);
     }
   });

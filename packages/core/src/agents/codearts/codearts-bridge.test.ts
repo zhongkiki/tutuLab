@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { composeMessage, type ChatReference } from '@antumi/protocol'
+import { composeMessage, type ChatReference } from '@tutulab/protocol'
 import { AttachmentStore } from '../../attachment-store'
 import { ChatLog } from '../../chat-log'
 import { ConversationService } from '../../conversation-service'
@@ -35,7 +35,7 @@ function server(messages: unknown[] = [], commands: unknown[] = [], providers: u
     if (path === '/config/providers') return providers
     if (path === '/command') return commands
     if (path === '/config') return { model: 'huaweicloud-maas/glm-5.3' }
-    if (path === '/agent') return [{ name: 'build', mode: 'primary' }, { name: 'antumi-auto', mode: 'primary', description: 'Automatic' }, { name: 'general', mode: 'subagent' }, { name: 'title', mode: 'primary', hidden: true }]
+    if (path === '/agent') return [{ name: 'build', mode: 'primary' }, { name: 'tutulab-auto', mode: 'primary', description: 'Automatic' }, { name: 'general', mode: 'subagent' }, { name: 'title', mode: 'primary', hidden: true }]
     return {}
   }
   const sent: Record<string, unknown>[] = []
@@ -52,18 +52,18 @@ const flush = () => new Promise((resolve) => setTimeout(resolve, 0))
 const assistant = { info: { id: 'msg_a', role: 'assistant', sessionID: 'ses_1', providerID: 'huaweicloud-maas', modelID: 'glm-5.3', cost: 0.5, tokens: { input: 1000, output: 20, reasoning: 0, cache: { read: 200, write: 0 } } }, parts: [] }
 
 describe('CodeArts bridge', () => {
-  it('opens a session with its models and primary agents as config options, and Antumi’s MCP servers added to its server alone', async () => {
+  it('opens a session with its models and primary agents as config options, and tutuLab’s MCP servers added to its server alone', async () => {
     const { bridge, calls, answer } = server()
-    await bridge.receive(newSession([{ name: 'antumi', command: 'node', args: ['mcp.js'], env: [{ name: 'TOKEN', value: 't' }] }, { type: 'http', name: 'docs', url: 'https://example.com/mcp', headers: [{ name: 'authorization', value: 'Bearer x' }] }]))
+    await bridge.receive(newSession([{ name: 'tutulab', command: 'node', args: ['mcp.js'], env: [{ name: 'TOKEN', value: 't' }] }, { type: 'http', name: 'docs', url: 'https://example.com/mcp', headers: [{ name: 'authorization', value: 'Bearer x' }] }]))
     expect(calls.filter((call) => call.path === '/mcp').map((call) => call.body)).toEqual([
-      { name: 'antumi', config: { type: 'local', command: ['node', 'mcp.js'], environment: { TOKEN: 't' } } },
+      { name: 'tutulab', config: { type: 'local', command: ['node', 'mcp.js'], environment: { TOKEN: 't' } } },
       { name: 'docs', config: { type: 'remote', url: 'https://example.com/mcp', headers: { authorization: 'Bearer x' } } }
     ])
     expect(answer('new')?.result).toEqual({
       sessionId: 'ses_1',
       configOptions: [
         { id: 'model', name: 'Model', category: 'model', type: 'select', currentValue: 'huaweicloud-maas/glm-5.3', options: [{ value: 'huaweicloud-maas/glm-5.3', name: 'GLM-5.3', contextWindow: 128000 }] },
-        { id: 'mode', name: 'Session Mode', category: 'mode', type: 'select', currentValue: 'build', options: [{ value: 'build', name: 'build' }, { value: 'antumi-auto', name: 'antumi-auto', description: 'Automatic' }] }
+        { id: 'mode', name: 'Session Mode', category: 'mode', type: 'select', currentValue: 'build', options: [{ value: 'build', name: 'build' }, { value: 'tutulab-auto', name: 'tutulab-auto', description: 'Automatic' }] }
       ]
     })
     await bridge.receive({ jsonrpc: '2.0', id: 'mode', method: 'session/set_config_option', params: { sessionId: 'ses_1', configId: 'mode', value: 'general' } })
@@ -170,7 +170,7 @@ describe('CodeArts bridge', () => {
     'direct retry without quote', 'branch with quote', 'branch without quote', 'branch with command'
   ])('dispatches CodeArts chat content through the bridge (%s)', async (route) => {
     const root = mkdtempSync(path.join(os.tmpdir(), 'codearts-dispatch-'))
-    const database = path.join(root, 'antumi.db')
+    const database = path.join(root, 'tutulab.db')
     const repo = path.join(root, 'project')
     const tasks = new TaskStore(database)
     const store = new ConversationStore(database)
@@ -334,10 +334,10 @@ describe('CodeArts bridge', () => {
   it('sends a prompt without waiting on it, streams its words and thoughts, and answers once the session is idle', async () => {
     const { bridge, event, calls, updates, answer } = server([assistant])
     await bridge.receive(newSession())
-    await bridge.receive({ jsonrpc: '2.0', id: 'mode', method: 'session/set_config_option', params: { sessionId: 'ses_1', configId: 'mode', value: 'antumi-auto' } })
+    await bridge.receive({ jsonrpc: '2.0', id: 'mode', method: 'session/set_config_option', params: { sessionId: 'ses_1', configId: 'mode', value: 'tutulab-auto' } })
     const running = bridge.receive(prompt('hi'))
     await flush()
-    expect(calls.find((call) => call.path === '/session/ses_1/prompt_async')?.body).toEqual({ parts: [{ type: 'text', text: 'hi' }], model: { providerID: 'huaweicloud-maas', modelID: 'glm-5.3' }, agent: 'antumi-auto' })
+    expect(calls.find((call) => call.path === '/session/ses_1/prompt_async')?.body).toEqual({ parts: [{ type: 'text', text: 'hi' }], model: { providerID: 'huaweicloud-maas', modelID: 'glm-5.3' }, agent: 'tutulab-auto' })
     await event('message.updated', { info: { id: 'msg_u', role: 'user', sessionID: 'ses_1' } })
     // What CodeArts adds to the user's message is the user's, and its own reminder is hidden.
     await event('message.part.updated', { part: { id: 'prt_r', sessionID: 'ses_1', messageID: 'msg_u', type: 'text', text: '', synthetic: true } })
@@ -384,8 +384,8 @@ describe('CodeArts bridge', () => {
     const { bridge, event, updates } = server()
     await bridge.receive(newSession())
     const part = (callID: string, tool: string, state: unknown) => event('message.part.updated', { part: { id: `prt_${callID}`, sessionID: 'ses_1', messageID: 'msg_a', type: 'tool', callID, tool, state } })
-    await part('c1', 'tool_call', { status: 'running', input: { id: 'antumi_echo', args: { text: 'hi' } }, metadata: {} })
-    await part('c2', 'antumi_echo', { status: 'completed', input: { text: 'hi' }, output: 'echo:hi', title: '', metadata: {} })
+    await part('c1', 'tool_call', { status: 'running', input: { id: 'tutulab_echo', args: { text: 'hi' } }, metadata: {} })
+    await part('c2', 'tutulab_echo', { status: 'completed', input: { text: 'hi' }, output: 'echo:hi', title: '', metadata: {} })
     await part('c3', 'write', { status: 'completed', input: { filePath: '/work/a.txt', content: 'hello\n' }, output: 'Wrote file successfully.', title: 'a.txt', metadata: {} })
     await part('c4', 'todowrite', { status: 'completed', input: {}, output: JSON.stringify([{ content: 'Test it', status: 'in_progress' }]), title: '1 todo', metadata: {} })
     expect(updates().map((update) => [update.sessionUpdate, update.toolCallId ?? null, update.status ?? null])).toEqual([
@@ -398,7 +398,7 @@ describe('CodeArts bridge', () => {
     expect(updates()[5]).toEqual({ sessionUpdate: 'plan', entries: [{ priority: 'medium', status: 'in_progress', content: 'Test it' }] })
   })
 
-  it('asks Antumi for a permission, a risky command shown as the command, and replies with what Antumi chose', async () => {
+  it('asks tutuLab for a permission, a risky command shown as the command, and replies with what tutuLab chose', async () => {
     const { bridge, event, sent, calls } = server()
     await bridge.receive(newSession())
     await event('permission.asked', { id: 'per_1', sessionID: 'ses_1', permission: 'blacklisted_bash', patterns: ['rmdir /work/junk'], metadata: { blacklisted: { command: 'rmdir /work/junk', message: '删除目录' } }, always: [], tool: { messageID: 'msg_a', callID: 'c1' } })
@@ -407,7 +407,7 @@ describe('CodeArts bridge', () => {
     expect(request?.params).toMatchObject({ sessionId: 'ses_1', toolCall: { toolCallId: 'c1', title: 'bash', kind: 'execute', rawInput: { command: 'rmdir /work/junk', description: '删除目录' } } })
     await bridge.receive({ jsonrpc: '2.0', id: request?.id, result: { outcome: { outcome: 'selected', optionId: 'once' } } })
     await flush()
-    // Refused, Antumi cancels the request, which is a rejection to CodeArts.
+    // Refused, tutuLab cancels the request, which is a rejection to CodeArts.
     await event('permission.asked', { id: 'per_2', sessionID: 'ses_1', permission: 'external_directory', patterns: ['/etc/*'], metadata: {}, always: [] })
     await flush()
     const second = sent.filter((frame) => frame.method === 'session/request_permission').at(-1)
@@ -428,13 +428,13 @@ describe('CodeArts bridge', () => {
 
   it('loads a session with its history and its last model and agent, and says when it is gone', async () => {
     const history = [
-      { info: { id: 'msg_u', role: 'user', sessionID: 'ses_old', agent: 'antumi-auto', model: { providerID: 'huaweicloud-maas', modelID: 'glm-5.3' } }, parts: [{ id: 'prt_1', sessionID: 'ses_old', messageID: 'msg_u', type: 'text', text: 'hi' }, { id: 'prt_2', sessionID: 'ses_old', messageID: 'msg_u', type: 'text', text: '<system-reminder>', synthetic: true }] },
+      { info: { id: 'msg_u', role: 'user', sessionID: 'ses_old', agent: 'tutulab-auto', model: { providerID: 'huaweicloud-maas', modelID: 'glm-5.3' } }, parts: [{ id: 'prt_1', sessionID: 'ses_old', messageID: 'msg_u', type: 'text', text: 'hi' }, { id: 'prt_2', sessionID: 'ses_old', messageID: 'msg_u', type: 'text', text: '<system-reminder>', synthetic: true }] },
       { info: { id: 'msg_a', role: 'assistant', sessionID: 'ses_old' }, parts: [{ id: 'prt_3', sessionID: 'ses_old', messageID: 'msg_a', type: 'text', text: 'Hello' }] }
     ]
     const { bridge, updates, answer } = server(history)
     await bridge.receive({ jsonrpc: '2.0', id: 'load', method: 'session/load', params: { sessionId: 'ses_old', cwd: '/work', mcpServers: [] } })
     expect(updates().map((update) => [update.sessionUpdate, (update.content as { text: string }).text])).toEqual([['user_message_chunk', 'hi'], ['agent_message_chunk', 'Hello']])
-    expect(answer('load')?.result).toMatchObject({ configOptions: [{ currentValue: 'huaweicloud-maas/glm-5.3' }, { currentValue: 'antumi-auto' }] })
+    expect(answer('load')?.result).toMatchObject({ configOptions: [{ currentValue: 'huaweicloud-maas/glm-5.3' }, { currentValue: 'tutulab-auto' }] })
     await bridge.receive({ jsonrpc: '2.0', id: 'gone', method: 'session/load', params: { sessionId: 'ses_gone', cwd: '/work', mcpServers: [] } })
     expect(answer('gone')).toMatchObject({ error: { code: -32002, message: 'Session not found: ses_gone' } })
   })

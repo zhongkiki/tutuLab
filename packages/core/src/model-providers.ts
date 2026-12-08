@@ -3,8 +3,8 @@ import { z } from 'zod'
 import {
   NewApiThreshold, type NewApiQuota, AgentKind, AnthropicEndpoint, GeminiEndpoint, MODEL_PROVIDER_PRESETS, ModelProviderId, ModelProviderPreset, OpenAiEndpoint, ProviderHeaders, ProviderModel, ProviderSmallJobs, agentDescriptor, providerUrlProblem, providerWireFor, sameModels,
   type ModelProvider, type ModelProviderInput, type ModelProviderModels, type ModelProviderModelsQuery, type ModelProviderProbe, type ProviderPlanUsage
-} from '@antumi/protocol'
-import { readJsonIfExists, writePrivateJson } from '@antumi/protocol/node'
+} from '@tutulab/protocol'
+import { readJsonIfExists, writePrivateJson } from '@tutulab/protocol/node'
 import type { CredentialStore } from './credential-store'
 import { fetchProviderModels } from './model-provider-models'
 import { probeModelProvider } from './model-provider-probe'
@@ -75,10 +75,10 @@ export class ModelProviderStore {
     try {
       const raw = await readJsonIfExists(this.file)
       const parsed = raw === undefined ? null : SavedFile.safeParse(raw)
-      if (parsed && !parsed.success) console.error(`[antumi-core] ${this.file} is not a list of model providers; ignoring it until one is saved`)
+      if (parsed && !parsed.success) console.error(`[tutulab-core] ${this.file} is not a list of model providers; ignoring it until one is saved`)
       this.providers = parsed?.success ? parsed.data.providers : []
     } catch (error) {
-      console.error(`[antumi-core] cannot read ${this.file}:`, error instanceof Error ? error.message : error)
+      console.error(`[tutulab-core] cannot read ${this.file}:`, error instanceof Error ? error.message : error)
       this.providers = []
     }
     // Keys an edit wrote but never got to name, or failed to drop.

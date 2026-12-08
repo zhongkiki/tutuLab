@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native'
 import { Archive, ArrowDownWideNarrow, Bot, ChevronDown, Clock, Trash2, ListTodo, MessageSquare, Plus, Search, Settings, X } from 'lucide-react-native'
-import { conversationAsking, conversationCrashed, conversationWaiting, conversationWorking, projectColor, type Conversation } from '@antumi/protocol'
+import { conversationAsking, conversationCrashed, conversationWaiting, conversationWorking, projectColor, type Conversation } from '@tutulab/protocol'
 import { canArchiveConversation, canManageConversation } from '../conversation-actions'
 import { isListedMobileConversation } from '../listed-conversations'
 import { ConversationSwipe } from '../components/conversation-swipe'

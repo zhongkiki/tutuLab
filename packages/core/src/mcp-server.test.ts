@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { takeImageMarkers } from '@antumi/protocol'
+import { takeImageMarkers } from '@tutulab/protocol'
 import { AttachmentStore } from './attachment-store'
 import { pngBytes } from './image-fixtures'
 import { checkPreviewFile, conversationToolLimits, createMcpHandler, storingPreview } from './mcp-server'
@@ -17,7 +17,7 @@ const resultText = (response: unknown): string => {
   return typeof first === 'object' && first !== null && 'text' in first && typeof first.text === 'string' ? first.text : ''
 }
 
-describe('antumi MCP server', () => {
+describe('tutulab MCP server', () => {
   const handle = createMcpHandler({ preview: checkPreviewFile })
 
   it('acknowledges startup only after initialize and restricts a planning server to read-only tools', async () => {
@@ -89,7 +89,7 @@ describe('antumi MCP server', () => {
   })
 
   it('stores a picture it shows, so a client without the file can show it, and stores no page', async () => {
-    const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-preview-'))
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-preview-'))
     try {
       // Made by core at its start, before any agent runs.
       mkdirSync(path.join(dir, 'attachments'))
@@ -117,7 +117,7 @@ describe('antumi MCP server', () => {
   })
 
   it('shows an HTML file or a picture that exists, and refuses anything else', async () => {
-    const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-preview-'))
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-preview-'))
     try {
       const page = path.join(dir, 'index.html')
       writeFileSync(page, '<h1>hi</h1>')
@@ -139,7 +139,7 @@ describe('antumi MCP server', () => {
   })
 
   it('shows a set of files at once, laid out where they fit, or none if one is missing', async () => {
-    const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-preview-'))
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-preview-'))
     try {
       const before = path.join(dir, 'before.png')
       const after = path.join(dir, 'after.png')

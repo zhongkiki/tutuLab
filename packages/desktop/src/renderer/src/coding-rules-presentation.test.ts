@@ -6,7 +6,7 @@ import {
   type ConversationRuleSnapshots,
   type ConversationStage,
   type StageRuleSnapshot
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import {
   rulesBudgetStatus,
   stageSnapshotForDivider,

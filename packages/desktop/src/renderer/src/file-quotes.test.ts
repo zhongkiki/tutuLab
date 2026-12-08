@@ -10,7 +10,7 @@ vi.mock('./chat-quotes', async (original) => ({ ...await original<typeof import(
 
 beforeEach(() => {
   vi.stubGlobal('location', { hash: '' })
-  vi.stubGlobal('window', { antumi: undefined })
+  vi.stubGlobal('window', { tutulab: undefined })
   addQuote.mockReset().mockReturnValue('q1')
   useCore.setState({ error: null })
 })
@@ -57,7 +57,7 @@ describe('delivering files to the conversation', () => {
   it('delivers a detached window selection and comment to the main window instead of its local store', async () => {
     const sendPanelQuote = vi.fn().mockResolvedValue(true)
     vi.stubGlobal('location', { hash: '#panel-files' })
-    vi.stubGlobal('window', { antumi: { sendPanelQuote } })
+    vi.stubGlobal('window', { tutulab: { sendPanelQuote } })
     expect(await quoteFileInChat('chat', '/repo/a.ts:1\ncode', 'Explain')).toBe(true)
     expect(sendPanelQuote).toHaveBeenCalledWith({ conversationId: 'chat', text: '/repo/a.ts:1\ncode', note: 'Explain' })
     expect(addQuote).not.toHaveBeenCalled()
@@ -65,7 +65,7 @@ describe('delivering files to the conversation', () => {
 
   it('reports failed delivery so the selection and comment can be retried', async () => {
     vi.stubGlobal('location', { hash: '#panel-files' })
-    vi.stubGlobal('window', { antumi: { sendPanelQuote: vi.fn().mockResolvedValue(false) } })
+    vi.stubGlobal('window', { tutulab: { sendPanelQuote: vi.fn().mockResolvedValue(false) } })
     expect(await quoteFileInChat('chat', '/repo/a.ts', 'Keep this')).toBe(false)
     expect(useCore.getState().error).toBeTruthy()
     expect(addQuote).not.toHaveBeenCalled()

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { AgentCall, RpcRequest, createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { AgentCall, RpcRequest, createRpcClient, type RpcConnection } from '@tutulab/protocol'
 import { agentCallsFeed, isAgentCallDelivery, isAgentCallQuestion, isAgentCallResult } from './agent-calls'
 
 const call = AgentCall.parse({ result: null, error: null, delivered: false,

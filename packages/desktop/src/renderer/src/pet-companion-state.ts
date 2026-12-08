@@ -1,4 +1,4 @@
-import { conversationAsking, conversationCrashed, isHelper, isLocked, plainTeamMentions, type AgentKind, type AgentProfile, type Conversation, type WorkFailureNotice } from '@antumi/protocol'
+import { conversationAsking, conversationCrashed, isHelper, isLocked, plainTeamMentions, type AgentKind, type AgentProfile, type Conversation, type WorkFailureNotice } from '@tutulab/protocol'
 import type { DesktopPetGeometry, PetEdge } from '../../shared/desktop-pet'
 import { actionableItems, named, waiting, working, type ActionableItem, type ActionableTarget, type Snapshot } from './attention'
 import { popupQueue, type PopupEntry } from './request-popup'

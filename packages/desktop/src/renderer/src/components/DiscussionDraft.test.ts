@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StateCreator } from 'zustand'
-import { Discussion, DiscussionPreset, createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { Discussion, DiscussionPreset, createRpcClient, type RpcConnection } from '@tutulab/protocol'
 import { openConversationDraft, openDiscussionDraftPreset, useCore } from '../core-store'
 import { setLocale } from '../i18n'
 import { DEFAULT_PREFERENCES, usePreferences } from '../preferences'
@@ -10,7 +10,7 @@ import { applyPresetChoiceToDraft, DiscussionDraft } from './DiscussionDraft'
 
 vi.hoisted(() => {
   const matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} })
-  vi.stubGlobal('window', { antumi: undefined, matchMedia, addEventListener() {}, removeEventListener() {} })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia, addEventListener() {}, removeEventListener() {} })
   vi.stubGlobal('matchMedia', matchMedia)
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
@@ -63,8 +63,8 @@ beforeEach(() => {
 describe('DiscussionDraft preset selection and prefill', () => {
   it('shows saved preset selector and manage link when supported, and prefills members/format without touching saved presets or topic/projects', () => {
     useCore.setState({
-      conversationDraftCarry: { text: '检查这次 PR 的状态迁移', projects: ['/repo/antumi'], agent: null, model: null },
-      conversationDraftProjects: { paths: ['/repo/antumi'] }
+      conversationDraftCarry: { text: '检查这次 PR 的状态迁移', projects: ['/repo/tutulab'], agent: null, model: null },
+      conversationDraftProjects: { paths: ['/repo/tutulab'] }
     })
 
     const html = renderToStaticMarkup(createElement(DiscussionDraft, { from: null, preset }))
@@ -78,7 +78,7 @@ describe('DiscussionDraft preset selection and prefill', () => {
     expect(html).toContain('Architect')
     expect(html).toContain('最多修订 4 次 · 匿名互评 · 自定义讨论要求')
     expect(html).toContain('检查这次 PR 的状态迁移')
-    expect(html).toContain('antumi')
+    expect(html).toContain('tutulab')
     expect(send).not.toHaveBeenCalled()
   })
 
@@ -218,7 +218,7 @@ describe('DiscussionDraft preset selection and prefill', () => {
     }
     useCore.setState({
       discussionPresets: [sameNamePreset],
-      conversationDraftCarry: { text: 'Review the migration', projects: ['/repo/antumi'], agent: null, model: null }
+      conversationDraftCarry: { text: 'Review the migration', projects: ['/repo/tutulab'], agent: null, model: null }
     })
 
     const html = renderToStaticMarkup(createElement(DiscussionDraft, { from: null, preset: sameNamePreset }))

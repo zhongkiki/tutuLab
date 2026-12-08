@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type RpcConnection } from '@tutulab/protocol'
 import { conversationOwnsProcess } from './agent-process-check'
 import { askOwnsProcess, OUTSIDE_AGENT_REFUSAL, processGate } from './mcp-process-gate'
 import { createMcpHandler } from './mcp-server'
@@ -86,7 +86,7 @@ describe('conversationOwnsProcess', () => {
   })
 })
 
-describe('Antumi\'s MCP server outside its conversation\'s agent', () => {
+describe('tutuLab\'s MCP server outside its conversation\'s agent', () => {
   it('lists its tools as ever and answers each call with the refusal, running none', async () => {
     const preview = vi.fn(async () => {})
     const handle = createMcpHandler({ preview, gate: processGate(async () => false) })

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type RpcConnection } from '@tutulab/protocol'
 
 const mocks = vi.hoisted(() => ({
   instances: [] as Array<{

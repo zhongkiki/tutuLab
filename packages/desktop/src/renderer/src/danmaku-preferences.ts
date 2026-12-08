@@ -7,7 +7,7 @@ import {
   MAX_DANMAKU_HOURLY_REQUESTS,
   MIN_DANMAKU_HOURLY_REQUESTS,
   ModelProviderId
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 
 export const DANMAKU_SKINS = ['glass', 'neon', 'cinema', 'sticker'] as const
 export type DanmakuItemSkin = (typeof DANMAKU_SKINS)[number]

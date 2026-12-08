@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { ChatReference, ChatItem } from '@antumi/protocol'
+import type { ChatReference, ChatItem } from '@tutulab/protocol'
 import type { StageMessage } from './chat-driver'
 import type { UsageReport } from './usage-source'
 import { ChatHost, STEER_TIMING, type ChatSink, type ChatStage } from './chat-host'
@@ -53,7 +53,7 @@ describe('ChatHost', () => {
   let attachments: AttachmentStore
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-chat-host-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-chat-host-'))
     mkdirSync(path.join(root, 'attachments'))
     attachments = new AttachmentStore(path.join(root, 'attachments'))
     daemon = fakeChatDaemon()
@@ -87,8 +87,8 @@ describe('ChatHost', () => {
     const recorded = recordingSink()
     const { host, sessionId } = await started(recorded.sink)
     expect(daemon.written(sessionId)).toEqual([
-      { type: 'control_request', request_id: 'antumi-init', request: { subtype: 'initialize', perTaskStopAffordance: true } },
-      { type: 'control_request', request_id: 'antumi-settings', request: { subtype: 'get_settings' } }
+      { type: 'control_request', request_id: 'tutulab-init', request: { subtype: 'initialize', perTaskStopAffordance: true } },
+      { type: 'control_request', request_id: 'tutulab-settings', request: { subtype: 'get_settings' } }
     ])
 
     const reply = daemon.reply
@@ -258,7 +258,7 @@ describe('ChatHost', () => {
     const host = new ChatHost(daemon, root, attachments, recordingSink().sink)
     const { sessionId } = await daemon.request('spawnPipe', { command: 'claude', args: [], cwd: '/work/repo', env: {} })
     daemon.answerInit = false
-    const init = `${JSON.stringify({ type: 'control_response', response: { subtype: 'success', request_id: 'antumi-init' } })}\n`
+    const init = `${JSON.stringify({ type: 'control_response', response: { subtype: 'success', request_id: 'tutulab-init' } })}\n`
     const assistant = `${JSON.stringify({ type: 'assistant', message: { id: 'm1', content: [{ type: 'text', text: 'early' }] } })}\n`
     const session = daemon.sessions.get(sessionId)!
     session.output = init
@@ -583,7 +583,7 @@ describe('ChatHost', () => {
     await flushMicrotasks()
     await expect(host.stopBackground(STAGE.conversationId, 't:nothing')).rejects.toMatchObject({ reason: 'chat-not-stoppable' })
     await host.stopBackground(STAGE.conversationId, 't:toolu_bg')
-    expect(daemon.written(sessionId).at(-1)).toEqual({ type: 'control_request', request_id: 'antumi-stop-1', request: { subtype: 'stop_task', task_id: 'task-1' } })
+    expect(daemon.written(sessionId).at(-1)).toEqual({ type: 'control_request', request_id: 'tutulab-stop-1', request: { subtype: 'stop_task', task_id: 'task-1' } })
   })
 
   it('holds a queued message after an interrupted turn until the user sends or drops it', async () => {
@@ -759,9 +759,9 @@ describe('ChatHost', () => {
       }
       const { sessionId } = await daemon.request('spawnPipe', { command: 'codex', args: [], cwd: '/work/repo', env: {} })
       await host.open(stage, sessionId, 0, false)
-      daemon.emit(sessionId, { id: 'antumi-init', result: {} })
+      daemon.emit(sessionId, { id: 'tutulab-init', result: {} })
       await flushMicrotasks()
-      daemon.emit(sessionId, { id: 'antumi-thread', result: { thread: { id: 'thread-1' } } })
+      daemon.emit(sessionId, { id: 'tutulab-thread', result: { thread: { id: 'thread-1' } } })
       await flushMicrotasks()
       await host.send(stage.conversationId, 'first')
       daemon.emit(sessionId, { method: 'turn/started', params: { threadId: 'thread-1', turn: { id: 'turn-1' } } })
@@ -773,14 +773,14 @@ describe('ChatHost', () => {
       await flushMicrotasks()
       expect(settled).not.toHaveBeenCalled()
       expect(daemon.written(sessionId).at(-1)).toMatchObject({
-        id: 'antumi-steer-1', method: 'turn/steer', params: { input: [{ type: 'localImage' }], expectedTurnId: 'turn-1' }
+        id: 'tutulab-steer-1', method: 'turn/steer', params: { input: [{ type: 'localImage' }], expectedTurnId: 'turn-1' }
       })
       if (outcome === 'accepted') {
-        daemon.emit(sessionId, { id: 'antumi-steer-1', result: { turnId: 'turn-1' } })
+        daemon.emit(sessionId, { id: 'tutulab-steer-1', result: { turnId: 'turn-1' } })
         await expect(pending).resolves.toBeUndefined()
         expect(host.items(stage).find((item) => item.id === 'u:screenshot')).toMatchObject({ kind: 'user', text: '', images: [{ id: image.id }] })
       } else {
-        if (outcome === 'refused') daemon.emit(sessionId, { id: 'antumi-steer-1', error: { code: -32600, message: 'no active turn to steer' } })
+        if (outcome === 'refused') daemon.emit(sessionId, { id: 'tutulab-steer-1', error: { code: -32600, message: 'no active turn to steer' } })
         await expect(pending).rejects.toMatchObject({ reason: outcome === 'refused' ? 'chat-no-steer' : 'delivery-uncertain' })
         expect(host.items(stage).find((item) => item.id === 'u:screenshot')).toBeUndefined()
         expect(host.items(stage).find((item) => item.kind === 'state')).toMatchObject({ queue: [] })
@@ -952,7 +952,7 @@ describe('ChatHost', () => {
     expect(host.owns(sessionId)).toBe(false)
     const snapshot = host.startSnapshot(error, sessionId)
     expect(snapshot?.stderr).toContain('Invalid API key')
-    expect(snapshot?.records).toContainEqual(expect.objectContaining({ dir: 'out', frame: expect.objectContaining({ request_id: 'antumi-init' }) }))
+    expect(snapshot?.records).toContainEqual(expect.objectContaining({ dir: 'out', frame: expect.objectContaining({ request_id: 'tutulab-init' }) }))
     expect(host.startSnapshot(new Error('another'), sessionId)).toBeNull()
   })
 

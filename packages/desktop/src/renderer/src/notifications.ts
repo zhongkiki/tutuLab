@@ -1,5 +1,5 @@
-import type { AutoInvestigationRun } from '@antumi/protocol'
-import { quotaAlertText } from '@antumi/protocol'
+import type { AutoInvestigationRun } from '@tutulab/protocol'
+import { quotaAlertText } from '@tutulab/protocol'
 import { getLocale, t } from './i18n'
 import { attentionCount, noticesBetween, unseenConversations } from './attention'
 import { openConversationTarget, openUsageCard, setSettingsOpen, selectTask, setInboxOpen, setInboxTab, setInspectorOpen, setRoutinesOpen, setTaskInspectorTab, useCore } from './core-store'
@@ -49,7 +49,7 @@ export function startNotifications(): void {
         const label = t(failure.kind === 'member' ? 'attention.teamMemberFailed' : 'attention.turnFailed')
         const reason = failure.reason === 'model-unavailable' ? t('attention.modelUnavailable')
           : failure.reason === 'credentials-invalid' ? t('attention.credentialsInvalid') : ''
-        notify({ title: 'Antumi', body: reason ? `${label} · ${reason}` : label,
+        notify({ title: 'tutuLab', body: reason ? `${label} · ${reason}` : label,
           target: { kind: 'conversation', id: failure.conversationId } })
       }
     }
@@ -108,7 +108,7 @@ export function startNotifications(): void {
 
 // The quota advice already told of, kept across restarts so a relaunch does not tell it again.
 // Only a convenience: without storage it is told again once per launch.
-const SENT_ADVICE_KEY = 'antumi.quotaAdviceSent'
+const SENT_ADVICE_KEY = 'tutulab.quotaAdviceSent'
 const SENT_ADVICE_MAX = 200
 const sentAdvice = loadSentAdvice()
 
@@ -132,7 +132,7 @@ function saveSentAdvice(): void {
 // What core did on its own after a handover (accepting, reworking, handing back, giving up), told
 // once each whether or not the window is in front: nothing else on screen calls it out. Kept
 // across launches, so what came while the app was closed is told once it is back.
-const REWORK_TOLD_KEY = 'antumi.reworkNoticesTold'
+const REWORK_TOLD_KEY = 'tutulab.reworkNoticesTold'
 const reworkTold = loadReworkTold()
 
 function loadReworkTold(): ReworkTold {

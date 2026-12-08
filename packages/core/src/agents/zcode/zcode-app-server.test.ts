@@ -2,13 +2,13 @@ import { readFileSync } from 'node:fs'
 import { crc32 } from 'node:zlib'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import { NO_FILES_TO_REWIND, type ChatRecord, type ChatStageOptions } from '../../chat-driver'
 import { parseChatRecord } from '../../chat-log'
 import { ZCodeAppServer } from './zcode-app-server'
 
 // Recorded from zcode-runtime 0.17.0 (ZCode 3.16.2) on a mock model service: fixtures/zcode-recordings.md.
-const MCP = { command: 'node', args: ['/antumi/mcp.mjs'] }
+const MCP = { command: 'node', args: ['/tutulab/mcp.mjs'] }
 const OPTIONS: ChatStageOptions = { cwd: '/work/repo', extraDirs: [], resume: null, mcp: MCP, allowBypass: true }
 const SESSION = 'sess_43e10858-7f17-4180-9666-cbbb489cf482'
 
@@ -99,11 +99,11 @@ describe('ZCode over its app-server', () => {
     // A session just made is resumed for the list as soon as it is made, alongside its subscription.
     expect(sent('zcode-session').slice(1, 3)).toEqual([
       expect.objectContaining({ id: 'zcode-subscribe', method: 'v4/conversation/subscribe' }),
-      expect.objectContaining({ id: 'zcode-resume', method: 'session/resume', params: { sessionId: SESSION, workspace: { workspaceKey: '/work/repo', workspacePath: '/work/repo' }, mcpServers: [{ name: 'antumi', command: 'node', args: ['/antumi/mcp.mjs'], env: [] }] } })
+      expect.objectContaining({ id: 'zcode-resume', method: 'session/resume', params: { sessionId: SESSION, workspace: { workspaceKey: '/work/repo', workspacePath: '/work/repo' }, mcpServers: [{ name: 'tutulab', command: 'node', args: ['/tutulab/mcp.mjs'], env: [] }] } })
     ])
   })
 
-  it('shows a session turn by turn: approvals, a refusal, Antumi tools, a question, a stop and a steer', () => {
+  it('shows a session turn by turn: approvals, a refusal, tutuLab tools, a question, a stop and a steer', () => {
     const { live } = play('zcode-session', OPTIONS)
     expect(live.providerSessionId()).toBe(SESSION)
     const turns = items(live, 'turn')
@@ -114,11 +114,11 @@ describe('ZCode over its app-server', () => {
     expect(turns[0]?.usage).toEqual({ input: 120, output: 12 })
     expect(turns[0]?.metering?.models[0]).toMatchObject({ model: 'mock/mock-model', input: 120, output: 12, costUsd: null })
     const tools = items(live, 'tool')
-    expect(tools.map((tool) => [tool.name, tool.status])).toEqual([['Write', 'done'], ['Bash', 'denied'], ['mcp__antumi__user_todo_list', 'done'], ['Bash', 'done']])
+    expect(tools.map((tool) => [tool.name, tool.status])).toEqual([['Write', 'done'], ['Bash', 'denied'], ['mcp__tutulab__user_todo_list', 'done'], ['Bash', 'done']])
     expect(tools[0]?.diffs).toEqual([{ path: '/work/repo/hello.txt', change: 'add', patch: '+hello from zcode' }])
-    expect(tools[2]?.display).toEqual({ name: 'user_todo_list', server: 'antumi' })
+    expect(tools[2]?.display).toEqual({ name: 'user_todo_list', server: 'tutulab' })
     expect(tools[3]).toMatchObject({ title: 'echo hi-from-bash', output: 'hi-from-bash', execution: { status: 'completed', exitCode: null } })
-    // Antumi's read-only tools went through without a card.
+    // tutuLab's read-only tools went through without a card.
     expect(items(live, 'approval').map((approval) => [approval.tool, approval.resolution])).toEqual([['Write', 'allowed'], ['Bash', 'denied']])
     expect(items(live, 'question')[0]).toMatchObject({ resolution: 'answered', answers: { 'Which color?': ['Blue'] } })
     // The message sent into the running turn shows as the user's, before the turn's reply.
@@ -130,10 +130,10 @@ describe('ZCode over its app-server', () => {
     expect(live.items.get('u:r1')).toMatchObject({ text: 'hello there' })
   })
 
-  it('resumes a session with Antumi MCP server given again and the saved mode switched back', () => {
+  it('resumes a session with tutuLab MCP server given again and the saved mode switched back', () => {
     const resumed = records('zcode-resume')
     const sent = resumed.flatMap((record) => { const frame = Sent.safeParse(record.dir === 'out' ? record.frame : null); return frame.success ? [frame.data] : [] })
-    expect(sent[0]).toMatchObject({ method: 'session/resume', params: { sessionId: SESSION, mcpServers: [{ name: 'antumi', command: 'node', args: ['/antumi/mcp.mjs'], env: [] }] } })
+    expect(sent[0]).toMatchObject({ method: 'session/resume', params: { sessionId: SESSION, mcpServers: [{ name: 'tutulab', command: 'node', args: ['/tutulab/mcp.mjs'], env: [] }] } })
     const { live } = play('zcode-resume', { ...OPTIONS, resume: SESSION, preferred: { permissionMode: 'ask' } })
     // The first stage's rows are not shown again.
     expect(items(live, 'user').map((item) => item.id)).toEqual(['u:r1', 'u:r2'])
@@ -149,7 +149,7 @@ describe('ZCode over its app-server', () => {
 
   it('refuses a file edit in a read-only stage without asking', () => {
     const { live } = play('zcode-readonly', { ...OPTIONS, preferred: { permissionMode: 'readOnly' }, readOnly: true })
-    expect(items(live, 'approval')[0]).toMatchObject({ tool: 'Write', resolution: 'denied', detail: '此阶段只读，Antumi 已拒绝这次修改' })
+    expect(items(live, 'approval')[0]).toMatchObject({ tool: 'Write', resolution: 'denied', detail: '此阶段只读，tutuLab 已拒绝这次修改' })
     expect(items(live, 'tool')[0]).toMatchObject({ name: 'Write', status: 'denied' })
     expect(state(live)).toMatchObject({ permissionMode: 'readOnly' })
   })
@@ -205,7 +205,7 @@ describe('ZCode over its app-server', () => {
   describe('on ZCode 4.1, which fails every turn of a model selection without a reasoning level', () => {
     // Trimmed from ZCode 4.1.2 on a model provider, 2026-12-06: ZCode's own levels for the model
     // differ from the provider's efforts, and a session made without one has none (thought '').
-    const PROVIDER = 'antumi-zhipu-glm-coding-8aab1c'
+    const PROVIDER = 'tutulab-zhipu-glm-coding-8aab1c'
     const providerModels = [{ id: `${PROVIDER}/glm-5.4`, label: 'glm-5.4', description: null, efforts: [], isDefault: true, autoMode: true }]
     const catalog = {
       mode: { current: 'build' },
@@ -300,7 +300,7 @@ describe('ZCode over its app-server', () => {
         expect(driver.logged(batch)).toMatchObject({ params: { frame: { payload: batch.params.frame.payload } } })
         return driver.items.get('turn:r1')
       }
-      expect(failed({ code: 'provider_not_configured', message: 'Provider authentication failed.', source: 'provider', detail: 'Turn execution failed\nprovider=antumi model=glm-5.4 reason=auth_failed status=401 retryable=false\n令牌已过期或验证不正确', underlyingErrorMessage: '令牌已过期或验证不正确' }))
+      expect(failed({ code: 'provider_not_configured', message: 'Provider authentication failed.', source: 'provider', detail: 'Turn execution failed\nprovider=tutulab model=glm-5.4 reason=auth_failed status=401 retryable=false\n令牌已过期或验证不正确', underlyingErrorMessage: '令牌已过期或验证不正确' }))
         .toMatchObject({ kind: 'turn', state: 'failed', error: 'Provider authentication failed.（令牌已过期或验证不正确）' })
       expect(failed({ code: 'invalid_model_request', message: `Reasoning level is required for ${PROVIDER}/glm-5.4`, source: 'runtime', detail: 'Model creation failed', underlyingErrorMessage: `Reasoning level is required for ${PROVIDER}/glm-5.4` }))
         .toMatchObject({ state: 'failed', error: `Reasoning level is required for ${PROVIDER}/glm-5.4` })
@@ -308,7 +308,7 @@ describe('ZCode over its app-server', () => {
   })
 
   it('switches a stage on a model provider to its model, and refuses one ZCode left elsewhere', () => {
-    const providerModels = [{ id: 'antumi-glm/glm-5.3', label: 'glm-5.3', description: null, efforts: [], isDefault: true, autoMode: true }]
+    const providerModels = [{ id: 'tutulab-glm/glm-5.3', label: 'glm-5.3', description: null, efforts: [], isDefault: true, autoMode: true }]
     const onProvider = { ...OPTIONS, providerModels }
     // A session starts where ZCode puts it (its runtime default, before) and is switched once read.
     const started = (before: object, after: object = before, options: ChatStageOptions = onProvider) => {
@@ -326,19 +326,19 @@ describe('ZCode over its app-server', () => {
       receive(stage, topic('sess_p', { kind: 'deltas', deltas: [{ op: 'state.updated', patch: { revision: 4, config: after } }] }, 0, 1))
       return stage
     }
-    const good = started({ provider: 'antumi-glm', model: 'glm-5.3', mode: 'build', planEnabled: false })
+    const good = started({ provider: 'tutulab-glm', model: 'glm-5.3', mode: 'build', planEnabled: false })
     expect(good.ready()).toBe(true)
-    expect(state(good)?.models.map((model) => model.id)).toEqual(['antumi-glm/glm-5.3'])
-    expect(started({ mode: 'build', planEnabled: false }, { provider: 'antumi-glm', model: 'glm-5.3', mode: 'build', planEnabled: false }).ready()).toBe(true)
+    expect(state(good)?.models.map((model) => model.id)).toEqual(['tutulab-glm/glm-5.3'])
+    expect(started({ mode: 'build', planEnabled: false }, { provider: 'tutulab-glm', model: 'glm-5.3', mode: 'build', planEnabled: false }).ready()).toBe(true)
     const elsewhere = started({ provider: 'zai', model: 'glm-5.3', mode: 'build', planEnabled: false })
     expect(elsewhere.ready()).toBe(false)
-    expect(elsewhere.failure()).toMatch(/没有用上服务商的模型 antumi-glm\/glm-5.3（现在是 zai\/glm-5.3）/)
+    expect(elsewhere.failure()).toMatch(/没有用上服务商的模型 tutulab-glm\/glm-5.3（现在是 zai\/glm-5.3）/)
     const none = started({ mode: 'build', planEnabled: false })
     expect(none.failure()).toMatch(/现在是 无/)
     // Another of the provider's models than the one chosen will not do either.
-    const two = { ...onProvider, providerModels: [...providerModels, { ...providerModels[0]!, id: 'antumi-glm/glm-5.3-flash', isDefault: false }], preferred: { model: 'antumi-glm/glm-5.3-flash' } }
-    const onDefault = { provider: 'antumi-glm', model: 'glm-5.3', mode: 'build', planEnabled: false }
-    expect(started(onDefault, onDefault, two).failure()).toMatch(/没有用上服务商的模型 antumi-glm\/glm-5.3-flash（现在是 antumi-glm\/glm-5.3）/)
+    const two = { ...onProvider, providerModels: [...providerModels, { ...providerModels[0]!, id: 'tutulab-glm/glm-5.3-flash', isDefault: false }], preferred: { model: 'tutulab-glm/glm-5.3-flash' } }
+    const onDefault = { provider: 'tutulab-glm', model: 'glm-5.3', mode: 'build', planEnabled: false }
+    expect(started(onDefault, onDefault, two).failure()).toMatch(/没有用上服务商的模型 tutulab-glm\/glm-5.3-flash（现在是 tutulab-glm\/glm-5.3）/)
     expect(started(onDefault, { ...onDefault, model: 'glm-5.3-flash' }, two).ready()).toBe(true)
   })
 
@@ -357,7 +357,7 @@ describe('ZCode over its app-server', () => {
           // The model and effort are switched to once the session is read: ZCode 4.1 drops the whole
           // config, mode and all, for a model it would need a reasoning level for.
           config: { mode: 'edit', planEnabled: false },
-          mcpServers: [{ name: 'antumi', command: 'node', args: ['/antumi/mcp.mjs'], env: [] }, { name: 'docs', type: 'http', url: 'https://docs.example/mcp', headers: [] }]
+          mcpServers: [{ name: 'tutulab', command: 'node', args: ['/tutulab/mcp.mjs'], env: [] }, { name: 'docs', type: 'http', url: 'https://docs.example/mcp', headers: [] }]
         }
       }
     })
@@ -367,7 +367,7 @@ describe('ZCode over its app-server', () => {
     receive(driver, { id: 'server-2', method: 'interaction/requestOfficialMcpAuthHeaders', params: {} })
     expect(driver.due()).toEqual([
       { id: 'server-1', result: { additionalDirectories: ['/work/other', '/work/ref'], nativeSearchEnhancementsEnabled: false, toolSearchMode: 'off', memoryEnabled: true, askUserQuestionAutoResolutionEnabled: false } },
-      { id: 'server-2', error: { code: -32601, message: 'Antumi does not handle interaction/requestOfficialMcpAuthHeaders' } }
+      { id: 'server-2', error: { code: -32601, message: 'tutuLab does not handle interaction/requestOfficialMcpAuthHeaders' } }
     ])
   })
 
@@ -435,12 +435,12 @@ describe('ZCode over its app-server', () => {
     expect(driver.activity()).toBe('running')
   })
 
-  it('lets Antumi read-only tools through and refuses edits of a reference project', () => {
+  it('lets tutuLab read-only tools through and refuses edits of a reference project', () => {
     const driver = opened({ ...OPTIONS, references: ['/work/ref'], knowledgeBase: { path: '/work/vault', write: false } })
     sendText(driver, 'go', 'r1')
-    receive(driver, permission('p1', 'mcp__antumi__show_preview', { path: '/work/repo/a.png' }))
+    receive(driver, permission('p1', 'mcp__tutulab__show_preview', { path: '/work/repo/a.png' }))
     receive(driver, permission('p2', 'Write', { file_path: '/work/ref/a.ts', content: 'x' }))
-    receive(driver, permission('p3', 'mcp__antumi__terminal_run', { command: 'ls' }))
+    receive(driver, permission('p3', 'mcp__tutulab__terminal_run', { command: 'ls' }))
     receive(driver, permission('p4', 'NotebookEdit', { notebook_path: '/work/ref/demo.ipynb' }))
     receive(driver, permission('p5', 'NotebookEdit', { notebook_path: '/work/vault/note.ipynb' }))
     // Reading or searching a reference project or read-only vault is not an edit and stays for the user.
@@ -451,10 +451,10 @@ describe('ZCode over its app-server', () => {
     receive(driver, permission('p10', 'Write', { file_path: '../ref/b.ts', content: 'x' }))
     expect(driver.due()).toEqual([
       { id: 'server-p1', result: { decision: 'allow', reason: 'Approved once' } },
-      { id: 'server-p2', result: { decision: 'deny', reason: '参考项目只读，Antumi 已拒绝修改 /work/ref/a.ts' } },
-      { id: 'server-p4', result: { decision: 'deny', reason: '参考项目只读，Antumi 已拒绝修改 /work/ref/demo.ipynb' } },
-      { id: 'server-p5', result: { decision: 'deny', reason: '参考项目只读，Antumi 已拒绝修改 /work/vault/note.ipynb' } },
-      { id: 'server-p10', result: { decision: 'deny', reason: '参考项目只读，Antumi 已拒绝修改 ../ref/b.ts' } }
+      { id: 'server-p2', result: { decision: 'deny', reason: '参考项目只读，tutuLab 已拒绝修改 /work/ref/a.ts' } },
+      { id: 'server-p4', result: { decision: 'deny', reason: '参考项目只读，tutuLab 已拒绝修改 /work/ref/demo.ipynb' } },
+      { id: 'server-p5', result: { decision: 'deny', reason: '参考项目只读，tutuLab 已拒绝修改 /work/vault/note.ipynb' } },
+      { id: 'server-p10', result: { decision: 'deny', reason: '参考项目只读，tutuLab 已拒绝修改 ../ref/b.ts' } }
     ])
     expect(driver.items.get('a:p2')).toMatchObject({ resolution: 'denied' })
     expect(driver.items.get('a:p4')).toMatchObject({ resolution: 'denied', title: '/work/ref/demo.ipynb' })
@@ -488,10 +488,10 @@ describe('ZCode over its app-server', () => {
 
   it('sends a message with images as their files, and refuses them where the model takes none', () => {
     const driver = opened()
-    const image = { id: 'i1', width: 1, height: 1, mime: 'image/png' as const, path: '/antumi/attachments/i1.png', read: () => new Uint8Array() }
+    const image = { id: 'i1', width: 1, height: 1, mime: 'image/png' as const, path: '/tutulab/attachments/i1.png', read: () => new Uint8Array() }
     expect(() => driver.send('look', [image])).toThrow(/不支持图片/)
     const flash = opened(OPTIONS, { model: { available: [{ ref: { providerId: 'zai', modelId: 'glm-5.3' }, properties: { inputFormat: { supportsImage: true } } }], current: { providerId: 'zai', modelId: 'glm-5.3' } } })
-    expect(flash.send('look', [image]).logged).toMatchObject({ method: 'session/send', params: { sessionId: 'sess_1', content: 'look', attachments: [{ kind: 'image', localPath: '/antumi/attachments/i1.png', filename: 'i1.png', mimeType: 'image/png' }] } })
+    expect(flash.send('look', [image]).logged).toMatchObject({ method: 'session/send', params: { sessionId: 'sess_1', content: 'look', attachments: [{ kind: 'image', localPath: '/tutulab/attachments/i1.png', filename: 'i1.png', mimeType: 'image/png' }] } })
   })
 
   it('keeps of a frame what the chat needs: not streamed text, telemetry or a session history', () => {

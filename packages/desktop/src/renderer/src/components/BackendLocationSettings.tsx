@@ -137,7 +137,7 @@ function sshProblemContent(problem: BackendProblem, host: string): ProblemConten
         ? { title: t('BackendLocation.problemPtySsh', { host }), body: <><p>{t('BackendLocation.problemPtySshFix')}</p><Detail text={problem.detail} /></>, retry: true }
         : { title: t('BackendLocation.problemPtyLoadSsh', { host }), body: <><p>{t('BackendLocation.problemPtyLoadFix')}</p><Detail text={problem.detail} /></>, retry: true }
     case 'start':
-      return { title: t('BackendLocation.problemStartSsh', { host }), body: <><p>{tr('BackendLocation.problemStartSshFix', { log: <code>~/.antumi/logs/core.log</code> })}</p><Detail text={problem.detail} /></>, retry: true }
+      return { title: t('BackendLocation.problemStartSsh', { host }), body: <><p>{tr('BackendLocation.problemStartSshFix', { log: <code>~/.tutulab/logs/core.log</code> })}</p><Detail text={problem.detail} /></>, retry: true }
     default:
       return null
   }
@@ -172,7 +172,7 @@ function wslProblemContent(problem: BackendProblem, distro: string): ProblemCont
         ? { title: t('BackendLocation.problemPty', { distro }), body: <><p>{t('BackendLocation.problemPtyFix')}</p><Detail text={problem.detail} /></>, retry: true }
         : { title: t('BackendLocation.problemPtyLoad', { distro }), body: <><p>{t('BackendLocation.problemPtyLoadFix')}</p><Detail text={problem.detail} /></>, retry: true }
     case 'start':
-      return { title: t('BackendLocation.problemStart', { distro }), body: <><p>{tr('BackendLocation.problemStartFix', { log: <code>~/.antumi/logs/core.log</code> })}</p><Detail text={problem.detail} /></>, retry: true }
+      return { title: t('BackendLocation.problemStart', { distro }), body: <><p>{tr('BackendLocation.problemStartFix', { log: <code>~/.tutulab/logs/core.log</code> })}</p><Detail text={problem.detail} /></>, retry: true }
     default:
       return null
   }

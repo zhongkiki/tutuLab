@@ -5,7 +5,7 @@ afterEach(() => { vi.unstubAllGlobals(); vi.resetModules() })
 describe('Markdown theme preferences', () => {
   it('restores a valid library and skips malformed imported items independently', async () => {
     vi.resetModules()
-    const pack = { format: 'antumi-markdown-theme', version: 1, id: '5dde10ce-045e-42d5-b2d7-3510edf38fc1', name: 'Shared', css: 'h2 { font-weight: 700; }' }
+    const pack = { format: 'tutulab-markdown-theme', version: 1, id: '5dde10ce-045e-42d5-b2d7-3510edf38fc1', name: 'Shared', css: 'h2 { font-weight: 700; }' }
     vi.stubGlobal('localStorage', { getItem: () => JSON.stringify({ markdownTheme: `user:${pack.id}`, markdownThemePacks: [pack, { ...pack, source: 'invalid-url' }], palette: 'nord' }), setItem: vi.fn() })
     const { usePreferences } = await import('./preferences')
     expect(usePreferences.getState().markdownThemePacks).toHaveLength(1)

@@ -8,7 +8,7 @@ import { scanJsonl, scanOpenCode, scanUsageFiles, type ScanFile } from './usage-
 import { emptyParser, parseUsageLine } from './usage-events'
 
 const roots: string[] = []
-async function root() { const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-usage-scan-')); roots.push(dir); return dir }
+async function root() { const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-usage-scan-')); roots.push(dir); return dir }
 afterEach(async () => { for (const dir of roots.splice(0)) await rm(dir, { recursive: true, force: true }) })
 const claude = (output: number) => JSON.stringify({ type: 'assistant', timestamp: '2026-10-22T10:00:00Z', sessionId: 'session', message: {
   id: 'message', model: 'claude-sonnet-5-5', usage: { input_tokens: 10, output_tokens: output, cache_read_input_tokens: 5, cache_creation_input_tokens: 0 }

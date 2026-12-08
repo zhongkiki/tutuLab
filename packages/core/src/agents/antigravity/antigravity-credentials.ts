@@ -4,7 +4,7 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
 import { spawn, execFile } from 'node:child_process'
 import { createInterface } from 'node:readline'
 import os from 'node:os'
-import { launchFile, nodeLaunchHost } from '@antumi/protocol/node'
+import { launchFile, nodeLaunchHost } from '@tutulab/protocol/node'
 import path from 'node:path'
 import { z } from 'zod'
 import { Rejection } from '../../rejection'
@@ -106,7 +106,7 @@ async function runSilentAgyAuth(tmpHome: string, executable: string, timeoutMs: 
         if (frame.id === 1 && !authenticated) { authenticated = true; send(2, 'authenticate', { methodId: 'oauth-personal' }) }
         else if (frame.id === 2 && authenticated) finish({ ok: true })
       })
-      send(1, 'initialize', { protocolVersion: 1, clientInfo: { name: 'antumi', version: '1' }, clientCapabilities: {} })
+      send(1, 'initialize', { protocolVersion: 1, clientInfo: { name: 'tutulab', version: '1' }, clientCapabilities: {} })
     })
   } finally {
     child.stdin.end()
@@ -147,7 +147,7 @@ export async function refreshAgyCliAccessTokenSilently(agy: AgyCliCredential, de
   const task = (async () => {
     let tmp: string | undefined
     try {
-      tmp = await mkdtemp(path.join(os.tmpdir(), 'antumi-agy-refresh-'))
+      tmp = await mkdtemp(path.join(os.tmpdir(), 'tutulab-agy-refresh-'))
       await writePrivateJson(agyCliTokenFile(tmp), agy)
       await writePrivateJson(path.join(backendDataDir('agy-cli', tmp), 'settings.json'), { auth: { type: 'oauth-personal' } })
       let result: { ok: boolean; errorMessage?: string; timedOut?: boolean }
@@ -352,7 +352,7 @@ export async function syncForAntigravityBackendSwitch(home: string | undefined, 
       const standalone = await readStandaloneAgyCliCredential(home)
       if (!standalone) return
       const identity = await resolveStandaloneImportIdentity(standalone, home, options)
-      // Re-check Antumi's own slots in case credentials appeared during async verification.
+      // Re-check tutuLab's own slots in case credentials appeared during async verification.
       const [afterManaged, afterAgy] = await Promise.all([readManagedCredential(home), readAgyCliCredential(home)])
       if (afterManaged || afterAgy) return
       await writePrivateJson(agyCliTokenFile(home), standalone)

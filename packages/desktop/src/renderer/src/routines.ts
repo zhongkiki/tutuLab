@@ -1,5 +1,5 @@
 import { localized, t } from './i18n'
-import { nextOccurrence, ROUTINE_FAILURES_TO_PAUSE, ROUTINE_PAUSED_BY_FAILURES, type AgentProfile, type Routine, type RoutineAgent, type RoutineFields, type RoutineSchedule, type ScheduledRun } from '@antumi/protocol'
+import { nextOccurrence, ROUTINE_FAILURES_TO_PAUSE, ROUTINE_PAUSED_BY_FAILURES, type AgentProfile, type Routine, type RoutineAgent, type RoutineFields, type RoutineSchedule, type ScheduledRun } from '@tutulab/protocol'
 import type { Notice } from './attention'
 import { perform } from './core-store'
 import { agentLabel, reasonText } from './labels'

@@ -1,5 +1,5 @@
 import { useMemo, useSyncExternalStore } from 'react'
-import type { RpcConnection, SquadCall } from '@antumi/protocol'
+import type { RpcConnection, SquadCall } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { conversationRecordFeed } from './conversation-record-feed'
 

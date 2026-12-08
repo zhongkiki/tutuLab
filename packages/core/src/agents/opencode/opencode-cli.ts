@@ -2,8 +2,8 @@ import { refreshActiveAgentProxy, buildActiveAgentChildEnv } from '../../agent-p
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { z } from 'zod'
-import type { AgentCliInstallation, ChatCatalog } from '@antumi/protocol'
-import { launchFile } from '@antumi/protocol/node'
+import type { AgentCliInstallation, ChatCatalog } from '@tutulab/protocol'
+import { launchFile } from '@tutulab/protocol/node'
 import { probeChatCatalog } from '../../chat-catalog'
 import { findOnPath, parseVersion } from '../../environment-check'
 import { Rejection } from '../../rejection'
@@ -25,7 +25,7 @@ async function output(command: string, args: string[], cwd?: string, timeout = 1
   return result.stdout
 }
 
-// Antumi speaks to OpenCode 2: its config (agents, permissions, skills) and its ACP differ from 1's.
+// tutuLab speaks to OpenCode 2: its config (agents, permissions, skills) and its ACP differ from 1's.
 export function opencodeCompatible(version: string | null): boolean {
   const major = version ? Number(version.split('.')[0]) : NaN
   return major >= 2
@@ -52,7 +52,7 @@ export async function requireOpenCode(): Promise<string> {
   const command = await findOnPath('opencode', process.env.PATH ?? '', process.platform)
   if (!command) throw new Rejection('opencode-cli-missing', '未找到 OpenCode，请安装后重新检测')
   const version = await opencodeVersion(command)
-  checkCliVersion(command, version, opencodeCompatible(version), new Rejection('opencode-upgrade-required', '请升级 OpenCode，Antumi 需要 2.0 以上版本'))
+  checkCliVersion(command, version, opencodeCompatible(version), new Rejection('opencode-upgrade-required', '请升级 OpenCode，tutuLab 需要 2.0 以上版本'))
   return command
 }
 

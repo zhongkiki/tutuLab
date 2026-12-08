@@ -1,11 +1,11 @@
 import { readdir, readFile, realpath, stat } from 'node:fs/promises'
 import path from 'node:path'
-import { AGENT_KINDS, type AgentKind, type LocalSkill, type LocalSkillFolder } from '@antumi/protocol'
+import { AGENT_KINDS, type AgentKind, type LocalSkill, type LocalSkillFolder } from '@tutulab/protocol'
 import { adapterOf } from './agents'
 import { decodeSkillText, parseSkillFrontmatter } from './skill-manifest'
 
 // The user's own skills, in the folders each agent loads by itself (its adapter's globalSkillDirs):
-// what they already have, beside what Antumi installs. Only read, and only one level down, as the
+// what they already have, beside what tutuLab installs. Only read, and only one level down, as the
 // agents load them; a hidden folder (Codex's .system) is the agent's own.
 
 const SKILL_LIMIT = 500

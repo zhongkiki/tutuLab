@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { create } from 'zustand'
-import { ChatImage, DiscussionTextFile, MAX_CHAT_IMAGES, MAX_DISCUSSION_FILES } from '@antumi/protocol'
+import { ChatImage, DiscussionTextFile, MAX_CHAT_IMAGES, MAX_DISCUSSION_FILES } from '@tutulab/protocol'
 
 // Unsent group-chat input belongs to its discussion so changing conversations, opening settings,
 // or reloading the renderer does not discard typed text, topic mode, or uploaded attachments.
@@ -20,7 +20,7 @@ export const EMPTY_DISCUSSION_DRAFT: DiscussionComposerDraft = {
   files: []
 }
 
-const STORAGE_KEY = 'antumi.discussion-composer-drafts'
+const STORAGE_KEY = 'tutulab.discussion-composer-drafts'
 
 function hasDraftContent(draft: DiscussionComposerDraft): boolean {
   return draft.text !== '' || draft.asTopic || draft.images.length > 0 || draft.files.length > 0

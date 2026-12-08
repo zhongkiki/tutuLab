@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
-import type { ChatModel } from '@antumi/protocol'
+import type { ChatModel } from '@tutulab/protocol'
 import type { ChatStageOptions } from '../../chat-driver'
 import type { AgentCommand } from '../../agent-command'
 import type { AgentLaunch, AgentStage } from '../agent-adapter'

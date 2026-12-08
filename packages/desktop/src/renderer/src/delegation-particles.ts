@@ -1,4 +1,4 @@
-import type { AgentCall } from '@antumi/protocol'
+import type { AgentCall } from '@tutulab/protocol'
 import { isDarkTheme, onThemeChange } from './appearance'
 
 // How one line of a fan-out stands, from its call: waiting to start, at work, waiting on the user,

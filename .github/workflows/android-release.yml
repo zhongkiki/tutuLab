@@ -60,7 +60,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @antumi/mobile typecheck
+      - run: pnpm --filter @tutulab/mobile typecheck
       # The runner's SDK has licenses accepted but not necessarily React Native 0.88's NDK and CMake.
       - name: Install Android SDK packages
         run: |
@@ -71,15 +71,15 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then echo "::error::Secret ANDROID_RELEASE_KEYSTORE_BASE64 is missing"; exit 1; fi
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/antumi-release.jks"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/tutulab-release.jks"
       - name: Build APKs
         working-directory: packages/mobile
         env:
           # Gradle reads ORG_GRADLE_PROJECT_<name> as a project property, which plugins/release-signing.js asks for.
-          ORG_GRADLE_PROJECT_ANTUMI_RELEASE_STORE_FILE: ${{ runner.temp }}/antumi-release.jks
-          ORG_GRADLE_PROJECT_ANTUMI_RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
-          ORG_GRADLE_PROJECT_ANTUMI_RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_RELEASE_STORE_PASSWORD }}
-          ORG_GRADLE_PROJECT_ANTUMI_RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
+          ORG_GRADLE_PROJECT_TUTULAB_RELEASE_STORE_FILE: ${{ runner.temp }}/tutulab-release.jks
+          ORG_GRADLE_PROJECT_TUTULAB_RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
+          ORG_GRADLE_PROJECT_TUTULAB_RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_RELEASE_STORE_PASSWORD }}
+          ORG_GRADLE_PROJECT_TUTULAB_RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
         run: |
           pnpm prebuild:android
           (cd android && ./gradlew assembleRelease --no-daemon)
@@ -87,16 +87,16 @@ jobs:
       - name: Check signing certificate
         working-directory: packages/mobile
         run: |
-          for apk in dist/Antumi-*-android-*.apk; do
+          for apk in dist/tutuLab-*-android-*.apk; do
             "$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify --print-certs "$apk" | tee cert.txt
             grep -q "SHA-256 digest: $RELEASE_CERT_SHA256" cert.txt || { echo "::error::$apk is not signed with the release key"; exit 1; }
           done
-      - run: rm -f "$RUNNER_TEMP/antumi-release.jks"
+      - run: rm -f "$RUNNER_TEMP/tutulab-release.jks"
         if: always()
       - uses: actions/upload-artifact@v7
         with:
           name: android-apks
-          path: packages/mobile/dist/Antumi-*-android-*.apk
+          path: packages/mobile/dist/tutuLab-*-android-*.apk
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
@@ -121,14 +121,14 @@ jobs:
       - name: Publish release
         shell: bash
         run: |
-          title="Antumi Android 手机端 v$VERSION"
+          title="tutuLab Android 手机端 v$VERSION"
           cat > choose.md <<EOF
           ### 选哪个安装包
 
-          - **Antumi-$VERSION-android-arm64-v8a.apk**：绝大多数手机选这个，近几年的安卓手机都是 64 位。
-          - **Antumi-$VERSION-android-armeabi-v7a.apk**：只给很老或很便宜的 32 位手机。
+          - **tutuLab-$VERSION-android-arm64-v8a.apk**：绝大多数手机选这个，近几年的安卓手机都是 64 位。
+          - **tutuLab-$VERSION-android-armeabi-v7a.apk**：只给很老或很便宜的 32 位手机。
 
-          不确定就先装 arm64-v8a；提示「应用未安装」或「与设备不兼容」时，换另一个装就行。已经装了 Antumi 的，到 App 的 设置 → 检查更新，会直接给出适合这部手机的那个。
+          不确定就先装 arm64-v8a；提示「应用未安装」或「与设备不兼容」时，换另一个装就行。已经装了 tutuLab 的，到 App 的 设置 → 检查更新，会直接给出适合这部手机的那个。
           EOF
           if draft=$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft 2>/dev/null); then
             if [ "$draft" != true ]; then

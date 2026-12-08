@@ -1,8 +1,8 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { readFile, readlink } from 'node:fs/promises'
-import { PROCESS_OWNER_ENV } from '@antumi/protocol'
-import { ProcessSnapshotData } from '@antumi/protocol/node'
+import { PROCESS_OWNER_ENV } from '@tutulab/protocol'
+import { ProcessSnapshotData } from '@tutulab/protocol/node'
 
 const execute = promisify(execFile)
 export type ProcessIdentity = { pid: number; parentPid: number; startedAt: string; command: string }

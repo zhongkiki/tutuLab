@@ -10,7 +10,7 @@ describe('AttachmentStore', () => {
   let store: AttachmentStore
 
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-attachments-'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-attachments-'))
     store = new AttachmentStore(dir)
   })
   afterEach(() => {
@@ -72,7 +72,7 @@ describe('AttachmentStore', () => {
   it('refuses anything that is not a stored image by its exact name', async () => {
     await expect(store.put(Buffer.from('<svg/>'))).rejects.toMatchObject({ reason: 'attachment-not-image' })
     await expect(store.put(new Uint8Array(10 * 1024 * 1024 + 1))).rejects.toMatchObject({ reason: 'attachment-too-large' })
-    for (const id of ['../antumi.db', `${'A'.repeat(64)}.png`, `${'a'.repeat(64)}.png\u0000`, `${'a'.repeat(64)}.svg`]) {
+    for (const id of ['../tutulab.db', `${'A'.repeat(64)}.png`, `${'a'.repeat(64)}.png\u0000`, `${'a'.repeat(64)}.svg`]) {
       await expect(store.read(id, 0, 1)).rejects.toMatchObject({ reason: 'attachment-not-found' })
       await expect(store.info(id)).rejects.toMatchObject({ reason: 'attachment-not-found' })
     }
@@ -91,7 +91,7 @@ describe('AttachmentStore', () => {
       expect(statSync(first).mode & 0o777).toBe(0o600)
     }
     await expect(store.putText(conversation, Uint8Array.from([0xff, 0xfe, 0x00]))).rejects.toMatchObject({ reason: 'attachment-not-text' })
-    await expect(store.putText('../antumi.db', text)).rejects.toMatchObject({ reason: 'conversation-not-found' })
+    await expect(store.putText('../tutulab.db', text)).rejects.toMatchObject({ reason: 'conversation-not-found' })
   })
 
   it('keeps a picked file under its conversation, without letting its name choose the path', async () => {
@@ -114,7 +114,7 @@ describe('AttachmentStore', () => {
     expect(Buffer.byteLength(path.basename(long.path))).toBeLessThanOrEqual(117)
     const dotted = await store.putFile(conversation, `notes.${'x'.repeat(40)}`, contents)
     expect(path.basename(dotted.path)).toMatch(/^[0-9a-f]{16}-notes\.x+$/)
-    await expect(store.putFile('../antumi.db', 'report.pdf', contents)).rejects.toMatchObject({ reason: 'conversation-not-found' })
+    await expect(store.putFile('../tutulab.db', 'report.pdf', contents)).rejects.toMatchObject({ reason: 'conversation-not-found' })
   })
 
   it('does not mistake a failed rename to a non-file for a second writer', async () => {

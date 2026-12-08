@@ -1,4 +1,4 @@
-import { checkAutoRun, type Task } from '@antumi/protocol'
+import { checkAutoRun, type Task } from '@tutulab/protocol'
 import { useId, useState } from 'react'
 import { updateTask, useCore } from '../core-store'
 import { t } from '../i18n'

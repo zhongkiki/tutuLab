@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { PullRequestLink, PullRequestStatus } from '@antumi/protocol'
+import type { PullRequestLink, PullRequestStatus } from '@tutulab/protocol'
 import { prNoticesBetween } from './pr-notices'
 
 const status = (overrides: Partial<PullRequestStatus> = {}): PullRequestStatus => ({

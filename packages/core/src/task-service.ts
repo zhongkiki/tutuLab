@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
-import type { ChatPermissionMode, TaskReviewNotice } from '@antumi/protocol'
+import type { ChatPermissionMode, TaskReviewNotice } from '@tutulab/protocol'
 import type { TaskCreationLink, TaskWriteLink } from './task-store'
-import type { AgentProfile } from '@antumi/protocol'
+import type { AgentProfile } from '@tutulab/protocol'
 import { stat } from 'node:fs/promises'
 import path from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
@@ -52,7 +52,7 @@ import {
   type ScheduleTaskBlocker,
   type TaskStatus,
   type UnattendedMode
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { agentPrompt, chatPlanPrompt, chatStartPrompt, leaderStartPrompt, type PlanBrief, type PreviousAttempt, type PromptImages } from './agent-prompt'
 import type { AgentRunStore } from './agent-run-store'
 import type { AttachmentStore } from './attachment-store'
@@ -411,7 +411,7 @@ export class TaskService {
   }
 
   // Synchronous and atomic: retries of a platform message keep the first task, even after restart.
-  // agent: the one new work takes here, so the task can be started from its card as it can in Antumi.
+  // agent: the one new work takes here, so the task can be started from its card as it can in tutuLab.
   // profileId: the saved agent its connection gives such tasks to. One that cannot take a task any
   // more (archived, or no longer developing) leaves the task with `agent`, for the owner to give out.
   createChannelTask({ title, details, repos, source, agent = null, profileId = null }: { title: string; details: string; repos: string[]; source: TaskChannelSource; agent?: AgentKind | null; profileId?: string | null }): Task {
@@ -585,7 +585,7 @@ export class TaskService {
         // The title may have changed meanwhile, and its own words are on their way.
         if (words && current?.title === title && current.slug === null) this.changed(this.store.update(id, { slug: words }))
       })
-      .catch((error: unknown) => console.error(`[antumi-core] naming the branch of task ${id} failed:`, error instanceof Error ? error.message : error))
+      .catch((error: unknown) => console.error(`[tutulab-core] naming the branch of task ${id} failed:`, error instanceof Error ? error.message : error))
       .finally(() => this.naming.delete(key))
     this.naming.set(key, work)
     return work
@@ -1340,7 +1340,7 @@ export class TaskService {
     const shown = new Set([...task.images, ...(task.sourceSnapshot?.images ?? [])].map((image) => image.id))
     if (shown.size > 0) {
       void this.sweeper?.sweep(FREED_ATTACHMENT_GRACE_MS, shown)
-        .catch((error: unknown) => console.error('[antumi-core] freeing a deleted task\'s images failed', error))
+        .catch((error: unknown) => console.error('[tutulab-core] freeing a deleted task\'s images failed', error))
     }
     // Their dependency edges went with the task.
     dependents.forEach((dependent) => {
@@ -1399,12 +1399,12 @@ export class TaskService {
         this.runs.transition(before, after, (run, endedAt) =>
           after.conversationId && this.chats ? this.chats.runUsage(after.conversationId, run.startedAt, endedAt) : null)
       } catch (error) {
-        console.error('[antumi-core] recording the run failed:', error instanceof Error ? error.message : error)
+        console.error('[tutulab-core] recording the run failed:', error instanceof Error ? error.message : error)
       }
     }
     if (before && before.status !== after.status) {
       try { this.statusListener?.(before, after) } catch (error) {
-        console.error('[antumi-core] a status listener failed:', error instanceof Error ? error.message : error)
+        console.error('[tutulab-core] a status listener failed:', error instanceof Error ? error.message : error)
       }
     }
     return after
@@ -1416,7 +1416,7 @@ export class TaskService {
 function projectNote(setups: readonly TrustedSetup[], failures: readonly string[]): string {
   const checks = [...new Set(setups.flatMap((setup) => (setup.config.check ? [setup.config.check] : [])))]
   return [
-    checks.length ? `提交验收时 Antumi 会运行项目配置的检查：${checks.map((check) => `\`${check}\``).join('、')}，没通过就退回给你修复。交付前先自己运行一遍。` : null,
+    checks.length ? `提交验收时 tutuLab 会运行项目配置的检查：${checks.map((check) => `\`${check}\``).join('、')}，没通过就退回给你修复。交付前先自己运行一遍。` : null,
     ...failures.map((failure) => `工作区准备（项目配置的 setup）没有成功，需要的话先处理：${failure}`)
   ].filter(Boolean).join('\n\n')
 }

@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { canBindWechatAgent, type AgentProfile } from '@antumi/protocol'
+import { canBindWechatAgent, type AgentProfile } from '@tutulab/protocol'
 import { askConfirm } from '../confirm-dialog'
 import { perform, setSettingsOpen, useCore } from '../core-store'
 import { t } from '../i18n'

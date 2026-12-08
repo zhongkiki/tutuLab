@@ -1,6 +1,6 @@
 import { getLocale, t, tr } from '../i18n'
 import { useCallback, useMemo, useState, type FormEvent, type KeyboardEvent } from 'react'
-import type { Terminal, TerminalCommand } from '@antumi/protocol'
+import type { Terminal, TerminalCommand } from '@tutulab/protocol'
 import { deleteTerminalCommand, saveTerminalCommand, showError, useCore } from '../core-store'
 import { isShortcut, useShortcutLabel } from '../keyboard-shortcuts'
 import { commandTitle, offeredCommands, terminalProject } from '../terminal-commands'

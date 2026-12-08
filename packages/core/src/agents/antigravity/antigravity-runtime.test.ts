@@ -10,7 +10,7 @@ import { antigravityBrowserEnv } from './antigravity-browser'
 const roots: string[] = []
 afterEach(async () => { await Promise.all(roots.splice(0).map((root) => rm(root, { recursive: true, force: true }))) })
 async function home() {
-  const root = await mkdtemp(path.join(tmpdir(), 'antumi-antigravity-'))
+  const root = await mkdtemp(path.join(tmpdir(), 'tutulab-antigravity-'))
   roots.push(root)
   return root
 }
@@ -47,21 +47,21 @@ $(printf "$browser" "$1")
   })
 
   it('downloads the pinned archive, checks its hash and renames it into place', () => {
-    const host = { platform: 'darwin' as const, arch: 'arm64', home: "/Users/o'neil/.antumi" }
+    const host = { platform: 'darwin' as const, arch: 'arm64', home: "/Users/o'neil/.tutulab" }
     const install = antigravityInstallation('darwin', host)
     expect(install?.shell).toBe('bash')
     expect(install?.command).toContain(`curl -fL --progress-bar 'https://dl.google.com/agy-extensions/releases/macos/agy-acp-server-${ANTIGRAVITY_VERSION}-darwin-arm64.zip'`)
     expect(install?.command).toContain('f9bdd68291ae78c38d2141e63bc86b84e6cc7b9f60f71652c68435a7943deb17  $z" | shasum -a 256 -c')
-    expect(install?.command).toContain(`d='/Users/o'\\''neil/.antumi/runtimes/antigravity-acp/${ANTIGRAVITY_VERSION}'`)
+    expect(install?.command).toContain(`d='/Users/o'\\''neil/.tutulab/runtimes/antigravity-acp/${ANTIGRAVITY_VERSION}'`)
     expect(install?.command).toContain('rm -rf "$d" && mv "$d.partial" "$d"')
     expect(antigravityInstallation('linux', { ...host, platform: 'linux', arch: 'x64' })?.command).toContain('| sha256sum -c')
-    const windows = antigravityInstallation('win32', { platform: 'win32', arch: 'x64', home: "C:\\Users\\o'neil\\.antumi" })
-    expect(windows?.command).toContain(`$d = 'C:\\Users\\o''neil\\.antumi\\runtimes\\antigravity-acp\\${ANTIGRAVITY_VERSION}'`)
+    const windows = antigravityInstallation('win32', { platform: 'win32', arch: 'x64', home: "C:\\Users\\o'neil\\.tutulab" })
+    expect(windows?.command).toContain(`$d = 'C:\\Users\\o''neil\\.tutulab\\runtimes\\antigravity-acp\\${ANTIGRAVITY_VERSION}'`)
     expect(antigravityInstallation('freebsd', { ...host, platform: 'freebsd' })).toBeNull()
   })
 
   it('uses injected proxy variables for Windows downloads and bypasses the OS default', () => {
-    const command = antigravityInstallation('win32', { platform: 'win32', arch: 'x64', home: 'C:\\antumi' })?.command
+    const command = antigravityInstallation('win32', { platform: 'win32', arch: 'x64', home: 'C:\\tutulab' })?.command
     expect(command).toContain('Get-Command curl.exe -CommandType Application')
     expect(command).toContain('curl.exe -fL --progress-bar')
     expect(command).toContain("if ($LASTEXITCODE -ne 0) { throw 'Antigravity download failed' }")

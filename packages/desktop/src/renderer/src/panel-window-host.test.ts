@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { BrowserTab, Conversation } from '@antumi/protocol'
+import { BrowserTab, Conversation } from '@tutulab/protocol'
 import { type PanelDelivery, type PanelWindowsMessage } from '../../shared/panel-window'
 import { takeComposerInsertions } from './composer-insertions'
 import { useCore } from './core-store'
@@ -36,7 +36,7 @@ beforeEach(() => {
   vi.mocked(addQuote).mockClear()
   setQuotes(conversation.id, [])
   vi.stubGlobal('location', { hash: '' })
-  vi.stubGlobal('window', { antumi: {
+  vi.stubGlobal('window', { tutulab: {
     onPanelWindows: (listener: (message: unknown) => void) => { receive = listener; return () => { receive = undefined } },
     panelHostReady: ready,
     panelReceipt: receipt
@@ -95,7 +95,7 @@ it('restores files and selection when docking into a newly created main window',
 })
 
 it('restores the docked panel and its files when creating the native window fails', async () => {
-  vi.stubGlobal('window', { antumi: { openPanelWindow: vi.fn().mockRejectedValue(new Error('Window creation failed')) } })
+  vi.stubGlobal('window', { tutulab: { openPanelWindow: vi.fn().mockRejectedValue(new Error('Window creation failed')) } })
   useCore.setState({ filesPanelOpen: true, utilityPanelOrder: ['files'] })
   const before = exportFileTabs()
   await detachPanel('files')
@@ -105,7 +105,7 @@ it('restores the docked panel and its files when creating the native window fail
 
 it('moves the selected Git checkout into its window', async () => {
   const open = vi.fn().mockResolvedValue(true)
-  vi.stubGlobal('window', { antumi: { openPanelWindow: open } })
+  vi.stubGlobal('window', { tutulab: { openPanelWindow: open } })
   const gitLocation = { project: '/project', workspace: '/project/feature' }
   useCore.setState({ gitPanelOpen: true, gitMaximized: true, utilityPanelOrder: ['git'], gitLocation })
   await detachPanel('git')
@@ -123,7 +123,7 @@ it.each([true, false])('retains the Git checkout when its window returns with do
 })
 
 it('restores Git and its checkout if the native window cannot open', async () => {
-  vi.stubGlobal('window', { antumi: { openPanelWindow: vi.fn().mockRejectedValue(new Error('Window creation failed')) } })
+  vi.stubGlobal('window', { tutulab: { openPanelWindow: vi.fn().mockRejectedValue(new Error('Window creation failed')) } })
   const gitLocation = { project: '/project', workspace: '/project/feature' }
   useCore.setState({ gitPanelOpen: true, utilityPanelOrder: ['git'], gitLocation })
   await detachPanel('git')

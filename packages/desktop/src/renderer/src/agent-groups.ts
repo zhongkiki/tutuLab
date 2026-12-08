@@ -1,4 +1,4 @@
-import { sortAgentGroups, type AgentGroup } from '@antumi/protocol'
+import { sortAgentGroups, type AgentGroup } from '@tutulab/protocol'
 
 // How the Agents page and the pickers that choose among saved agents sort them into groups. A
 // profile whose group is gone (deleted from another window a moment ago) counts as ungrouped.

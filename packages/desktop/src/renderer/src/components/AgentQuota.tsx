@@ -12,7 +12,7 @@ import {
   type ChatModel,
   type DelegationQuota,
   type QuotaVerdict
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { currentInstalledAgents } from '../installed-agents'
 import { agentLabel } from '../labels'

@@ -1,6 +1,6 @@
 # 按需加载的宠物资源包
 
-默认软陶的姿势、步态和公共脸部材质仍随 App 提供。MOSS、ZIP 的完整素材保存在独立仓库 `flyhero/antumi-pets`，主程序仅包含目录与小预览。目录更新不触发图集下载，用户点击「下载并使用」后才安装。
+默认软陶的姿势、步态和公共脸部材质仍随 App 提供。MOSS、ZIP 的完整素材保存在独立仓库 `zhongkiki/tutuLab-pets`，主程序仅包含目录与小预览。目录更新不触发图集下载，用户点击「下载并使用」后才安装。
 
 ## 边界
 
@@ -14,9 +14,9 @@
 
 ## 分发与本地目录
 
-目录地址固定为 `https://raw.githubusercontent.com/flyhero/antumi-pets/main/catalog.json`，附件使用同仓库 GitHub Release 的固定版本 URL。每项含名称、描述、136px 小预览、版本、字节数和 SHA-256。离线时沿用最后成功缓存的目录，首次启动有随 App 提供的回退目录。
+目录地址固定为 `https://raw.githubusercontent.com/zhongkiki/tutuLab-pets/main/catalog.json`，附件使用同仓库 GitHub Release 的固定版本 URL。每项含名称、描述、136px 小预览、版本、字节数和 SHA-256。离线时沿用最后成功缓存的目录，首次启动有随 App 提供的回退目录。
 
-安装位置为 `ANTUMI_HOME/pets/`，默认即 `~/.antumi/pets/`：
+安装位置为 `TUTULAB_HOME/pets/`，默认即 `~/.tutulab/pets/`：
 
 ```text
 pets/
@@ -31,7 +31,7 @@ pets/
 
 下载文件先在内存中受限读取，校验后写入暂存目录，最后原子切换安装记录。下载、校验或写入失败时不替换旧安装；重试不会沿用半包。同一宠物的重复请求共用正在进行的安装。
 
-下载只接受目录中 `flyhero/antumi-pets` 的 HTTPS Release URL。ZIP 最多 4 MiB，且根目录只能有 manifest 和三张规定尺寸的 WebP；不接受 JS、目录、重复文件、符号链接或越界路径。每张图片最多 2 MiB，先核对摘要和 WebP 尺寸再交给 renderer。小预览尺寸也受限。
+下载只接受目录中 `zhongkiki/tutuLab-pets` 的 HTTPS Release URL。ZIP 最多 4 MiB，且根目录只能有 manifest 和三张规定尺寸的 WebP；不接受 JS、目录、重复文件、符号链接或越界路径。每张图片最多 2 MiB，先核对摘要和 WebP 尺寸再交给 renderer。小预览尺寸也受限。
 
 ## 使用与内存
 
@@ -43,9 +43,9 @@ Format 1 的动作和网格与现有引擎相同。资源包通过 JSON 提供�
 
 ## 资源仓库与开发
 
-资源源目录在 `~/ai-projects/antumi-pets`。`node scripts/build.mjs` 生成 ZIP、各宠物的 manifest 与根目录 catalog；ZIP 文件顺序、时间及摘要可复现，构建不需要 npm 依赖。相同版本发布后不替换内容。
+资源源目录在 `~/ai-projects/tutulab-pets`。`node scripts/build.mjs` 生成 ZIP、各宠物的 manifest 与根目录 catalog；ZIP 文件顺序、时间及摘要可复现，构建不需要 npm 依赖。相同版本发布后不替换内容。
 
-本地联调可显式设置 `ANTUMI_PET_DIRECTORY` 为该仓库的 `dist/`。此时 core 用本地目录和 ZIP 作为下载源，但仍经过同一套包校验、版本安装和 renderer 加载。普通用户不需要此变量。
+本地联调可显式设置 `TUTULAB_PET_DIRECTORY` 为该仓库的 `dist/`。此时 core 用本地目录和 ZIP 作为下载源，但仍经过同一套包校验、版本安装和 renderer 加载。普通用户不需要此变量。
 
 独立游乐场默认不连接 core，仅展示内置宠物；提供原有 `?port=&token=` 参数时连接轻量客户端模式，可检查完整的资源包流程。正常桌面开发版继续从 preload 获取 core 地址。
 

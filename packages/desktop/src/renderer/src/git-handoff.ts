@@ -1,4 +1,4 @@
-import type { GitAction } from '@antumi/protocol'
+import type { GitAction } from '@tutulab/protocol'
 import { openConversationDraft, useCore } from './core-store'
 import { t } from './i18n'
 import { dockGitWithNavigation, thisPanelKind } from './panel-window-page'

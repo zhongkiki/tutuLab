@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AutoInvestigationConfig, Conversation, NO_WRITEBACK_OPTIONS, SourceSnapshot, type PullRequestCheck, type PullRequestLink, type PullRequestReview, type SourceDelivery, type SourceReport, type SourceTaskProposal, type SourceTransitions, type SourceWrite, type Task, type WritebackOptions } from '@antumi/protocol'
+import { AutoInvestigationConfig, Conversation, NO_WRITEBACK_OPTIONS, SourceSnapshot, type PullRequestCheck, type PullRequestLink, type PullRequestReview, type SourceDelivery, type SourceReport, type SourceTaskProposal, type SourceTransitions, type SourceWrite, type Task, type WritebackOptions } from '@tutulab/protocol'
 import { InvestigationRun } from './source-investigation-store'
 import { OBSERVE_LIMIT_MS, SourceFixService, type FixContext } from './source-fix-service'
 import { SourceFixStore, type Reopen } from './source-fix-store'
@@ -72,7 +72,7 @@ let accepted: string[]
 let acceptFails: boolean
 // What the next delivery fails with, once.
 let delivering: Error | null
-// Antumi's latest write of the issue's status.
+// tutuLab's latest write of the issue's status.
 let statusWrite: { pending: boolean; key: string; result: string | null } | null
 
 const testDependencies = (): ConstructorParameters<typeof SourceFixService>[1] => ({
@@ -135,7 +135,7 @@ const make = () => new SourceFixService(store, testDependencies())
 const open = async (fixes = service) => { const task = await fixes.create(run(), proposal); await fixes.tick(); return task }
 
 beforeEach(() => {
-  dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-source-fix-'))
+  dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-source-fix-'))
   tasks = new TaskStore(path.join(dir, 'core.db'))
   store = new SourceFixStore(path.join(dir, 'core.db'))
   db = new DatabaseSync(path.join(dir, 'core.db'))
@@ -1116,7 +1116,7 @@ describe('after the handover', () => {
   })
 
   const pullRequest = (checks: PullRequestCheck[] = [], reviews: PullRequestReview[] = [], state: 'open' | 'merged' = 'open', headSha = 'sha1'): PullRequestLink => ({
-    taskId: tasks.list()[0]?.id ?? '', repoPath: '/repo', repo: { host: 'github', owner: 'demo', name: 'repo' }, number: 1, url: 'https://github.com/demo/repo/pull/1', headBranch: 'antumi/fix', base: 'main',
+    taskId: tasks.list()[0]?.id ?? '', repoPath: '/repo', repo: { host: 'github', owner: 'demo', name: 'repo' }, number: 1, url: 'https://github.com/demo/repo/pull/1', headBranch: 'tutulab/fix', base: 'main',
     status: { state, draft: false, title: 'Fix', headSha, base: 'main', mergeable: 'mergeable', checks, reviews, comments: [], mergedAt: null, updatedAt: 1 }, problem: null, fetchedAt: 1, refreshing: false
   })
   const changesRequested = (reviewId = 'r1', association = 'MEMBER'): PullRequestReview => ({ id: reviewId, author: 'ann', state: 'changes_requested', body: 'Add a test', submittedAt: 1, association })
@@ -1381,13 +1381,13 @@ describe('after the handover', () => {
     expect(store.get(id)?.settled).toBeUndefined()
   })
 
-  // A rule given up on and tried again, or a move by hand in Antumi: both are a write of its status.
-  it('reads the issue as handed over again once Antumi writes its status, and accepts it only once someone else finishes it', async () => {
+  // A rule given up on and tried again, or a move by hand in tutuLab: both are a write of its status.
+  it('reads the issue as handed over again once tutuLab writes its status, and accepts it only once someone else finishes it', async () => {
     // The handover's rule gave up: the issue stays the user's, in progress.
     statusWrite = { pending: false, key: 'w1:1', result: null }
     await handed(() => { facts = { ...facts!, status: 'In Progress', statusCategory: 'doing', assignees: [me] } })
     expect(store.get(id)?.handoff).toMatchObject({ status: 'In Progress', write: 'w1:1' })
-    // Antumi writes it on, and the tracker hands it to QA as it does.
+    // tutuLab writes it on, and the tracker hands it to QA as it does.
     statusWrite = { pending: true, key: 'w2:2', result: null }
     await issue('Resolved', 'done', [qa])
     expect(accepted).toEqual([])
@@ -1399,7 +1399,7 @@ describe('after the handover', () => {
     expect(accepted).toHaveLength(1)
   })
 
-  it('takes the issue finished by Antumi\'s own write as no one else\'s doing', async () => {
+  it('takes the issue finished by tutuLab\'s own write as no one else\'s doing', async () => {
     statusWrite = { pending: false, key: 'w1:1', result: null }
     await handed(() => { facts = { ...facts!, status: 'In Progress', statusCategory: 'doing', assignees: [me] } })
     // Read before the write's key is seen: still not someone else finishing it.

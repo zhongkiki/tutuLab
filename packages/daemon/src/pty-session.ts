@@ -1,5 +1,5 @@
 import * as pty from 'node-pty'
-import { planLaunch, withoutEnv, type DaemonParsedParams } from '@antumi/protocol/node'
+import { planLaunch, withoutEnv, type DaemonParsedParams } from '@tutulab/protocol/node'
 import type { HostedProcess, ProcessEvents } from './session-host'
 
 type Launch = Omit<DaemonParsedParams<'spawn'>, 'cols' | 'rows'>

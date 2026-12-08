@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { EMPTY_WRITEBACK, NO_WRITEBACK_OPTIONS, resolveLane, type SourceComment, type SourceCommentOptions, type SourceCommentPage, type SourceDelivery, type SourceSnapshot, type SourceTransitions, type SourceUpdateTarget, type SourceUser, type TaskSource, type WritebackOptions } from '@antumi/protocol'
+import { EMPTY_WRITEBACK, NO_WRITEBACK_OPTIONS, resolveLane, type SourceComment, type SourceCommentOptions, type SourceCommentPage, type SourceDelivery, type SourceSnapshot, type SourceTransitions, type SourceUpdateTarget, type SourceUser, type TaskSource, type WritebackOptions } from '@tutulab/protocol'
 import { TaskStore } from './task-store'
 import { SourceWriteback } from './source-writeback'
 import { SourceWritebackStore } from './source-writeback-store'
@@ -68,7 +68,7 @@ describe('asking on the issue, wired as core runs it', () => {
   const reply = (id: string, authorId = pm.id) => tracker.push({ id, author: authorId.toUpperCase(), authorId, createdAt: clock, updatedAt: null, url: `https://example.test/D-1#${id}`, markdown: 'Chrome 120', truncated: false })
 
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-question-wiring-'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-question-wiring-'))
     const db = path.join(dir, 'core.db')
     tasks = new TaskStore(db)
     writebackStore = new SourceWritebackStore(db)
@@ -141,7 +141,7 @@ describe('asking on the issue, wired as core runs it', () => {
   it('asks by name with no live mention, wakes on the reporter\'s reply and hands it to the agent, once', async () => {
     expect(await asked()).toMatchObject({ kind: 'waiting', question: { commentId: 'c-1', postedAt: 1_000_000 } })
     expect(tracker[0]?.markdown).toBe('致 PM：Which browser shows it? cc @​alice')
-    // Read every two minutes while it waits; Antumi's own comment is nothing new.
+    // Read every two minutes while it waits; tutuLab's own comment is nothing new.
     expect(loop.awaiting()).toEqual([target])
     expect(updates.summary(target).pending).toBe(0)
     reply('c-2', 'passer')

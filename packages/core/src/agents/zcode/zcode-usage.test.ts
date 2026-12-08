@@ -15,7 +15,7 @@ const quota = { code: 200, msg: 'ok', success: true, data: { level: 'pro', limit
 ] } }
 
 let home: string
-beforeEach(() => { home = mkdtempSync(path.join(os.tmpdir(), 'antumi-zcode-usage-')) })
+beforeEach(() => { home = mkdtempSync(path.join(os.tmpdir(), 'tutulab-zcode-usage-')) })
 afterEach(() => { vi.unstubAllGlobals(); rmSync(home, { recursive: true, force: true }) })
 
 describe('Z.ai plan usage', () => {

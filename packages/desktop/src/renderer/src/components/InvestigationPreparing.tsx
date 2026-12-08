@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Conversation } from '@antumi/protocol'
+import type { Conversation } from '@tutulab/protocol'
 import { perform, useCore } from '../core-store'
 import { preparingError } from '../conversation-state'
 import { t } from '../i18n'

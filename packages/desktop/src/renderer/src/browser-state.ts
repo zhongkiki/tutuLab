@@ -1,6 +1,6 @@
 import { createContext, useEffect, useMemo, useState } from 'react'
 import { create } from 'zustand'
-import { isBrowserTool, type AgentKind, type BrowserTab, type RpcConnection } from '@antumi/protocol'
+import { isBrowserTool, type AgentKind, type BrowserTab, type RpcConnection } from '@tutulab/protocol'
 import { perform, showBrowserPanel, showBrowserTab, useCore, type CoreState } from './core-store'
 import { urlPath } from './file-links'
 import { usePreferences } from './preferences'

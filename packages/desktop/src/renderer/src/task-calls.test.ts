@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CallerQuestion, Task, TaskCall, type ChatItem } from '@antumi/protocol'
+import { CallerQuestion, Task, TaskCall, type ChatItem } from '@tutulab/protocol'
 import { chatBlocks } from './chat-state'
 import { withTaskDelegations } from './delegation-timeline'
 import { reviewFocus, tasksToReview, tasksWaitingOnYou } from './task-calls'
@@ -42,7 +42,7 @@ describe('tasks a conversation handed out', () => {
     const base = { stageId: 'stage', revision: 1 }
     const items: ChatItem[] = [
       { ...base, kind: 'user', id: 'u', at: 0, text: '派个任务', images: [] },
-      { ...base, kind: 'tool', id: 'dispatch', at: 10, name: 'mcp__antumi__antumi_task_dispatch', title: '派出任务', input: JSON.stringify({ ref: 'login' }), output: null, status: 'done', diffs: [] },
+      { ...base, kind: 'tool', id: 'dispatch', at: 10, name: 'mcp__tutulab__tutulab_task_dispatch', title: '派出任务', input: JSON.stringify({ ref: 'login' }), output: null, status: 'done', diffs: [] },
       { ...base, kind: 'assistant', id: 'answer', at: 20, text: '派出去了', streaming: false }
     ]
     const shown = withTaskDelegations(chatBlocks(items.map((item) => ({ kind: 'item' as const, item })), { foldTurns: false }), [call()], false)

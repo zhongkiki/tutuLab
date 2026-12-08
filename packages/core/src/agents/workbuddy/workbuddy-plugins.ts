@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { existsSync, realpathSync } from 'node:fs'
 import path from 'node:path'
 import { promisify } from 'node:util'
-import { launchFile } from '@antumi/protocol/node'
+import { launchFile } from '@tutulab/protocol/node'
 import { buildActiveAgentChildEnv, refreshActiveAgentProxy } from '../../agent-proxy'
 import { Rejection } from '../../rejection'
 

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { AGENT_KINDS, Conversation, Task } from '@antumi/protocol'
+import { AGENT_KINDS, Conversation, Task } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { defaultAgent } from './default-agent'
 import { usePreferences } from './preferences'

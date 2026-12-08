@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
-import { AGENT_CALL_TOOLS, TASK_CALL_TOOLS, agentQuestionMessage, DeliveredQuestion, type Conversation } from '@antumi/protocol'
+import { AGENT_CALL_TOOLS, TASK_CALL_TOOLS, agentQuestionMessage, DeliveredQuestion, type Conversation } from '@tutulab/protocol'
 import type { ConversationService } from './conversation-service'
 import { Rejection } from './rejection'
 
@@ -39,7 +39,7 @@ const SQUAD_NOTE = '团队任务仍待用户验收；对有效的团队成果，
 const TASK_SOURCE = 'task'
 const TASK_NOTE = `派出的任务交回后由用户验收：不要合并它的分支，也不要替用户验收；要它改就用 ${TASK_CALL_TOOLS.message} 发给原来的任务，不要另派新的。`
 // The user sent the task back: what it did this go answers them, not the caller. The result's own
-// field is data for Antumi; the caller reads it as a sentence, never under a key.
+// field is data for tutuLab; the caller reads it as a sentence, never under a key.
 const SENT_BACK = 'userSentBack'
 const sentBackOf = (entry: DelegationEntry) => {
   const said = entry.source === TASK_SOURCE ? entry.body[SENT_BACK] : null
@@ -83,7 +83,7 @@ export class DelegationDeliveryService {
       await new Promise<void>((resolve) => setImmediate(resolve))
       this.scheduled = false
       if (!this.closed) await this.advance()
-    }).catch((error: unknown) => console.error('[antumi-core] delegation delivery failed', error))
+    }).catch((error: unknown) => console.error('[tutulab-core] delegation delivery failed', error))
   }
 
   status(id: string): Conversation['delegationDelivery'] {
@@ -142,7 +142,7 @@ export class DelegationDeliveryService {
     for (const parentId of parents) {
       if (this.closed) return
       try { await this.deliver(parentId, sources) } catch (error) {
-        console.error('[antumi-core] delegation delivery failed', parentId, error)
+        console.error('[tutulab-core] delegation delivery failed', parentId, error)
       }
     }
   }

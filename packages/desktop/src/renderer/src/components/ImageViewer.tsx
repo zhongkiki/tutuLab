@@ -1,6 +1,6 @@
 import { getLocale, t } from '../i18n'
 import { useEffect, useId, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react'
-import { imageLabel, MAX_IMAGE_NAME_LENGTH, type TaskImage } from '@antumi/protocol'
+import { imageLabel, MAX_IMAGE_NAME_LENGTH, type TaskImage } from '@tutulab/protocol'
 import { useImageUrl } from '../attachment-images'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { clampPan, FITTED, fitScale, MAX_SCALE, MIN_SCALE, overhangs, scaleOf, turn, ZOOM_STEP, zoomBy, type ImageView, type Point, type Size } from '../image-view'

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { PetCatalogEntry, PetCommunityEntry, PetMetadata } from '@antumi/protocol'
+import type { PetCatalogEntry, PetCommunityEntry, PetMetadata } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { BUILTIN_PET, useCommunityPreview, usePetResource } from '../pet-library'
 import { useReducedMotion } from '../reduced-motion'

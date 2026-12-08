@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { type NewApiQuota } from '@antumi/protocol'
+import { type NewApiQuota } from '@tutulab/protocol'
 import { readNewApiQuota } from './new-api-quota'
 import { QuotaAlerts } from './quota-alerts'
 

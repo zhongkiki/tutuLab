@@ -20,10 +20,10 @@ describe('sweeping the attachment store', () => {
   const now = Date.now()
 
   beforeEach(() => {
-    home = mkdtempSync(path.join(os.tmpdir(), 'antumi-sweep-'))
+    home = mkdtempSync(path.join(os.tmpdir(), 'tutulab-sweep-'))
     attachments = path.join(home, 'attachments')
     sessions = path.join(home, 'sessions')
-    database = path.join(home, 'antumi.db')
+    database = path.join(home, 'tutulab.db')
     mkdirSync(attachments)
     mkdirSync(sessions)
     store = new AttachmentStore(attachments)
@@ -89,7 +89,7 @@ describe('sweeping the attachment store', () => {
     const used = await image(1, 2 * 60 * 60_000)
     const elsewhere = await image(2, 2 * 60 * 60_000)
     const untouched = await image(3, 30 * DAY)
-    log(GONE, 'wire', `{"text":"[antumi-image ${used} 1x3]"}`)
+    log(GONE, 'wire', `{"text":"[tutulab-image ${used} 1x3]"}`)
     log(GONE, 'handoffs', `see ${elsewhere}`)
     log(LIVE, 'stages', `still shown: ${elsewhere}`)
     const mentioned = await sweeper().mentionedBy(GONE)

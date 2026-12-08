@@ -1,7 +1,7 @@
 import { localized, t, tr } from '../i18n'
 import { isShortcut } from '../keyboard-shortcuts'
 import { useState } from 'react'
-import { openTodoCount, todoGroupDone, type RpcMethod, type RpcParams, type TodoGroup, type TodoItem, type TodoOwner } from '@antumi/protocol'
+import { openTodoCount, todoGroupDone, type RpcMethod, type RpcParams, type TodoGroup, type TodoItem, type TodoOwner } from '@tutulab/protocol'
 import { addQuote } from '../chat-quotes'
 import { receiveTodos, useConversationTodos } from '../conversation-todos'
 import { perform, revealChatTodo } from '../core-store'

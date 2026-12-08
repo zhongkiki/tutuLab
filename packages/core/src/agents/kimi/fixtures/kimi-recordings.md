@@ -5,14 +5,14 @@ with an isolated `KIMI_CODE_HOME` and a local OpenAI-compatible scripted provide
 No Kimi credentials or paid model calls were used.
 
 - `kimi-session.jsonl`: initialize, session creation, Plan → Default, a streamed
-  Bash call (`printf antumi-kimi-smoke`), its approval and result, and the final reply.
+  Bash call (`printf tutulab-kimi-smoke`), its approval and result, and the final reply.
 - `kimi-resume.jsonl`: initialize and load the recorded session, ignore the replayed
   history, then accept a second prompt and the real context usage update.
 
 Request/session IDs and the working directory are normalized. Only the six built-in
 commands are retained; locally discovered skill names and authentication paths are
 removed. The load exchange was captured on the same process, then split with its
-initialize exchange to exercise Antumi's normal resume after process restart.
+initialize exchange to exercise tutuLab's normal resume after process restart.
 
 Kimi reports context occupancy (`usage_update.used/size`), not per-turn billing token
 buckets in these recordings. Tests must not treat context occupancy as turn usage.

@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { create } from 'zustand'
-import type { AgentCliStatus, AgentKind } from '@antumi/protocol'
+import type { AgentCliStatus, AgentKind } from '@tutulab/protocol'
 import type { BackendLocationState } from '../../shared/backend-location'
 import { mergeCliStatuses } from './agent-cli-state'
 import { receivePlugins, useCore } from './core-store'

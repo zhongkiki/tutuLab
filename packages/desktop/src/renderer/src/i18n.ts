@@ -1,6 +1,6 @@
 import { Fragment, createElement, isValidElement, type ReactNode } from 'react'
 import { create } from 'zustand'
-import { resolveUiLocale, type LanguagePreference, type UiLocale } from '@antumi/protocol'
+import { resolveUiLocale, type LanguagePreference, type UiLocale } from '@tutulab/protocol'
 import { MESSAGES } from '../../shared/messages'
 
 export type MessageKey = keyof typeof MESSAGES
@@ -60,7 +60,7 @@ export function localized<T extends object>(factory: () => T): T {
 export function startLanguage(preference: LanguagePreference): void {
   setLocale(resolveUiLocale(preference, navigator.languages))
   document.documentElement.lang = getLocale()
-  void window.antumi?.setLanguage?.(getLocale()).catch(() => {})
+  void window.tutulab?.setLanguage?.(getLocale()).catch(() => {})
 }
 
 const SEARCH_TEXT = new Map<string, string>()

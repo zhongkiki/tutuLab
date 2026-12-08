@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { RpcConnection } from '@antumi/protocol'
+import type { RpcConnection } from '@tutulab/protocol'
 import { imageToolsOverCore, IMAGE_TOOL } from './mcp-image-tools'
 import { createMcpHandler, drawsWithWorkbuddy } from './mcp-server'
 

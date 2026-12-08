@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { ResolvedFile } from '@antumi/protocol'
+import type { ResolvedFile } from '@tutulab/protocol'
 import type { FilesSnapshot } from '../../shared/panel-window'
 import { isMarkdownPath } from './file-links'
 

@@ -1,5 +1,5 @@
 import { t } from '../i18n'
-import { quotaVerdict, type AgentKind } from '@antumi/protocol'
+import { quotaVerdict, type AgentKind } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { useInstalledAgents } from '../installed-agents'
 import { agentLabel } from '../labels'

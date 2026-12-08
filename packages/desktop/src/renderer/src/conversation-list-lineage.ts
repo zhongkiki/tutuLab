@@ -1,4 +1,4 @@
-import { childrenShownWhenFolded, isHelper, originCounts, type Conversation, type ItemOrigin, type LineageNode, type OriginKind, type Task } from '@antumi/protocol'
+import { childrenShownWhenFolded, isHelper, originCounts, type Conversation, type ItemOrigin, type LineageNode, type OriginKind, type Task } from '@tutulab/protocol'
 import { t } from './i18n'
 import { groupKey, itemArchived, itemFamilies, itemPinned, itemSourceKey, itemWaiting, type ListItem } from './conversation-list-items'
 import { isListedConversation } from './search-palette'

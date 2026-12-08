@@ -1,4 +1,4 @@
-import type { ModelProvider, UsageWindow } from '@antumi/protocol'
+import type { ModelProvider, UsageWindow } from '@tutulab/protocol'
 import { limitedProviderText, withProviderHeaders } from '../provider-request'
 import { UsageFetchError } from '../usage-source'
 

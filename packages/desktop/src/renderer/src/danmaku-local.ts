@@ -10,7 +10,7 @@ import {
   type DanmakuTone,
   type DanmakuVariant,
   type UiLocale
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { isSettledDanmakuKind, type DanmakuActivity } from './danmaku-events'
 import { t } from './i18n'
 

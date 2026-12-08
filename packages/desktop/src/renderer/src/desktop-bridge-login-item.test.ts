@@ -5,8 +5,8 @@ afterEach(() => vi.unstubAllGlobals())
 
 describe('login item bridge', () => {
   it('degrades outside Electron and with an older preload', async () => {
-    for (const antumi of [undefined, {}]) {
-      vi.stubGlobal('window', { antumi })
+    for (const tutulab of [undefined, {}]) {
+      vi.stubGlobal('window', { tutulab })
       expect(canManageLoginItem()).toBe(false)
       expect(await getLoginItem()).toEqual({ supported: false, enabled: false })
       expect(await setLoginItem(true)).toEqual({ supported: false, enabled: false })
@@ -14,13 +14,13 @@ describe('login item bridge', () => {
   })
   it.each([['darwin', true], ['win32', true], ['linux', false]])('offers it on %s: %s', (platform, offered) => {
     const noop = vi.fn()
-    vi.stubGlobal('window', { antumi: { platform, getLoginItem: noop, setLoginItem: noop } })
+    vi.stubGlobal('window', { tutulab: { platform, getLoginItem: noop, setLoginItem: noop } })
     expect(canManageLoginItem()).toBe(offered)
   })
   it('validates what main returns and handles unavailable IPC', async () => {
     const get = vi.fn<() => Promise<unknown>>()
     const set = vi.fn<(enabled: boolean) => Promise<unknown>>()
-    vi.stubGlobal('window', { antumi: { getLoginItem: get, setLoginItem: set } })
+    vi.stubGlobal('window', { tutulab: { getLoginItem: get, setLoginItem: set } })
     get.mockResolvedValue({ supported: true, enabled: true })
     expect(await getLoginItem()).toEqual({ supported: true, enabled: true })
     set.mockResolvedValue({ supported: true, enabled: false })

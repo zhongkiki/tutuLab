@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n'
 import { useCallback, useState } from 'react'
-import { checkAddDiscussionMember, MAX_DISCUSSION_MEMBERS, type AgentKind, type AgentProfile, type ChatPermissionMode, type Discussion } from '@antumi/protocol'
+import { checkAddDiscussionMember, MAX_DISCUSSION_MEMBERS, type AgentKind, type AgentProfile, type ChatPermissionMode, type Discussion } from '@tutulab/protocol'
 import { resolveModel, useAgentCatalog } from '../agent-models'
 import { addDiscussionMember, defaultMemberName } from '../discussions'
 import { useInstalledAgents } from '../installed-agents'

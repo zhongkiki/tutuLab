@@ -15,7 +15,7 @@ describe('active backdrop', () => {
   })
   it('resolves an image only with a local asset and a supporting bridge', () => {
     const image: BackdropSettings = { ...settings, backdropMode: 'image', wallpaper, backdropScope: 'frame' }
-    expect(resolveActiveBackdrop(image, true)).toEqual({ kind: 'image', scope: 'frame', imageUrl: 'antumi-wallpaper://current/image?v=123-16' })
+    expect(resolveActiveBackdrop(image, true)).toEqual({ kind: 'image', scope: 'frame', imageUrl: 'tutulab-wallpaper://current/image?v=123-16' })
     expect(resolveActiveBackdrop(image, false)).toEqual({ kind: 'none' })
     expect(resolveActiveBackdrop({ ...image, wallpaper: null }, true)).toEqual({ kind: 'none' })
     expect(resolveActiveBackdrop({ ...image, backdropMode: 'none' }, true)).toEqual({ kind: 'none' })
@@ -71,7 +71,7 @@ describe('backdrop CSS parameters', () => {
   })
   it('includes an image URL and fit, and exposes every property for cleanup', () => {
     const css = backdropCssVariables({ ...settings, backdropMode: 'image', wallpaper, backdropFit: 'contain' }, true)
-    expect(css['--backdrop-custom-image']).toBe('url("antumi-wallpaper://current/image?v=123-16")')
+    expect(css['--backdrop-custom-image']).toBe('url("tutulab-wallpaper://current/image?v=123-16")')
     expect(css['--backdrop-fit']).toBe('contain')
     expect(Object.keys(css).sort()).toEqual([...BACKDROP_CSS_VARIABLES].sort())
     expect(backdropCssVariables(settings, true)).not.toHaveProperty('--backdrop-custom-image')

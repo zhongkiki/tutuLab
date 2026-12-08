@@ -24,7 +24,7 @@ describe('Antigravity usage', () => {
   let home: string
   let token: string
   beforeEach(async () => {
-    home = await mkdtemp(path.join(tmpdir(), 'antumi-antigravity-usage-'))
+    home = await mkdtemp(path.join(tmpdir(), 'tutulab-antigravity-usage-'))
     vi.stubEnv('GEMINI_HOME', home)
     token = antigravityTokenFile()
   })
@@ -70,8 +70,8 @@ describe('Antigravity usage', () => {
     }
   })
 
-  it('names Antumi the way the server names its client', () => {
-    expect(antigravityUserAgent('darwin', 'x64')).toBe('antigravity/acp/1.4.1 (aidev_client; os_type=darwin; arch=amd64; host_path=antumi/1; proxy_client=antigravity/sdk)')
+  it('names tutuLab the way the server names its client', () => {
+    expect(antigravityUserAgent('darwin', 'x64')).toBe('antigravity/acp/1.4.1 (aidev_client; os_type=darwin; arch=amd64; host_path=tutulab/1; proxy_client=antigravity/sdk)')
   })
 
   it('is signed out without the server’s token file', async () => {

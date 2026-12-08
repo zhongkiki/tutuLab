@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { SkillName, type SkillEntry } from '@antumi/protocol'
+import { SkillName, type SkillEntry } from '@tutulab/protocol'
 
 const SKILL_ROOTS = ['skills', '.agents/skills', '.claude/skills', '.codex/skills']
 const MAX_DESCRIPTION = 1024

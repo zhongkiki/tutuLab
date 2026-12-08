@@ -1,4 +1,4 @@
-import { agentDescriptor, agentMode, checkChannelConnections, checkChannelProfile, heldMode, routineProfileRun, savesMemoryDirectly, type AgentKind, type AgentPermissions, type AgentProfileFields, type ChannelProfileBlocker, type DelegationMode } from '@antumi/protocol'
+import { agentDescriptor, agentMode, checkChannelConnections, checkChannelProfile, heldMode, routineProfileRun, savesMemoryDirectly, type AgentKind, type AgentPermissions, type AgentProfileFields, type ChannelProfileBlocker, type DelegationMode } from '@tutulab/protocol'
 
 // What the editor reads and writes of an agent's permissions. It always names them (null for none),
 // so core knows this writer knows them, and keeps delegationMode the same as the mode, as core does:
@@ -47,7 +47,7 @@ export function channelAgentChoices(fields: Permitted, agents: readonly AgentKin
 // - allowed: everything allowed, nobody asked; modeSet says whether the user chose that, since an
 //   agent held to no mode runs this way too.
 // - waits: in the mode it is held to (the next one down its agent has, as heldMode), what it asks
-//   waiting for the user in Antumi.
+//   waiting for the user in tutuLab.
 // - reads: one that only reads, held to no mode or to allowing everything: everything allowed as
 //   well, told to read and change nothing.
 export type OpenChannelRun = { kind: 'allowed'; modeSet: boolean } | { kind: 'waits'; mode: string } | { kind: 'reads' }

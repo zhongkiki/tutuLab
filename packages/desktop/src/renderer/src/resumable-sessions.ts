@@ -1,4 +1,4 @@
-import { agentReadiness, type AgentKind, type Environment, type ExternalSession, type ModelProvider, type ProviderReadiness } from '@antumi/protocol'
+import { agentReadiness, type AgentKind, type Environment, type ExternalSession, type ModelProvider, type ProviderReadiness } from '@tutulab/protocol'
 
 export const RESUMABLE_SHOWN = 3
 

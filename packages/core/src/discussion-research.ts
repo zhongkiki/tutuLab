@@ -1,4 +1,4 @@
-import { researchRound, type Discussion, type DiscussionMember, type DiscussionPost } from '@antumi/protocol'
+import { researchRound, type Discussion, type DiscussionMember, type DiscussionPost } from '@tutulab/protocol'
 
 // What research does next once nothing is out, decided from what its posts say.
 export type ResearchNext =

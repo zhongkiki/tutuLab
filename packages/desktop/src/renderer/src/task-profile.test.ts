@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AgentProfile } from '@antumi/protocol'
+import { AgentProfile } from '@tutulab/protocol'
 import { taskProfile, taskRunsOn } from './task-profile'
 
 const id = '00000000-0000-4000-8000-000000000001'

@@ -7,11 +7,11 @@ import { detectOpenCode, opencodeApi, opencodeCatalog, opencodeCompatible, parse
 let root: string
 const executable = (body: string) => writeFileSync(path.join(root, 'opencode'), `#!${process.execPath}\n${body}`, { mode: 0o755 })
 
-beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'antumi-opencode-cli-')) })
+beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-opencode-cli-')) })
 afterEach(() => { rmSync(root, { recursive: true, force: true }) })
 
 describe('OpenCode CLI', () => {
-  it('takes version 2 and later, whose config and ACP Antumi speaks', () => {
+  it('takes version 2 and later, whose config and ACP tutuLab speaks', () => {
     expect(opencodeCompatible('2.1.1')).toBe(true)
     expect(opencodeCompatible('10.0.0')).toBe(true)
     expect(opencodeCompatible('1.18.31')).toBe(false)

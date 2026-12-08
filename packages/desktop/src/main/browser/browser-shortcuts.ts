@@ -13,7 +13,7 @@ export function bindBrowserShortcuts(contents: WebContents, tabId: string, slot:
       event.preventDefault()
       // The browser's key goes to its address bar, in the app's window rather than the page.
       if (action === 'toggle-browser') slot.focusApp()
-      if (!input.isAutoRepeat) slot.sendToRenderer('antumi:browser-shortcut', { kind: action })
+      if (!input.isAutoRepeat) slot.sendToRenderer('tutulab:browser-shortcut', { kind: action })
       return
     }
     // Preserve the existing browser escape and zoom behavior.
@@ -25,7 +25,7 @@ export function bindBrowserShortcuts(contents: WebContents, tabId: string, slot:
         contents.sendInputEvent({ type: 'keyUp', keyCode: 'Escape' })
       } else {
         slot.focusApp()
-        slot.sendToRenderer('antumi:browser-focused', { tabId, focused: false })
+        slot.sendToRenderer('tutulab:browser-focused', { tabId, focused: false })
       }
       return
     }

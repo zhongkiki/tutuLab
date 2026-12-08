@@ -2,7 +2,7 @@ import { lookup } from 'node:dns/promises'
 import { get } from 'node:https'
 import { isIP } from 'node:net'
 import { decryptFile } from '@wecom/aibot-node-sdk'
-import { MAX_ATTACHMENT_BYTES } from '@antumi/protocol'
+import { MAX_ATTACHMENT_BYTES } from '@tutulab/protocol'
 import { publicNetworkAddress } from './public-network-address'
 
 export async function fetchWecomPicture(rawUrl: string, key: string, stop: AbortSignal): Promise<Buffer> {

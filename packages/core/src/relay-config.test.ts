@@ -54,6 +54,6 @@ describe('the relay tunnel\'s keys and configurations', () => {
 
   it('writes keys the server script\'s quoted here-documents carry as they are', () => {
     // Nothing a shell would expand inside the unquoted outer command.
-    expect(relayServerScript(config())).toMatch(/^bash <<'ANTUMI_RELAY'\n[\s\S]*\nANTUMI_RELAY\n$/)
+    expect(relayServerScript(config())).toMatch(/^bash <<'TUTULAB_RELAY'\n[\s\S]*\nTUTULAB_RELAY\n$/)
   })
 })

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { AgentKind, DiscussionFormat } from '@antumi/protocol'
+import type { AgentKind, DiscussionFormat } from '@tutulab/protocol'
 import { useCore } from './core-store'
 
 // Asked once typing pauses, and only for a topic long enough to judge: each ask is a small model's

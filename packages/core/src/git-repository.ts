@@ -1,6 +1,6 @@
 import { access, readFile, realpath, stat } from 'node:fs/promises'
 import path from 'node:path'
-import type { GitCommit, ChangedFile, FileDiff } from '@antumi/protocol'
+import type { GitCommit, ChangedFile, FileDiff } from '@tutulab/protocol'
 import { git, gitOrNull } from './git-changes'
 import { Rejection } from './rejection'
 import { execFileAsync } from './hidden-exec'

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { AGENT_CALL_TOOLS, AgentCallScope, DelegationMode, CallerAnswerText, CallerQuestionOptions, CallerQuestionText, AgentCallWorkspace, DirectAgentCall, MAX_MEMORY_CHARS, MEMORY_NOTE_TOOL, MemoryInput, MemoryScope, type ChatCatalog, type DelegationQuota, type DelegationTarget, type RpcConnection } from '@antumi/protocol'
+import { AGENT_CALL_TOOLS, AgentCallScope, DelegationMode, CallerAnswerText, CallerQuestionOptions, CallerQuestionText, AgentCallWorkspace, DirectAgentCall, MAX_MEMORY_CHARS, MEMORY_NOTE_TOOL, MemoryInput, MemoryScope, type ChatCatalog, type DelegationQuota, type DelegationTarget, type RpcConnection } from '@tutulab/protocol'
 import { memoryNoteText } from './mcp-memory-tools'
 
 const dispatchArguments = z.object({ profileId: z.string().uuid().optional(), ...DirectAgentCall.partial().shape, instruction: z.string().trim().min(1).max(20000), ref: z.string().min(1).max(200) })
@@ -53,14 +53,14 @@ async function catalogsFor(rpc: RpcConnection, targets: readonly DelegationTarge
 }
 const descriptions = {
   list: '查找当前会话可以调用的智能体。带 id 的是用户配置的智能体，返回名称、擅长的工作、所用外部智能体和能力；不带 id 的是本机可直接调用的外部智能体，readOnly 表示能否只读工作，models 是它能用的模型（id、默认的标 default、各自接受的 effort），委派时的 model 和 effort 从这里选，不传就用默认。quota 是委派时会用到的额度：ok 充足，tight 紧张，exhausted 已用完（委派会被拒绝，resetsAt 后恢复），unknown 未知，provider 走模型服务、不计订阅额度。委派前先看额度，紧张时优先选额度充足的。',
-  dispatch: '委派独立子任务，立即返回调用记录。用户配置的智能体传 profileId；外部智能体传 agent，可选 model 和 effort（取 antumi_agent_list 返回的 models 里的 id 和 efforts；简单的活用小模型或低 effort，难的活再用大的），capability 默认 readOnly，需要修改文件时传 develop；配置的智能体按自己的能力工作，传 readOnly 可让这次只读。二者只传其一。额度已用完的会被拒绝。instruction 须包含目标、必要背景、文件范围和交付要求；子会话不继承聊天历史。ref 为本次工作自定的唯一引用，重试沿用。只读委派派出即开始，开发委派等你这一轮结束才开始；结果都在这一轮结束后送回并自动继续主会话，所以派完没有别的事就结束回合。',
+  dispatch: '委派独立子任务，立即返回调用记录。用户配置的智能体传 profileId；外部智能体传 agent，可选 model 和 effort（取 tutulab_agent_list 返回的 models 里的 id 和 efforts；简单的活用小模型或低 effort，难的活再用大的），capability 默认 readOnly，需要修改文件时传 develop；配置的智能体按自己的能力工作，传 readOnly 可让这次只读。二者只传其一。额度已用完的会被拒绝。instruction 须包含目标、必要背景、文件范围和交付要求；子会话不继承聊天历史。ref 为本次工作自定的唯一引用，重试沿用。只读委派派出即开始，开发委派等你这一轮结束才开始；结果都在这一轮结束后送回并自动继续主会话，所以派完没有别的事就结束回合。',
   workspace: 'workspace 默认 shared：成员直接在主会话的目录里改，同目录的开发委派排队。worktree：成员在从当前提交拉出的独立 worktree 和分支上做，几个这样的委派可以并行，主会话也不用等；适合跨很多目录、彼此不重叠的机械性改动。要求主会话只有一个可写项目、是 Git 仓库、没有未提交的改动（未跟踪文件也算）。成员结束时把工作提交到自己的分支，结果里带分支名和提交数，由你合并并在合并后重新验证。每个 worktree 都要跑项目的 setup（可能装依赖），小改动不值得。',
   scope: 'shared 的开发委派可传 scope：成员能改的目录列表（相对主会话第一个项目，或绝对路径），要包括它运行的命令会写到的目录（构建输出、仿真目录、生成的文件）。scope 互不重叠的开发委派同时开始，重叠的排队；不传就占整个项目、与其他开发委派排队。能按目录拆开的活，一次派出几个带 scope 的委派再结束回合；先做完的结果会先送回，送回时会告诉你哪些成员还在改哪些目录，别动那些目录。只读委派和 worktree 委派不传 scope。',
   status: '查看当前会话的委派记录、状态和结果。不要反复轮询，结果会自动投递；在这里已看到的完成结果不会再投递。',
   cancel: '取消当前会话的一项委派，停止其 Agent 和归属命令，保留工作记录和文件。',
   resume: '让一项失败或被取消的委派在它原来的子会话里接着做，保留它之前的进度，结果像新委派一样自动送回，并标明是续跑。因中断、额度或报错失败的委派，优先续跑而不是重新委派；已完成、没启动成功或已续跑 3 次的不能续跑。不接受新的任务描述：任务有变化时重新委派。',
   steer: '把用户的一句纠偏或补充转达给正在工作的委派成员，比如用户说「让它别动某个目录」。这句话插进成员正在进行的这一轮，它在这一轮里接住，委派照常完成、结果照常送回。成员的 Agent 不支持插话、成员还没开始或这一轮已经结束时，不会发送，并返回原因。只转达纠偏和补充，不用它下达新任务：任务变了就取消后重新委派。',
-  reply: '回答委派成员的提问。成员的提问会在你这一轮结束后作为一条消息交回，带 callId 和 questionId。任务说明里有答案的、用户交代过的，直接回答；推不出来的不要猜，用自己的话问用户，用户答了再用这个工具转给成员。回答后成员在原来的子会话里接着做，结果照常自动送回，所以答完没有别的事就结束回合。成员要用户批准的操作你答不了，只能由用户在 Antumi 里处理。',
+  reply: '回答委派成员的提问。成员的提问会在你这一轮结束后作为一条消息交回，带 callId 和 questionId。任务说明里有答案的、用户交代过的，直接回答；推不出来的不要猜，用自己的话问用户，用户答了再用这个工具转给成员。回答后成员在原来的子会话里接着做，结果照常自动送回，所以答完没有别的事就结束回合。成员要用户批准的操作你答不了，只能由用户在 tutuLab 里处理。',
   permissionMode: '成员的权限模式：用户给那个智能体设了模式就用它的；没设时用你传的 permissionMode（ask、acceptEdits、auto、bypass 之一，不能比你当前的模式宽，宽了会被拒绝），不传就跟你当前的模式。只读的活想让成员每步都先问时可以传 ask。',
   interrupt: '被拒绝后确实需要立刻纠正时，带 interrupt: true 重试：打断成员正在做的这一步，让它在原来的子会话里带着这句话接着做，已改的文件保留，委派不会被取消，结果仍自动送回。打断会丢掉成员这一步做到一半的工作，所以只在插不进去时用。'
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Task, type Conversation } from '@antumi/protocol'
+import { Task, type Conversation } from '@tutulab/protocol'
 import type { Snapshot } from './attention'
 import { petMood } from './pet-mood'
 

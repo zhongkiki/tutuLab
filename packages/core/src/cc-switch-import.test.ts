@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { ProviderImportPreview, ProviderImportResult } from '@antumi/protocol'
+import { ProviderImportPreview, ProviderImportResult } from '@tutulab/protocol'
 import { CcSwitchImport } from './cc-switch-import'
 import { CredentialStore } from './credential-store'
 import { ModelProviderStore } from './model-providers'
@@ -28,7 +28,7 @@ describe('CC Switch provider import', () => {
   }
 
   beforeEach(async () => {
-    dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-cc-switch-'))
+    dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-cc-switch-'))
     const credentials = new CredentialStore(path.join(dir, 'credentials.json'))
     await credentials.load()
     let seq = 0
@@ -79,13 +79,13 @@ describe('CC Switch provider import', () => {
   })
 
   it('maps Claude aliases and auth headers, and serializes repeated imports without overwriting', async () => {
-    await database([{ id: 'Relay', app: 'claude', config: claude({ ANTHROPIC_CUSTOM_HEADERS: 'X-Client: antumi', API_TIMEOUT_MS: '300000' }) }])
+    await database([{ id: 'Relay', app: 'claude', config: claude({ ANTHROPIC_CUSTOM_HEADERS: 'X-Client: tutulab', API_TIMEOUT_MS: '300000' }) }])
     const preview = await importer.preview(dir)
     const ids = preview.candidates.map((entry) => entry.id)
     const results = await Promise.all([importer.import(preview.token, ids), importer.import(preview.token, ids)])
     expect(results.map((result) => result.items[0]?.status)).toEqual(['imported', 'skipped'])
     expect(store.list()).toHaveLength(1)
-    expect(store.list()[0]).toMatchObject({ anthropic: { auth: 'auth_token', env: { API_TIMEOUT_MS: '300000' } }, smallModel: 'haiku-test', headers: { 'X-Client': 'antumi' } })
+    expect(store.list()[0]).toMatchObject({ anthropic: { auth: 'auth_token', env: { API_TIMEOUT_MS: '300000' } }, smallModel: 'haiku-test', headers: { 'X-Client': 'tutulab' } })
     expect((await importer.preview(dir)).candidates[0]?.issue).toBe('duplicate')
   })
 
@@ -153,9 +153,9 @@ describe('CC Switch provider import', () => {
   })
 
   it('supports legacy JSON without changing it and reads an active TOML profile or environment key', async () => {
-    vi.stubEnv('ANTUMI_TEST_CC_KEY', KEY)
+    vi.stubEnv('TUTULAB_TEST_CC_KEY', KEY)
     const file = path.join(dir, 'config.json')
-    const config = codex('env_key = "ANTUMI_TEST_CC_KEY"\n[profiles.work]\nmodel = "profile-model"')
+    const config = codex('env_key = "TUTULAB_TEST_CC_KEY"\n[profiles.work]\nmodel = "profile-model"')
     config.config = `profile = "work"\n${config.config}`
     const raw = JSON.stringify({ claude: { providers: { c: { name: 'Claude', settingsConfig: claude({ ANTHROPIC_AUTH_TOKEN: '', ANTHROPIC_API_KEY: KEY }) } } }, codex: { providers: { x: { name: 'Codex', settingsConfig: config } } } })
     await writeFile(file, raw)

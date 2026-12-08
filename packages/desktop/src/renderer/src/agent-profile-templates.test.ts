@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { AgentProfileFields, type ChatCatalog } from '@antumi/protocol'
+import { AgentProfileFields, type ChatCatalog } from '@tutulab/protocol'
 import { AGENT_PROFILE_TEMPLATES, agentProfileTemplateModel, agentProfileTemplateSeed } from './agent-profile-templates'
 import { setLocale } from './i18n'
 

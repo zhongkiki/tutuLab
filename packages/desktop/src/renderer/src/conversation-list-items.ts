@@ -1,4 +1,4 @@
-import { AGENT_KINDS, compareConversations, conversationAsking, conversationOrigin, conversationProject, conversationWaiting, nestByOrigin, taskOrigin, type AgentKind, type Conversation, type Discussion, type ItemOrigin, type LineageNode, type Task } from '@antumi/protocol'
+import { AGENT_KINDS, compareConversations, conversationAsking, conversationOrigin, conversationProject, conversationWaiting, nestByOrigin, taskOrigin, type AgentKind, type Conversation, type Discussion, type ItemOrigin, type LineageNode, type Task } from '@tutulab/protocol'
 import { getLocale, t } from './i18n'
 import { agentLabel } from './labels'
 import { conversationState, delegationNeedsInput } from './conversation-state'

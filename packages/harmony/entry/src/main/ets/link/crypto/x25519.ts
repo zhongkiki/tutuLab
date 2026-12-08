@@ -1,4 +1,4 @@
-// X25519 (RFC 7748), the DH of Antumi's Noise suite. The field is GF(2^255 - 19) in BigInt, which
+// X25519 (RFC 7748), the DH of tutuLab's Noise suite. The field is GF(2^255 - 19) in BigInt, which
 // the ArkTS runtime has; a phone does a handful of these per connection, so speed does not matter.
 // Held to @noble/curves by the Node tests.
 

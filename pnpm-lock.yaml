@@ -223,7 +223,7 @@ importers:
 
   packages/core:
     dependencies:
-      '@antumi/protocol':
+      '@tutulab/protocol':
         specifier: workspace:*
         version: link:../protocol
       '@wecom/aibot-node-sdk':
@@ -272,7 +272,7 @@ importers:
 
   packages/daemon:
     dependencies:
-      '@antumi/protocol':
+      '@tutulab/protocol':
         specifier: workspace:*
         version: link:../protocol
       node-pty:
@@ -301,7 +301,7 @@ importers:
         specifier: 1.5.4
         version: 1.5.4
     devDependencies:
-      '@antumi/protocol':
+      '@tutulab/protocol':
         specifier: workspace:*
         version: link:../protocol
       '@codemirror/commands':
@@ -458,7 +458,7 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
-      '@antumi/protocol':
+      '@tutulab/protocol':
         specifier: workspace:*
         version: link:../protocol
       '@deepseek-ai/cordis':
@@ -530,7 +530,7 @@ importers:
 
   packages/harmony:
     devDependencies:
-      '@antumi/protocol':
+      '@tutulab/protocol':
         specifier: workspace:*
         version: link:../protocol
       '@noble/ciphers':
@@ -563,7 +563,7 @@ importers:
 
   packages/mobile:
     dependencies:
-      '@antumi/protocol':
+      '@tutulab/protocol':
         specifier: workspace:*
         version: link:../protocol
       '@react-navigation/native':

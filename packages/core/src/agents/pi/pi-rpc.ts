@@ -1,8 +1,8 @@
 import { z } from 'zod'
-import { addedPatch, browserToolKind, CONTEXT_COMPACTED, editPatch, takeImageMarkers, type ChatDiff, type ChatImage, type ChatItem, type ChatModel, type ChatModelRequest, type ChatOption, type ChatTurnActivity, type ChatTurnState, type ModelTokens } from '@antumi/protocol'
+import { addedPatch, browserToolKind, CONTEXT_COMPACTED, editPatch, takeImageMarkers, type ChatDiff, type ChatImage, type ChatItem, type ChatModel, type ChatModelRequest, type ChatOption, type ChatTurnActivity, type ChatTurnState, type ModelTokens } from '@tutulab/protocol'
 import { createRequestDraft, finalizeRequestDraft, recordVisibleText, visibleOutputTokens, type RequestDraft } from '../../turn-requests'
 import { offeredCommand } from '../../agent-commands'
-import { AntumiRequests } from '../../antumi-requests'
+import { TutuLabRequests } from '../../tutulab-requests'
 import { describeBrowserTool, showBrowserInput } from '../../browser-tools'
 import { withoutCost } from '../../model-metering'
 import { messageText, steerRefusedText, type ChatAnswer, type ChatDriver, type ChatImageFile, type ChatOutgoing, type ChatRecord, type ChatStageOptions, type StageMessage } from '../../chat-driver'
@@ -18,7 +18,7 @@ import { isPiMode, PI_MODE_COMMAND, type PiMode } from './pi-modes'
 
 const MAX_PATCH = 50_000
 
-// A command Antumi sends, and Pi's answer to it, which echoes its id.
+// A command tutuLab sends, and Pi's answer to it, which echoes its id.
 const Command = z.looseObject({ id: z.string().optional(), type: z.string(), message: z.string().optional(), streamingBehavior: z.string().optional(), provider: z.string().optional(), modelId: z.string().optional(), level: z.string().optional() })
 type Command = z.infer<typeof Command>
 const Response = z.looseObject({ type: z.literal('response'), id: z.string().optional(), command: z.string(), success: z.boolean(), data: z.unknown().optional(), error: z.string().optional() })
@@ -56,9 +56,9 @@ const CompactionEnd = z.looseObject({ result: z.unknown().optional(), aborted: z
 const Settled = z.looseObject({ aborted: z.boolean().optional() })
 const TextBlock = z.looseObject({ type: z.literal('text'), text: z.string() })
 
-// Dialogs an extension opens wait for an answer; Antumi shows none of them, so each is put aside.
+// Dialogs an extension opens wait for an answer; tutuLab shows none of them, so each is put aside.
 const DIALOGS: ReadonlySet<string> = new Set(['select', 'confirm', 'input', 'editor'])
-// What Antumi itself asks: the state, the models and the commands, before the stage is ready.
+// What tutuLab itself asks: the state, the models and the commands, before the stage is ready.
 const HANDSHAKE = { state: 'pi-state', models: 'pi-models', commands: 'pi-commands' } as const
 
 const str = (value: unknown): string | null => (typeof value === 'string' ? value : null)
@@ -151,7 +151,7 @@ function appliedDiff(name: string, path: string | null, details: unknown): ChatD
 export class PiRpc implements ChatDriver {
   readonly items: ChatItems
   private readonly state: StageState
-  private readonly antumi: AntumiRequests
+  private readonly tutulab: TutuLabRequests
   private readonly queue = new ChatQueue()
   // Commands sent and not yet answered, by id.
   private readonly requests = new Map<string, Command>()
@@ -186,7 +186,7 @@ export class PiRpc implements ChatDriver {
   constructor(private readonly stageId: string, private readonly options: ChatStageOptions, private readonly catalogOnly = false) {
     this.items = new ChatItems(stageId)
     this.state = new StageState(this.items)
-    this.antumi = new AntumiRequests(this.items)
+    this.tutulab = new TutuLabRequests(this.items)
     this.mode = piStartMode(options)
   }
 
@@ -203,14 +203,14 @@ export class PiRpc implements ChatDriver {
     })
     else if (record.dir === 'item') this.items.restore(record.item)
     else if (record.dir === 'requests') this.items.attachRequests(record.turn, record.requests, record.at)
-    else if (record.dir === 'ask') this.antumi.apply(record)
+    else if (record.dir === 'ask') this.tutulab.apply(record)
     else if (record.dir === 'answer') {
-      // A plan put aside (see waitingPlans); any other answer is to Antumi's own question.
+      // A plan put aside (see waitingPlans); any other answer is to tutuLab's own question.
       if (this.plans.has(record.requestId)) this.resolvePlan(record.requestId, record.resolution, null, record.at)
-      else this.antumi.apply(record)
+      else this.tutulab.apply(record)
     } else if (record.dir === 'exit') {
       this.exited = true
-      this.antumi.cancelAll(record.at)
+      this.tutulab.cancelAll(record.at)
       if (!this.ready() && this.options.resume && /session/i.test(record.stderr) && /not found|no such|does not exist|ENOENT/i.test(record.stderr)) this.lost = true
       this.finish(this.stopping ? 'interrupted' : 'failed', this.startError ?? (record.stderr.trim() || 'Pi 进程已退出'), record.at)
       for (const requestId of [...this.plans.keys()]) this.resolvePlan(requestId, 'cancelled', null, record.at)
@@ -238,7 +238,7 @@ export class PiRpc implements ChatDriver {
   failure(): string | null { return this.startError ?? (this.exited && !this.stateRead ? 'Pi 进程已退出' : null) }
   sessionLost(): boolean { return this.lost }
   activeTurnRef(): string | null { return this.turn?.ref ?? null }
-  activity(): ChatTurnActivity { return this.antumi.pending || (!this.turn && this.plans.size) ? 'awaiting' : this.turn || this.changing() ? 'running' : 'idle' }
+  activity(): ChatTurnActivity { return this.tutulab.pending || (!this.turn && this.plans.size) ? 'awaiting' : this.turn || this.changing() ? 'running' : 'idle' }
   providerSessionId(): string | null { return this.persisted ? this.sessionFile : null }
   canSteer(): boolean { return Boolean(this.turn) && !this.stopping }
   queuedToSend() { return this.ready() && !this.turn && !this.changing() ? this.queue.next() : null }
@@ -248,7 +248,7 @@ export class PiRpc implements ChatDriver {
 
   explainFailure(stderr: string): string | null {
     if (/No API key found/i.test(stderr)) return '没有可用的模型：在终端运行 pi，用 /login 登录模型服务商，或设置服务商的 API key'
-    if (/unknown (option|flag)|--mode/i.test(stderr)) return `这个 Pi 版本不支持 Antumi 的启动参数，请升级 Pi`
+    if (/unknown (option|flag)|--mode/i.test(stderr)) return `这个 Pi 版本不支持 tutuLab 的启动参数，请升级 Pi`
     return null
   }
 
@@ -798,7 +798,7 @@ export class PiRpc implements ChatDriver {
     if (!turn.models.size) return {}
     const models: ModelTokens[] = [...turn.models].map(([model, used]) => ({
       model,
-      // Input with what the cache served and took, as Antumi counts it.
+      // Input with what the cache served and took, as tutuLab counts it.
       input: used.input + used.cacheRead + used.cacheWrite,
       output: used.output,
       cacheRead: used.cacheRead,
@@ -835,7 +835,7 @@ export class PiRpc implements ChatDriver {
   }
 }
 
-// The mode a command switches Pi to, for Antumi's /antumi-mode; null for any other command.
+// The mode a command switches Pi to, for tutuLab's /tutulab-mode; null for any other command.
 function modeCommand(command: Command): PiMode | null {
   if (command.type !== 'prompt' || !command.message?.startsWith(`/${PI_MODE_COMMAND} `)) return null
   const mode = command.message.slice(PI_MODE_COMMAND.length + 2).trim()

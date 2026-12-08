@@ -1,6 +1,6 @@
 import { SupportActions } from './ContactAuthor'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import type { GitProject } from '@antumi/protocol'
+import type { GitProject } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { selectConversation, selectTask, setGitLocation, setGitMaximized, toggleGitPanel, useCore } from '../core-store'
 import { canPickFolder, pickFolder } from '../desktop-bridge'
@@ -75,7 +75,7 @@ export function GitPanel({ windowed = false }: { windowed?: boolean }) {
       {!windowed && <button type="button" className="tool-button" aria-label={maximized ? t('BrowserSidePanel.restore') : t('BrowserSidePanel.maximize')} data-tooltip={maximized ? t('BrowserSidePanel.restore') : t('BrowserSidePanel.maximize')} onClick={() => setGitMaximized(!maximized)}>{maximized ? <RestoreIcon /> : <MaximizeIcon />}</button>}
       <button type="button" className="tool-button" aria-label={t('GitPage.close')} data-tooltip={t('GitPage.close')} onClick={windowed ? hideThisPanel : toggleGitPanel}><CloseIcon /></button>
     </header>
-    {/* Project and workspace on one line, read as a path: antumi / dev. */}
+    {/* Project and workspace on one line, read as a path: tutulab / dev. */}
     <div className="git-project-bar git-page-projects">
       {entries.length > 0 && <ChatPicker label={t('GitPage.project')} value={selected} placeholder={t('GitPage.project')} placement="below"
         options={entries.map((path) => ({ value: path, label: projectName(path), description: path, icon: <ProjectIcon path={path} /> }))} onChange={choose} />}

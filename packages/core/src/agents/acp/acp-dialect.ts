@@ -1,9 +1,9 @@
-import { CHAT_PERMISSION_MODES, type ChatContextUse, type ChatPermissionMode, type ChatTodo } from '@antumi/protocol'
+import { CHAT_PERMISSION_MODES, type ChatContextUse, type ChatPermissionMode, type ChatTodo } from '@tutulab/protocol'
 import type { AcpModel } from './acp-schema'
 import type { ChatStageOptions } from '../../chat-driver'
 import type { AgentMcpServer } from '../../agent-command'
 
-export const ACP_LITERAL_PROMPT = 'antumi/literalPrompt'
+export const ACP_LITERAL_PROMPT = 'tutulab/literalPrompt'
 
 export interface AcpTodos {
   readonly method?: string
@@ -25,9 +25,9 @@ export interface AcpSteer {
 // What one agent adds to ACP, or names its own way. AcpDriver speaks the standard protocol and
 // asks its dialect for the rest, so an agent that speaks ACP is a dialect, not a driver.
 export interface AcpDialect {
-  // How the user knows the agent, in what Antumi says of it.
+  // How the user knows the agent, in what tutuLab says of it.
   readonly name: string
-  // Starts the id of every request Antumi sends. Logs keep the ids and replay matches on them, so
+  // Starts the id of every request tutuLab sends. Logs keep the ids and replay matches on them, so
   // an agent's prefix never changes.
   readonly idPrefix: string
   // Prefer resume when advertised, avoiding the full replay of session/load.
@@ -47,7 +47,7 @@ export interface AcpDialect {
   // the turn then ends as a usage limit (core can wait for the reset or move to another account),
   // not as a plain failure. resetsAt: epoch ms, or null where the agent does not say.
   usageLimit?(message: string): { resetsAt: number | null } | null
-  // The session mode the agent offers for each of Antumi's permission modes it has.
+  // The session mode the agent offers for each of tutuLab's permission modes it has.
   readonly modes: Partial<Record<ChatPermissionMode, string>>
   // Its modes are the session's standard ones, switched with session/set_mode; a configOptions entry
   // of the mode category only mirrors them under values of its own (Hermes' edit-approval policy).
@@ -55,7 +55,7 @@ export interface AcpDialect {
   // A separate config option controls tool approval; session modes only select an interaction style.
   readonly permissionConfigId?: string
   // When an agent has no native readOnly mode, lock read-only stages to this mode (typically
-  // 'ask') and automatically deny file-write permission requests in Antumi instead.
+  // 'ask') and automatically deny file-write permission requests in tutuLab instead.
   readonly readOnlyMode?: ChatPermissionMode
   // Additional read-only permission guard beyond AcpDriver's standard file-write check: returns
   // a denial detail (and optional title) when a read-only stage must automatically refuse a
@@ -65,7 +65,7 @@ export interface AcpDialect {
   // Bypass is controlled by a process launch flag rather than session/set_config_option, so
   // entering or leaving bypass requires restarting the process (and resuming the session).
   readonly processBypass?: boolean
-  // Its session offers none of Antumi's modes: an extension of Antumi's loaded into it holds them
+  // Its session offers none of tutuLab's modes: an extension of tutuLab's loaded into it holds them
   // all (the values of modes are what it calls them), refusing what the mode forbids, and switches
   // on this command, which it answers without the model. The process starts in commandStartMode's.
   modeCommand?(mode: string): string
@@ -87,23 +87,23 @@ export interface AcpDialect {
   // Its adapter puts the start note in its system prompt at launch, so none goes ahead of a message.
   readonly noteAtLaunch?: boolean
   // MCP servers its own configuration names, which its ACP leaves to the client to send: read as
-  // the session opens, beside the user's picked in Antumi (which win a shared name).
+  // the session opens, beside the user's picked in tutuLab (which win a shared name).
   ownMcpServers?(cwd: string): readonly AgentMcpServer[]
   // A mode notification carried as an agent text chunk instead of current_mode_update.
   modeUpdate?(text: string): string | null
   // Some providers include cache reads in inputTokens rather than reporting them separately.
   readonly inputIncludesCache?: boolean
-  // Extensions Antumi asks for in initialize (clientCapabilities._meta).
+  // Extensions tutuLab asks for in initialize (clientCapabilities._meta).
   readonly clientMeta?: Record<string, unknown>
   // A runtime extension that must be present before a session is opened.
   initializeError?(result: unknown): string | null
   startNote?(options: ChatStageOptions): string | null
   // The bridge can leave slash syntax in an ordinary prompt unexpanded.
   readonly literalSlashPrompt?: boolean
-  // Antumi's own MCP server reaches the agent on its command rather than in session/new: the agent
-  // offers a server's tools as Antumi needs them only where its own config says so.
+  // tutuLab's own MCP server reaches the agent on its command rather than in session/new: the agent
+  // offers a server's tools as tutuLab needs them only where its own config says so.
   readonly ownMcpOnCommand?: boolean
-  // The auth method Antumi starts the agent with; an agent naming others is signed in elsewhere.
+  // The auth method tutuLab starts the agent with; an agent naming others is signed in elsewhere.
   readonly authMethod?: string
   // A model's cost and window where its agent puts them in the model's own _meta (WorkBuddy's credits), rather than as
   // costRate and contextWindow: what to show of it, or null where the _meta says nothing.
@@ -117,7 +117,7 @@ export interface AcpDialect {
   toolName?(rawInput: unknown, name: string | undefined, title?: string, toolCallId?: string, context?: { previous?: string; kind?: string }): string | null
   // The input worth showing, where the agent wraps a call's arguments. context.name is the wire name.
   toolInput?(rawInput: unknown, context: { name?: string; kind?: string; title?: string; locations?: { path: string; line?: number }[] }): unknown
-  // Title, description and output use the resolved Antumi name; rawName is the wire name.
+  // Title, description and output use the resolved tutuLab name; rawName is the wire name.
   toolTitle?(rawInput: unknown, context: { name: string; rawName?: string; kind?: string; title?: string; previousTitle?: string; locations?: { path: string; line?: number }[] }): string | null
   toolDescription?(rawInput: unknown, context: { name: string; rawName?: string; kind?: string; title?: string }): string | null
   normalizePath?(filePath: string): string
@@ -138,9 +138,9 @@ export interface AcpDialect {
   // own session and marks their words and calls; null for the parent's own.
   subagentOf?(update: unknown): string | null
   // Requests of its own: a question asked in passing, a plan to approve (accepted, it runs on in
-  // the mode named), and requests Antumi just acknowledges.
+  // the mode named), and requests tutuLab just acknowledges.
   readonly requests?: { question?: string; plan?: { method: string; approvalTool?: string; runMode: ChatPermissionMode; runModeLabel: string; prompt: string }; acknowledged?: readonly string[] }
-  // Asks its questions as ACP form elicitation (elicitation/create), one choice per field: Antumi
+  // Asks its questions as ACP form elicitation (elicitation/create), one choice per field: tutuLab
   // says it takes forms in initialize, and answers with the labels picked.
   readonly formQuestions?: boolean
   // The longest line its ACP reads: a longer one is dropped unanswered and stalls the process, so a

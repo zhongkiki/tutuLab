@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { SourceId, SourceWritebackConfig, WritebackLane, WritebackOptions } from '@antumi/protocol'
-import { readJsonIfExists, writePrivateJson } from '@antumi/protocol/node'
+import { SourceId, SourceWritebackConfig, WritebackLane, WritebackOptions } from '@tutulab/protocol'
+import { readJsonIfExists, writePrivateJson } from '@tutulab/protocol/node'
 
 export const InstanceConfig = z.object({
   provider: SourceId,
@@ -31,11 +31,11 @@ export class SourceConfigStore {
       const raw = await readJsonIfExists(this.file)
       const parsed = raw === undefined ? null : SourcesFile.safeParse(raw)
       if (parsed && !parsed.success) {
-        console.error(`[antumi-core] ${this.file} is not a sources file; ignoring it until settings are saved`)
+        console.error(`[tutulab-core] ${this.file} is not a sources file; ignoring it until settings are saved`)
       }
       this.instances = parsed?.success ? parsed.data.instances : []
     } catch (error) {
-      console.error(`[antumi-core] cannot read ${this.file}:`, error instanceof Error ? error.message : error)
+      console.error(`[tutulab-core] cannot read ${this.file}:`, error instanceof Error ? error.message : error)
       this.instances = []
     }
   }

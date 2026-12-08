@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { CODEX_IMAGE_GENERATION, CODEX_IMAGE_VIEW, CONTEXT_COMPACTED } from '@antumi/protocol'
+import { CODEX_IMAGE_GENERATION, CODEX_IMAGE_VIEW, CONTEXT_COMPACTED } from '@tutulab/protocol'
 import { z } from 'zod'
 import { clip, type ChatItemBody } from '../../chat-items'
 import { findFiles, parseLine, readHead, readLines, SummaryCache, timeOf, titleOf, type Transcript, type TranscriptEntry, type TranscriptMessage, type TranscriptSource, type TranscriptSummary } from '../../agent-transcripts'
@@ -69,7 +69,7 @@ function userPrompt(payload: unknown): string | null {
 }
 
 // The thread a user started, by hand or by `codex exec`: not a subagent, review or compaction, and
-// not one Antumi itself opened.
+// not one tutuLab itself opened.
 export function codexUserThread(payload: unknown): z.infer<typeof Meta> | null {
   const meta = Meta.safeParse(payload)
   if (!meta.success) return null
@@ -132,7 +132,7 @@ function status(item: Item): 'done' | 'failed' | 'denied' | 'interrupted' {
   return item.exit_code !== null && item.exit_code !== undefined && item.exit_code !== 0 ? 'failed' : 'done'
 }
 
-// An item of a turn as Antumi's chat shows the same item from Codex's app server.
+// An item of a turn as tutuLab's chat shows the same item from Codex's app server.
 function itemBody(item: Item, id: string): ChatItemBody | null {
   switch (item.type) {
     case 'AgentMessage': {
@@ -198,7 +198,7 @@ function itemBody(item: Item, id: string): ChatItemBody | null {
   }
 }
 
-// A Codex thread as Antumi's chat shows one, from the items each turn reported as they completed;
+// A Codex thread as tutuLab's chat shows one, from the items each turn reported as they completed;
 // a rollout from before Codex reported them shows its messages alone.
 export function codexTranscript(texts: readonly string[]): Transcript {
   const lines = texts.flatMap((text) => {

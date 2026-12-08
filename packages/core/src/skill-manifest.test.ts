@@ -59,7 +59,7 @@ describe('rootSkillEntry', () => {
 
 describe('scanSkills', () => {
   let repo: string
-  beforeEach(() => { repo = mkdtempSync(path.join(os.tmpdir(), 'antumi-skills-')) })
+  beforeEach(() => { repo = mkdtempSync(path.join(os.tmpdir(), 'tutulab-skills-')) })
   afterEach(() => rmSync(repo, { recursive: true, force: true }))
 
   const skill = (dir: string, name: string, body = `---\nname: ${name}\ndescription: Does ${name}.\n---\n`) => {

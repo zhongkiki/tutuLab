@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react'
-import type { AgentKind, ChannelPlatform } from '@antumi/protocol'
+import type { AgentKind, ChannelPlatform } from '@tutulab/protocol'
 import deepseekMark from '../assets/deepseek.svg'
 import antigravityMark from '../assets/antigravity.svg'
 import geminiMark from '../assets/gemini-cli.svg'

@@ -25,7 +25,7 @@ export function communityThemeCatalog(manifests: Record<string, unknown>, images
     if (!lightPreview || !darkPreview) throw new Error(`${id}: missing preview-light.png / preview-dark.png`)
     return {
       id,
-      manifest: { ...parsed.data, source: parsed.data.source ?? `https://github.com/flyhero/antumi/tree/main/community/markdown-themes/${id}` },
+      manifest: { ...parsed.data, source: parsed.data.source ?? `https://github.com/zhongkiki/tutuLab/tree/main/community/markdown-themes/${id}` },
       lightPreview,
       darkPreview
     }

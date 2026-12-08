@@ -1,6 +1,6 @@
 import { t } from './i18n'
-import { conversationAlert, conversationAsking, conversationCrashed, conversationWaiting, conversationWorking, isHelper, plainTeamMentions } from '@antumi/protocol'
-import { isScheduleOpen, limitOf, PLAN_TOOLS, type AgentKind, type Conversation, type ConversationRequest, type Routine, type ScheduledRun, type SquadRun, type Task } from '@antumi/protocol'
+import { conversationAlert, conversationAsking, conversationCrashed, conversationWaiting, conversationWorking, isHelper, plainTeamMentions } from '@tutulab/protocol'
+import { isScheduleOpen, limitOf, PLAN_TOOLS, type AgentKind, type Conversation, type ConversationRequest, type Routine, type ScheduledRun, type SquadRun, type Task } from '@tutulab/protocol'
 
 // What waits on the user: a task or a conversation.
 export type ActionableTarget = { kind: 'task' | 'conversation'; id: string }

@@ -1,6 +1,6 @@
 import { SupportActions } from './ContactAuthor'
 import { useState } from 'react'
-import { AgentKind, type ProviderImportPreview, type ProviderImportResult } from '@antumi/protocol'
+import { AgentKind, type ProviderImportPreview, type ProviderImportResult } from '@tutulab/protocol'
 import { perform } from '../core-store'
 import { t } from '../i18n'
 import { agentLabel } from '../labels'

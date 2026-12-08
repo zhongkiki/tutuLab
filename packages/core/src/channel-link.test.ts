@@ -6,7 +6,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { WebSocketServer, type WebSocket } from 'ws'
-import { AgentProfile, type Channel } from '@antumi/protocol'
+import { AgentProfile, type Channel } from '@tutulab/protocol'
 import { AttachmentStore } from './attachment-store'
 import { CONNECTORS, ChannelGateway } from './channel-gateway'
 import { CoreToChannelGateway } from './channel-gateway-ipc'
@@ -117,14 +117,14 @@ describe('a question from Slack to an agent and back', () => {
   const when = (holds: () => boolean, timeoutMs = 3000) => until(() => (holds() ? true : undefined), timeoutMs)
 
   beforeEach(async () => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-channel-link-')))
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-channel-link-')))
     repo = path.join(root, 'app')
     mkdirSync(repo)
     writeFileSync(path.join(repo, 'a.ts'), 'export const a = 1\n')
     execFileSync('git', ['init', '-q'], { cwd: repo })
     slack = fakeSlack()
     await slack.listen()
-    const database = path.join(root, 'antumi.db')
+    const database = path.join(root, 'tutulab.db')
     tasks = new TaskStore(database)
     conversationStore = new ConversationStore(database)
     projects = new ProjectRegistry(database)

@@ -1,4 +1,4 @@
-import { AGENT_KINDS, DEFAULT_ACCOUNT, agentDescriptor, usageAccount, usageReadable, type AgentKind, type AgentUsage, type GlobalResets, type ResetCreditOutcome } from '@antumi/protocol'
+import { AGENT_KINDS, DEFAULT_ACCOUNT, agentDescriptor, usageAccount, usageReadable, type AgentKind, type AgentUsage, type GlobalResets, type ResetCreditOutcome } from '@tutulab/protocol'
 import { replaceWindows, UsageFetchError, type ResetCreditUse, type UsageIdentity, type UsageReport, type UsageSource } from './usage-source'
 
 const POLL_MS = 15 * 60_000
@@ -307,7 +307,7 @@ export class UsageService {
           }
         : { agent, account, status: 'signed-out', windows: [], plan: null, error: null, updatedAt: this.now(), resetCredits: null }
     } catch (error) {
-      console.error(`[antumi-core] ${agent} usage refresh failed:`, error instanceof Error ? error.message : error)
+      console.error(`[tutulab-core] ${agent} usage refresh failed:`, error instanceof Error ? error.message : error)
       const previous = this.usage.get(keyOf(agent, account))
       return {
         agent,

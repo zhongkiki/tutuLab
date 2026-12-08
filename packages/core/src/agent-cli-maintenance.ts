@@ -1,8 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
-import { AGENT_KINDS, AgentCliStatus, initialAgentCliStatus, isAgentKind, type AgentKind, type AgentCliUpgrade, Environment } from '@antumi/protocol'
-import type { SessionInfo } from '@antumi/protocol/node'
+import { AGENT_KINDS, AgentCliStatus, initialAgentCliStatus, isAgentKind, type AgentKind, type AgentCliUpgrade, Environment } from '@tutulab/protocol'
+import type { SessionInfo } from '@tutulab/protocol/node'
 import { agentCliAccess } from './agent-cli-access'
 import { cliCommandText, compareCliVersions, latestCliVersion, resolveCliTarget, type CliTarget } from './agent-cli-target'
 import type { SessionHost } from './daemon-client'
@@ -257,7 +257,7 @@ export class AgentCliMaintenance {
     this.releases.delete(agent)
   }
 }
-// A release Antumi has not been checked with is said, never refused: the user may need it.
+// A release tutuLab has not been checked with is said, never refused: the user may need it.
 function compatibility(target: CliTarget, latest: string | null): AgentCliStatus['compatibility'] {
   const checked = target.checkedVersion
   if (!checked) return null

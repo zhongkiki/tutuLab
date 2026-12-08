@@ -3,7 +3,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { BrowserDownload } from '@antumi/protocol'
+import type { BrowserDownload } from '@tutulab/protocol'
 import { BrowserDownloads, reserveDownloadPath } from './browser-downloads'
 
 class Download extends EventEmitter {
@@ -25,7 +25,7 @@ describe('browser downloads', () => {
   let events: BrowserDownload[][]
   const tab = { id: '8a0b5f7c-5b0e-4e8d-9d1e-0c1c2b3a4d5e', conversationId: null }
   beforeEach(() => {
-    directory = mkdtempSync(path.join(tmpdir(), 'antumi-downloads-'))
+    directory = mkdtempSync(path.join(tmpdir(), 'tutulab-downloads-'))
     events = []
     downloads = new BrowserDownloads(directory, (records) => events.push(records))
   })
@@ -68,8 +68,8 @@ describe('browser downloads', () => {
     item.received = 100; writeFileSync(item.savePath, 'downloaded'); item.emit('done', {}, 'completed')
     expect(mirrored).toEqual([item.savePath])
     expect(remote.list()[0]).toMatchObject({ state: 'progressing', finishedAt: null })
-    release('/home/dev/.antumi/downloads/x/report.csv')
-    await vi.waitFor(() => expect(remote.list()[0]).toMatchObject({ state: 'completed', path: '/home/dev/.antumi/downloads/x/report.csv' }))
+    release('/home/dev/.tutulab/downloads/x/report.csv')
+    await vi.waitFor(() => expect(remote.list()[0]).toMatchObject({ state: 'completed', path: '/home/dev/.tutulab/downloads/x/report.csv' }))
     // Opened here from the copy here.
     expect(await remote.completedPath(id)).toBe(item.savePath)
 

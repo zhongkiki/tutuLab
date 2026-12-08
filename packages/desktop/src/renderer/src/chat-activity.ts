@@ -1,4 +1,4 @@
-import { CODEX_IMAGE_GENERATION, isBrowserTool, isPreviewTool, type ChatItem, type ChatToolStatus } from '@antumi/protocol'
+import { CODEX_IMAGE_GENERATION, isBrowserTool, isPreviewTool, type ChatItem, type ChatToolStatus } from '@tutulab/protocol'
 import type { ChatBlock } from './chat-state'
 import { toolDisplayStatus, toolRunStatus } from './chat-tools'
 

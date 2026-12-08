@@ -1,4 +1,4 @@
-import { redactProxyUrl, type SystemProxySource } from '@antumi/protocol'
+import { redactProxyUrl, type SystemProxySource } from '@tutulab/protocol'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { Agent, Dispatcher, ProxyAgent, setGlobalDispatcher } from 'undici'
@@ -200,7 +200,7 @@ export function currentProxyFor(url: string): string | null {
 export async function useSystemProxy(host: ProxyHost = thisHost): Promise<void> {
   const refresh = async () => {
     const next = await readProxySettings(host)
-    if (JSON.stringify(next) !== JSON.stringify(current)) console.log(`[antumi-core] proxy for its own requests: ${redactProxyUrl(next.https ?? next.http) ?? 'none'}`)
+    if (JSON.stringify(next) !== JSON.stringify(current)) console.log(`[tutulab-core] proxy for its own requests: ${redactProxyUrl(next.https ?? next.http) ?? 'none'}`)
     current = next
   }
   await refresh()

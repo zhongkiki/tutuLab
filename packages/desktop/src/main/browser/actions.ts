@@ -1,6 +1,6 @@
 import type { Locator, Page } from 'playwright-core'
-import { BROWSER_VIEWPORT, MAX_BROWSER_UPLOAD_BYTES, type browserActions, type BrowserViewport } from '@antumi/protocol'
-import type { BrowserHostParsedParams } from '@antumi/protocol/node'
+import { BROWSER_VIEWPORT, MAX_BROWSER_UPLOAD_BYTES, type browserActions, type BrowserViewport } from '@tutulab/protocol'
+import type { BrowserHostParsedParams } from '@tutulab/protocol/node'
 import type { z } from 'zod'
 import { blockedMessage, elementFailure } from './element-failure'
 import { HostError } from './host-error'

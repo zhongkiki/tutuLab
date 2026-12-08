@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { ChatContextUse } from '@antumi/protocol'
+import type { ChatContextUse } from '@tutulab/protocol'
 import { readOnlyCommand } from '../../command-rules'
 import type { AcpDialect } from '../acp/acp-dialect'
 
@@ -122,7 +122,7 @@ export function kiroReadOnlyRefusal(params: unknown, context: { name: string; ki
   if (consent?.capability === 'fs_write') {
     const target = consent.triggeringResource?.trim() || consent.resource?.trim()
     return {
-      detail: target ? `只读模式，Antumi 已拒绝修改 ${target}` : '只读模式，Antumi 已拒绝修改文件',
+      detail: target ? `只读模式，tutuLab 已拒绝修改 ${target}` : '只读模式，tutuLab 已拒绝修改文件',
       ...(target ? { title: target } : {})
     }
   }
@@ -130,7 +130,7 @@ export function kiroReadOnlyRefusal(params: unknown, context: { name: string; ki
     const commandText = consent?.triggeringResource?.trim() || consent?.resource?.trim() || context.command?.trim() || null
     if (!commandText || !readOnlyCommand(commandText)) {
       return {
-        detail: '只读模式，Antumi 已拒绝执行非只读命令',
+        detail: '只读模式，tutuLab 已拒绝执行非只读命令',
         ...(commandText ? { title: commandText } : {})
       }
     }

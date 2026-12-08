@@ -1,5 +1,5 @@
 import { localized, t } from '../i18n'
-import { sourceLabel, type Conversation } from '@antumi/protocol'
+import { sourceLabel, type Conversation } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { conversationGlyph, conversationState } from '../conversation-state'
 import { agentLabel } from '../labels'

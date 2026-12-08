@@ -20,7 +20,7 @@ import {
   type ConversationStage,
   type NativeRuleFile,
   type StageRuleSnapshot
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { CodingRuleStore } from './coding-rule-store'
 import { projectGroupPath } from './git-workspaces'
 import { discoverNativeRuleFiles } from './native-rule-discovery'
@@ -190,7 +190,7 @@ export class CodingRuleService {
     this.started.set(key, evaluation.rendered)
     this.deps.snapshotsChanged(conversation.id)
     if (evaluation.skippedByBudget.length > 0) {
-      console.warn('[antumi-core] coding rules skipped by budget', {
+      console.warn('[tutulab-core] coding rules skipped by budget', {
         conversationId: conversation.id,
         stageId: stage.id,
         applied: evaluation.applied.length,

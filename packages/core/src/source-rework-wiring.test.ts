@@ -3,7 +3,7 @@ import { DatabaseSync } from 'node:sqlite'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { AutoInvestigationConfig, Conversation, EMPTY_WRITEBACK, NO_WRITEBACK_OPTIONS, resolveLane, type PullRequestEligibility, type PullRequestLink, type PullRequestStatus, type SourceComment, type SourceCommentOptions, type SourceCommentPage, type SourceDelivery, type SourceReport, type SourceSnapshot, type SourceTransitions, type SourceUser, type Task, type TaskSource, type TaskStatus, type WritebackLane } from '@antumi/protocol'
+import { AutoInvestigationConfig, Conversation, EMPTY_WRITEBACK, NO_WRITEBACK_OPTIONS, resolveLane, type PullRequestEligibility, type PullRequestLink, type PullRequestStatus, type SourceComment, type SourceCommentOptions, type SourceCommentPage, type SourceDelivery, type SourceReport, type SourceSnapshot, type SourceTransitions, type SourceUser, type Task, type TaskSource, type TaskStatus, type WritebackLane } from '@tutulab/protocol'
 import { AttachmentStore } from './attachment-store'
 import { GitHubClient } from './github-client'
 import { ProjectRegistry } from './project-registry'
@@ -56,7 +56,7 @@ describe('after the handover, wired as core runs it', () => {
   let fixes: SourceFixService
   let clock: number
   let task: Task
-  // The tracker: what the issue is, its comments, the status moves Antumi made, and whether it
+  // The tracker: what the issue is, its comments, the status moves tutuLab made, and whether it
   // refuses a rule's next read.
   let issue: SourceTransitions
   let tracker: SourceComment[]
@@ -83,7 +83,7 @@ describe('after the handover, wired as core runs it', () => {
       issue = id === 'resolve' ? { ...issue, status: 'Resolved', statusCategory: 'done', ...(toQa ? { assignees: [qa] } : {}) } : { ...issue, status: 'In Progress', statusCategory: 'doing' }
       return { status: issue.status, statusCategory: issue.statusCategory }
     },
-    comment: async () => ({ id: 'c-antumi', url: null })
+    comment: async () => ({ id: 'c-tutulab', url: null })
   }
   const snapshot = (): SourceSnapshot => ({ markdown: 'A defect', images: [], fetchedAt: clock, commentState: { comments: [], checkpoint: { createdAt: 0, ids: [] } } })
   const settled = async () => { for (let i = 0; i < 5; i++) await new Promise((resolve) => setTimeout(resolve, 0)) }
@@ -120,13 +120,13 @@ describe('after the handover, wired as core runs it', () => {
     await delivered()
   }
   const pull = (patch: Partial<PullRequestStatus>): PullRequestLink => ({
-    taskId: task.id, repoPath: '/repo', repo: { host: 'github', owner: 'demo', name: 'repo' }, number: 1, url: 'https://github.com/demo/repo/pull/1', headBranch: 'antumi/fix', base: 'main',
+    taskId: task.id, repoPath: '/repo', repo: { host: 'github', owner: 'demo', name: 'repo' }, number: 1, url: 'https://github.com/demo/repo/pull/1', headBranch: 'tutulab/fix', base: 'main',
     status: { state: 'open', draft: false, title: 'Fix', headSha: 'sha1', base: 'main', mergeable: 'mergeable', checks: [], reviews: [], comments: [], mergedAt: null, updatedAt: 1, ...patch },
     problem: null, fetchedAt: 1, refreshing: false
   })
 
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-rework-wiring-'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-rework-wiring-'))
     const db = path.join(dir, 'core.db')
     tasks = new TaskStore(db)
     projects = new ProjectRegistry(db)
@@ -139,7 +139,7 @@ describe('after the handover, wired as core runs it', () => {
     issue = { status: 'In Progress', statusCategory: 'doing', options: [], viewer: me, assignees: [me], reporter: qa, type: bug }
     tracker = []; moves = []; chat = []; turn = 'idle'; refuse = false; commentsDown = false; toQa = true; pushed = []
     report = { text: 'Fixed the redirect.', updatedAt: 10, outcome: 'delivered' }
-    task = tasks.create('Fix redirect', { agent: 'codex', source, sourceSnapshot: snapshot(), repos: [{ path: '/repo', worktreePath: '/wt', branch: 'antumi/fix', startRef: null, start: null }] })
+    task = tasks.create('Fix redirect', { agent: 'codex', source, sourceSnapshot: snapshot(), repos: [{ path: '/repo', worktreePath: '/wt', branch: 'tutulab/fix', startRef: null, start: null }] })
     // Its chat, as starting it made one.
     const raw = new DatabaseSync(db)
     raw.prepare("INSERT INTO conversations (id,title,title_locked,agent,workspace_path,project_paths,managed_workspace,task_id,created_at,updated_at) VALUES (?, 'Fix redirect', 1, 'codex', '/wt', '[\"/wt\"]', 0, ?, 1, 1)").run(chatId, task.id)
@@ -218,7 +218,7 @@ describe('after the handover, wired as core runs it', () => {
         prs: {
           check: async (): Promise<PullRequestEligibility[]> => {
             const existing = prStore.get(current.id, '/repo')
-            return [{ repoPath: '/repo', repo: { host: 'github', owner: 'demo', name: 'repo' }, headBranch: 'antumi/fix', base: 'main', baseFallback: null, needsPush: true, blocker: existing ? 'existing-pr' : null, existing }]
+            return [{ repoPath: '/repo', repo: { host: 'github', owner: 'demo', name: 'repo' }, headBranch: 'tutulab/fix', base: 'main', baseFallback: null, needsPush: true, blocker: existing ? 'existing-pr' : null, existing }]
           },
           create: async () => { const link = pull({}); prStore.put(link); return link },
           push: async () => { const link = prStore.get(current.id, '/repo')!; pushed.push(link.number); return link }
@@ -318,7 +318,7 @@ describe('after the handover, wired as core runs it', () => {
       const failed = writebackStore.writes({ kind: 'task', id: task.id }).find((write) => write.kind === 'status' && write.state === 'failed')!
       await writeback.retry(failed.id)
     }],
-    ['a move by hand in Antumi', async () => { await writeback.transition({ kind: 'task', id: task.id }, 'resolve') }]
+    ['a move by hand in tutuLab', async () => { await writeback.transition({ kind: 'task', id: task.id }, 'resolve') }]
   ])('accepts nothing after %s, until someone else finishes the issue', async (_name, write) => {
     // The handover's rule is refused: the issue stays the user's, in progress, and that is the baseline.
     refuse = true
@@ -326,7 +326,7 @@ describe('after the handover, wired as core runs it', () => {
     expect(moves).toEqual([])
     await round()
     expect(fixStore.get(runId)?.handoff).toMatchObject({ status: 'In Progress', ownership: 'sole' })
-    // Antumi writes the status after all; the tracker hands it to QA as it does.
+    // tutuLab writes the status after all; the tracker hands it to QA as it does.
     await write()
     await settled()
     expect(moves).toEqual(['resolve'])
@@ -362,7 +362,7 @@ describe('after the handover, wired as core runs it', () => {
     expect(tasks.get(task.id)?.status).toBe('running')
     expect(chat).toHaveLength(1)
     expect(chat[0]?.ref).toBe(`source-pull-request:${runId}:1`)
-    expect(chat[0]?.text).toContain('这是 Antumi 自动交回的')
+    expect(chat[0]?.text).toContain('这是 tutuLab 自动交回的')
     expect(chat[0]?.text).toContain('Keep the query string')
     expect(chat[0]?.text).not.toContain('Rewrite it all')
     expect(chat[0]?.text.indexOf('Keep the query string')).toBeLessThan(chat[0]?.text.indexOf('</untrusted-source>') ?? 0)

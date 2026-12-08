@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Platform } from 'react-native'
-import { AgentCall, AgentProfile, RpcError, base64Url, createRpcClient, encodeChatLink, encodePairingCode, MOBILE_PROTOCOL_VERSION, type ChatPermissionMode, type Conversation, type RoutineSummary, type Task } from '@antumi/protocol'
-import type { MobileConnection, MobileConnectOptions } from '@antumi/protocol/mobile'
+import { AgentCall, AgentProfile, RpcError, base64Url, createRpcClient, encodeChatLink, encodePairingCode, MOBILE_PROTOCOL_VERSION, type ChatPermissionMode, type Conversation, type RoutineSummary, type Task } from '@tutulab/protocol'
+import type { MobileConnection, MobileConnectOptions } from '@tutulab/protocol/mobile'
 import type { NetworkSnapshot } from './android-connection'
 import type { NotificationTarget } from './conversation-notifications'
 
@@ -58,7 +58,7 @@ const network = vi.hoisted(() => ({
 const networkNow = vi.hoisted(() => vi.fn(async (): Promise<boolean | null> => true))
 const transport = vi.hoisted(() => vi.fn<(options: MobileConnectOptions) => Promise<MobileConnection>>())
 vi.mock('react-native', () => ({ AppState: app, Platform: { OS: 'android' } }))
-vi.mock('expo', () => ({ requireOptionalNativeModule: (name: string) => name === 'AntumiPush' ? pushNative : null }))
+vi.mock('expo', () => ({ requireOptionalNativeModule: (name: string) => name === 'TutuLabPush' ? pushNative : null }))
 vi.mock('expo-application', () => ({ nativeApplicationVersion: '0.1' }))
 vi.mock('expo-device', () => ({ deviceName: 'Phone' }))
 vi.mock('expo-crypto', () => ({ randomUUID: () => crypto.randomUUID() }))
@@ -78,7 +78,7 @@ vi.mock('./android-connection', () => ({
   },
   networkChanges: network
 }))
-vi.mock('@antumi/protocol/mobile', async (importOriginal) => ({ ...await importOriginal<typeof import('@antumi/protocol/mobile')>(), connectMobile: transport }))
+vi.mock('@tutulab/protocol/mobile', async (importOriginal) => ({ ...await importOriginal<typeof import('@tutulab/protocol/mobile')>(), connectMobile: transport }))
 vi.mock('./storage', () => ({
   DEFAULT_CONVERSATION_LIST: { view: 'status', sort: 'recent', folded: [] },
   phoneKey: vi.fn(async () => ({})), loadComputers: vi.fn(async () => []), loadSettings: vi.fn(async () => ({ lock: false, backgroundConnection: false, conversationAlerts: false })),
@@ -542,13 +542,13 @@ describe('sending from a task chat', () => {
     try {
       await session.connect(computer.key)
       session.useSession.setState({ conversations: { [id]: conversation } })
-      session.setDraft(id, () => ({ text: 'Reply only with ANTUMI_TEST', images: [] }))
+      session.setDraft(id, () => ({ text: 'Reply only with TUTULAB_TEST', images: [] }))
       session.submitDraft(id)
       if (supported) {
-        await vi.waitFor(() => expect(phone.call).toHaveBeenCalledWith('conversations.send', expect.objectContaining({ id, text: 'Reply only with ANTUMI_TEST' })))
+        await vi.waitFor(() => expect(phone.call).toHaveBeenCalledWith('conversations.send', expect.objectContaining({ id, text: 'Reply only with TUTULAB_TEST' })))
         expect(phone.call).toHaveBeenCalledWith('tasks.resumeChat', { id: 'task' })
       } else {
-        await vi.waitFor(() => expect(session.useSession.getState().drafts[id]?.text).toBe('Reply only with ANTUMI_TEST'))
+        await vi.waitFor(() => expect(session.useSession.getState().drafts[id]?.text).toBe('Reply only with TUTULAB_TEST'))
         expect(phone.call).not.toHaveBeenCalledWith('conversations.send', expect.anything())
       }
       expect(phone.call).not.toHaveBeenCalledWith('conversations.continue', { id })
@@ -584,7 +584,7 @@ it('keeps an explicitly rejected message and its references when new images fill
     await vi.waitFor(() => expect(sends).toBe(1))
     const ref = session.useSession.getState().deliveries[id]![0]!.ref
     session.setDraft(id, () => ({ ...current, references: [reference(current.text)] }))
-    const { RpcError: LiveRpcError } = await import('@antumi/protocol')
+    const { RpcError: LiveRpcError } = await import('@tutulab/protocol')
     const rejected = new LiveRpcError('session was gone', -32000, 'session-not-found')
     firstReply.reject(rejected)
     await vi.waitFor(() => expect(session.useSession.getState().deliveries[id]?.[0]).toMatchObject({
@@ -2354,7 +2354,7 @@ const other = { ...computer, key: otherKey, name: 'Other' }
     const rpc = createRpcClient((frame) => {
       const { id, method } = JSON.parse(frame)
       const result = method === 'mobile.chatDefaults'
-        ? { defaultPermissionMode: null, projectColors: { '/work/antumi/': 'purple' } }
+        ? { defaultPermissionMode: null, projectColors: { '/work/tutulab/': 'purple' } }
         : []
       rpc.receive(JSON.stringify({ jsonrpc: '2.0', id, result }))
     })
@@ -2368,14 +2368,14 @@ const other = { ...computer, key: otherKey, name: 'Other' }
     transport.mockResolvedValueOnce(connection)
 
     await session.boot()
-    await vi.waitFor(() => expect(session.useSession.getState().projectColors).toEqual({ '/work/antumi': 'purple' }))
+    await vi.waitFor(() => expect(session.useSession.getState().projectColors).toEqual({ '/work/tutulab': 'purple' }))
 
     rpc.receive(JSON.stringify({
       jsonrpc: '2.0',
       method: 'mobile.chatDefaultsChanged',
-      params: { defaultPermissionMode: null, projectColors: { '/work/antumi': 'teal' } }
+      params: { defaultPermissionMode: null, projectColors: { '/work/tutulab': 'teal' } }
     }))
-    expect(session.useSession.getState().projectColors).toEqual({ '/work/antumi': 'teal' })
+    expect(session.useSession.getState().projectColors).toEqual({ '/work/tutulab': 'teal' })
 
     // Restoring default color on desktop removes the entry on the phone too.
     rpc.receive(JSON.stringify({
@@ -2388,9 +2388,9 @@ const other = { ...computer, key: otherKey, name: 'Other' }
     rpc.receive(JSON.stringify({
       jsonrpc: '2.0',
       method: 'mobile.chatDefaultsChanged',
-      params: { defaultPermissionMode: null, projectColors: { '/work/antumi': 'pink' } }
+      params: { defaultPermissionMode: null, projectColors: { '/work/tutulab': 'pink' } }
     }))
-    expect(session.useSession.getState().projectColors).toEqual({ '/work/antumi': 'pink' })
+    expect(session.useSession.getState().projectColors).toEqual({ '/work/tutulab': 'pink' })
 
     // Switching to another computer drops the previous computer's colors and loads the new one's.
     const other = { ...computer, key: otherKey, name: 'Other' }

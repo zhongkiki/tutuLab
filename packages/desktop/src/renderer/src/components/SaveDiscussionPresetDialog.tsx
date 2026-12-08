@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { DiscussionPresetName, type Discussion } from '@antumi/protocol'
+import { DiscussionPresetName, type Discussion } from '@tutulab/protocol'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { closeSaveDiscussionPreset, dismissError, useCore } from '../core-store'
 import { DISCUSSION_FORMATS } from '../discussion-formats'

@@ -9,7 +9,7 @@ import { applyLegacyMigrations } from './legacy-database'
 
 describe('squad persistence', () => {
   let root: string
-  beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'antumi-squad-store-')) })
+  beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-squad-store-')) })
   afterEach(() => { rmSync(root, { recursive: true, force: true }) })
   it('upgrades existing tasks without changing their agent, projects or status', () => {
     const file = path.join(root, 'db')

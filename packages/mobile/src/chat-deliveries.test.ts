@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ChatItem } from '@antumi/protocol'
+import { ChatItem } from '@tutulab/protocol'
 import { reconcileDeliveries, withDeliveries, type ChatDelivery } from './chat-deliveries'
 
 const message: ChatDelivery = { ref: 'test-ref', text: 'hello', images: [{ id: `${'a'.repeat(64)}.png`, width: 40, height: 20 }], at: 1, phase: 'sending', error: null }

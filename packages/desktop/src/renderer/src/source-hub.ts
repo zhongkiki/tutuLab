@@ -1,4 +1,4 @@
-import { checkHubProfile, sourceHubRun, type AgentProfile, type AutoInvestigationConfig, type ChatPermissionMode } from '@antumi/protocol'
+import { checkHubProfile, sourceHubRun, type AgentProfile, type AutoInvestigationConfig, type ChatPermissionMode } from '@tutulab/protocol'
 
 export type CoordinatorChoice = Pick<AutoInvestigationConfig, 'agent' | 'modelProvider' | 'model' | 'effort' | 'permissionMode' | 'profileId'>
 

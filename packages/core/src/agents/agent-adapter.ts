@@ -1,4 +1,4 @@
-import type { AgentAuthentication, AgentCliInstallation, AgentKind, ChatCatalog, ChatModel, ChatPermissionMode, EnvironmentCheck, FileRewind, KnowledgeBase } from '@antumi/protocol'
+import type { AgentAuthentication, AgentCliInstallation, AgentKind, ChatCatalog, ChatModel, ChatPermissionMode, EnvironmentCheck, FileRewind, KnowledgeBase } from '@tutulab/protocol'
 import type { AccountAuthCommand, AgentCommand, AgentMcpServer, McpServer } from '../agent-command'
 import type { ChatDriver, ChatPreferences, ChatStageOptions } from '../chat-driver'
 import type { ResetCreditUse, UsageSource } from '../usage-source'
@@ -32,15 +32,15 @@ export type AgentLaunch = {
   references?: readonly string[]
   // Resume only through this message (its uuid), as a new session: a fork of the one resumed.
   forkAt?: string | null
-  // Antumi's own tools for the agent (showing a file it wrote); none for an older setup.
+  // tutuLab's own tools for the agent (showing a file it wrote); none for an older setup.
   mcp?: McpServer
-  // The user's MCP servers picked for this agent, beside Antumi's: never named antumi.
+  // The user's MCP servers picked for this agent, beside tutuLab's: never named tutulab.
   userMcp?: readonly AgentMcpServer[]
   // Whether it may drive the user's own browser, for an agent that can; unset leaves its own default.
   userBrowser?: boolean
-  // Whether Antumi's tools for the user's to-dos come along, and the note on when to use them; unset is on.
+  // Whether tutuLab's tools for the user's to-dos come along, and the note on when to use them; unset is on.
   todos?: boolean
-  // Whether Antumi's own step-progress tool is offered where the agent's headless CLI lacks one; unset is on.
+  // Whether tutuLab's own step-progress tool is offered where the agent's headless CLI lacks one; unset is on.
   stepProgress?: boolean
   // The user's Obsidian vault: its own folder, never a project, so never fenced or given a
   // worktree. write is already false where the stage may not edit.
@@ -53,7 +53,7 @@ export type AgentLaunch = {
   provider?: ProviderLaunch
   // The account to run on, other than the user's own: the variables pointing it at its folder.
   account?: { id: string; env: Record<string, string> }
-  // Locked down (its descriptor's capabilities.lockdown): it starts with these tools of Antumi's MCP
+  // Locked down (its descriptor's capabilities.lockdown): it starts with these tools of tutuLab's MCP
   // server and nothing else, instructions as its whole system prompt, and takes nothing above that
   // would widen it (folders, readable files, the user's MCP, skills, a vault, bypass). Only an
   // agent whose descriptor says it can is ever handed one.
@@ -106,7 +106,7 @@ export type AccountSupport = {
   // Preserves account data before its private folder is deleted.
   beforeRemove?(home: string): Promise<void>
   // Its sign-in is an interactive session that asks to trust the folder it starts in, warning of
-  // the home folder: it starts in an empty folder of Antumi's instead.
+  // the home folder: it starts in an empty folder of tutuLab's instead.
   signInFolder?: boolean
   // For an agent whose descriptor has accountKeys: the variables that run it on an API key of
   // that edition, beside env(home).
@@ -151,7 +151,7 @@ export interface AgentAdapter {
     managedRuntime?: boolean
     packageName?: string
     packageArgs?: readonly string[]
-    // The newest release Antumi was checked with, for a CLI whose releases have broken it before:
+    // The newest release tutuLab was checked with, for a CLI whose releases have broken it before:
     // a newer one is still offered, with a way back.
     checkedVersion?: string
     brew?: {
@@ -181,7 +181,7 @@ export interface AgentAdapter {
   chooseBackend?(choice: string): void
   createDriver(stageId: string, options: ChatStageOptions): ChatDriver
   command(launch: AgentLaunch): AgentCommand
-  // Antumi's modes it can start in; a start asking another is refused before anything runs.
+  // tutuLab's modes it can start in; a start asking another is refused before anything runs.
   readonly permissionModes: readonly string[]
   // Backend-specific modes; without this hook, permissionModes applies.
   permissionModesFor?(backend?: string | null, onProvider?: boolean): readonly string[]
@@ -199,7 +199,7 @@ export interface AgentAdapter {
     // refuses a note in the message saying otherwise: an agent whose name or instructions changed
     // goes on in a new session from a handoff, with the instructions it is started with.
     renewForInstructions?: boolean
-    // Antumi names the session before launch, so one that died before its first prompt left an id
+    // tutuLab names the session before launch, so one that died before its first prompt left an id
     // the agent never saved: only a session that recorded messages is resumed.
     preassignedId: boolean
     // Its sessions belong to the folder they ran in: moved elsewhere, it starts afresh from a handoff.
@@ -215,10 +215,10 @@ export interface AgentAdapter {
   }
   // How long its handshake may take, where the host's own wait is too short.
   readonly startTimeoutMs?: number
-  // Who asks before Antumi's MCP tools run a terminal command: the agent itself, or Antumi in the chat.
-  readonly mcpApproval: 'agent' | 'antumi'
-  // What its model calls one of Antumi's MCP tools, where that differs from the tool's own name so
-  // much that the own name in an instruction gets called as is (OpenCode's antumi_antumi_agent_list).
+  // Who asks before tutuLab's MCP tools run a terminal command: the agent itself, or tutuLab in the chat.
+  readonly mcpApproval: 'agent' | 'tutulab'
+  // What its model calls one of tutuLab's MCP tools, where that differs from the tool's own name so
+  // much that the own name in an instruction gets called as is (OpenCode's tutulab_tutulab_agent_list).
   mcpToolName?(tool: string): string
   // A model provider's models under the ids it takes them by, for an agent that can run on one
   // (its descriptor's capabilities.modelProviders); its command then takes AgentLaunch.provider.
@@ -230,7 +230,7 @@ export interface AgentAdapter {
   providerCatalog?(stage: AgentStage, provider: ProviderLaunch, cwd: string): Promise<ChatCatalog | null>
   // Resolves an equivalent model id (such as an earlier [1M] spelling) to one of providerModels'.
   matchProviderModel?(model: string, offered: readonly ChatModel[]): ChatModel | undefined
-  // The sessions it kept of its runs outside Antumi, which an imported conversation resumes.
+  // The sessions it kept of its runs outside tutuLab, which an imported conversation resumes.
   readonly transcripts?: TranscriptSource
   readonly usageTranscripts?: { format: 'claude' | 'codex'; home(home?: string): string }
   readonly warmup?: { probe: QuickCommand; args(printed: string): string[] }
@@ -250,23 +250,23 @@ export interface AgentAdapter {
   readonly usage?: UsageSource
   readonly accounts?: AccountSupport
   // The folders of the user's own Agent Skills it loads by itself, wherever it runs: shown beside
-  // Antumi's library, never changed.
+  // tutuLab's library, never changed.
   globalSkillDirs?(env: NodeJS.ProcessEnv): string[]
   // The user-level rule files or folders this CLI reads by itself across projects: shown read-only
-  // beside Antumi's coding rules, never modified.
+  // beside tutuLab's coding rules, never modified.
   nativeRuleFiles?(env: NodeJS.ProcessEnv): readonly { path: string; kind: string }[]
   // Spends one of the usage resets its reading reports, without the agent's own app.
   readonly useResetCredit?: ResetCreditUse
   // The command that installs its CLI, offered when its application is found without the CLI.
   installation?(platform: NodeJS.Platform): AgentCliInstallation | null
-  // Its installation is offered whenever it is missing, not only beside its application: Antumi
+  // Its installation is offered whenever it is missing, not only beside its application: tutuLab
   // downloads what it runs itself, which no application of its maker's provides.
   readonly installWithoutApplication?: boolean
   // What discovery looks for besides its CLI: other executable names, and application bundles.
   readonly discovery?: { commands: readonly string[]; applications: Partial<Record<NodeJS.Platform, readonly string[]>> }
   // Steps around starting its process, for an agent its command line alone does not set up.
   readonly launch?: {
-    // Antumi's MCP server as this agent is to start it.
+    // tutuLab's MCP server as this agent is to start it.
     mcp(server: McpServer, stage: AgentStage): McpServer
     // Before the process starts, given the server it gets and the launch its command came from:
     // the executable to run in place of the command's, once that is known to be able to run,

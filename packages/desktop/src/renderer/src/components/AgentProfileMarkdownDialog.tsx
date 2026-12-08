@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import type { AgentProfileFields } from '@antumi/protocol'
+import type { AgentProfileFields } from '@tutulab/protocol'
 import {
   MAX_AGENT_PROFILE_MARKDOWN_BYTES,
   parseAgentProfileMarkdown,

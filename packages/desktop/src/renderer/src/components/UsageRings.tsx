@@ -1,4 +1,4 @@
-import type { AgentKind, UsageTotals } from '@antumi/protocol'
+import type { AgentKind, UsageTotals } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { agentLabel } from '../labels'
 import { headlineDollars, dollars } from '../model-cost-format'

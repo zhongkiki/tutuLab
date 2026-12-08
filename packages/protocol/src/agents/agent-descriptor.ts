@@ -12,12 +12,12 @@ export type AgentDescriptor = {
   translations?: { en: Partial<Pick<AgentDescriptor, 'label' | 'modes' | 'backendNames' | 'environment' | 'usageWhere' | 'nativePlanRun' | 'accountKeys' | 'accountSites'>> }
   // The command the user runs themselves, to sign in or refresh its credentials.
   cli: string
-  // How Antumi delivers start-up instructions to this agent. Unset means 'first-message'
+  // How tutuLab delivers start-up instructions to this agent. Unset means 'first-message'
   // (prepended silently to the first non-command turn on the wire).
   instructionDelivery?: InstructionDelivery
-  // Where native credentials come from; separate from Antumi-managed model providers.
+  // Where native credentials come from; separate from tutuLab-managed model providers.
   setup: 'account' | 'provider' | 'first-use'
-  // Antumi's permission modes as this agent's users know them; a mode left out is one it lacks.
+  // tutuLab's permission modes as this agent's users know them; a mode left out is one it lacks.
   modes: Partial<Record<ChatPermissionMode, AgentModeText>>
   // What a new conversation can start in, before the catalog adds auto and the settings bypass.
   // The first is the fallback when defaultStartMode is unavailable.
@@ -64,9 +64,9 @@ export type AgentDescriptor = {
     pathMentions: boolean
     // Takes a mode, model or effort switch while a turn runs.
     optionsWhileBusy: boolean
-    // Loads a folder of Agent Skills Antumi built for its start (the skills library).
+    // Loads a folder of Agent Skills tutuLab built for its start (the skills library).
     skills: boolean
-    // Takes the user's MCP servers at its start, beside Antumi's (Settings → MCP).
+    // Takes the user's MCP servers at its start, beside tutuLab's (Settings → MCP).
     userMcp: boolean
     // The wires it can reach a third-party model provider over, the one it prefers first; none, and
     // it only runs on its own account.
@@ -86,8 +86,8 @@ export type AgentDescriptor = {
     // Streaming metrics a turn can report for its model requests. Unset: the protocol exposes none.
     turnMetrics?: { ttfb?: boolean; tps?: boolean }
     // The memory its CLI keeps by itself still comes along when it runs as a saved agent: it has no
-    // switch Antumi can turn from outside (AgentLaunch.nativeMemory), or none that leaves its sign-in
-    // and project files be. Unset: the CLI has no such memory, or Antumi turns it off.
+    // switch tutuLab can turn from outside (AgentLaunch.nativeMemory), or none that leaves its sign-in
+    // and project files be. Unset: the CLI has no such memory, or tutuLab turns it off.
     keepsOwnMemory?: true
   }
   // Sites its sign-in can be done at (TRAE's China and international ones), the first the default: an
@@ -102,7 +102,7 @@ export type AgentDescriptor = {
   accountCredits?: { checkinEditions: readonly string[] }
   // What its conversations make with the account they run as, spending that account's credits: tools only its own conversations get.
   accountMedia?: readonly ('image' | 'video')[]
-  // Needs Antumi's MCP step-progress tool because its headless protocol leaves out its own checklist tool.
+  // Needs tutuLab's MCP step-progress tool because its headless protocol leaves out its own checklist tool.
   mcpStepChecklist?: true
   // Has plugin marketplaces of its own, browsed and installed from in Settings → Accounts.
   accountPlugins?: true
@@ -114,18 +114,18 @@ export type AgentDescriptor = {
   // The native reply embeds its desktop client renders.
   inlineVisualizations?: 'codex'
   // A plan it approves runs on in one of its own modes, named as the agent names them, rather than
-  // in Antumi's run modes.
+  // in tutuLab's run modes.
   nativePlanRun?: { hint: string }
   environment: {
-    // Why Antumi needs it, and how it runs it.
+    // Why tutuLab needs it, and how it runs it.
     role: string
     install: string
     signIn: string
     // Can check the installed agent's native model catalog on demand instead of assuming a login.
     verifyNativeModels?: boolean
-    // A CLI found, but too old to speak the protocol Antumi runs it with.
+    // A CLI found, but too old to speak the protocol tutuLab runs it with.
     outdated?: { status: string; hint: string }
-    // Missing, for one whose runtime Antumi downloads itself: without it the row reads as a CLI to install.
+    // Missing, for one whose runtime tutuLab downloads itself: without it the row reads as a CLI to install.
     missing?: { status: string; hint: string }
   }
   // Where a usage reset can be used.

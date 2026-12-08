@@ -1,4 +1,4 @@
-import type { CoreEndpoint } from '@antumi/protocol'
+import type { CoreEndpoint } from '@tutulab/protocol'
 import type { BackendAccess, BackendProblem, RemoteBackend } from '../../shared/backend-location'
 
 // A backend that runs on another machine (a WSL distro, an SSH host), as main uses it: by what it

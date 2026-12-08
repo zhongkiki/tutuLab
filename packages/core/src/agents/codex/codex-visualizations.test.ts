@@ -2,7 +2,7 @@ import { lstat, mkdir, mkdtemp, rm, symlink, truncate, writeFile } from 'node:fs
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { MAX_VISUALIZATION_BYTES } from '@antumi/protocol'
+import { MAX_VISUALIZATION_BYTES } from '@tutulab/protocol'
 import { readCodexVisualization, type VisualizationScope } from './codex-visualizations'
 
 vi.mock('node:fs/promises', async (importOriginal) => {
@@ -15,7 +15,7 @@ describe('Codex visualization files', () => {
   let project: string
   let scope: VisualizationScope
   beforeEach(async () => {
-    root = await mkdtemp(path.join(tmpdir(), 'antumi-visualization-'))
+    root = await mkdtemp(path.join(tmpdir(), 'tutulab-visualization-'))
     project = path.join(root, 'project')
     await mkdir(project)
     scope = { roots: [project], threadId: 'thread-one', startedAt: Date.UTC(2026, 10, 4), home: path.join(root, 'codex') }

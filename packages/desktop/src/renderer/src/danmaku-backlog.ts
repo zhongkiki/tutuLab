@@ -1,4 +1,4 @@
-import type { UiLocale } from '@antumi/protocol'
+import type { UiLocale } from '@tutulab/protocol'
 import { isSettledDanmakuKind, SETTLED_DANMAKU_KINDS, type DanmakuActivity, type DanmakuEvent, type SettledDanmakuKind } from './danmaku-events'
 import { t } from './i18n'
 

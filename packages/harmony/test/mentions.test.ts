@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AGENT_KINDS, agentDescriptor } from '@antumi/protocol'
+import { AGENT_KINDS, agentDescriptor } from '@tutulab/protocol'
 import { agentPicks, commandPicks, expandSaved, filePicks, placePick, rankPicks, pathText, readsPathMentions, savedCommands, squadPicks, squadText, triggerAt } from '../entry/src/main/ets/model/mentions'
 import type { Suggestion } from '../entry/src/main/ets/model/mentions'
 
@@ -62,8 +62,8 @@ describe('the HarmonyOS @ and / menus', () => {
   it('names the agents and teams a conversation may call as core reads them', () => {
     expect(agentPicks([{ name: '审查员', description: 'reviews' }, { description: 'no name' }]).map((each) => [each.name, each.text])).toEqual([['审查员', '@审查员']])
     const team = '33333333-3333-4333-8333-333333333333'
-    expect(squadPicks([{ squad: { id: team, name: 'Web [beta]', description: 'ships' } }])[0]).toMatchObject({ name: 'Web [beta]', detail: 'ships', text: `[@Web \\[beta\\]](antumi://squad/${team})` })
-    expect(squadText(team, 'Ops')).toBe(`[@Ops](antumi://squad/${team})`)
+    expect(squadPicks([{ squad: { id: team, name: 'Web [beta]', description: 'ships' } }])[0]).toMatchObject({ name: 'Web [beta]', detail: 'ships', text: `[@Web \\[beta\\]](tutulab://squad/${team})` })
+    expect(squadText(team, 'Ops')).toBe(`[@Ops](tutulab://squad/${team})`)
   })
 
   it('offers the user\'s own commands where their project matches, and expands one sent by name', () => {

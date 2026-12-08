@@ -1,5 +1,5 @@
 import { t } from '../i18n'
-import type { Conversation } from '@antumi/protocol'
+import type { Conversation } from '@tutulab/protocol'
 import { agentLabel } from '../labels'
 import { LockIcon } from './icons'
 

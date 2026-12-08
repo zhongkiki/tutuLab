@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
-import { DiscussionPreset, DiscussionPresetFields } from '@antumi/protocol'
+import { DiscussionPreset, DiscussionPresetFields } from '@tutulab/protocol'
 import { Rejection } from './rejection'
 
 export class DiscussionPresetStore {

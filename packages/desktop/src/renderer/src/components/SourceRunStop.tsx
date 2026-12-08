@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import type { AutoInvestigationRun, SourceRunStop } from '@antumi/protocol'
+import type { AutoInvestigationRun, SourceRunStop } from '@tutulab/protocol'
 import { perform } from '../core-store'
 import { t } from '../i18n'
 import { sourceRunStopText } from '../source-run-stop'

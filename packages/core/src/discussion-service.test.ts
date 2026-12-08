@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpath
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AgentProfile, DEFAULT_DISCUSSION_REQUIREMENTS, type Discussion, type DiscussionCreate, type DiscussionPost, type ModelProviderInput } from '@antumi/protocol'
+import { AgentProfile, DEFAULT_DISCUSSION_REQUIREMENTS, type Discussion, type DiscussionCreate, type DiscussionPost, type ModelProviderInput } from '@tutulab/protocol'
 import { DatabaseSync } from 'node:sqlite'
 import { AttachmentStore } from './attachment-store'
 import { AttachmentSweeper, SWEEP_GRACE_MS } from './attachment-sweep'
@@ -35,8 +35,8 @@ describe('DiscussionService', () => {
   const settle = () => new Promise((resolve) => setTimeout(resolve, 0))
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-discussion-'))
-    const database = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-discussion-'))
+    const database = path.join(root, 'tutulab.db')
     tasks = new TaskStore(database)
     store = new ConversationStore(database)
     projects = new ProjectRegistry(database)
@@ -63,7 +63,7 @@ describe('DiscussionService', () => {
     mkdirSync(attachmentsDir, { recursive: true })
     attachments = new AttachmentStore(attachmentsDir)
     sweeper = new AttachmentSweeper({
-      attachments: attachmentsDir, sessions: path.join(root, 'sessions'), database: path.join(root, 'antumi.db'),
+      attachments: attachmentsDir, sessions: path.join(root, 'sessions'), database: path.join(root, 'tutulab.db'),
       conversations: () => conversations.listAll().map((conversation) => conversation.id)
     })
     conversations = new ConversationService(store, daemon, path.join(root, 'sessions'), (event) => {
@@ -75,7 +75,7 @@ describe('DiscussionService', () => {
       else if (event.event === 'exit') conversations.handleExit(event.sessionId, event.exitCode)
       else conversations.handleStderr(event.sessionId, event.data)
     }
-    discussions = new DiscussionService(path.join(root, 'antumi.db'), { conversations, attachments, sweeper, events: { changed: () => {}, deleted: () => {}, posts: () => {} } })
+    discussions = new DiscussionService(path.join(root, 'tutulab.db'), { conversations, attachments, sweeper, events: { changed: () => {}, deleted: () => {}, posts: () => {} } })
   }
 
   afterEach(() => {
@@ -282,7 +282,7 @@ describe('DiscussionService', () => {
     const said = await discussions.post(discussion.id, '@Ann', [ann.id], { images: [picture.id], files: [notes] })
     await until(() => send.mock.calls.length === 1)
     if (!staged) {
-      const db = new DatabaseSync(path.join(root, 'antumi.db'))
+      const db = new DatabaseSync(path.join(root, 'tutulab.db'))
       try { db.prepare('DELETE FROM discussion_posts WHERE reply_to = ?').run(said.id) } finally { db.close() }
     }
     discussions.close()
@@ -420,7 +420,7 @@ describe('DiscussionService', () => {
     await until(() => create.mock.calls.length === 1)
     const discussion = discussions.list()[0]!
     // Cid as a member from before: no mode stored.
-    const db = new DatabaseSync(path.join(root, 'antumi.db'))
+    const db = new DatabaseSync(path.join(root, 'tutulab.db'))
     try { db.prepare('UPDATE discussion_members SET permission_mode = NULL WHERE id = ?').run(by(discussion, 'Cid').id) } finally { db.close() }
     discussions.close()
     serve()
@@ -456,7 +456,7 @@ describe('DiscussionService', () => {
     const discussion = await discussions.create(fields({ requirements: '' }))
     await until(() => state(discussion.id) === 'done')
     expect(discussions.get(discussion.id).requirements).toBe('')
-    const db = new DatabaseSync(path.join(root, 'antumi.db'))
+    const db = new DatabaseSync(path.join(root, 'tutulab.db'))
     try { db.prepare('UPDATE discussions SET requirements = NULL WHERE id = ?').run(discussion.id) } finally { db.close() }
     expect(discussions.get(discussion.id).requirements).toBe(DEFAULT_DISCUSSION_REQUIREMENTS)
     const omitted = await discussions.create(fields())

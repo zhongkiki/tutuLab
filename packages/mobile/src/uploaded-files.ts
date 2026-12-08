@@ -1,4 +1,4 @@
-import type { AgentKind, ChatReference } from '@antumi/protocol'
+import type { AgentKind, ChatReference } from '@tutulab/protocol'
 import { pathText } from '../../harmony/entry/src/main/ets/model/mentions'
 
 // A file already kept by core for this conversation, carried in a message as a file reference.

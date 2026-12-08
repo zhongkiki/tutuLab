@@ -37,7 +37,7 @@ describe('agent profile drafts', () => {
   })
 
   it('ignores malformed entries without losing valid drafts', async () => {
-    values.set('antumi.agent-profile-drafts', JSON.stringify({ invalid: { name: 1 }, valid: fields }))
+    values.set('tutulab.agent-profile-drafts', JSON.stringify({ invalid: { name: 1 }, valid: fields }))
     const drafts = await import('./agent-profile-drafts')
     expect(drafts.readProfileDraft('invalid')).toBeNull()
     expect(drafts.readProfileDraft('valid')).toMatchObject(fields)
@@ -51,7 +51,7 @@ describe('agent profile drafts', () => {
   })
 
   it('does not replace a newer memory draft with stale disk data when writes fail', async () => {
-    values.set('antumi.agent-profile-drafts', JSON.stringify({ a: fields }))
+    values.set('tutulab.agent-profile-drafts', JSON.stringify({ a: fields }))
     vi.stubGlobal('localStorage', {
       getItem: (key: string) => values.get(key) ?? null,
       setItem: () => { throw Error('quota exceeded') }

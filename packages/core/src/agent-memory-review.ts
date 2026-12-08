@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { agentCallOpen, MemoryScope, type AgentCall, type AgentMemorySource, type Conversation, type ConversationMessage } from '@antumi/protocol'
+import { agentCallOpen, MemoryScope, type AgentCall, type AgentMemorySource, type Conversation, type ConversationMessage } from '@tutulab/protocol'
 import type { AgentMemoryService, ReviewBasis, ReviewProposal } from './agent-memory-service'
 import { Rejection } from './rejection'
 

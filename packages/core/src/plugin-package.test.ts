@@ -7,7 +7,7 @@ import { pluginFixture, pluginZip } from './plugin-fixtures'
 
 describe('plugin packages', () => {
   let root: string
-  beforeEach(async () => { root = await mkdtemp(path.join(os.tmpdir(), 'antumi-plugin-package-')) })
+  beforeEach(async () => { root = await mkdtemp(path.join(os.tmpdir(), 'tutulab-plugin-package-')) })
   afterEach(async () => { vi.unstubAllGlobals(); await rm(root, { recursive: true, force: true }) })
 
   it.each(['../outside.js', '/outside.js', 'C:/outside.js', 'dir/../../outside.js', 'dir\\outside.js', 'dir./outside.js'])('rejects unsafe path %s', (name) => {
@@ -82,7 +82,7 @@ describe('plugin packages', () => {
     await writeFile(path.join(root, 'manifest.json'), JSON.stringify({ ...manifest, contributes: { pages: [...manifest.contributes.pages, ...manifest.contributes.pages] } }))
     await expect(readManifest(root, '0.19.6')).rejects.toThrow('重复')
     await writeFile(path.join(root, 'manifest.json'), JSON.stringify({ ...manifest, engines: { antumi: '>=9.0.0' }, contributes: { future: true } }))
-    await expect(readManifest(root, '0.19.6')).rejects.toThrow('插件版本无效或不兼容当前 Antumi')
+    await expect(readManifest(root, '0.19.6')).rejects.toThrow('插件版本无效或不兼容当前 tutuLab')
   })
 
   it('lists every ZIP on the latest release and refuses a release with none', async () => {
@@ -190,7 +190,7 @@ describe('plugin packages', () => {
   })
 
   // A project of several plugins: installing one by its ZIP's name records that name, version and
-  // all, and the project's latest release may belong to another plugin (flyhero/antumi#11).
+  // all, and the project's latest release may belong to another plugin (zhongkiki/tutuLab#11).
   const meegle = (tag: string, version: string, flags = {}) => ({ tag_name: tag, assets: [{ name: `antumi-plugin-meegle-${version}.zip`, browser_download_url: `https://github.com/demo/plugins/releases/download/${tag}/antumi-plugin-meegle-${version}.zip` }], ...flags })
   const jira = { tag_name: 'jira-v2.0.0', assets: [{ name: 'antumi-plugin-jira-2.0.0.zip', browser_download_url: 'https://github.com/demo/plugins/releases/download/jira-v2.0.0/antumi-plugin-jira-2.0.0.zip' }] }
 

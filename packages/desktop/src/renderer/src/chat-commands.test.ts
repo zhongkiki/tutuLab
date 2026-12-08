@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { SavedChatCommand } from '@antumi/protocol'
-import { agentEntries, commandQuery, commandRange, commandSelection, expandPrompt, antumiEntries, insertCommand, isAgentCommand, matchCommands, offeredCommands, pinnedCommands, typedAntumiCommand } from './chat-commands'
+import type { SavedChatCommand } from '@tutulab/protocol'
+import { agentEntries, commandQuery, commandRange, commandSelection, expandPrompt, tutulabEntries, insertCommand, isAgentCommand, matchCommands, offeredCommands, pinnedCommands, typedTutuLabCommand } from './chat-commands'
 
 const saved = (name: string, prompt: string, projectPath: string | null = null): SavedChatCommand => ({
   id: `00000000-0000-4000-8000-${name.padStart(12, '0').slice(-12)}`,
@@ -38,7 +38,7 @@ describe('commandQuery & commandRange', () => {
 
 describe('offeredCommands & insertCommand', () => {
   const entries = [
-    ...antumiEntries([saved('fix', 'Fix $ARGUMENTS')], []),
+    ...tutulabEntries([saved('fix', 'Fix $ARGUMENTS')], []),
     ...agentEntries([
       { name: 'compact', description: 'Compact context', argumentHint: null },
       { name: 'skill-a', description: 'Skill A', argumentHint: null, kind: 'skill', inline: true },
@@ -128,7 +128,7 @@ describe('command selection before the first message', () => {
   })
 
   it('still expands the user’s own commands and leaves their arguments to fill in', () => {
-    const entries = antumiEntries([saved('explain', 'Explain this project'), saved('fix', 'Fix $ARGUMENTS')], [])
+    const entries = tutulabEntries([saved('explain', 'Explain this project'), saved('fix', 'Fix $ARGUMENTS')], [])
     expect(commandSelection(entries[0]!, false)).toEqual({ text: 'Explain this project', send: false })
     expect(commandSelection(entries[1]!, false)).toEqual({ text: '/fix ', send: false })
   })
@@ -136,7 +136,7 @@ describe('command selection before the first message', () => {
 
 describe('matchCommands', () => {
   const entries = [
-    ...antumiEntries([saved('fix-test', 'Fix $ARGUMENTS')], []),
+    ...tutulabEntries([saved('fix-test', 'Fix $ARGUMENTS')], []),
     ...agentEntries([
       { name: 'compact', description: 'Free up context', argumentHint: null },
       { name: 'code-review', description: 'Review the diff', argumentHint: null },
@@ -154,15 +154,15 @@ describe('matchCommands', () => {
   })
 })
 
-describe('antumiEntries', () => {
+describe('tutulabEntries', () => {
   it('offers a project\'s commands only in conversations on it', () => {
     const commands = [saved('all', 'x'), saved('repo', 'y', '/work/repo'), saved('other', 'z', '/work/other')]
-    expect(antumiEntries(commands, ['/work/repo']).map((entry) => entry.name)).toEqual(['all', 'repo'])
-    expect(antumiEntries(commands, []).map((entry) => entry.name)).toEqual(['all'])
+    expect(tutulabEntries(commands, ['/work/repo']).map((entry) => entry.name)).toEqual(['all', 'repo'])
+    expect(tutulabEntries(commands, []).map((entry) => entry.name)).toEqual(['all'])
   })
 
   it('says a command takes arguments when its prompt has a place for them', () => {
-    const [withArgs, without] = antumiEntries([saved('a', 'Fix $ARGUMENTS'), saved('b', 'Explain\nthe code')], [])
+    const [withArgs, without] = tutulabEntries([saved('a', 'Fix $ARGUMENTS'), saved('b', 'Explain\nthe code')], [])
     expect(withArgs?.argumentHint).toBe('参数')
     expect(without).toMatchObject({ argumentHint: null, description: 'Explain' })
   })
@@ -193,16 +193,16 @@ describe('expandPrompt', () => {
   })
 })
 
-describe('typedAntumiCommand', () => {
-  const entries = [...antumiEntries([saved('fix', 'Fix $ARGUMENTS')], []), ...agentEntries([{ name: 'compact', description: '', argumentHint: null }])]
+describe('typedTutuLabCommand', () => {
+  const entries = [...tutulabEntries([saved('fix', 'Fix $ARGUMENTS')], []), ...agentEntries([{ name: 'compact', description: '', argumentHint: null }])]
 
   it('finds the user\'s own command a message names, whatever its case', () => {
-    expect(typedAntumiCommand('/Fix the login\ntest', entries)).toMatchObject({ command: { name: 'fix' }, args: 'the login\ntest' })
-    expect(typedAntumiCommand('/fix', entries)).toMatchObject({ args: '' })
+    expect(typedTutuLabCommand('/Fix the login\ntest', entries)).toMatchObject({ command: { name: 'fix' }, args: 'the login\ntest' })
+    expect(typedTutuLabCommand('/fix', entries)).toMatchObject({ args: '' })
   })
 
   it('leaves the agent\'s commands and plain messages alone', () => {
-    expect(typedAntumiCommand('/compact', entries)).toBeNull()
-    expect(typedAntumiCommand('please /fix', entries)).toBeNull()
+    expect(typedTutuLabCommand('/compact', entries)).toBeNull()
+    expect(typedTutuLabCommand('please /fix', entries)).toBeNull()
   })
 })

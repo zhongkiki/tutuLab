@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { AutoInvestigationRun } from '@antumi/protocol'
+import type { AutoInvestigationRun } from '@tutulab/protocol'
 import { selectConversation, selectTask, useCore } from '../core-store'
 import { t } from '../i18n'
 import { inboxKey, type ActiveInbox } from '../source-inboxes'

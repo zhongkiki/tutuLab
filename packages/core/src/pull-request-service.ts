@@ -1,7 +1,7 @@
 import { execFile } from 'node:child_process'
 import { realpathSync } from 'node:fs'
 import { promisify } from 'node:util'
-import { checkAcceptOnMerge, mergeMethodsFor, pullRequestNoun, type GitTarget, type PullRequestHostKind, type PullRequestBlocker, type PullRequestCheck, type PullRequestComment, type PullRequestEligibility, type PullRequestHandoffKind, type PullRequestLink, type PullRequestMergeMethod, type PullRequestRepo, type PullRequestReview, type PullRequestStatus, type Task, type TaskRepo } from '@antumi/protocol'
+import { checkAcceptOnMerge, mergeMethodsFor, pullRequestNoun, type GitTarget, type PullRequestHostKind, type PullRequestBlocker, type PullRequestCheck, type PullRequestComment, type PullRequestEligibility, type PullRequestHandoffKind, type PullRequestLink, type PullRequestMergeMethod, type PullRequestRepo, type PullRequestReview, type PullRequestStatus, type Task, type TaskRepo } from '@tutulab/protocol'
 import { gitOrNull } from './git-changes'
 import type { GitService } from './git-service'
 import { HostError, pullRequestProblem, type HostPull, type PullRequestHost } from './pull-request-host'
@@ -257,7 +257,7 @@ export class PullRequestService {
     }
   }
 
-  // byAgent: the task's own agent asked, through Antumi's tools, from within its turn. hosts: the
+  // byAgent: the task's own agent asked, through tutuLab's tools, from within its turn. hosts: the
   // hosts the asking client reads links of; one elsewhere is refused before anything is pushed.
   async create(fields: CreateFields, { byAgent = false, verify, hosts }: { byAgent?: boolean; verify?: () => Promise<void>; hosts?: readonly PullRequestHostKind[] } = {}): Promise<PullRequestLink> {
     const task = this.tasks.get(fields.taskId)

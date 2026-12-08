@@ -1,4 +1,4 @@
-import { agentDescriptor, hasReadOnlyFence, helperAllowsMode, isHelper, readOnlyManaged, squadTeamModes, type Conversation } from '@antumi/protocol'
+import { agentDescriptor, hasReadOnlyFence, helperAllowsMode, isHelper, readOnlyManaged, squadTeamModes, type Conversation } from '@tutulab/protocol'
 
 // What a conversation's options let the user change now: what a task or team settles is not the
 // user's, and a turn in progress takes a new model and effort only once it ends.

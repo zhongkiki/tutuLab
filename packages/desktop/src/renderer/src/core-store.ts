@@ -1,8 +1,8 @@
-import type { AgentProfile, AutoInvestigationRun, WorkbuddyPlugin, WorkFailureNotice } from '@antumi/protocol'
+import type { AgentProfile, AutoInvestigationRun, WorkbuddyPlugin, WorkFailureNotice } from '@tutulab/protocol'
 import type { SearchCategory } from './search-palette'
 import { mergeCliStatuses } from './agent-cli-state'
 import { getLocale, t } from './i18n'
-import { accountsSupported, activeAccount, forChannels, isHelper, sourceRunStop, usageAccount, type AccountCredits, type AccountKey, type AgentAccounts } from '@antumi/protocol'
+import { accountsSupported, activeAccount, forChannels, isHelper, sourceRunStop, usageAccount, type AccountCredits, type AccountKey, type AgentAccounts } from '@tutulab/protocol'
 import { useEffect, useMemo, useState } from 'react'
 import { create } from 'zustand'
 import {
@@ -60,7 +60,7 @@ import {
   type SquadPlanRef,
   type PullRequestLink,
   type PluginInfo
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { findPluginPage, type PluginPageRef } from './plugin-pages'
 import { forgetPluginPageFiles } from './plugin-page-files'
 import { receiveChatDelta, receiveChatItems } from './chat-state'
@@ -73,7 +73,7 @@ import { closePane, panesAfterSelect, panesBeside, restorePanes, shownPanes, spl
 import { activeInboxes, inboxKey } from './source-inboxes'
 import { expiredQuestion } from './source-run-stop'
 import { reworkNotice } from './source-automation'
-import type { BrowserStatus } from '@antumi/protocol'
+import type { BrowserStatus } from '@tutulab/protocol'
 import { focusBrowserTab, receiveBrowserTabs } from './browser-state'
 import type { InspectorTab } from './components/Inspector'
 import type { ChatEdit, InspectorFile } from './inspector-file'
@@ -1670,7 +1670,7 @@ function showTerminalOf(terminal: Terminal): void {
 export async function spendResetCredit(agent: AgentKind, requestId: string, creditId?: string, account?: string): Promise<ResetCreditOutcome> {
   const { rpc } = useCore.getState()
   if (!rpc) {
-    throw new Error(t('coreStore.notConnectedToAntumiCore'))
+    throw new Error(t('coreStore.notConnectedToTutuLabCore'))
   }
   return (await rpc.call('usage.useResetCredit', { agent, requestId, creditId, ...(account ? { account } : {}) })).outcome
 }
@@ -2094,7 +2094,7 @@ export function providerAlertsStillRelevant(alerts: QuotaAlert[], providers: rea
 export async function perform<T>(action: (rpc: RpcConnection) => Promise<T>): Promise<T | null> {
   const { rpc } = useCore.getState()
   if (!rpc) {
-    useCore.setState({ error: t('coreStore.notConnectedToAntumiCore') })
+    useCore.setState({ error: t('coreStore.notConnectedToTutuLabCore') })
     return null
   }
   try {
@@ -2442,7 +2442,7 @@ export function startCoreConnection(scope: 'app' | 'requests' | 'pet' = 'app'): 
         opened?.close()
         const failure = connectionFailure(error)
         // Said once per reason, not every second.
-        if (failure !== useCore.getState().connectionError) console.warn('[antumi] cannot use core', error)
+        if (failure !== useCore.getState().connectionError) console.warn('[tutulab] cannot use core', error)
         useCore.setState({ connectionError: failure })
       }
       // A sign-in belongs to the connection that started it; core has dropped it.

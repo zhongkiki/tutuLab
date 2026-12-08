@@ -32,7 +32,7 @@ echo done
 
 ---
 最后一段，第一行
-第二行 https://antumi.app/path。`
+第二行 https://tutulab.app/path。`
 
 describe('the HarmonyOS app\'s Markdown', () => {
   it('reads a reply into the same blocks marked finds', () => {
@@ -64,12 +64,12 @@ describe('the HarmonyOS app\'s Markdown', () => {
     expect(table!.rows.map((row) => row.map(plainText))).toEqual([['列 A', '列 B'], ['1', 'x']])
     expect(table!.rows[1]![1]![0]!.code).toBe(true)
     expect(rule!.kind).toBe('rule')
-    expect(plainText(last!.runs)).toBe('最后一段，第一行\n第二行 https://antumi.app/path。')
-    expect(last!.runs.find((each) => each.link !== null)?.link).toBe('https://antumi.app/path')
+    expect(plainText(last!.runs)).toBe('最后一段，第一行\n第二行 https://tutulab.app/path。')
+    expect(last!.runs.find((each) => each.link !== null)?.link).toBe('https://tutulab.app/path')
   })
 
   it('gives every table row the header\'s cells and reads each column\'s alignment, as marked does', () => {
-    const text = '| 字段 | 填什么 | 备注 |\n| :-- | :-: | --: |\n| 应用类型 | HarmonyOS应用 |\n| 应用名称 | Antumi | a | 多出来的 |'
+    const text = '| 字段 | 填什么 | 备注 |\n| :-- | :-: | --: |\n| 应用类型 | HarmonyOS应用 |\n| 应用名称 | tutuLab | a | 多出来的 |'
     const [table] = parseMarkdown(text)
     const theirs = marked.lexer(text, { gfm: true })[0] as { header: { text: string }[]; rows: { text: string }[][]; align: (string | null)[] }
     expect(table!.rows.map((row) => row.map(plainText))).toEqual([theirs.header.map((cell) => cell.text), ...theirs.rows.map((row) => row.map((cell) => cell.text))])

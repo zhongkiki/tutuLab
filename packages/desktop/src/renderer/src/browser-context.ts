@@ -1,4 +1,4 @@
-import { MAX_CHAT_IMAGES, type BrowserPageContext, type BrowserTab, type ChatImage } from '@antumi/protocol'
+import { MAX_CHAT_IMAGES, type BrowserPageContext, type BrowserTab, type ChatImage } from '@tutulab/protocol'
 import { t } from './i18n'
 import { insertIntoComposer } from './composer-insertions'
 import { openConversationDraft, selectConversation, selectTask, useCore, type CoreState } from './core-store'

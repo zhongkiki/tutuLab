@@ -1,5 +1,5 @@
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
-import { createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type RpcConnection } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { saveTaskText, startUnsavedEditRetries, unsavedTaskText } from './unsaved-edits'
 

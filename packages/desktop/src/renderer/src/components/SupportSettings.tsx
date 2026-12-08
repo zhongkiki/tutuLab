@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { PROJECT_GITHUB_URL } from '@antumi/protocol'
+import { PROJECT_GITHUB_URL } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { ProjectStarSettings } from './ProjectStarSettings'
 import { SettingsRow } from './SettingsControls'

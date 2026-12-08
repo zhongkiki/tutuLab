@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { UsageAutomationPolicy, agentDescriptor, type AgentAccount, type UsageAutomationState } from '@antumi/protocol'
+import { UsageAutomationPolicy, agentDescriptor, type AgentAccount, type UsageAutomationState } from '@tutulab/protocol'
 import { accountName } from '../agent-accounts'
 import { perform, setSettingsOpen, useAccountsSupported, useCore } from '../core-store'
 import { getLocale, t } from '../i18n'

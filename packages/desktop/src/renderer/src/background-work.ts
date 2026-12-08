@@ -1,5 +1,5 @@
 import { createContext } from 'react'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import { t } from './i18n'
 import { timeOfDay } from './labels'
 import { isSubagent, workedFor } from './chat-tools'

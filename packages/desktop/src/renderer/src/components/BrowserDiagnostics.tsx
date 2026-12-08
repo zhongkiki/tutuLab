@@ -1,6 +1,6 @@
 import { SupportActions } from './ContactAuthor'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import type { BrowserConsole, BrowserNetworkDetail, BrowserTab } from '@antumi/protocol'
+import type { BrowserConsole, BrowserNetworkDetail, BrowserTab } from '@tutulab/protocol'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { sendBrowserContextToComposer } from '../browser-context'
 import { useCore } from '../core-store'

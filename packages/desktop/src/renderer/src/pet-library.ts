@@ -13,7 +13,7 @@ import {
   type PetLibraryState,
   type PetLocalScanCandidate,
   type RpcConnection
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import catalog from '../../../../protocol/src/pet-catalog.json'
 import manifest from './assets/pets/clay-manifest.json'
 import atlas from './assets/pets/clay.webp'
@@ -23,10 +23,10 @@ import typing from './assets/pets/clay-typing.webp'
 import typingBase from './assets/pets/clay-typing-base.webp'
 import { base64ToBytes } from './base64'
 import { useCore } from './core-store'
-import { PetResourceCache, type AntumiPetResource, type PetResource } from './pet-resource-cache'
+import { PetResourceCache, type TutuLabPetResource, type PetResource } from './pet-resource-cache'
 
-export const BUILTIN_PET: AntumiPetResource = {
-  format: 'antumi',
+export const BUILTIN_PET: TutuLabPetResource = {
+  format: 'tutulab',
   manifest: PetManifest.parse(manifest),
   atlas,
   walk,
@@ -120,7 +120,7 @@ function resources(rpc: RpcConnection): PetResourceCache {
       }
       const { manifest, assets } = data
       return {
-        format: 'antumi',
+        format: 'tutulab',
         manifest,
         atlas: url(assets['poses.webp']),
         walk: url(assets['walk.webp']),

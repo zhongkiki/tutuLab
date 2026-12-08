@@ -74,8 +74,8 @@ describe('distroArgs', () => {
   })
 
   it('sets Linux env through /usr/bin/env after --exec', () => {
-    expect(distroArgs('Ubuntu', ['node', 'core.mjs'], { PATH: '/usr/bin:/bin', ANTUMI_HOME: '/home/me/.antumi' }))
-      .toEqual(['-d', 'Ubuntu', '--exec', '/usr/bin/env', 'PATH=/usr/bin:/bin', 'ANTUMI_HOME=/home/me/.antumi', 'node', 'core.mjs'])
+    expect(distroArgs('Ubuntu', ['node', 'core.mjs'], { PATH: '/usr/bin:/bin', TUTULAB_HOME: '/home/me/.tutulab' }))
+      .toEqual(['-d', 'Ubuntu', '--exec', '/usr/bin/env', 'PATH=/usr/bin:/bin', 'TUTULAB_HOME=/home/me/.tutulab', 'node', 'core.mjs'])
   })
 
   it('refuses what would be read as something else', () => {
@@ -190,7 +190,7 @@ describe('launchInDistro', () => {
   it('waits for a hidden launcher with the distro arguments only on stdin', async () => {
     const { host, last } = windowsHost()
     let finished = false
-    const started = launchInDistro('Ubuntu', ['node', '/home/me/.antumi/backend/1.0.0/core.mjs'], { host, env: { PATH: '/home/me/.nvm/bin:/usr/bin' } }).then(() => { finished = true })
+    const started = launchInDistro('Ubuntu', ['node', '/home/me/.tutulab/backend/1.0.0/core.mjs'], { host, env: { PATH: '/home/me/.nvm/bin:/usr/bin' } }).then(() => { finished = true })
     const { file, args, options } = last()
     expect(file).toBe('D:\\Win\\System32\\WindowsPowerShell\\v1.0\\powershell.exe')
     expect(args.slice(0, 3)).toEqual(['-NoProfile', '-NonInteractive', '-EncodedCommand'])
@@ -198,7 +198,7 @@ describe('launchInDistro', () => {
     expect(finished).toBe(false)
     expect(JSON.parse(Buffer.concat(last().child.input).toString())).toEqual({
       file: 'D:\\Win\\System32\\wsl.exe',
-      args: ['-d', 'Ubuntu', '--exec', '/usr/bin/env', 'PATH=/home/me/.nvm/bin:/usr/bin', 'node', '/home/me/.antumi/backend/1.0.0/core.mjs'],
+      args: ['-d', 'Ubuntu', '--exec', '/usr/bin/env', 'PATH=/home/me/.nvm/bin:/usr/bin', 'node', '/home/me/.tutulab/backend/1.0.0/core.mjs'],
       cwd: 'D:\\Win'
     })
     expect(options).toEqual({
@@ -217,11 +217,11 @@ describe('launchInDistro', () => {
   it('keeps metacharacters, Unicode, empty arguments and multiline scripts as data', async () => {
     const { host, last } = windowsHost()
     const argv = ['printf', '', '中文', 'a"b', 'trail\\', '$HOME', '%PATH%', "'; Stop-Process -Id $PID; '", 'one\ntwo']
-    const result = launchInDistro(null, argv, { host, env: { ANTUMI_TEST: 'value " $ % \n' } })
+    const result = launchInDistro(null, argv, { host, env: { TUTULAB_TEST: 'value " $ % \n' } })
     await flush()
-    expect(JSON.parse(Buffer.concat(last().child.input).toString()).args).toEqual(distroArgs(null, argv, { ANTUMI_TEST: 'value " $ % \n' }))
+    expect(JSON.parse(Buffer.concat(last().child.input).toString()).args).toEqual(distroArgs(null, argv, { TUTULAB_TEST: 'value " $ % \n' }))
     expect(last().args.join(' ')).not.toContain('Stop-Process')
-    expect(last().args.join(' ')).not.toContain('ANTUMI_TEST')
+    expect(last().args.join(' ')).not.toContain('TUTULAB_TEST')
     last().child.finish(0)
     await result
   })

@@ -1,7 +1,7 @@
 import { readFile, readdir, realpath } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import { isCodexPetManifest, type PetLocalScanCandidate, type PetMetadata } from '@antumi/protocol'
+import { isCodexPetManifest, type PetLocalScanCandidate, type PetMetadata } from '@tutulab/protocol'
 import { CodexPetJson, readLocalPet } from './pet-package'
 
 export type PetLocalScanOptions = { env?: NodeJS.ProcessEnv; home?: string; extraDirs?: string[]; platform?: NodeJS.Platform }
@@ -32,7 +32,7 @@ export async function scanLocalPets(installed: readonly PetMetadata[] = [], opti
         const conflict = manifest.id === 'clay' || installed.some((item) => item.id === manifest.id)
         result.push({
           id: manifest.id, rawId: raw.success ? raw.data.id ?? entry.name : entry.name, name: manifest.name.en, description: manifest.description.en,
-          format: isCodexPetManifest(manifest) ? 'codex' : 'antumi', source: 'codex', sourcePath, sourceLocation: location,
+          format: isCodexPetManifest(manifest) ? 'codex' : 'tutulab', source: 'codex', sourcePath, sourceLocation: location,
           ...(isCodexPetManifest(manifest) ? { spriteVersion: manifest.codex.spriteVersion } : {}),
           ...(manifest.author !== undefined ? { author: manifest.author } : {}), ...(manifest.license !== undefined ? { license: manifest.license } : {}),
           alreadyInstalled: installed.some((item) => item.id === manifest.id), ...(conflict ? { conflictId: manifest.id } : {})

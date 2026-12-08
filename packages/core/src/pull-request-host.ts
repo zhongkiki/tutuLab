@@ -1,4 +1,4 @@
-import type { PullRequestCheck, PullRequestComment, PullRequestFailure, PullRequestMergeMethod, PullRequestProblem, PullRequestRepo, PullRequestReview } from '@antumi/protocol'
+import type { PullRequestCheck, PullRequestComment, PullRequestFailure, PullRequestMergeMethod, PullRequestProblem, PullRequestRepo, PullRequestReview } from '@tutulab/protocol'
 
 // What PullRequestService needs of a host (GitHub, GitLab): each client keeps its own credentials,
 // talks only to its own API, and answers in these terms.

@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { AGENT_KINDS, AgentProxySettings, DEFAULT_AGENT_PROXY_SETTINGS, ChatSettings, knowledgeBaseKind } from '@antumi/protocol'
+import { AGENT_KINDS, AgentProxySettings, DEFAULT_AGENT_PROXY_SETTINGS, ChatSettings, knowledgeBaseKind } from '@tutulab/protocol'
 import { ChatSettingsStore } from './chat-settings'
 import { Rejection } from './rejection'
 
@@ -15,7 +15,7 @@ describe('ChatSettingsStore', () => {
   let changes: ChatSettings[]
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-chat-settings-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-chat-settings-'))
     file = path.join(root, 'chat-settings.json')
     changes = []
   })
@@ -80,11 +80,11 @@ describe('ChatSettingsStore', () => {
   it('persists normalized project colors, preserves them across unrelated updates, and clears removed entries', async () => {
     const store = new ChatSettingsStore(file, () => {})
     expect((await store.load()).projectColors).toEqual({})
-    await store.update({ projectColors: { '/work/antumi/': 'purple', 'C:\\work\\app\\': 'teal' } })
+    await store.update({ projectColors: { '/work/tutulab/': 'purple', 'C:\\work\\app\\': 'teal' } })
     await store.update({ promptSuggestions: false })
-    expect((await new ChatSettingsStore(file, () => {}).load()).projectColors).toEqual({ '/work/antumi': 'purple', 'C:/work/app': 'teal' })
-    await store.update({ projectColors: { '/work/antumi': 'purple' } })
-    expect((await new ChatSettingsStore(file, () => {}).load()).projectColors).toEqual({ '/work/antumi': 'purple' })
+    expect((await new ChatSettingsStore(file, () => {}).load()).projectColors).toEqual({ '/work/tutulab': 'purple', 'C:/work/app': 'teal' })
+    await store.update({ projectColors: { '/work/tutulab': 'purple' } })
+    expect((await new ChatSettingsStore(file, () => {}).load()).projectColors).toEqual({ '/work/tutulab': 'purple' })
     await store.update({ projectColors: {} })
     expect((await new ChatSettingsStore(file, () => {}).load()).projectColors).toEqual({})
   })

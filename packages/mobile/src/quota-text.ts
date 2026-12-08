@@ -1,4 +1,4 @@
-import { quotaVerdict, type AgentUsage, type ModelProvider, type ProviderPlanUsage, type QuotaReading, type QuotaVerdict, type UsageWindow } from '@antumi/protocol'
+import { quotaVerdict, type AgentUsage, type ModelProvider, type ProviderPlanUsage, type QuotaReading, type QuotaVerdict, type UsageWindow } from '@tutulab/protocol'
 import { clock } from './chat-text'
 import { t } from './i18n'
 

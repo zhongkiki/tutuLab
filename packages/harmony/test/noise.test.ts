@@ -57,7 +57,7 @@ describe('the phone\'s Noise against the cacophony vectors', () => {
 
 describe('the phone\'s Noise with core\'s', () => {
   it.each(['XX', 'XXpsk3'] as const)('completes %s with protocol as the responder, and both read each other', (pattern) => {
-    const prologue = new TextEncoder().encode('antumi-mobile/1/pair/abc')
+    const prologue = new TextEncoder().encode('tutulab-mobile/1/pair/abc')
     const psk = random(32)
     const phone = new NoiseHandshake({ pattern, initiator: true, prologue, staticKey: keyPairFromPrivate(random(32)), random, ...(pattern === 'XXpsk3' ? { psk } : {}) })
     const computerKey = protocolNoise.generateKeyPair()
@@ -77,7 +77,7 @@ describe('the phone\'s Noise with core\'s', () => {
   })
 
   it('fails the pairing handshake when the one-time secret differs', () => {
-    const prologue = new TextEncoder().encode('antumi-mobile/1/pair/abc')
+    const prologue = new TextEncoder().encode('tutulab-mobile/1/pair/abc')
     const phone = new NoiseHandshake({ pattern: 'XXpsk3', initiator: true, prologue, staticKey: keyPairFromPrivate(random(32)), random, psk: random(32) })
     const computer = new protocolNoise.NoiseHandshake({ pattern: 'XXpsk3', initiator: false, prologue, staticKey: protocolNoise.generateKeyPair(), psk: random(32) })
     computer.readMessage(phone.writeMessage())

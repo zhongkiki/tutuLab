@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process'
 import os from 'node:os'
 import path from 'node:path'
-import { cleanEnv, envValue, planLaunch, withoutEnv, type DaemonParsedParams } from '@antumi/protocol/node'
+import { cleanEnv, envValue, planLaunch, withoutEnv, type DaemonParsedParams } from '@tutulab/protocol/node'
 import type { HostedProcess, ProcessEvents } from './session-host'
 
 const ignore = () => {}

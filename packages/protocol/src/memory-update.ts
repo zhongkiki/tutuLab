@@ -25,12 +25,12 @@ export function hasMemoryChanges(changes: MemoryChanges): boolean {
   return changes.added.length > 0 || changes.removed.length > 0
 }
 
-// Said plainly as Antumi's own note: read as words inside the user's message, a model doubted it
+// Said plainly as tutuLab's own note: read as words inside the user's message, a model doubted it
 // came from the user and said so.
-const PREFIX = '（Antumi 系统说明，不是用户说的话，不必提起：你的记忆有更新。'
+const PREFIX = '（tutuLab 系统说明，不是用户说的话，不必提起：你的记忆有更新。'
 const END = '\n记忆更新到此为止。）'
 // How notes were worded before: messages already stored with them still come off.
-const PREFIXES = [PREFIX, '（Antumi：你的记忆有更新，由 Antumi 附上，不是用户说的话。']
+const PREFIXES = [PREFIX, '（tutuLab：你的记忆有更新，由 tutuLab 附上，不是用户说的话。']
 
 // The note ahead of the message, its entries one to a line; clients show the message without it
 // (withoutMessageNotes).

@@ -4,7 +4,7 @@ import path from 'node:path'
 import { z } from 'zod'
 import { linkShared, type SharedEntry } from '../../agent-account-home'
 import type { AccountSupport } from '../agent-adapter'
-// The user's own folder, as TRAE CLI finds it without Antumi (TRAE_HOME, or ~/.trae).
+// The user's own folder, as TRAE CLI finds it without tutuLab (TRAE_HOME, or ~/.trae).
 export function traeDefaultHome(env: NodeJS.ProcessEnv = process.env): string {
   return env.TRAE_HOME || path.join(os.homedir(), '.trae')
 }
@@ -68,7 +68,7 @@ export const TRAE_SITES: Record<string, { TRAECLI_LOGIN_URL: string; TRAECLI_ACC
   intl: { TRAECLI_LOGIN_URL: 'https://www.trae.ai', TRAECLI_ACCOUNT_API_HOST: 'https://api-sg-central.trae.ai' }
 }
 // The variables a site is set by. A slot saved with a site owns both: it clears whatever the
-// process that started Antumi had (on Windows in any case), then the international site sets its
+// process that started tutuLab had (on Windows in any case), then the international site sets its
 // own. The China site leaves them cleared, so the CLI's own default stands.
 const TRAE_SITE_ENV = ['TRAECLI_LOGIN_URL', 'TRAECLI_ACCOUNT_API_HOST'] as const
 export function traeSiteEnv(site: string | null): { env: Record<string, string>; unsetEnv: string[] } {

@@ -1,6 +1,6 @@
 import path from 'node:path'
-import { RESERVED_MCP_SERVER_NAME } from '@antumi/protocol'
-import { antumiReadTools, type AgentCommand } from '../../agent-command'
+import { RESERVED_MCP_SERVER_NAME } from '@tutulab/protocol'
+import { tutulabReadTools, type AgentCommand } from '../../agent-command'
 import { startNote } from '../../agent-prompt'
 import type { AgentLaunch } from '../agent-adapter'
 import { anthropicBaseUrl } from '../../provider-request'
@@ -43,7 +43,7 @@ export function piExtensionConfig(launch: AgentLaunch): PiExtensionConfig {
     servers,
     noEdit: [...(fenced?.dirs ?? []), ...(launch.references ?? []), ...(knowledgeBase && !knowledgeBase.write ? [knowledgeBase.path] : [])],
     workDirs: [...launch.extraProjects, ...(knowledgeBase?.write ? [knowledgeBase.path] : [])],
-    readTools: mcp ? antumiReadTools(todos).map((tool) => `mcp__${RESERVED_MCP_SERVER_NAME}__${tool}`) : [],
+    readTools: mcp ? tutulabReadTools(todos).map((tool) => `mcp__${RESERVED_MCP_SERVER_NAME}__${tool}`) : [],
     ...(launch.provider ? { provider: piProvider(launch.provider) } : {})
   }
 }
@@ -63,7 +63,7 @@ export function piProvider(provider: ProviderLaunch): PiProvider {
   }
 }
 
-// What Pi is told once, in its system prompt: Antumi's start note, and the folders it may work in
+// What Pi is told once, in its system prompt: tutuLab's start note, and the folders it may work in
 // besides its own, which it reaches by their paths (Pi has no option for more folders).
 export function piSystemNote(launch: AgentLaunch): string | null {
   const { extraProjects, knowledgeBase, instructions, mcp, todos = true } = launch
@@ -78,7 +78,7 @@ export function piSystemNote(launch: AgentLaunch): string | null {
 }
 
 // Pi in RPC mode. Its model and thinking level are set over RPC once it has listed them, so a
-// remembered one it no longer offers is a notice rather than a failed start. Antumi's extension
+// remembered one it no longer offers is a notice rather than a failed start. tutuLab's extension
 // comes from launch.prepare, which writes it.
 export function piCommand(launch: AgentLaunch): AgentCommand {
   const { providerSessionId, resume, forkAt, skills } = launch
@@ -94,7 +94,7 @@ export function piCommand(launch: AgentLaunch): AgentCommand {
       ] : []),
       // Its sessions are files; a fork copies one whole into a new session.
       ...(resume && providerSessionId ? [!launch.lockdown && forkAt ? '--fork' : '--session', providerSessionId] : []),
-      // Antumi's skills bundle, in the Agent Skills layout.
+      // tutuLab's skills bundle, in the Agent Skills layout.
       ...(!launch.lockdown && skills ? ['--skill', path.join(skills.dir, '.agents', 'skills')] : []),
       ...(note ? [launch.lockdown ? '--system-prompt' : '--append-system-prompt', note] : [])
     ],

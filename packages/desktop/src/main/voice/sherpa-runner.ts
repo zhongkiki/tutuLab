@@ -112,7 +112,7 @@ export class SherpaRunner {
     overrideTimeoutMs?: number
   ): Promise<VoiceTranscribeResult> {
     const startedAt = Date.now()
-    const tempDir = this.options.tempDir ?? path.join(os.tmpdir(), 'antumi-voice')
+    const tempDir = this.options.tempDir ?? path.join(os.tmpdir(), 'tutulab-voice')
     await mkdir(tempDir, { recursive: true, mode: 0o700 })
     const wavPath = path.join(tempDir, `${randomUUID()}.wav`)
     await writeFile(wavPath, wavBytes, { mode: 0o600 })

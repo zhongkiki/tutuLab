@@ -17,16 +17,16 @@ import readline from 'node:readline'
 import { readFile, stat } from 'node:fs/promises'
 import { extname, isAbsolute } from 'node:path'
 import { z } from 'zod'
-import { AgentKind, agentDescriptor, connectRpc, coreUrl, canDelegate, imageMarker, isPreviewImage, PREVIEW_EXTENSIONS, PREVIEW_FILES_MAX, PREVIEW_LAYOUTS, previewLayout, PreviewInput, SHOW_PREVIEW_TOOL, type ChatImage, type Conversation, type PreviewLayout, type RpcConnection } from '@antumi/protocol'
-import { readCoreEndpoint, antumiPaths } from '@antumi/protocol/node'
+import { AgentKind, agentDescriptor, connectRpc, coreUrl, canDelegate, imageMarker, isPreviewImage, PREVIEW_EXTENSIONS, PREVIEW_FILES_MAX, PREVIEW_LAYOUTS, previewLayout, PreviewInput, SHOW_PREVIEW_TOOL, type ChatImage, type Conversation, type PreviewLayout, type RpcConnection } from '@tutulab/protocol'
+import { readCoreEndpoint, tutulabPaths } from '@tutulab/protocol/node'
 import { AttachmentStore } from './attachment-store'
 import { BROWSER_ARGUMENTS, BROWSER_TOOL_SPECS, browserToolsOverCore, type BrowserTools, type ToolOutcome } from './mcp-browser-tools'
 import { HISTORY_ARGUMENTS, HISTORY_TOOL_SPECS, historyToolsOverCore, type HistoryTools } from './mcp-history-tools'
 import { TERMINAL_ARGUMENTS, TERMINAL_TOOL_SPECS, terminalToolsOverCore, type TerminalTools } from './mcp-terminal-tools'
 
-// A tools-only MCP server over stdio, giving an agent Antumi's own tools: showing a file it wrote in
-// the chat, the browser Antumi hosts, terminals of its own in the app's panel, and, unless the user
-// turned it off, reading their history in Antumi.
+// A tools-only MCP server over stdio, giving an agent tutuLab's own tools: showing a file it wrote in
+// the chat, the browser tutuLab hosts, terminals of its own in the app's panel, and, unless the user
+// turned it off, reading their history in tutuLab.
 // Messages are newline-delimited JSON-RPC 2.0; stdout is the channel, so logs go to stderr.
 
 const Message = z.object({
@@ -239,7 +239,7 @@ function toolTable({ preview, previewDirectory, browser, bookmarks, images, vide
   if (teams) entries.push(...teams)
   if (management) entries.push(...management.filter((entry) => !planOnly || entry.spec.annotations.readOnlyHint))
   if (stepProgress) entries.push(...stepProgress)
-  // Antumi's list, not the checkout: a planning agent writes to it too.
+  // tutuLab's list, not the checkout: a planning agent writes to it too.
   if (todo) entries.push(...todo)
   // Likewise what its agent keeps for next time: a read-only member writes to it too.
   if (memory) entries.push(...memory)
@@ -275,7 +275,7 @@ export function createMcpHandler(tools: McpTools) {
         return reply({
           protocolVersion: requested.success ? requested.data.protocolVersion : FALLBACK_PROTOCOL_VERSION,
           capabilities: { tools: {} },
-          serverInfo: { name: 'antumi', version: '0.0.0' }
+          serverInfo: { name: 'tutulab', version: '0.0.0' }
         })
       }
       case 'ping':
@@ -379,7 +379,7 @@ export async function serveMcp(home: string | undefined, conversationId?: string
   const withCore = async <T>(work: (rpc: RpcConnection) => Promise<T>): Promise<T> => {
     const endpoint = await readCoreEndpoint(home)
     if (!endpoint) {
-      throw new Error('Antumi core 没有运行')
+      throw new Error('tutuLab core 没有运行')
     }
     const rpc = await connectRpc(coreUrl(endpoint))
     try {
@@ -401,7 +401,7 @@ export async function serveMcp(home: string | undefined, conversationId?: string
     const writeback = (view?.supported === true && (view.comments || rpc.features.includes('source-auto-fix'))) || chat || (!!conversation.autoInvestigationId && rpc.features.includes('source-auto-fix'))
     return { ...conversationToolLimits(conversation), discussion: Boolean(conversation.discussionId), agent: conversation.agent, run, features: rpc.features, writeback, audience: chat ? 'chat' as const : 'issue' as const, hubTasks: !!conversation.autoInvestigationId && !conversation.taskId && rpc.features.includes('source-hub-tasks'), delegate: rpc.features.includes('agent-profiles') && canDelegate(conversation, Boolean(run)), asks: rpc.features.includes('agent-call-questions') && (Boolean(conversation.agentCallId) || (Boolean(conversation.taskId) && rpc.features.includes('task-calls') && await rpc.call('taskCalls.ofConversation', { id: conversationId }).then((call) => call !== null, () => false))), memory: conversation.discussionId ? null : await conversationMemory(rpc, conversationId) }
   }) : null
-  const attachments = new AttachmentStore(antumiPaths(home).attachments)
+  const attachments = new AttachmentStore(tutulabPaths(home).attachments)
   const previewDirectory = conversationId && scope?.features.includes('scoped-agent-previews')
     ? await withCore((rpc) => rpc.call('previews.directory', { conversationId }))
     : null

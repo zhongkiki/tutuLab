@@ -6,8 +6,8 @@ import path from 'node:path'
 import { promisify } from 'node:util'
 import { z } from 'zod'
 import semver from 'semver'
-import { agentDescriptor, type AgentCliStatus, type AgentKind, type Environment } from '@antumi/protocol'
-import { planLaunch } from '@antumi/protocol/node'
+import { agentDescriptor, type AgentCliStatus, type AgentKind, type Environment } from '@tutulab/protocol'
+import { planLaunch } from '@tutulab/protocol/node'
 import { adapterOf } from './agents'
 import { stripAnsi } from './ansi-text'
 
@@ -24,7 +24,7 @@ export type CliTarget = {
   // The adapter's checked release, and the install of it by the package manager proven to own this CLI.
   checkedVersion?: string
   rollback?: CliCommand
-  // What to type in a terminal where no one command Antumi can run gets there.
+  // What to type in a terminal where no one command tutuLab can run gets there.
   manual?: string
 }
 export type CliTargetHost = {
@@ -118,7 +118,7 @@ export async function resolveCliTarget(agent: AgentKind, environment: Environmen
         let owned = inside(canonical, realRoot, host.platform) && realBins.includes(canonical)
         if (!owned && host.platform === 'win32') {
           // The launch resolver accepts only known shim generators, never arbitrary batch code.
-          const { launchFile, nodeLaunchHost } = await import('@antumi/protocol/node')
+          const { launchFile, nodeLaunchHost } = await import('@tutulab/protocol/node')
           try {
             const launch = launchFile(selected, [], process.env, { ...nodeLaunchHost, platform: host.platform })
             owned = (await Promise.all(launch.args.map((arg) => host.canonical(arg).catch(() => '')))).some((arg) => Boolean(arg) && inside(arg, realRoot, host.platform) && realBins.includes(arg))
@@ -190,7 +190,7 @@ export async function resolveCliTarget(agent: AgentKind, environment: Environmen
 const Latest = z.object({ version: z.string().optional(), tag_name: z.string().optional(), versions: z.object({ stable: z.string().nullable() }).optional() })
 export async function latestCliVersion(target: CliTarget, fetchImpl?: typeof fetch): Promise<string | null> {
   if (!target.latestUrl) return null
-  const response = await (fetchImpl ?? (target.agent ? fetchWithAgentProxy.bind(null, target.agent) : fetch))(target.latestUrl, { signal: AbortSignal.timeout(5000), headers: { Accept: 'application/json', 'User-Agent': 'Antumi-CLI-Maintenance' } })
+  const response = await (fetchImpl ?? (target.agent ? fetchWithAgentProxy.bind(null, target.agent) : fetch))(target.latestUrl, { signal: AbortSignal.timeout(5000), headers: { Accept: 'application/json', 'User-Agent': 'tutuLab-CLI-Maintenance' } })
   if (!response.ok) throw new Error('agent-cli-network')
   const json = Latest.parse(await response.json())
   return cliVersion(json.version ?? json.versions?.stable ?? json.tag_name?.replace(target.tagPrefix ?? /^v/, '') ?? '')

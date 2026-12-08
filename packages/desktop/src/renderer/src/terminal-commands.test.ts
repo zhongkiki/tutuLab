@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { TerminalCommand } from '@antumi/protocol'
+import type { TerminalCommand } from '@tutulab/protocol'
 import { isInside, offeredCommands, pastedCommand, terminalProject } from './terminal-commands'
 
 let next = 0
@@ -18,10 +18,10 @@ describe('isInside', () => {
 })
 
 describe('terminalProject', () => {
-  const tasks = [{ repos: [{ path: '/code/app', worktreePath: '/home/.antumi/worktrees/1/app', branch: null, startRef: null, start: null }] }]
+  const tasks = [{ repos: [{ path: '/code/app', worktreePath: '/home/.tutulab/worktrees/1/app', branch: null, startRef: null, start: null }] }]
 
   it('reads a task worktree as the project it came from', () => {
-    expect(terminalProject('/home/.antumi/worktrees/1/app/src', tasks)).toBe('/code/app')
+    expect(terminalProject('/home/.tutulab/worktrees/1/app/src', tasks)).toBe('/code/app')
   })
 
   it('takes any other folder as it is', () => {

@@ -2,19 +2,19 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import type { PullRequestRepo } from '@antumi/protocol'
+import type { PullRequestRepo } from '@tutulab/protocol'
 import type { SourceCredential } from './source-provider'
 import { GitHubClient, GitHubError, failureDetail, ghAccounts, logTail, type GhAccount } from './github-client'
 import { writeTestNodeCommand } from './test-node-command'
 
 type Call = { path: string; method: string; token: string; body: unknown; signal: AbortSignal | null | undefined; redirect: string | undefined }
 type Reply = (call: Call) => Response
-const repo: PullRequestRepo = { host: 'github', owner: 'flyhero', name: 'antumi' }
-const REPO_PATH = '/repos/flyhero/antumi'
+const repo: PullRequestRepo = { host: 'github', owner: 'flyhero', name: 'tutulab' }
+const REPO_PATH = '/repos/flyhero/tutulab'
 const credential = (token: string): SourceCredential => ({ kind: 'token', payload: { token } })
 const pull = (overrides: Record<string, unknown> = {}) => ({
-  number: 7, html_url: 'https://github.com/flyhero/antumi/pull/7', state: 'open', draft: true, title: 'Add PRs',
-  head: { sha: 'a'.repeat(40), ref: 'antumi/abc', repo: { owner: { login: 'flyhero' } } }, base: { ref: 'main' },
+  number: 7, html_url: 'https://github.com/flyhero/tutulab/pull/7', state: 'open', draft: true, title: 'Add PRs',
+  head: { sha: 'a'.repeat(40), ref: 'tutulab/abc', repo: { owner: { login: 'flyhero' } } }, base: { ref: 'main' },
   mergeable: null, merged_at: null, updated_at: '2026-11-07T10:00:00Z', ...overrides
 })
 // Who may push: by token, as GitHub would answer the repository's permissions.
@@ -43,8 +43,8 @@ describe('GitHubClient', () => {
   it('uses the gh account first and sends every request pinned and signed', async () => {
     const h = harness()
     const result = await h.client.pull(repo, 7)
-    expect(result).toMatchObject({ number: 7, state: 'open', draft: true, headRef: 'antumi/abc', headOwner: 'flyhero', base: 'main', mergeable: 'unknown', mergedAt: null })
-    expect(h.calls.map((call) => [call.path, call.token])).toEqual([[REPO_PATH, 'Bearer gh-secret'], ['/repos/flyhero/antumi/pulls/7', 'Bearer gh-secret']])
+    expect(result).toMatchObject({ number: 7, state: 'open', draft: true, headRef: 'tutulab/abc', headOwner: 'flyhero', base: 'main', mergeable: 'unknown', mergedAt: null })
+    expect(h.calls.map((call) => [call.path, call.token])).toEqual([[REPO_PATH, 'Bearer gh-secret'], ['/repos/flyhero/tutulab/pulls/7', 'Bearer gh-secret']])
     expect(h.calls.every((call) => call.signal && call.redirect === 'error')).toBe(true)
     expect(h.client.accountFor(repo)).toBe('flyhero')
   })
@@ -85,23 +85,23 @@ describe('GitHubClient', () => {
   })
 
   it('reads merged and conflicting pull requests, and lists those by head branch', async () => {
-    const h = harness((call) => call.path.startsWith('/repos/flyhero/antumi/pulls?')
-      ? Response.json([pull({ state: 'closed', merged_at: '2026-11-07T12:00:00Z', head: { sha: 'b'.repeat(40), ref: 'antumi/abc', repo: null } })])
+    const h = harness((call) => call.path.startsWith('/repos/flyhero/tutulab/pulls?')
+      ? Response.json([pull({ state: 'closed', merged_at: '2026-11-07T12:00:00Z', head: { sha: 'b'.repeat(40), ref: 'tutulab/abc', repo: null } })])
       : Response.json(pull({ mergeable: false })))
     expect((await h.client.pull(repo, 7)).mergeable).toBe('conflicting')
-    const listed = await h.client.pullsByHead(repo, 'antumi/abc')
+    const listed = await h.client.pullsByHead(repo, 'tutulab/abc')
     expect(listed).toEqual([expect.objectContaining({ state: 'merged', mergedAt: Date.parse('2026-11-07T12:00:00Z'), headOwner: null })])
-    expect(h.asked()[1]?.path).toBe('/repos/flyhero/antumi/pulls?head=flyhero%3Aantumi%2Fabc&state=all&sort=updated&direction=desc&per_page=10')
+    expect(h.asked()[1]?.path).toBe('/repos/flyhero/tutulab/pulls?head=flyhero%3Atutulab%2Fabc&state=all&sort=updated&direction=desc&per_page=10')
   })
 
   it('creates a pull request with the fields as given', async () => {
     const h = harness()
-    await h.client.createPull(repo, { title: 'Add PRs', body: 'Why.', head: 'antumi/abc', base: 'main', draft: true })
-    expect(h.asked()[0]).toMatchObject({ method: 'POST', path: '/repos/flyhero/antumi/pulls', body: { title: 'Add PRs', body: 'Why.', head: 'antumi/abc', base: 'main', draft: true } })
+    await h.client.createPull(repo, { title: 'Add PRs', body: 'Why.', head: 'tutulab/abc', base: 'main', draft: true })
+    expect(h.asked()[0]).toMatchObject({ method: 'POST', path: '/repos/flyhero/tutulab/pulls', body: { title: 'Add PRs', body: 'Why.', head: 'tutulab/abc', base: 'main', draft: true } })
   })
 
   it('tells auth, permission, missing and other failures apart, without the token in any', async () => {
-    const cases: [number, string, string][] = [[401, 'auth-failed', 'Bad credentials'], [403, 'forbidden', 'Resource not accessible by personal access token'], [404, 'not-found', 'Not Found'], [422, 'request-failed', 'A pull request already exists for flyhero:antumi/abc.'], [500, 'request-failed', '']]
+    const cases: [number, string, string][] = [[401, 'auth-failed', 'Bad credentials'], [403, 'forbidden', 'Resource not accessible by personal access token'], [404, 'not-found', 'Not Found'], [422, 'request-failed', 'A pull request already exists for flyhero:tutulab/abc.'], [500, 'request-failed', '']]
     for (const [status, code, message] of cases) {
       const h = harness(() => new Response(JSON.stringify({ message }), { status }))
       const error = await h.client.pull(repo, 7).catch((error: unknown) => error)
@@ -214,7 +214,7 @@ describe('GitHubClient', () => {
 
 describe('the gh credential probe', () => {
   it('closes stdin on a launcher that waits for the end of redirected input', async () => {
-    const bin = mkdtempSync(path.join(os.tmpdir(), 'antumi-gh-probe-'))
+    const bin = mkdtempSync(path.join(os.tmpdir(), 'tutulab-gh-probe-'))
     try {
       writeTestNodeCommand(bin, 'gh', "process.stdin.on('end', () => console.log(process.argv.includes('--json') ? '{}' : 'gho_probe')); process.stdin.resume()")
       vi.stubEnv('PATH', bin)

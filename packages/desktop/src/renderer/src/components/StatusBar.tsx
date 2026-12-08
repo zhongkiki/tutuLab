@@ -33,8 +33,8 @@ const CONNECTION_LABEL: Record<ConnectionIssue, string> = localized(() => ({
 }))
 
 const CONNECTION_HINT: Record<ConnectionIssue, string> = localized(() => ({
-  connecting: t('StatusBar.connectingToAntumiCoreReconnectsAutomaticallyAfterDisconnection'),
-  'waiting-for-core': t('StatusBar.noRunningAntumiCoreFoundStartPnpmDev')
+  connecting: t('StatusBar.connectingToTutuLabCoreReconnectsAutomaticallyAfterDisconnection'),
+  'waiting-for-core': t('StatusBar.noRunningTutuLabCoreFoundStartPnpmDev')
 }))
 
 // Only interruptions need a status-bar indicator; healthy is the default.
@@ -376,8 +376,8 @@ function AwakeButton() {
   )
 }
 
-// How many worktrees Antumi has laid out and what they take, and how many could go: they are never
-// removed of Antumi's own accord, so this is where the user sees them pile up.
+// How many worktrees tutuLab has laid out and what they take, and how many could go: they are never
+// removed of tutuLab's own accord, so this is where the user sees them pile up.
 function WorktreeButton() {
   const supported = useWorktreesSupported()
   const list = useWorktrees((s) => s.list)
@@ -391,7 +391,7 @@ function WorktreeButton() {
       className="tool-button statusbar-worktrees"
       aria-label={t('StatusBar.worktrees', { count, value2: bytes > 0 ? ` · ${formatBytes(bytes)}` : '' })}
       aria-pressed={open}
-      data-tooltip={t('StatusBar.manageAntumiWorktrees')}
+      data-tooltip={t('StatusBar.manageTutuLabWorktrees')}
       data-tooltip-side="top-end"
       onClick={() => setWorktreesOpen(!open)}
     >

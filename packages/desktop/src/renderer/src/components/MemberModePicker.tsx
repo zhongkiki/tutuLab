@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { ChatPermissionMode, heldMode, startModes, type AgentKind, type AgentProfile, type ChatModel } from '@antumi/protocol'
+import { ChatPermissionMode, heldMode, startModes, type AgentKind, type AgentProfile, type ChatModel } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { memberMode } from '../discussion-member-mode'
 import { modeDescription, modeOptions, modeTone, useAgentBackend } from './ChatOptionsBar'

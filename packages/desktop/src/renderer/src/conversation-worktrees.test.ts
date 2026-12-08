@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import type { ManagedWorktree } from '@antumi/protocol'
+import type { ManagedWorktree } from '@tutulab/protocol'
 import { cleanableOnceAway } from './conversation-worktrees'
 
 const worktree = (name: string, overrides: Partial<ManagedWorktree> = {}): ManagedWorktree => ({
-  path: `/antumi/worktrees/${name}/app`, repo: '/code/app', branch: `antumi/${name}`, taskId: null, planning: false,
+  path: `/tutulab/worktrees/${name}/app`, repo: '/code/app', branch: `tutulab/${name}`, taskId: null, planning: false,
   changes: 0, unmerged: null, alone: false, inUse: false, locked: false, touchedAt: 0, size: null, conversationId: 'c', ...overrides
 })
 
@@ -18,6 +18,6 @@ describe('cleanableOnceAway', () => {
       worktree('other', { conversationId: 'd' }),
       worktree('task', { taskId: 't' }),
       worktree('call', { agentCall: { id: 'x', parentId: 'c', open: false } })
-    ], 'c')).toEqual(['/antumi/worktrees/mine/app', '/antumi/worktrees/working/app'])
+    ], 'c')).toEqual(['/tutulab/worktrees/mine/app', '/tutulab/worktrees/working/app'])
   })
 })

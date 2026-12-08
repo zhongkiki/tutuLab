@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ProviderModel } from '@antumi/protocol'
+import type { ProviderModel } from '@tutulab/protocol'
 import { blankRow, effortsOf, modelsOfRows, rowOf, rowProblems, withListedRows, withPastedRows, type ModelRow } from './provider-model-rows'
 
 const model = (id: string, more: Partial<ProviderModel> = {}): ProviderModel => ({ id, label: null, contextWindow: null, maxOutput: null, efforts: [], ...more })

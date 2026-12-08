@@ -1,5 +1,5 @@
 import { useCallback, useState, type ReactNode } from 'react'
-import { agentDescriptor, formatTps, formatTtfb, turnPerformance, turnPerformanceVisibility, type AgentKind, type ChatItem } from '@antumi/protocol'
+import { agentDescriptor, formatTps, formatTtfb, turnPerformance, turnPerformanceVisibility, type AgentKind, type ChatItem } from '@tutulab/protocol'
 import { workedFor } from '../chat-tools'
 import { t } from '../i18n'
 import { ChevronDownIcon, ClockIcon, GaugeIcon } from './icons'

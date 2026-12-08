@@ -19,7 +19,7 @@ afterEach(async () => {
 describe('SherpaRuntimeManager & local layout validation', () => {
   it('resolves platform-specific executables and sibling lib directories across win32, darwin and linux', async () => {
     for (const platform of ['win32', 'darwin', 'linux'] as const) {
-      const dir = await mkdtemp(path.join(os.tmpdir(), `antumi-rt-${platform}-`))
+      const dir = await mkdtemp(path.join(os.tmpdir(), `tutulab-rt-${platform}-`))
       dirs.push(dir)
       const binDir = path.join(dir, 'sherpa-onnx-v2.0.3', 'bin')
       const libDir = path.join(dir, 'sherpa-onnx-v2.0.3', 'lib')
@@ -34,7 +34,7 @@ describe('SherpaRuntimeManager & local layout validation', () => {
   })
 
   it('validates custom model folders with either int8 or fp32 ONNX weights alongside tokens.txt', async () => {
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-model-'))
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-model-'))
     dirs.push(dir)
     expect(await validateCustomModelDir('relative/path')).toEqual({ ok: false, reason: 'invalid-path' })
     expect(await validateCustomModelDir(dir)).toEqual({ ok: false, reason: 'missing-files' })
@@ -59,7 +59,7 @@ describe('SherpaRuntimeManager & local layout validation', () => {
   })
 
   it('rejects tampered downloads on SHA256 mismatch and falls back cleanly across sources', async () => {
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-dl-'))
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-dl-'))
     dirs.push(dir)
     const attempted: string[] = []
     const manager = new SherpaRuntimeManager({
@@ -83,8 +83,8 @@ describe('SherpaRuntimeManager & local layout validation', () => {
   })
 
   it('reports ready state when runtime and custom model directory are installed and cleans managed files on uninstall', async () => {
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-ready-'))
-    const customModel = await mkdtemp(path.join(os.tmpdir(), 'antumi-custom-'))
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-ready-'))
+    const customModel = await mkdtemp(path.join(os.tmpdir(), 'tutulab-custom-'))
     dirs.push(dir, customModel)
 
     const binDir = path.join(dir, 'runtime', 'bin')
@@ -119,7 +119,7 @@ describe('SherpaRuntimeManager & local layout validation', () => {
     expect(shouldDownloadDirectly('https://github.com/k2-fsa/sherpa-onnx/releases/foo')).toBe(false)
     expect(shouldDownloadDirectly('https://huggingface.co/foo')).toBe(false)
 
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-direct-dl-'))
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-direct-dl-'))
     dirs.push(dir)
     const directUrls: string[] = []
     const proxyUrls: string[] = []

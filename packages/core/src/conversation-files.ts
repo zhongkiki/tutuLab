@@ -2,7 +2,7 @@ import { constants } from 'node:fs'
 import { open, readdir, realpath, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import path from 'node:path'
-import { MAX_DIRECTORY_ENTRIES, MAX_FILE_PREVIEW_BYTES, type Conversation, type DirectoryEntry, type DirectoryListing, type FileRead, type FileWrite, type ResolvedFile } from '@antumi/protocol'
+import { MAX_DIRECTORY_ENTRIES, MAX_FILE_PREVIEW_BYTES, type Conversation, type DirectoryEntry, type DirectoryListing, type FileRead, type FileWrite, type ResolvedFile } from '@tutulab/protocol'
 import { findFiles } from './file-search'
 import { Rejection } from './rejection'
 

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import type { Conversation } from '@antumi/protocol'
+import type { Conversation } from '@tutulab/protocol'
 import { groupedUnderRoutine } from './routines'
 
 it('keeps routine conversations that need an answer in the main list', () => {

@@ -1,7 +1,7 @@
 import { useShortcutHint } from '../keyboard-shortcuts'
 import { t } from '../i18n'
 import { useCallback, useRef, useState } from 'react'
-import type { Conversation } from '@antumi/protocol'
+import type { Conversation } from '@tutulab/protocol'
 import { perform, useCore } from '../core-store'
 import { ensureHelper, helperModel, helperProvider, useHelper } from '../helper-conversations'
 import { keepInitialMessage, sendInitialMessage } from '../initial-messages'

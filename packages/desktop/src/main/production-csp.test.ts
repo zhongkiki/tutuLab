@@ -39,7 +39,7 @@ describe('production renderer CSP', () => {
     expect(directives.get('default-src')).toEqual(["'self'"])
     expect(directives.get('script-src')).toEqual(["'self'"])
     expect(directives.get('img-src')).toContain(`${WALLPAPER_SCHEME}:`)
-    expect(directives.get('img-src')).toContain('antumi-preview:')
+    expect(directives.get('img-src')).toContain('tutulab-preview:')
     expect(directives.get('img-src')).not.toContain('http:')
     expect(directives.get('img-src')).not.toContain('https:')
     expect(directives.get('img-src')).not.toContain('*')

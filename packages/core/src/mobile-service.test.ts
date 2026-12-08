@@ -4,7 +4,7 @@ import { realpath } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { base64Url, decodeChatLink, decodePairingCode, type Conversation, type MobileWebPushSubscription } from '@antumi/protocol'
+import { base64Url, decodeChatLink, decodePairingCode, type Conversation, type MobileWebPushSubscription } from '@tutulab/protocol'
 import type { CoreToGateway, GatewayToCore } from './gateway-ipc'
 import { MobileService, type GatewayLauncher } from './mobile-service'
 import type { HarmonyNotice } from './harmony-push'
@@ -61,9 +61,9 @@ describe('MobileService', () => {
   let fromGateway: (message: GatewayToCore) => void
 
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-mobile-service-'))
-    tasks = new TaskStore(path.join(dir, 'antumi.db'))
-    store = new MobileStore(path.join(dir, 'antumi.db'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-mobile-service-'))
+    tasks = new TaskStore(path.join(dir, 'tutulab.db'))
+    store = new MobileStore(path.join(dir, 'tutulab.db'))
     posts = []
     pushes = []
     pushStatus = 201
@@ -163,7 +163,7 @@ describe('MobileService', () => {
     await expect(service.beginPairing()).rejects.toMatchObject({ reason: 'mobile-not-running' })
     await new Promise((resolve) => setImmediate(resolve))
     const pairing = await service.beginPairing()
-    expect(pairing.uri).toMatch(/^antumi:\/\/pair\?p=/)
+    expect(pairing.uri).toMatch(/^tutulab:\/\/pair\?p=/)
     expect(service.status()).toMatchObject({ state: 'running', addresses: ['192.168.1.2'], pairing: { id: pairing.id, request: null } })
   })
 
@@ -214,12 +214,12 @@ describe('MobileService', () => {
     service.conversationChanged(idle, () => false)
     service.conversationChanged(waiting, () => false)
     expect(posts).toEqual([])
-    service.setPushUrl('https://ntfy.sh/antumi-test')
+    service.setPushUrl('https://ntfy.sh/tutulab-test')
     service.conversationChanged(idle, () => false)
     service.conversationChanged(waiting, () => false)
     service.conversationChanged(idle, () => false)
     service.conversationChanged(waiting, () => false)
-    expect(posts).toEqual([{ url: 'https://ntfy.sh/antumi-test', body: '有会话在等你确认或回答', click: null }])
+    expect(posts).toEqual([{ url: 'https://ntfy.sh/tutulab-test', body: '有会话在等你确认或回答', click: null }])
     expect(posts[0]!.body).not.toContain('rm -rf')
   })
 
@@ -228,7 +228,7 @@ describe('MobileService', () => {
     await service.setEnabled(true)
     await new Promise((resolve) => setImmediate(resolve))
     const computer = decodePairingCode((await service.beginPairing()).uri)!.key
-    service.setPushUrl('https://ntfy.sh/antumi-test')
+    service.setPushUrl('https://ntfy.sh/tutulab-test')
     const running = conversation({ turn: 'running' })
     service.conversationChanged(running, () => false)
     service.conversationChanged(conversation({ turn: 'idle' }), () => false)
@@ -237,7 +237,7 @@ describe('MobileService', () => {
   })
 
   it('pushes each completed turn once and skips interrupted turns', () => {
-    service.setPushUrl('https://ntfy.sh/antumi-test')
+    service.setPushUrl('https://ntfy.sh/tutulab-test')
     const running = { ...conversation({ turn: 'running' }), lastTurn: null }
     const idle = conversation({ turn: 'idle' })
     const interrupted = { ...idle, lastTurn: { stageId: 's', id: 'interrupted', state: 'interrupted' as const } }
@@ -358,7 +358,7 @@ describe('MobileService', () => {
         { v: 2, c: computer, id: conversationId, eventId: member.id, kind: 'member', reason: 'model-unavailable' },
         { v: 2, c: computer, id: conversationId, eventId: turn.id, kind: 'turn' }
       ])
-      if (outcome === 'rejected') await vi.waitFor(() => expect(rejected).toHaveBeenCalledWith('[antumi-core] phone push failed: HTTP 503'))
+      if (outcome === 'rejected') await vi.waitFor(() => expect(rejected).toHaveBeenCalledWith('[tutulab-core] phone push failed: HTTP 503'))
       expect(posts).toEqual([])
       expect(harmony).toEqual([])
 
@@ -377,7 +377,7 @@ describe('MobileService', () => {
       if (outcome === 'pending') {
         expect(rejected).not.toHaveBeenCalled()
         respond(503)
-        await vi.waitFor(() => expect(rejected).toHaveBeenCalledWith('[antumi-core] phone push failed: HTTP 503'))
+        await vi.waitFor(() => expect(rejected).toHaveBeenCalledWith('[tutulab-core] phone push failed: HTTP 503'))
       }
     } finally {
       respond(201)
@@ -427,7 +427,7 @@ describe('MobileService', () => {
     await service.beginPairing()
     store.add({ id: 'd1', name: 'HarmonyOS phone', platform: 'other', publicKey: 'pk1', access: 'view', pairedAt: 1 })
     service.setPush(phone('d1'), { harmony: 'MAMzLg-harmony-token-1' })
-    service.setPushUrl('https://ntfy.sh/antumi-test')
+    service.setPushUrl('https://ntfy.sh/tutulab-test')
     const id = conversation(null).id
     const ended = (turnId: string, extra: Partial<Conversation> = {}) =>
       conversation({ turn: 'idle' }, { lastTurn: { stageId: 's', id: turnId, state: 'completed' }, projectPaths: ['/w/shop'], ...extra })
@@ -507,7 +507,7 @@ describe('MobileService', () => {
   })
 
   it('tells at start of what already waits', () => {
-    service.setPushUrl('https://ntfy.sh/antumi-test')
+    service.setPushUrl('https://ntfy.sh/tutulab-test')
     service.seed([conversation({ turn: 'awaiting', request: { requestId: 'r2', kind: 'question', tool: null, title: 'Which?', decisions: [], open: 1 } }), conversation({ turn: 'idle' }, { id: '22222222-2222-4222-8222-222222222222' })])
     expect(posts.map((post) => post.body)).toEqual(['有会话在等你确认或回答'])
   })

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import type { AgentProfile, AgentWork as Work } from '@antumi/protocol'
+import type { AgentProfile, AgentWork as Work } from '@tutulab/protocol'
 import { setRoutinesOpen, useCore } from '../core-store'
 import { t } from '../i18n'
 import { pausedText, scheduleText } from '../routines'

@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { NativeRuleFile } from '@antumi/protocol'
+import type { NativeRuleFile } from '@tutulab/protocol'
 import { trashNativeRuleFile, type NativeRuleTrashCoreLookup } from './native-rule-trash'
 
 const dirs: string[] = []
@@ -11,7 +11,7 @@ afterEach(async () => {
 })
 
 async function makeTempRoot(): Promise<string> {
-  const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-native-rule-trash-'))
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-native-rule-trash-'))
   dirs.push(dir)
   return dir
 }

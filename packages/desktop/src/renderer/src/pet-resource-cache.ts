@@ -1,9 +1,9 @@
-import type { CodexPetManifest, PetManifest } from '@antumi/protocol'
+import type { CodexPetManifest, PetManifest } from '@tutulab/protocol'
 
 export type PetTypingImages = { image: string; base: string }
-export type AntumiPetResource = { format: 'antumi'; manifest: PetManifest; atlas: string; walk: string; texture: string; typing?: PetTypingImages }
+export type TutuLabPetResource = { format: 'tutulab'; manifest: PetManifest; atlas: string; walk: string; texture: string; typing?: PetTypingImages }
 export type CodexPetResource = { format: 'codex'; manifest: CodexPetManifest; spritesheet: string }
-export type PetResource = AntumiPetResource | CodexPetResource
+export type PetResource = TutuLabPetResource | CodexPetResource
 
 // Only mounted consumers keep full atlases; settings thumbnails release when unmounted.
 export class PetResourceCache {

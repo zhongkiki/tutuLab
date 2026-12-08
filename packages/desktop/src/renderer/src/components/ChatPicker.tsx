@@ -1,5 +1,5 @@
 import { t } from '../i18n'
-import type { ChatModel } from '@antumi/protocol'
+import type { ChatModel } from '@tutulab/protocol'
 import { Fragment, useCallback, useRef, useState, type ReactNode } from 'react'
 import { ContextMenu, type MenuPoint } from './ContextMenu'
 import { CheckIcon, ChevronDownIcon } from './icons'

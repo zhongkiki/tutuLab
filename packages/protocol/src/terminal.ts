@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { antumiToolName } from './chat'
+import { tutulabToolName } from './chat'
 
 // A terminal in the app's panel: a shell, an agent command, or a user-started CLI installer.
 export const Terminal = z.object({
@@ -15,7 +15,7 @@ export const Terminal = z.object({
   command: z.string().nullable().optional(),
   exited: z.boolean().optional(),
   exitCode: z.number().int().nullable().optional(),
-  // A project's own command Antumi ran in a worktree (ProjectConfig), not the agent's.
+  // A project's own command tutuLab ran in a worktree (ProjectConfig), not the agent's.
   purpose: z.enum(['setup', 'check']).nullable().optional()
 })
 export type Terminal = z.infer<typeof Terminal>
@@ -48,7 +48,7 @@ export const TerminalOutput = z.object({
 })
 export type TerminalOutput = z.infer<typeof TerminalOutput>
 
-// How a run went: started in a terminal, or waiting on the user (Antumi asks where the agent does
+// How a run went: started in a terminal, or waiting on the user (tutuLab asks where the agent does
 // not), or refused by them.
 export const TerminalRun = z.discriminatedUnion('outcome', [
   z.object({ outcome: z.literal('started'), terminal: Terminal }),
@@ -63,17 +63,17 @@ export type TerminalToolKind = (typeof TERMINAL_TOOLS)[number]
 export function terminalToolName(kind: TerminalToolKind): string {
   return `terminal_${kind}`
 }
-// Antumi's own question, as an approval, before it runs an agent's command where the agent asks
+// tutuLab's own question, as an approval, before it runs an agent's command where the agent asks
 // nothing for MCP tools (Codex).
-export const TERMINAL_RUN_TOOL = 'antumi_terminal_run'
+export const TERMINAL_RUN_TOOL = 'tutulab_terminal_run'
 export function isTerminalRunTool(tool: string): boolean {
   return tool === TERMINAL_RUN_TOOL
 }
 
-// Which terminal tool a call is, by the name the agent knows it by (mcp__antumi__terminal_run,
-// antumi.terminal_run), or null for any other.
+// Which terminal tool a call is, by the name the agent knows it by (mcp__tutulab__terminal_run,
+// tutulab.terminal_run), or null for any other.
 export function terminalToolKind(name: string): TerminalToolKind | null {
-  const own = antumiToolName(name)
+  const own = tutulabToolName(name)
   if (!own?.startsWith('terminal_')) return null
   return TERMINAL_TOOLS.find((kind) => kind === own.slice('terminal_'.length)) ?? null
 }

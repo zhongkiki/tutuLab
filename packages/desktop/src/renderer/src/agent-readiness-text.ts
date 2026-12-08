@@ -1,4 +1,4 @@
-import { agentDescriptor, type AgentKind, type AgentReadiness } from '@antumi/protocol'
+import { agentDescriptor, type AgentKind, type AgentReadiness } from '@tutulab/protocol'
 import { t } from './i18n'
 
 export function agentReadinessText(readiness: AgentReadiness, agent?: AgentKind): string {

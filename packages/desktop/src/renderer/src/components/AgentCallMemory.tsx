@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { MAX_MEMORY_CHARS, agentCallOpen, type AgentCall, type MemoryScope } from '@antumi/protocol'
+import { MAX_MEMORY_CHARS, agentCallOpen, type AgentCall, type MemoryScope } from '@tutulab/protocol'
 import { callMemories, callMemoriesText, callNotePlace, memoryCount, memoryProjectName, saveAgentMemory, useAgentMemories, type NotePlace } from '../agent-memories'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { useCore } from '../core-store'

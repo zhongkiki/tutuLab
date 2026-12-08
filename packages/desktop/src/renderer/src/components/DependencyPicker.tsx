@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n'
 import { useCallback, useState, type KeyboardEvent } from 'react'
-import { createsCycle, shortTaskId, type Task } from '@antumi/protocol'
+import { createsCycle, shortTaskId, type Task } from '@tutulab/protocol'
 import { selectTask, useCore } from '../core-store'
 import { STATUS_LABEL } from '../labels'
 import { waitingOn } from '../task-waiting'

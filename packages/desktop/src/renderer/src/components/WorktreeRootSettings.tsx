@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useState } from 'react'
-import { RpcError } from '@antumi/protocol'
+import { RpcError } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { canPickFolder, pickFolder } from '../desktop-bridge'
 import { reasonText } from '../labels'

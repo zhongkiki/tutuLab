@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { ChatTodo } from '@antumi/protocol'
+import type { ChatTodo } from '@tutulab/protocol'
 
 const Status = z.union([z.string(), z.number()]).transform((value) => typeof value === 'string' ? value.replace(/^TODO_STATUS_/, '').toLowerCase() : value)
 const Todo = z.looseObject({ id: z.string(), content: z.string(), status: Status.optional() })

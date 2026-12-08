@@ -7,7 +7,7 @@ import { codexAuthentication, hasCodexCredentials, readCodexUsage } from './code
 describe('Codex native authentication', () => {
   let home: string
   beforeEach(async () => {
-    home = await mkdtemp(path.join(os.tmpdir(), 'antumi-codex-auth-'))
+    home = await mkdtemp(path.join(os.tmpdir(), 'tutulab-codex-auth-'))
     vi.stubEnv('CODEX_HOME', home)
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('unexpected network request')))
   })
@@ -39,10 +39,10 @@ describe('Codex native authentication', () => {
 
   it.each([
     'experimental_bearer_token = "test-config-key"',
-    'env_key = "ANTUMI_TEST_RELAY_KEY"',
+    'env_key = "TUTULAB_TEST_RELAY_KEY"',
     ''
   ])('recognizes the active native provider without an official sign-in: %s', async (fields) => {
-    vi.stubEnv('ANTUMI_TEST_RELAY_KEY', 'test-env-key')
+    vi.stubEnv('TUTULAB_TEST_RELAY_KEY', 'test-env-key')
     await writeFile(path.join(home, 'config.toml'), relay(fields))
     expect(await hasCodexCredentials(home)).toBe(true)
     expect(await readCodexUsage(home)).toEqual({ signedIn: true, windows: [], plan: null })
@@ -52,8 +52,8 @@ describe('Codex native authentication', () => {
   it('does not report an inactive provider or missing environment key as ready', async () => {
     await writeFile(path.join(home, 'config.toml'), relay('experimental_bearer_token = "test-key"').replace('model_provider = "relay"', 'model_provider = "openai"'))
     expect(await hasCodexCredentials(home)).toBe(false)
-    vi.stubEnv('ANTUMI_TEST_RELAY_KEY', '')
-    await writeFile(path.join(home, 'config.toml'), relay('env_key = "ANTUMI_TEST_RELAY_KEY"'))
+    vi.stubEnv('TUTULAB_TEST_RELAY_KEY', '')
+    await writeFile(path.join(home, 'config.toml'), relay('env_key = "TUTULAB_TEST_RELAY_KEY"'))
     expect(await hasCodexCredentials(home)).toBe(false)
   })
 

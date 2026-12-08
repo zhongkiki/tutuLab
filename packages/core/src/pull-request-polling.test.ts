@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Task, type PullRequestLink } from '@antumi/protocol'
+import { Task, type PullRequestLink } from '@tutulab/protocol'
 import { GitHubClient } from './github-client'
 import { PullRequestService } from './pull-request-service'
 import { PullRequestStore } from './pull-request-store'
@@ -10,8 +10,8 @@ import { TaskStore } from './task-store'
 
 const SHA = 'a'.repeat(40)
 const pull = (overrides: Record<string, unknown> = {}) => ({
-  number: 7, html_url: 'https://github.com/flyhero/antumi/pull/7', state: 'open', draft: false, title: 'Add PRs',
-  head: { sha: SHA, ref: 'antumi/abc', repo: { owner: { login: 'flyhero' } } }, base: { ref: 'main' },
+  number: 7, html_url: 'https://github.com/flyhero/tutulab/pull/7', state: 'open', draft: false, title: 'Add PRs',
+  head: { sha: SHA, ref: 'tutulab/abc', repo: { owner: { login: 'flyhero' } } }, base: { ref: 'main' },
   mergeable: null, merged_at: null, updated_at: '2026-11-07T10:00:00Z', ...overrides
 })
 const MINUTE = 60_000
@@ -28,7 +28,7 @@ describe('PullRequestService polling', () => {
   let reply: (path: string) => Response
   const watcher = () => { const listeners = new Set<() => void>(); return { onClose: (listener: () => void) => { listeners.add(listener); return () => listeners.delete(listener) }, close: () => listeners.forEach((listener) => listener()) } }
   const link = (overrides: Partial<PullRequestLink> = {}): PullRequestLink => ({
-    taskId, repoPath: '/repo', repo: { host: 'github', owner: 'flyhero', name: 'antumi' }, number: 7, url: 'https://github.com/flyhero/antumi/pull/7', headBranch: 'antumi/abc', base: 'main',
+    taskId, repoPath: '/repo', repo: { host: 'github', owner: 'flyhero', name: 'tutulab' }, number: 7, url: 'https://github.com/flyhero/tutulab/pull/7', headBranch: 'tutulab/abc', base: 'main',
     status: null, problem: null, fetchedAt: null, refreshing: false, ...overrides
   })
   const pullFetches = () => fetches.filter((path) => path.endsWith('/pulls/7')).length
@@ -36,14 +36,14 @@ describe('PullRequestService polling', () => {
   beforeEach(() => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-11-07T10:00:00Z'))
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-pr-polling-'))
-    tasks = new TaskStore(path.join(dir, 'antumi.db'))
-    store = new PullRequestStore(path.join(dir, 'antumi.db'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-pr-polling-'))
+    tasks = new TaskStore(path.join(dir, 'tutulab.db'))
+    store = new PullRequestStore(path.join(dir, 'tutulab.db'))
     fetches = []
     reply = (path) => Response.json(path.endsWith('/pulls/7') ? pull() : path.includes('/check-runs') ? { check_runs: [] } : path.includes('/status') ? { statuses: [] } : [])
-    const fetch: typeof globalThis.fetch = async (input) => { const path = new URL(String(input)).pathname; fetches.push(path); return path === '/repos/flyhero/antumi' ? Response.json({ default_branch: 'main', permissions: { push: true } }) : reply(path) }
+    const fetch: typeof globalThis.fetch = async (input) => { const path = new URL(String(input)).pathname; fetches.push(path); return path === '/repos/flyhero/tutulab' ? Response.json({ default_branch: 'main', permissions: { push: true } }) : reply(path) }
     const client = new GitHubClient({ credentialsFor: () => [] }, { ghAccounts: async () => [{ login: null, token: 'gh-secret' }], fetch, now: () => Date.now() })
-    const task = Task.parse({ ...tasks.create('A'), status: 'running', repos: [{ path: '/repo', worktreePath: '/repo-wt', branch: 'antumi/abc', startRef: null, start: null }] })
+    const task = Task.parse({ ...tasks.create('A'), status: 'running', repos: [{ path: '/repo', worktreePath: '/repo-wt', branch: 'tutulab/abc', startRef: null, start: null }] })
     taskId = task.id
     service = new PullRequestService({ get: () => task }, { status: async () => { throw new Error('unused') }, execute: async () => { throw new Error('unused') } }, store, client, { now: () => Date.now() })
   })

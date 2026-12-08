@@ -1,4 +1,4 @@
-import { isPreviewImage, type ChatImage, type PreviewFile } from '@antumi/protocol'
+import { isPreviewImage, type ChatImage, type PreviewFile } from '@tutulab/protocol'
 // The copies core kept of a call's pictures, one per image file in order: taken only when every one
 // was kept, so a picture is never put in another's place.
 export function withStoredImages<T extends PreviewFile>(files: readonly T[], images: readonly ChatImage[] | undefined): (T & { stored: ChatImage | null })[] {

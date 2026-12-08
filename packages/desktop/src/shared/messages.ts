@@ -45,14 +45,14 @@ export const MESSAGES = {
   "Backdrop.presetSunset": {"zh":"落日余晖","en":"Sunset"},
   "Backdrop.presetNebula": {"zh":"静谧星云","en":"Nebula"},
   "Backdrop.presetForest": {"zh":"深海森光","en":"Forest"},
-  "Backdrop.originAurora": {"zh":"Antumi 内置渐变：极光般的紫蓝光晕","en":"Antumi gradient: violet and blue aurora"},
-  "Backdrop.originSunset": {"zh":"Antumi 内置渐变：落日般的暖色余晖","en":"Antumi gradient: warm sunset glow"},
-  "Backdrop.originNebula": {"zh":"Antumi 内置渐变：静谧的星云色彩","en":"Antumi gradient: quiet nebula colors"},
-  "Backdrop.originForest": {"zh":"Antumi 内置渐变：深海与森林的微光","en":"Antumi gradient: deep ocean and forest light"},
+  "Backdrop.originAurora": {"zh":"tutuLab 内置渐变：极光般的紫蓝光晕","en":"tutuLab gradient: violet and blue aurora"},
+  "Backdrop.originSunset": {"zh":"tutuLab 内置渐变：落日般的暖色余晖","en":"tutuLab gradient: warm sunset glow"},
+  "Backdrop.originNebula": {"zh":"tutuLab 内置渐变：静谧的星云色彩","en":"tutuLab gradient: quiet nebula colors"},
+  "Backdrop.originForest": {"zh":"tutuLab 内置渐变：深海与森林的微光","en":"tutuLab gradient: deep ocean and forest light"},
   "IntegrationHelp.sourceTitle": {"zh": "缺少你需要的任务来源？", "en": "Missing a task source you need?"},
   "IntegrationHelp.sourceDescription": {"zh": "告诉作者你想接入什么，也可以开发自己的来源插件。", "en": "Tell the author what you need, or build your own task source plugin."},
   "IntegrationHelp.agentTitle": {"zh": "没有你常用的 Agent？", "en": "Can't find your usual Agent?"},
-  "IntegrationHelp.agentDescription": {"zh": "告诉作者你希望支持哪个 Agent，或了解如何接入。自行接入需修改 Antumi 源码。", "en": "Tell the author which Agent you'd like supported, or learn how to add it. Adding an Agent requires changes to Antumi's source code."},
+  "IntegrationHelp.agentDescription": {"zh": "告诉作者你希望支持哪个 Agent，或了解如何接入。自行接入需修改 tutuLab 源码。", "en": "Tell the author which Agent you'd like supported, or learn how to add it. Adding an Agent requires changes to tutuLab's source code."},
   "IntegrationHelp.sourceRequest": {"zh": "来源接入请求", "en": "Task source integration request"},
   "IntegrationHelp.agentRequest": {"zh": "Agent 接入请求", "en": "Agent integration request"},
   "IntegrationHelp.issue": {"zh": "提 Issue", "en": "Open an issue"},
@@ -76,13 +76,13 @@ export const MESSAGES = {
   "StartReport.hint": {"zh": "复制这次启动失败的诊断信息（已隐藏密钥和个人路径），可以贴到问题反馈里。", "en": "Copy diagnostics for this failed start, with keys and personal paths hidden, to paste into a bug report."},
   "AgentPermissions.modeUnset": {"zh": "不指定", "en": "Not set"},
   "AgentPermissions.memoryDirect": {"zh": "直接生效", "en": "Take effect at once"},
-  "AgentPermissions.bypassAnswered": {"zh": "它没有自己的全部放行模式：用「{mode}」运行，还要问的由 Antumi 替你同意", "en": "It has no such mode of its own: it runs in “{mode}”, and Antumi approves what it still asks"},
+  "AgentPermissions.bypassAnswered": {"zh": "它没有自己的全部放行模式：用「{mode}」运行，还要问的由 tutuLab 替你同意", "en": "It has no such mode of its own: it runs in “{mode}”, and tutuLab approves what it still asks"},
   "AgentPermissions.developHint": { "zh": "可以改文件、运行命令，按上面的权限模式。", "en": "It can change files and run commands, in the permission mode above." },
   "AgentPermissions.modeUnsetHint": { "zh": "委派时跟主会话，开会话时你选", "en": "Follows the delegating conversation; you pick when opening one" },
   "AgentPermissions.modeUnsetReadOnly": { "zh": "开会话用只读模式，委派时跟调用方，没人看着时全部放行", "en": "Its read-only mode when you open a conversation, the caller’s when delegated, everything allowed when unattended" },
   "AgentPermissions.modeHeldHint": { "zh": "不论主会话是什么模式都按这一档，开了会话仍可临时改；主会话只读或在规划时，委派给它仍只读。", "en": "Used whatever the delegating conversation’s mode, and can be changed in a conversation; delegated from a read-only or planning conversation, it still only reads." },
   "AgentPermissions.modeBypassHint": { "zh": "它什么都不问、不受沙箱限制，能运行任何命令、修改项目之外的文件。主会话只读或在规划时，委派给它仍只读。", "en": "It asks nothing and is not sandboxed: it can run any command and change files outside the project. Delegated from a read-only or planning conversation, it still only reads." },
-  "AgentPermissions.modeBypassAnsweredHint": { "zh": "{agent} 没有自己的全部放行模式：用「{mode}」运行，危险命令和敏感路径的确认由 Antumi 替你同意，你看不到。主会话只读或在规划时，委派给它仍只读。", "en": "{agent} has no allow-everything mode of its own: it runs in “{mode}” and Antumi approves its dangerous commands and sensitive paths for you, unseen. Delegated from a read-only or planning conversation, it still only reads." },
+  "AgentPermissions.modeBypassAnsweredHint": { "zh": "{agent} 没有自己的全部放行模式：用「{mode}」运行，危险命令和敏感路径的确认由 tutuLab 替你同意，你看不到。主会话只读或在规划时，委派给它仍只读。", "en": "{agent} has no allow-everything mode of its own: it runs in “{mode}” and tutuLab approves its dangerous commands and sensitive paths for you, unseen. Delegated from a read-only or planning conversation, it still only reads." },
   "AgentPermissions.memoryConfirmHint": { "zh": "没人看着或读过外部内容时，先等你确认", "en": "Waits for you when unattended or after reading outside content" },
   "AgentPermissions.memoryDirectHint": { "zh": "记忆直接生效：外部内容（网页、事项、别的会话）里的话可能留进记忆，以后每次都带着。", "en": "Memory applies directly: words from outside content (web pages, issues, other conversations) may stay in it and come along every time." },
   "AgentPermissions.memoryDirectSwitch": {"zh": "记下的直接生效", "en": "Saved memories apply at once"},
@@ -113,7 +113,7 @@ export const MESSAGES = {
   "TaskExecutorPicker.unavailable": {"zh": " · 不能执行任务", "en": " · Cannot take tasks"},
   "TaskLaunchDialog.runsAsAgent": {"zh": "按「{name}」现在的配置执行：工作指令、工具和模型服务都是它的，没另选模型时也用它的模型。", "en": "Runs as “{name}” is set up now: its instructions, tools and model provider, and its model unless you pick one."},
   "AgentChannels.taskProfile": {"zh": "任务交给", "en": "Give tasks to"},
-  "AgentChannels.taskProfileHint": {"zh": "从这里建的 Antumi 任务直接交给这个智能体，按它开始执行时的工作指令、模型和权限来做。什么时候开始仍由你决定。", "en": "Antumi tasks created here are given to this agent and run on its instructions, model and permissions as they are when the task starts. When to start is still yours to decide."},
+  "AgentChannels.taskProfileHint": {"zh": "从这里建的 tutuLab 任务直接交给这个智能体，按它开始执行时的工作指令、模型和权限来做。什么时候开始仍由你决定。", "en": "tutuLab tasks created here are given to this agent and run on its instructions, model and permissions as they are when the task starts. When to start is still yours to decide."},
   "AgentChannels.taskProfileNone": {"zh": "不指定", "en": "No one yet"},
   "AgentChannels.taskProfileNoneHint": {"zh": "开始执行时再选", "en": "Picked when the task starts"},
   "AgentChannels.taskProfileGone": {"zh": "智能体已不存在", "en": "Agent no longer exists"},
@@ -209,7 +209,7 @@ export const MESSAGES = {
   "AgentPermissions.unattendedDelegationOnHint": { "zh": "没人看着时它也会委派名单里的智能体、派团队，额度照此消耗。", "en": "Unattended, it also delegates to the agents listed and dispatches teams, using quota as it does." },
   "AgentPermissions.channelsRunAllowed": {"zh": "全部放行，不问任何人", "en": "with everything allowed, asking nobody"},
   "AgentPermissions.channelsRunUnset": {"zh": "全部放行，不问任何人（权限模式没指定时就是这样）", "en": "with everything allowed, asking nobody (which is what no permission mode means there)"},
-  "AgentPermissions.channelsRunWaits": {"zh": "在「{mode}」下运行，要确认的步骤等你在 Antumi 里处理", "en": "in “{mode}”, with steps that need confirming waiting for you in Antumi"},
+  "AgentPermissions.channelsRunWaits": {"zh": "在「{mode}」下运行，要确认的步骤等你在 tutuLab 里处理", "en": "in “{mode}”, with steps that need confirming waiting for you in tutuLab"},
   "AgentPermissions.channelsRunReads": {"zh": "全部放行，不问任何人；说明里要它只读、不改文件", "en": "with everything allowed, asking nobody; its instructions keep it to reading, changing no files"},
   "ProfileEditor.agentUnfitForConnections": {"zh": "这个智能体现有的接入用不了它。", "en": "This agent’s connections cannot use it."},
   "ProfileEditor.platformNoLockdown": {"zh": "这个外部智能体不能锁死，锁死的接入用不了它。请更换外部智能体，或把这个智能体的接入都设成放开。", "en": "This external agent cannot be locked down, so a locked connection cannot use it. Choose another agent, or set this agent’s connections to open."},
@@ -217,7 +217,7 @@ export const MESSAGES = {
   "AgentProfiles.audienceChannelsOpenDetail": {"zh": "每个接入单独选锁死或放开：锁死的只读指定项目，不用本地技能、MCP 或委派；放开的按它的权限模式直接干活，带着它的技能、MCP 和记忆。可同时开启本地使用。", "en": "Each connection is locked down or open, as you choose: locked, it reads only the selected projects and uses no local skills, MCP servers or delegation; open, it works in its permission mode, with its skills, MCP servers and memory. Local use can be enabled too."},
   "AgentChannels.projectsHintOpen": {"zh": "它在选中的项目里工作，和你自己开的会话一样能读能改；不选项目时在它自己的空目录里。", "en": "It works in the picked projects and can read and change them as in your own conversations; with none picked, in an empty folder of its own."},
   "AgentProfiles.channelsEachRunHint": {"zh": "每个接入单独选锁死或放开。锁死的始终只读，没有命令行，也不加载外部智能体自己的设置、技能和 MCP；放开的和你自己开的会话一样运行，在接入选的项目里，带着自己的技能、MCP 和记忆，按它的权限模式做事。", "en": "Each connection is locked down or open, as you choose. Locked, it is always read-only, with no command line and none of the external agent's own settings, skills or MCP servers; open, it runs as in your own conversations, in the connection's projects, with its own skills, MCP servers and memory, in its permission mode."},
-  "AgentChannels.hintDetailEach": {"zh": "锁死的接入只读你选的项目来回答，碰不到这台电脑上别的东西；放开的接入在你选的项目里按它的权限模式干活，也能用它的技能、MCP、记忆和 Antumi 的工具。", "en": "On a locked connection it answers only from the projects you pick and reaches nothing else on this computer; on an open one it works in the projects you pick in its permission mode, with its skills, MCP servers, memory and Antumi’s tools."},
+  "AgentChannels.hintDetailEach": {"zh": "锁死的接入只读你选的项目来回答，碰不到这台电脑上别的东西；放开的接入在你选的项目里按它的权限模式干活，也能用它的技能、MCP、记忆和 tutuLab 的工具。", "en": "On a locked connection it answers only from the projects you pick and reaches nothing else on this computer; on an open one it works in the projects you pick in its permission mode, with its skills, MCP servers, memory and tutuLab’s tools."},
   "AgentChannels.eachLine": { "zh": "每个接入单独选：锁死时只读选中的项目；放开时同事的要求它直接去做，{how}。", "en": "Each connection chooses: locked down, it only reads the picked projects; open, it does what colleagues ask, {how}." },
   "AgentChannels.lockedChip": {"zh": "锁死", "en": "Locked down"},
   "AgentChannels.openChip": {"zh": "放开", "en": "Open"},
@@ -226,9 +226,9 @@ export const MESSAGES = {
   "AgentChannels.runLocked": {"zh": "锁死", "en": "Locked down"},
   "AgentChannels.runLockedHint": {"zh": "只读选中的项目来答疑，按设置建任务；不改代码，碰不到这台电脑上别的东西。", "en": "It answers by reading the picked projects and creates tasks as allowed; it changes no code and reaches nothing else on this computer."},
   "AgentChannels.runOpen": {"zh": "放开", "en": "Open"},
-  "AgentChannels.runOpenHint": {"zh": "同事提的要求它带着自己的技能、MCP、记忆和 Antumi 的工具直接去做，{how}。", "en": "What colleagues ask it goes and does with its own skills, MCP servers, memory and Antumi’s tools, {how}."},
+  "AgentChannels.runOpenHint": {"zh": "同事提的要求它带着自己的技能、MCP、记忆和 tutuLab 的工具直接去做，{how}。", "en": "What colleagues ask it goes and does with its own skills, MCP servers, memory and tutuLab’s tools, {how}."},
   "AgentChannels.runRequired": {"zh": "请选择这个接入锁死还是放开。", "en": "Choose whether this connection is locked down or open."},
-  "AgentChannels.confirmOpen": {"zh": "放开这个{platform}接入？你在这里允许的人说的话会直接驱动它：它带着自己的技能、MCP、记忆和 Antumi 的工具（包括带你登录状态的内置浏览器）去做，{how}。", "en": "Open this {platform} connection? What the people you let in here say drives it directly: it goes and does it with its own skills, MCP servers, memory and Antumi’s tools, the built-in browser with your logins among them, {how}."},
+  "AgentChannels.confirmOpen": {"zh": "放开这个{platform}接入？你在这里允许的人说的话会直接驱动它：它带着自己的技能、MCP、记忆和 tutuLab 的工具（包括带你登录状态的内置浏览器）去做，{how}。", "en": "Open this {platform} connection? What the people you let in here say drives it directly: it goes and does it with its own skills, MCP servers, memory and tutuLab’s tools, the built-in browser with your logins among them, {how}."},
   "AgentChannels.openConfirm": {"zh": "放开", "en": "Open"},
   "AgentChannels.openTimeout": {"zh": "放开时单次最长", "en": "Longest run when open"},
   "AgentChannels.openTimeoutFollow": {"zh": "跟随回答超时", "en": "Same as the answer limit"},
@@ -248,7 +248,7 @@ export const MESSAGES = {
   "ProfileEditor.usage": {"zh":"在哪里使用","en":"Where to use it"},
   "ProfileEditor.notEnabled": {"zh":"未启用","en":"Not enabled"},
   "ProfileEditor.connectionCount": {"zh":"{count} 个接入","en":"{count} {count, plural, one {connection} other {connections}}"},
-  "ProfileEditor.localAvailable": {"zh":"可在 Antumi 中使用","en":"Available in Antumi"},
+  "ProfileEditor.localAvailable": {"zh":"可在 tutuLab 中使用","en":"Available in tutuLab"},
   "ProfileEditor.platformOnly": {"zh":"仅用于聊天平台","en":"Chat platforms only"},
   "ProfileEditor.unsaved": {"zh":"有未保存的更改","en":"Unsaved changes"},
   "ProfileEditor.rerollAvatar": {"zh":"换一个","en":"Shuffle"},
@@ -415,7 +415,7 @@ export const MESSAGES = {
   "AutoInvestigation.profileUnavailable": {"zh": " · 不能用作中枢", "en": " · Cannot coordinate"},
   "AutoInvestigation.profileGone": {"zh": "已删除的智能体", "en": "Deleted agent"},
   "AutoInvestigation.note": {"zh": "提示词", "en": "Prompt"},
-  "AutoInvestigation.noteHint": {"zh": "告诉中枢每类事项怎么处理。怎么新建任务、怎么写结论，Antumi 会另外告诉它。", "en": "Tell the coordinator what to do with each kind of issue. Antumi tells it separately how to open tasks and report."},
+  "AutoInvestigation.noteHint": {"zh": "告诉中枢每类事项怎么处理。怎么新建任务、怎么写结论，tutuLab 会另外告诉它。", "en": "Tell the coordinator what to do with each kind of issue. tutuLab tells it separately how to open tasks and report."},
   "AutoInvestigation.noteReset": {"zh": "恢复默认", "en": "Restore default"},
   "AutoInvestigation.limit": {"zh": "每日处理上限", "en": "New issues per day"},
   "AutoInvestigation.connectionHint": {"zh": "来源恢复同步后开始自动处理，已有事项不自动执行。", "en": "Automation starts when source sync resumes. Existing issues are excluded."},
@@ -560,7 +560,7 @@ export const MESSAGES = {
   "SourceWriteback.dryRun": {"zh": "演练模式：照常分析，只记录会写到平台的内容，不真的写；期间不自动执行，也不跟进已交接的事项", "en": "Dry run: analyse as usual and record what would be written without writing it; work does not start automatically and handed-over issues are not followed"},
   "SourceWriteback.sharedCounts": {"zh": "事项同时分配给别人时，也算归我（否则只发评论、不改状态）", "en": "Count an issue assigned to me and others as mine (otherwise it is only commented on)"},
   "SourceWriteback.askOnIssue": {"zh": "缺信息时在事项上提问", "en": "Ask on the issue when information is missing"},
-  "SourceWriteback.askOnIssueHint": {"zh": "事项自动化的 Agent 缺信息时，Antumi 在事项上提问并 @报告人；报告人、被 @ 的人或下面列出的人回复后，原会话接着做。每轮最多问 3 次，72 小时没有回复就转给你。", "en": "When an automated Agent is missing information, Antumi asks on the issue and mentions its reporter. Once the reporter, someone mentioned, or someone listed below replies, the conversation carries on. At most 3 questions a round; after 72 hours without a reply it comes to you."},
+  "SourceWriteback.askOnIssueHint": {"zh": "事项自动化的 Agent 缺信息时，tutuLab 在事项上提问并 @报告人；报告人、被 @ 的人或下面列出的人回复后，原会话接着做。每轮最多问 3 次，72 小时没有回复就转给你。", "en": "When an automated Agent is missing information, tutuLab asks on the issue and mentions its reporter. Once the reporter, someone mentioned, or someone listed below replies, the conversation carries on. At most 3 questions a round; after 72 hours without a reply it comes to you."},
   "SourceWriteback.asking": {"zh": "在事项上提问", "en": "Asks on the issue"},
   "SourceWriteback.responders": {"zh": "回复也能唤醒 Agent 的人", "en": "Others whose replies wake the Agent"},
   "SourceWriteback.respondersHint": {"zh": "按平台上的用户 ID 认人，和插件报告的处理人 ID 是同一种。也可以在「评论更新」的评论上添加。", "en": "Matched by the tracker’s user ID, the same kind the plugin reports for assignees. You can also add someone from a comment in comment updates."},
@@ -655,7 +655,7 @@ export const MESSAGES = {
   "ChatVisualization.sendPrompt": {"zh": "将预览中的这条消息发送给 Agent？", "en": "Send this message from the preview to the Agent?"},
   "PluginPage.loading": {"zh": "正在打开页面…", "en": "Opening the page…"},
   "PluginPage.failed": {"zh": "页面打不开：{message}", "en": "The page could not open: {message}"},
-  "PluginPage.unavailable": {"zh": "当前桌面端无法显示插件页面，请更新 Antumi。", "en": "This app cannot show plugin pages. Update Antumi."},
+  "PluginPage.unavailable": {"zh": "当前桌面端无法显示插件页面，请更新 tutuLab。", "en": "This app cannot show plugin pages. Update tutuLab."},
   "PluginPage.retry": {"zh": "重试", "en": "Retry"},
   "PluginPage.heldInBackground": {"zh": "页面在后台时暂停了这次请求，请重试", "en": "This request was paused while the page was in the background; try again"},
   "ProjectIconStyle.label": {"zh": "项目图标", "en": "Project icons"},
@@ -672,7 +672,7 @@ export const MESSAGES = {
   "ProjectColor.red": {"zh": "红色", "en": "Red"},
   "ProjectColor.pink": {"zh": "粉色", "en": "Pink"},
   "ProjectColor.purple": {"zh": "紫色", "en": "Purple"},
-  "MarkdownTheme.communityAvailable": {"zh": "以下主题由作者通过项目 PR 提交，审核后随 Antumi 版本发布，安装后可离线使用。", "en": "These themes are contributed by PR, reviewed, and included in Antumi releases. Installed themes work offline."},
+  "MarkdownTheme.communityAvailable": {"zh": "以下主题由作者通过项目 PR 提交，审核后随 tutuLab 版本发布，安装后可离线使用。", "en": "These themes are contributed by PR, reviewed, and included in tutuLab releases. Installed themes work offline."},
   "MarkdownTheme.contribute": {"zh": "提交社区主题", "en": "Contribute a theme"},
   "MarkdownTheme.update": {"zh": "更新并使用", "en": "Update and use"},
   "MarkdownTheme.useInstalled": {"zh": "使用已安装主题", "en": "Use installed theme"},
@@ -708,10 +708,10 @@ export const MESSAGES = {
   "MarkdownTheme.removeConfirm": {"zh": "移除主题「{name}」？正在使用时会回到默认主题。", "en": "Remove “{name}”? If active, the default theme will be used."},
   "MarkdownTheme.saved": {"zh": "主题已保存并应用。", "en": "Theme saved and applied."},
   "MarkdownTheme.libraryFull": {"zh": "最多保存 {count} 款主题，请先移除不再使用的主题。", "en": "You can save up to {count} themes. Remove an unused theme first."},
-  "MarkdownTheme.importError": {"zh": "无法导入：请选择 64 KB 以内的 CSS 或 Antumi 主题 JSON，检查格式及样式规则。", "en": "Import failed. Choose a CSS or Antumi theme JSON file under 64 KB and check its format and style rules."},
+  "MarkdownTheme.importError": {"zh": "无法导入：请选择 64 KB 以内的 CSS 或 tutuLab 主题 JSON，检查格式及样式规则。", "en": "Import failed. Choose a CSS or tutuLab theme JSON file under 64 KB and check its format and style rules."},
   "MarkdownTheme.communityHint": {"zh": "暂无社区主题。可以自行创建主题，或导入自己选择的 CSS / 主题文件。", "en": "No community themes yet. Create your own theme or import a CSS or theme file of your choice."},
   "MarkdownTheme.draftHint": {"zh": "正在实时预览草稿；保存后才会应用到聊天回复、计划和文件预览。", "en": "The preview shows your draft. Replies, plans, and file previews change only after saving."},
-  "MarkdownTheme.cssHint": {"zh": "主题仅调整配色与装饰。字体、字号、行高、内容宽度和缩放声明会被忽略；段距使用统一阅读设置。支持深浅模式 @media，背景和正文沿用 Antumi 配色。", "en": "Themes change colors and decoration only. Font family, font size, line height, width, and transforms are ignored; paragraph spacing follows reading settings. Light/dark @media rules are supported. Background and body text follow Antumi."},
+  "MarkdownTheme.cssHint": {"zh": "主题仅调整配色与装饰。字体、字号、行高、内容宽度和缩放声明会被忽略；段距使用统一阅读设置。支持深浅模式 @media，背景和正文沿用 tutuLab 配色。", "en": "Themes change colors and decoration only. Font family, font size, line height, width, and transforms are ignored; paragraph spacing follows reading settings. Light/dark @media rules are supported. Background and body text follow tutuLab."},
   "MarkdownTheme.cssError": {"zh": "样式未应用：{reason}。不支持外部资源、定位、脚本或导入规则。", "en": "Style not applied: {reason}. External resources, positioning, scripts and import rules are unsupported."},
   "MarkdownTheme.invalidFields": {"zh": "请检查主题名称、颜色和 CSS。", "en": "Check the theme name, colors, and CSS."},
   "MarkdownTheme.description": {"zh": "统一聊天回复、计划和文件预览的配色与装饰，阅读设置保持不变。", "en": "Use the same colors and decoration for replies, plans, and file previews without changing reading settings."},
@@ -843,42 +843,42 @@ export const MESSAGES = {
   "KeyboardShortcuts.noResults": {"zh": "没有匹配的快捷键。", "en": "No matching shortcuts."},
   "KeyboardShortcuts.recordingHint": {"zh": "正在修改「{action}」，按 Esc 取消。", "en": "Recording “{action}”. Press Esc to cancel."},
   "KeyboardShortcuts.cancel": {"zh": "取消录入", "en": "Cancel recording"},
-  "antumiTools.profileList": {"zh": "查看智能体配置", "en": "List agent profiles"},
-  "antumiTools.profileCreate": {"zh": "创建智能体", "en": "Create agent"},
-  "antumiTools.profileUpdate": {"zh": "修改智能体", "en": "Update agent"},
-  "antumiTools.squadList": {"zh": "查看团队配置", "en": "List teams"},
-  "antumiTools.squadCreate": {"zh": "创建团队", "en": "Create team"},
-  "antumiTools.squadUpdate": {"zh": "修改团队", "en": "Update team"},
-  "antumiTools.scheduleList": {"zh": "查看预约", "en": "List schedules"},
-  "antumiTools.scheduleCreate": {"zh": "创建预约", "en": "Create schedule"},
-  "antumiTools.scheduleUpdate": {"zh": "修改预约", "en": "Update schedule"},
-  "antumiTools.routineList": {"zh": "查看例程", "en": "List routines"},
-  "antumiTools.routineCreate": {"zh": "创建例程", "en": "Create routine"},
-  "antumiTools.routineUpdate": {"zh": "修改例程", "en": "Update routine"},
-  "antumiTools.skillList": {"zh": "查看技能", "en": "List skills"},
-  "antumiTools.skillSearch": {"zh": "搜索技能", "en": "Search skills"},
-  "antumiTools.skillInstall": {"zh": "安装技能", "en": "Install skills"},
-  "antumiTools.skillSetActivation": {"zh": "设置技能启用范围", "en": "Set skill activation"},
-  "antumiTools.commandList": {"zh": "查看聊天命令", "en": "List chat commands"},
-  "antumiTools.commandCreate": {"zh": "创建聊天命令", "en": "Create chat command"},
-  "antumiTools.commandUpdate": {"zh": "修改聊天命令", "en": "Update chat command"},
-  "antumiTools.agentList": {"zh": "查看可委派智能体", "en": "List callable agents"},
-  "antumiTools.agentDispatch": {"zh": "委派智能体", "en": "Delegate to agent"},
-  "antumiTools.agentStatus": {"zh": "查看委派进度", "en": "Check delegations"},
-  "antumiTools.agentCancel": {"zh": "取消委派", "en": "Cancel delegation"},
-  "antumiTools.agentResume": {"zh": "继续委派", "en": "Resume delegation"},
-  "antumiTools.agentSteer": {"zh": "转达给委派成员", "en": "Pass on to delegated member"},
-  "antumiTools.agentReply": {"zh": "回答委派成员", "en": "Answer delegated member"},
-  "antumiTools.agentAskCaller": {"zh": "向主会话提问", "en": "Ask the caller"},
-  "antumiTools.taskDispatch": {"zh": "派出任务", "en": "Hand out a task"},
-  "antumiTools.taskStatus": {"zh": "查看派出的任务", "en": "Check handed-out tasks"},
-  "antumiTools.taskMessage": {"zh": "给任务发后续要求", "en": "Follow up on a task"},
-  "antumiTools.taskCancel": {"zh": "取消派出的任务", "en": "Cancel a handed-out task"},
-  "antumiTools.workList": {"zh": "查看手上的活", "en": "Check work on hand"},
-  "antumiTools.squadRoster": {"zh": "查看团队成员", "en": "View team roster"},
-  "antumiTools.squadDispatch": {"zh": "分派团队工作", "en": "Assign team work"},
-  "antumiTools.squadFinish": {"zh": "提交团队成果", "en": "Submit team result"},
-  "antumiTools.resultCount": {"zh": "{count} 项", "en": "{count} {count, plural, one {result} other {results}}"},
+  "tutulabTools.profileList": {"zh": "查看智能体配置", "en": "List agent profiles"},
+  "tutulabTools.profileCreate": {"zh": "创建智能体", "en": "Create agent"},
+  "tutulabTools.profileUpdate": {"zh": "修改智能体", "en": "Update agent"},
+  "tutulabTools.squadList": {"zh": "查看团队配置", "en": "List teams"},
+  "tutulabTools.squadCreate": {"zh": "创建团队", "en": "Create team"},
+  "tutulabTools.squadUpdate": {"zh": "修改团队", "en": "Update team"},
+  "tutulabTools.scheduleList": {"zh": "查看预约", "en": "List schedules"},
+  "tutulabTools.scheduleCreate": {"zh": "创建预约", "en": "Create schedule"},
+  "tutulabTools.scheduleUpdate": {"zh": "修改预约", "en": "Update schedule"},
+  "tutulabTools.routineList": {"zh": "查看例程", "en": "List routines"},
+  "tutulabTools.routineCreate": {"zh": "创建例程", "en": "Create routine"},
+  "tutulabTools.routineUpdate": {"zh": "修改例程", "en": "Update routine"},
+  "tutulabTools.skillList": {"zh": "查看技能", "en": "List skills"},
+  "tutulabTools.skillSearch": {"zh": "搜索技能", "en": "Search skills"},
+  "tutulabTools.skillInstall": {"zh": "安装技能", "en": "Install skills"},
+  "tutulabTools.skillSetActivation": {"zh": "设置技能启用范围", "en": "Set skill activation"},
+  "tutulabTools.commandList": {"zh": "查看聊天命令", "en": "List chat commands"},
+  "tutulabTools.commandCreate": {"zh": "创建聊天命令", "en": "Create chat command"},
+  "tutulabTools.commandUpdate": {"zh": "修改聊天命令", "en": "Update chat command"},
+  "tutulabTools.agentList": {"zh": "查看可委派智能体", "en": "List callable agents"},
+  "tutulabTools.agentDispatch": {"zh": "委派智能体", "en": "Delegate to agent"},
+  "tutulabTools.agentStatus": {"zh": "查看委派进度", "en": "Check delegations"},
+  "tutulabTools.agentCancel": {"zh": "取消委派", "en": "Cancel delegation"},
+  "tutulabTools.agentResume": {"zh": "继续委派", "en": "Resume delegation"},
+  "tutulabTools.agentSteer": {"zh": "转达给委派成员", "en": "Pass on to delegated member"},
+  "tutulabTools.agentReply": {"zh": "回答委派成员", "en": "Answer delegated member"},
+  "tutulabTools.agentAskCaller": {"zh": "向主会话提问", "en": "Ask the caller"},
+  "tutulabTools.taskDispatch": {"zh": "派出任务", "en": "Hand out a task"},
+  "tutulabTools.taskStatus": {"zh": "查看派出的任务", "en": "Check handed-out tasks"},
+  "tutulabTools.taskMessage": {"zh": "给任务发后续要求", "en": "Follow up on a task"},
+  "tutulabTools.taskCancel": {"zh": "取消派出的任务", "en": "Cancel a handed-out task"},
+  "tutulabTools.workList": {"zh": "查看手上的活", "en": "Check work on hand"},
+  "tutulabTools.squadRoster": {"zh": "查看团队成员", "en": "View team roster"},
+  "tutulabTools.squadDispatch": {"zh": "分派团队工作", "en": "Assign team work"},
+  "tutulabTools.squadFinish": {"zh": "提交团队成果", "en": "Submit team result"},
+  "tutulabTools.resultCount": {"zh": "{count} 项", "en": "{count} {count, plural, one {result} other {results}}"},
   "ChatCommandSettings.emptyTitle": {"zh": "把常用提示词存成命令", "en": "Turn frequent prompts into commands"},
   "ChatCommandSettings.emptyHint": {"zh": "创建后，在聊天输入框输入 / 即可选用；提示词填入后可编辑，再决定发送。", "en": "Create a command, then type / in the composer to use it. Edit the expanded prompt before sending."},
   "ChatCommandSettings.startFromExample": {"zh": "从示例开始", "en": "Start with an example"},
@@ -902,13 +902,13 @@ export const MESSAGES = {
   "ChatCommandSettings.deleteNamed": {"zh": "删除 /{name}？之后将无法从输入框选用。", "en": "Delete /{name}? It will no longer be available in the composer."},
   "SkillsSettingsSection.emptyTitle": {"zh": "为 Agent 安装技能", "en": "Install skills for your agents"},
   "SkillsSettingsSection.localTab": {"zh": "本机技能", "en": "On this machine"},
-  "SkillsSettingsSection.localIntro": {"zh": "Agent 自己会从这些目录加载技能，不经过 Antumi；在这里只能查看，增删请直接改目录。悬停技能名可看说明。", "en": "Agents load these skills from their own folders, without Antumi. They are shown here only; add or remove them in the folders. Hover a name for what it does."},
+  "SkillsSettingsSection.localIntro": {"zh": "Agent 自己会从这些目录加载技能，不经过 tutuLab；在这里只能查看，增删请直接改目录。悬停技能名可看说明。", "en": "Agents load these skills from their own folders, without tutuLab. They are shown here only; add or remove them in the folders. Hover a name for what it does."},
   "SkillsSettingsSection.localRefresh": {"zh": "刷新", "en": "Refresh"},
   "SkillsSettingsSection.localLoading": {"zh": "正在读取本机技能……", "en": "Reading the skills on this machine…"},
   "SkillsSettingsSection.localEmpty": {"zh": "Agent 的全局技能目录里还没有技能。", "en": "The agents' own skill folders hold no skills yet."},
   "SkillsSettingsSection.localCount": {"zh": "{count} 个技能", "en": "{count} skills"},
   "SkillsSettingsSection.localLoadedBy": {"zh": "{value1} 会加载", "en": "Loaded by {value1}"},
-  "SkillsSettingsSection.localSameName": {"zh": "{value1}：Antumi 也给 {value2} 启用了同名技能，Agent 里会有两个。", "en": "{value1}: Antumi also enables a skill of this name for {value2}, which then has two."},
+  "SkillsSettingsSection.localSameName": {"zh": "{value1}：tutuLab 也给 {value2} 启用了同名技能，Agent 里会有两个。", "en": "{value1}: tutuLab also enables a skill of this name for {value2}, which then has two."},
   "SkillsSettingsSection.emptyHint": {"zh": "选择上方安装入口，将技能提供给兼容的 Agent。", "en": "Choose an installation tab above to make skills available to compatible agents."},
   "SkillsSettingsSection.filterInstalled": {"zh": "搜索仓库或已安装技能", "en": "Search repositories or installed skills"},
   "SkillsSettingsSection.filteredCount": {"zh": "显示 {count} / {total} 个仓库", "en": "Showing {count} of {total} repositories"},
@@ -1016,7 +1016,7 @@ export const MESSAGES = {
   "AgentTemplates.developHint": {"zh":"委派时沿用主会话的权限模式，与同一目录的其他修改串行。","en":"Delegated work runs in the calling conversation's permission mode, one edit at a time in the same directories."},
   "AgentTemplates.developModeHint": {"zh":"委派时按这里选的权限工作，不论主会话是什么模式；主会话只读或在规划时仍只读。与同一目录的其他修改串行。","en":"Delegated work runs in the permission chosen here, whatever the calling conversation's mode, and stays read-only when that conversation is read-only or planning. One edit at a time in the same directories."},
   "AgentTemplates.developBypassHint": {"zh":"任何会话委派给它的工作都什么都不问、不受沙箱限制，可以运行任何命令、修改项目之外的文件。只在你信任它会收到的任务时选择；主会话只读或在规划时仍只读。","en":"Work any conversation delegates to it asks nothing and runs unsandboxed: it can run any command and change files outside the project. Choose this only if you trust the work it will get. It stays read-only when the calling conversation is read-only or planning."},
-  "AgentTemplates.toolsHint": { "zh": "只管 Antumi 附加的；外部智能体自己配置的仍会加载。", "en": "Only what Antumi adds; the external agent’s own configuration still loads." },
+  "AgentTemplates.toolsHint": { "zh": "只管 tutuLab 附加的；外部智能体自己配置的仍会加载。", "en": "Only what tutuLab adds; the external agent’s own configuration still loads." },
   "AgentTemplates.example": {"zh":"例如：{example}","en":"Example: {example}"},
   "AgentTemplates.contextInstructions": {"zh":"先读取适用的仓库指令，围绕调用者给出的目标、文件范围和验收要求工作。\n如果本次是被委派的子任务，不假定自己拥有主会话的聊天历史。信息不足但可以安全继续时明确记录假设；缺失信息会影响目标、授权、环境或结论正确性时，返回“缺少必要信息”及最小所需信息，不猜测、不反复提问等待。直接作为主会话使用时可以正常澄清需求。权限审批仍须遵守。","en":"Read applicable repository instructions first. Work within the caller’s goal, file scope, and acceptance criteria.\nFor a delegated task, do not assume access to the main conversation’s history. If it is safe to proceed, state assumptions. If missing information affects the goal, authorization, environment, or correctness, return “Missing required information” and the minimum information needed. Do not guess or wait on repeated questions. In a direct conversation, clarify requirements normally. Always follow approval requirements."},
   "AgentTemplates.readOnlyInstructions": {"zh":"只读分析：不修改文件、数据、配置或部署状态，不提交、不推送。仅运行已确认不会产生持久变更的命令；测试、构建和类型检查都不默认视为只读。工具、网络或权限不足时说明限制，不绕过审批。","en":"Read-only analysis: do not modify files, data, configuration, or deployments; do not commit or push. Run only commands known not to make persistent changes. Tests, builds, and type checks are not inherently read-only. State tool, network, or permission limits rather than bypassing approvals."},
@@ -1123,7 +1123,7 @@ export const MESSAGES = {
   "AgentProfiles.expertise": {"zh": "擅长的工作与调用时机", "en": "Expertise and when to call"},
   "AgentProfiles.instructions": {"zh": "工作指令", "en": "Instructions"},
   "AgentProfiles.engine": {"zh": "外部智能体", "en": "External agent"},
-  "AgentProfiles.engineOwnMemory": {"zh": "{agent} 自己攒下的记忆在智能体运行时仍会带上，Antumi 关不掉；智能体的记忆以「记忆」里的为准。", "en": "{agent} brings the memory it keeps by itself into the agent’s runs, which Antumi cannot turn off; the agent’s own memory is what its Memory section holds."},
+  "AgentProfiles.engineOwnMemory": {"zh": "{agent} 自己攒下的记忆在智能体运行时仍会带上，tutuLab 关不掉；智能体的记忆以「记忆」里的为准。", "en": "{agent} brings the memory it keeps by itself into the agent’s runs, which tutuLab cannot turn off; the agent’s own memory is what its Memory section holds."},
   "AgentProfiles.allowEdits": {"zh": "允许修改文件", "en": "Allow file edits"},
   "AgentProfiles.inWorktree": {"zh": "在独立 worktree 里做", "en": "Work in its own worktree"},
   "AgentProfiles.inWorktreeHint": {"zh": "从当前提交拉出分支，和主会话互不阻塞；做完要你或主会话合并。项目须已提交所有改动。", "en": "Branches from the current commit and runs beside this conversation; you or the main agent merge it afterwards. The project must have no uncommitted changes."},
@@ -1199,8 +1199,8 @@ export const MESSAGES = {
   "AgentProfiles.cancelled": {"zh": "已取消", "en": "Cancelled"},
   "WechatRemote.title": {"zh": "微信远程", "en": "WeChat remote"},
   "WechatRemote.connection": {"zh": "个人微信", "en": "Personal WeChat"},
-  "WechatRemote.description": {"zh": "在微信里给绑定的对话发消息或查看状态。使用期间需要保持 Antumi 后端在线。", "en": "Message a bound conversation or check its status from WeChat. The Antumi backend must be online."},
-  "WechatRemote.usage": {"zh": "打开微信机器人私聊，发送 /status 开始，发送 /help 查看用法。使用期间保持 Antumi 后端在线。", "en": "Open the WeChat bot chat and send /status to get started or /help to see the commands. Keep the Antumi backend online."},
+  "WechatRemote.description": {"zh": "在微信里给绑定的对话发消息或查看状态。使用期间需要保持 tutuLab 后端在线。", "en": "Message a bound conversation or check its status from WeChat. The tutuLab backend must be online."},
+  "WechatRemote.usage": {"zh": "打开微信机器人私聊，发送 /status 开始，发送 /help 查看用法。使用期间保持 tutuLab 后端在线。", "en": "Open the WeChat bot chat and send /status to get started or /help to see the commands. Keep the tutuLab backend online."},
   "WechatRemote.account": {"zh": "配对账号", "en": "Account pairing"},
   "WechatRemote.scan": {"zh": "扫码配对", "en": "Pair with QR code"},
   "WechatRemote.qr": {"zh": "微信远程配对二维码", "en": "WeChat remote pairing QR code"},
@@ -1250,13 +1250,13 @@ export const MESSAGES = {
   "WechatRemote.error.limited": {"zh": "微信暂时限制了请求，稍后重试", "en": "WeChat is rate limiting requests. Try again shortly."},
   "WechatRemote.error.rejected": {"zh": "微信拒绝了请求，请重新扫码", "en": "WeChat rejected the request. Pair again."},
   "MobileSettings.title": {"zh": "手机", "en": "Phone"},
-  "MobileSettings.description": {"zh": "从 Antumi 手机 App 或个人微信访问此电脑上的会话。", "en": "Access conversations on this computer from the Antumi mobile app or personal WeChat."},
+  "MobileSettings.description": {"zh": "从 tutuLab 手机 App 或个人微信访问此电脑上的会话。", "en": "Access conversations on this computer from the tutuLab mobile app or personal WeChat."},
   "MobileSettings.loading": {"zh": "正在读取…", "en": "Loading…"},
   "MobileSettings.allow": {"zh": "允许手机连接", "en": "Allow phones to connect"},
-  "MobileSettings.allowDescription": {"zh": "打开后，已配对的 Antumi 手机 App 可以通过局域网、Tailscale 或配置的中转连接。", "en": "Allows paired Antumi mobile apps to connect over the local network, Tailscale, or a configured relay."},
+  "MobileSettings.allowDescription": {"zh": "打开后，已配对的 tutuLab 手机 App 可以通过局域网、Tailscale 或配置的中转连接。", "en": "Allows paired tutuLab mobile apps to connect over the local network, Tailscale, or a configured relay."},
   "MobileSettings.state": {"zh": "状态", "en": "Status"},
   "MobileSettings.addresses": {"zh": "手机会尝试这些地址：{addresses}", "en": "Phones try these addresses: {addresses}"},
-  "MobileSettings.noAddresses": {"zh": "没有找到直连地址。已配置 Antumi 中转的手机仍可通过中转连接。", "en": "No direct address found. Phones with Antumi bridge configured can still connect through the bridge."},
+  "MobileSettings.noAddresses": {"zh": "没有找到直连地址。已配置 tutuLab 中转的手机仍可通过中转连接。", "en": "No direct address found. Phones with tutuLab bridge configured can still connect through the bridge."},
   "MobileSettings.running": {"zh": "正在监听端口 {port}", "en": "Listening on port {port}"},
   "MobileSettings.starting": {"zh": "正在启动…", "en": "Starting…"},
   "MobileSettings.portInUse": {"zh": "端口 {port} 被占用，请换一个端口", "en": "Port {port} is in use. Pick another port."},
@@ -1270,7 +1270,7 @@ export const MESSAGES = {
   "MobileSettings.extraHostsTooMany": {"zh": "最多 {max} 个地址", "en": "At most {max} addresses"},
   "MobileSettings.ways": {"zh": "连接方式", "en": "How phones connect"},
   "MobileSettings.wifiTab": {"zh": "局域网", "en": "Local network"},
-  "MobileSettings.bridgeTab": {"zh": "Antumi 中转", "en": "Antumi bridge"},
+  "MobileSettings.bridgeTab": {"zh": "tutuLab 中转", "en": "tutuLab bridge"},
   "MobileSettings.wifi": {"zh": "局域网地址", "en": "Local network addresses"},
   "MobileSettings.wifiDescription": {"zh": "手机和电脑连着同一个 Wi‑Fi 就能用，不用设置。", "en": "Works whenever the phone is on the same Wi‑Fi as this computer. Nothing to set up."},
   "MobileSettings.wifiNone": {"zh": "没找到局域网地址", "en": "No local address found"},
@@ -1297,7 +1297,7 @@ export const MESSAGES = {
   "MobileSettings.relayDownloading": {"zh": "正在下载 wireproxy，只在第一次用时下载，约 4MB…", "en": "Downloading wireproxy, once only, about 4 MB…"},
   "MobileSettings.relayConnected": {"zh": "已连上服务器，{ago}握手", "en": "Connected to the server, last handshake {ago}"},
   "MobileSettings.relayWaiting": {"zh": "正在连接服务器……一直连不上的话，检查脚本是否执行成功、UDP {port} 是否已放行。", "en": "Connecting to the server… If it stays like this, check that the script ran and that UDP {port} is allowed."},
-  "MobileSettings.relayUnsupported": {"zh": "这个系统还不支持 WireGuard，可以改用 Antumi 中转。", "en": "WireGuard is not available on this system yet. Antumi bridge is available as an alternative."},
+  "MobileSettings.relayUnsupported": {"zh": "这个系统还不支持 WireGuard，可以改用 tutuLab 中转。", "en": "WireGuard is not available on this system yet. tutuLab bridge is available as an alternative."},
   "MobileSettings.relayDownloadFailed": {"zh": "下载 wireproxy 失败。确认能访问 GitHub 后点重试。", "en": "Could not download wireproxy. Check that GitHub is reachable, then retry."},
   "MobileSettings.relayExited": {"zh": "wireproxy 退出了，正在重新启动：{error}", "en": "wireproxy stopped and is restarting: {error}"},
   "MobileSettings.relayRetry": {"zh": "重试", "en": "Retry"},
@@ -1309,11 +1309,11 @@ export const MESSAGES = {
   "MobileSettings.relayChangeServer": {"zh": "更换服务器", "en": "Change server"},
   "MobileSettings.relayRemove": {"zh": "停用", "en": "Turn off"},
   "MobileSettings.relayRemoveConfirm": {"zh": "停用 WireGuard？这台电脑上的 WireGuard 密钥会删掉，手机上的 WireGuard 配置随之失效；服务器上的 WireGuard 不会动。", "en": "Turn off WireGuard? Deleting the keys on this computer also disables the phone’s tunnel. The server keeps its configuration."},
-  "MobileSettings.bridge": {"zh": "自己的服务器（Antumi 中转）", "en": "Your own server (Antumi bridge)"},
-  "MobileSettings.bridgeDescription": {"zh": "在你的服务器上装一个 Antumi 中转，手机经它连回这台电脑。手机上不用装别的，走 TCP，也不占手机的 VPN。", "en": "Install an Antumi bridge on your server, and the phone reaches this computer through it. Nothing else to install on the phone; it runs over TCP and leaves the phone's VPN free."},
+  "MobileSettings.bridge": {"zh": "自己的服务器（tutuLab 中转）", "en": "Your own server (tutuLab bridge)"},
+  "MobileSettings.bridgeDescription": {"zh": "在你的服务器上装一个 tutuLab 中转，手机经它连回这台电脑。手机上不用装别的，走 TCP，也不占手机的 VPN。", "en": "Install an tutuLab bridge on your server, and the phone reaches this computer through it. Nothing else to install on the phone; it runs over TCP and leaves the phone's VPN free."},
   "MobileSettings.bridgeNoServer": {"zh": "没有服务器的话，点「设置」看怎么用作者的中转。", "en": " No server? Click Set up to see how to use the author's."},
   "MobileSettings.bridgeAuthor": {"zh": "没有服务器？用作者的中转", "en": "No server? Use the author's bridge"},
-  "MobileSettings.bridgeAuthorDescription": {"zh": "加作者微信 {wechat}（注明 Antumi），拿到地址后跳过第 1 步，直接填在第 2 步。作者的中转由大家共用，带宽有限，不保证一直可用。", "en": "Add the author on WeChat, {wechat} (mention Antumi), for its address; then skip step 1 and enter it in step 2. It is shared by everyone who uses it, has limited bandwidth, and may not always be up."},
+  "MobileSettings.bridgeAuthorDescription": {"zh": "加作者微信 {wechat}（注明 tutuLab），拿到地址后跳过第 1 步，直接填在第 2 步。作者的中转由大家共用，带宽有限，不保证一直可用。", "en": "Add the author on WeChat, {wechat} (mention tutuLab), for its address; then skip step 1 and enter it in step 2. It is shared by everyone who uses it, has limited bandwidth, and may not always be up."},
   "MobileSettings.bridgeCopyWechat": {"zh": "复制微信号", "en": "Copy WeChat ID"},
   "MobileSettings.bridgeStep1": {"zh": "1. 在服务器上安装中转", "en": "1. Install the bridge on your server"},
   "MobileSettings.bridgeStep1Description": {"zh": "复制后用 root 登录 Linux 服务器粘贴执行，它会装好 Node.js 和中转，设成开机自动启动。再到云控制台的防火墙或安全组放行 TCP {port}。", "en": "Paste it into a root shell on a Linux server: it installs Node.js and the bridge and starts it at boot. Then allow TCP {port} in your cloud provider's firewall or security group."},
@@ -1326,9 +1326,9 @@ export const MESSAGES = {
   "MobileSettings.bridgeOff": {"zh": "打开「允许手机连接」后自动连接中转。", "en": "Connects to the bridge once “Allow phones to connect” is on."},
   "MobileSettings.bridgeConnecting": {"zh": "正在连接中转……一直连不上的话，检查脚本是否执行成功、TCP 端口是否已放行。", "en": "Connecting to the bridge… If it stays like this, check that the script ran and the TCP port is allowed."},
   "MobileSettings.bridgeConnected": {"zh": "已连上中转 {address}", "en": "Connected to the bridge at {address}"},
-  "MobileSettings.bridgeWrongSecret": {"zh": "这个中转已经认了另一台电脑的身份。停用后重新设置，或在服务器上删掉 /var/lib/antumi-bridge 后重启中转。", "en": "This bridge already knows another identity for this computer. Turn it off and set it up again, or delete /var/lib/antumi-bridge on the server and restart the bridge."},
+  "MobileSettings.bridgeWrongSecret": {"zh": "这个中转已经认了另一台电脑的身份。停用后重新设置，或在服务器上删掉 /var/lib/tutulab-bridge 后重启中转。", "en": "This bridge already knows another identity for this computer. Turn it off and set it up again, or delete /var/lib/tutulab-bridge on the server and restart the bridge."},
   "MobileSettings.bridgeFailed": {"zh": "连不上中转，正在重试：{error}", "en": "Cannot reach the bridge, retrying: {error}"},
-  "MobileSettings.bridgeRemoveConfirm": {"zh": "停用 Antumi 中转？手机将无法通过它连接这台电脑。服务器会保留中转服务。", "en": "Turn off Antumi bridge? Phones will lose access through this bridge. The service stays on the server."},
+  "MobileSettings.bridgeRemoveConfirm": {"zh": "停用 tutuLab 中转？手机将无法通过它连接这台电脑。服务器会保留中转服务。", "en": "Turn off tutuLab bridge? Phones will lose access through this bridge. The service stays on the server."},
   "MobileSettings.projectRoot": {"zh": "手机可选项目目录", "en": "Shared project folder"},
   "MobileSettings.projectRootDescription": {"zh": "允许可操作的手机在此目录及其子目录中新建会话。", "en": "Allow operating phones to start conversations in this folder and its subfolders."},
   "MobileSettings.stopSharing": {"zh": "取消共享", "en": "Stop sharing"},
@@ -1338,7 +1338,7 @@ export const MESSAGES = {
   "MobileSettings.save": {"zh": "保存", "en": "Save"},
   "MobileSettings.devices": {"zh": "设备", "en": "Devices"},
   "MobileSettings.addPhone": {"zh": "添加手机", "en": "Add a phone"},
-  "MobileSettings.addPhoneDescription": {"zh": "用 Antumi 手机端扫描二维码，再在这里核对确认码。", "en": "Scan the QR code with the Antumi phone app, then check the code here."},
+  "MobileSettings.addPhoneDescription": {"zh": "用 tutuLab 手机端扫描二维码，再在这里核对确认码。", "en": "Scan the QR code with the tutuLab phone app, then check the code here."},
   "MobileSettings.newCode": {"zh": "换一个码", "en": "New code"},
   "MobileSettings.noDevices": {"zh": "还没有配对的手机。", "en": "No phones paired yet."},
   "MobileSettings.qrLabel": {"zh": "配对二维码", "en": "Pairing QR code"},
@@ -1388,28 +1388,28 @@ export const MESSAGES = {
   "StorageSettings.automatic": {"zh": "自动清理", "en": "Automatic clearing"},
   "StorageSettings.automaticDescription": {"zh": "删除会话或任务时，会顺带删掉只有它用过的图片和粘贴的长文本。最近一周用过的附件不算没人用，免得删掉还没发出去的草稿里的图片。", "en": "Deleting a conversation or task also deletes images and long pastes only it used. Attachments used in the last week never count as unused, so pictures in drafts not yet sent are kept."},
   "SupportSettings.title": {"zh": "支持与反馈", "en": "Support & feedback"},
-  "SupportSettings.description": {"zh": "支持 Antumi、分享给朋友、查看项目地址、反馈问题与交流。", "en": "Support Antumi, share it with friends, visit the project, send feedback, and connect with the community."},
-  "SupportSettings.share": {"zh": "分享 Antumi", "en": "Share Antumi"},
-  "SupportSettings.shareDescription": {"zh": "觉得好用？推荐给朋友，让更多人认识 Antumi。", "en": "Enjoying Antumi? Recommend it to friends and help more people discover it."},
+  "SupportSettings.description": {"zh": "支持 tutuLab、分享给朋友、查看项目地址、反馈问题与交流。", "en": "Support tutuLab, share it with friends, visit the project, send feedback, and connect with the community."},
+  "SupportSettings.share": {"zh": "分享 tutuLab", "en": "Share tutuLab"},
+  "SupportSettings.shareDescription": {"zh": "觉得好用？推荐给朋友，让更多人认识 tutuLab。", "en": "Enjoying tutuLab? Recommend it to friends and help more people discover it."},
   "SupportSettings.copyShare": {"zh": "复制分享文案", "en": "Copy share text"},
-  "SupportSettings.shareText": {"zh": "Antumi（安图米）是一个开源的 AI 编程工作台，统一管理 Claude Code、Codex 等 Agent 的任务、会话与协作。\n\n如果你也同时用几个 AI 编程工具，推荐试试，让 Agent 协作起来，少切窗口、少搬上下文。\n\n项目地址：{url}", "en": "Antumi is an open-source AI coding workbench that brings tasks, conversations, and collaboration across Claude Code, Codex, and other agents into one place.\n\nIf you use several AI coding tools, try Antumi to let your agents work together with less window switching and context copying.\n\nProject: {url}"},
-  "SupportSettings.shareThanks": {"zh": "文案已复制，感谢你愿意分享 Antumi，让更多人发现它！", "en": "Text copied. Thank you for sharing Antumi and helping more people discover it!"},
+  "SupportSettings.shareText": {"zh": "tutuLab（图图实验室）是一个开源的 AI 编程工作台，统一管理 Claude Code、Codex 等 Agent 的任务、会话与协作。\n\n如果你也同时用几个 AI 编程工具，推荐试试，让 Agent 协作起来，少切窗口、少搬上下文。\n\n项目地址：{url}", "en": "tutuLab is an open-source AI coding workbench that brings tasks, conversations, and collaboration across Claude Code, Codex, and other agents into one place.\n\nIf you use several AI coding tools, try tutuLab to let your agents work together with less window switching and context copying.\n\nProject: {url}"},
+  "SupportSettings.shareThanks": {"zh": "文案已复制，感谢你愿意分享 tutuLab，让更多人发现它！", "en": "Text copied. Thank you for sharing tutuLab and helping more people discover it!"},
   "SupportSettings.shareFailed": {"zh": "复制失败，请重试。", "en": "Could not copy. Please try again."},
-  "SupportSettings.sponsor": {"zh": "赞助 Antumi", "en": "Sponsor Antumi"},
-  "SupportSettings.sponsorDescription": {"zh": "Antumi 免费开源。如果它帮到了你，欢迎赞助支持。赞助会用于 Antumi 的持续开发，包括中继服务，以及全端研发与证书。", "en": "Antumi is free and open source. If it helps you, consider sponsoring it. Sponsorship goes to Antumi's ongoing development, including relay services, plus development and certificates on every platform."},
+  "SupportSettings.sponsor": {"zh": "赞助 tutuLab", "en": "Sponsor tutuLab"},
+  "SupportSettings.sponsorDescription": {"zh": "tutuLab 免费开源。如果它帮到了你，欢迎赞助支持。赞助会用于 tutuLab 的持续开发，包括中继服务，以及全端研发与证书。", "en": "tutuLab is free and open source. If it helps you, consider sponsoring it. Sponsorship goes to tutuLab's ongoing development, including relay services, plus development and certificates on every platform."},
   "SupportSettings.openSponsor": {"zh": "扫码赞助", "en": "Scan to sponsor"},
   "SupportSettings.sponsorNote": {"zh": "用微信或支付宝扫码。留言写上昵称或 GitHub 账号，之后会在项目主页致谢。", "en": "Scan with WeChat or Alipay. Leave your nickname or GitHub username in the note and you will be thanked on the project page."},
   "SupportSettings.sponsorWechat": {"zh": "微信赞赏", "en": "WeChat Reward"},
-  "SupportSettings.sponsorWechatQr": {"zh": "Antumi 微信赞赏码", "en": "Antumi WeChat reward QR code"},
+  "SupportSettings.sponsorWechatQr": {"zh": "tutuLab 微信赞赏码", "en": "tutuLab WeChat reward QR code"},
   "SupportSettings.sponsorAlipay": {"zh": "支付宝", "en": "Alipay"},
-  "SupportSettings.sponsorAlipayQr": {"zh": "Antumi 支付宝收款码", "en": "Antumi Alipay QR code"},
+  "SupportSettings.sponsorAlipayQr": {"zh": "tutuLab 支付宝收款码", "en": "tutuLab Alipay QR code"},
   "SupportSettings.feedback": {"zh": "问题反馈", "en": "Feedback"},
   "SupportSettings.feedbackDescription": {"zh": "报告问题或提出建议，在 GitHub Issues 中跟进。", "en": "Report a problem or suggest an improvement on GitHub Issues."},
   "SupportSettings.openFeedback": {"zh": "提交反馈", "en": "Submit feedback"},
   "SupportSettings.name": {"zh": "关于名字", "en": "The name"},
-  "SupportSettings.nameDescription": {"zh": "Antumi（安图米）是受 ant（蚂蚁）启发的自造词。单只蚂蚁很小，合力却能完成大活。Antumi 把不同的 AI 编程 Agent 集中到同一个工作台，让任务分头推进，进度和成果都看得清楚。图标上那只小蚂蚁就是它：触角之间连着一串光点，像几个 Agent 接在一起干活。", "en": "Antumi is a coined word inspired by \"ant\". One ant is small; together they move things far bigger than themselves. Antumi brings different AI coding agents onto one workbench so work moves forward in parallel while progress and results stay visible. The little ant on the app icon is it: a string of lights between its antennae, like agents linked up to work together."},
+  "SupportSettings.nameDescription": {"zh": "tutuLab（图图实验室）的名字由 tutu 和 lab（实验室）组成。tutuLab 把不同的 AI 编程 Agent 集中到同一个工作台，让任务分头推进，进度和成果都看得清楚。图标上那只小蚂蚁就是它：触角之间连着一串光点，像几个 Agent 接在一起干活。", "en": "tutuLab comes from tutu and lab. tutuLab brings different AI coding agents onto one workbench so work moves forward in parallel while progress and results stay visible. The little ant on the app icon is it: a string of lights between its antennae, like agents linked up to work together."},
   "SupportSettings.community": {"zh": "交流", "en": "Community"},
-  "SupportSettings.communityDescription": {"zh": "微信扫码加作者好友，备注 Antumi，拉你进交流群。", "en": "Scan with WeChat to add the author, mention Antumi, and you'll be invited to the community group."},
+  "SupportSettings.communityDescription": {"zh": "微信扫码加作者好友，备注 tutuLab，拉你进交流群。", "en": "Scan with WeChat to add the author, mention tutuLab, and you'll be invited to the community group."},
   "SupportSettings.wechatQr": {"zh": "作者微信二维码", "en": "The author's WeChat QR code"},
   "ProjectStar.title": {"zh": "给个star鼓励下吧", "en": "Give us a star!"},
   "ProjectStar.thanks": {"zh": "感谢您的支持！", "en": "Thanks for your support!"},
@@ -1470,7 +1470,7 @@ export const MESSAGES = {
   "Readiness.disabled": {"zh": "Agent 已停用，请先启用", "en": "Agent disabled; enable it first"},
   "Readiness.missing": {"zh": "尚未安装 Agent", "en": "Agent not installed"},
   "Readiness.cli-missing": {"zh": "已发现桌面应用，还需要安装 Agent CLI", "en": "Desktop app found; the agent CLI is still required"},
-  "Readiness.incompatible-version": {"zh": "当前版本与 Antumi 不兼容，需要更新", "en": "This version is incompatible with Antumi; update it"},
+  "Readiness.incompatible-version": {"zh": "当前版本与 tutuLab 不兼容，需要更新", "en": "This version is incompatible with tutuLab; update it"},
   "Readiness.probe-failed": {"zh": "已找到 Agent，但未能完成启动或版本检测", "en": "Agent found, but its launch or version check failed"},
   "Readiness.needs-check": {"zh": "已找到 Agent，启动和兼容性尚未确认", "en": "Agent found; launch and compatibility are not yet confirmed"},
   "Readiness.needs-account": {"zh": "需要登录账号", "en": "Sign in to an account"},
@@ -1487,13 +1487,13 @@ export const MESSAGES = {
   "InstalledAgentsSettings.verifyNativeModels": {"zh": "验证本机模型", "en": "Check local models"},
   "InstalledAgentsSettings.verifyNativeModelsAgain": {"zh": "重新验证", "en": "Check again"},
   "InstalledAgentsSettings.nativeModelsHint": {"zh": "只读取模型列表，不发送消息。首次验证可能需要准备运行时。", "en": "Only lists models, without sending a message. The first check may prepare the runtime."},
-  "InstalledAgentsSettings.nativeModelsHelp": {"zh": "新建会话沿用本机配置时可查看模型，也可检查 {agent} 的模型设置或使用 Antumi 的服务商。", "en": "To view local models, start a new chat using the local configuration or check the {agent} model settings. You can also use an Antumi provider."},
+  "InstalledAgentsSettings.nativeModelsHelp": {"zh": "新建会话沿用本机配置时可查看模型，也可检查 {agent} 的模型设置或使用 tutuLab 的服务商。", "en": "To view local models, start a new chat using the local configuration or check the {agent} model settings. You can also use an tutuLab provider."},
   "Readiness.accountReady": {"zh": "环境已就绪", "en": "Environment ready"},
   "Readiness.providerReady": {"zh": "服务商已配置", "en": "Provider configured"},
   "ModelsUnavailable.text": {"zh": "选不了模型：{reason}", "en": "No models to pick: {reason}"},
   "ModelsUnavailable.openSettings": {"zh": "去设置", "en": "Open settings"},
   "labels.dshRuntimeInstallFailed": {"zh": "DeepSeek Harness 首次准备失败，需要 pnpm 和网络，就绪后重试", "en": "DeepSeek Harness could not prepare; it needs pnpm and a network connection, then try again"},
-  "labels.dshRuntimeMissing": {"zh": "Antumi 缺少 DeepSeek Harness 运行时，请重新安装 Antumi", "en": "Antumi is missing the DeepSeek Harness runtime; reinstall Antumi"},
+  "labels.dshRuntimeMissing": {"zh": "tutuLab 缺少 DeepSeek Harness 运行时，请重新安装 tutuLab", "en": "tutuLab is missing the DeepSeek Harness runtime; reinstall tutuLab"},
   "SkillsSettingsSection.activationMode": { "zh": "启用方式", "en": "Activation" },
   "SkillsSettingsSection.enableAll": { "zh": "全部启用", "en": "Enable all" },
   "SkillsSettingsSection.selectSkills": { "zh": "自选技能", "en": "Choose skills" },
@@ -1542,11 +1542,11 @@ export const MESSAGES = {
   "Pet.sectionAssistant": { "zh": "工作辅助", "en": "Work companion" },
   "Pet.sectionNotifications": { "zh": "通知与提醒", "en": "Notifications" },
   "Pet.mode": { "zh": "运行模式", "en": "Run mode" },
-  "Pet.modeDescription": { "zh": "应用内跟随 Antumi 窗口，独立桌面悬浮在所有应用上方；关闭时不产生额外资源占用。", "en": "In-app stays inside Antumi; desktop floats above other apps; off stops all pet work." },
+  "Pet.modeDescription": { "zh": "应用内跟随 tutuLab 窗口，独立桌面悬浮在所有应用上方；关闭时不产生额外资源占用。", "en": "In-app stays inside tutuLab; desktop floats above other apps; off stops all pet work." },
   "Pet.modeInApp": { "zh": "应用内", "en": "In-app" },
   "Pet.modeDesktop": { "zh": "独立桌面", "en": "Desktop" },
   "Pet.modeOff": { "zh": "关闭", "en": "Off" },
-  "Pet.modeDesktopUnavailable": { "zh": "独立桌面宠物仅在 Antumi 桌面应用中可用。", "en": "Desktop pet mode is only available in the Antumi desktop app." },
+  "Pet.modeDesktopUnavailable": { "zh": "独立桌面宠物仅在 tutuLab 桌面应用中可用。", "en": "Desktop pet mode is only available in the tutuLab desktop app." },
   "Pet.opacity": { "zh": "透明度", "en": "Opacity" },
   "Pet.opacityDescription": { "zh": "调整宠物的不透明度，不影响悬停与点击交互。", "en": "Adjust pet opacity without affecting hover or click interactions." },
   "Pet.rememberPosition": { "zh": "记住桌面位置", "en": "Remember desktop position" },
@@ -1556,11 +1556,11 @@ export const MESSAGES = {
   "Pet.edgeSnap": { "zh": "贴边迷你模式", "en": "Edge-snap mini mode" },
   "Pet.edgeSnapDescription": { "zh": "拖动到屏幕左右边缘时自动吸附收起，悬停或有重要事件时展开。", "en": "Snap to the left or right screen edge when dragged near it; expand on hover or important events." },
   "Pet.dnd": { "zh": "勿扰模式", "en": "Do not disturb" },
-  "Pet.dndDescription": { "zh": "暂停随机活动和非必要气泡；待处理授权仍保留在 Antumi 主窗口中，不会丢失。", "en": "Pause random motion and non-essential bubbles. Pending approvals remain available in Antumi." },
+  "Pet.dndDescription": { "zh": "暂停随机活动和非必要气泡；待处理授权仍保留在 tutuLab 主窗口中，不会丢失。", "en": "Pause random motion and non-essential bubbles. Pending approvals remain available in tutuLab." },
   "Pet.hudToggle": { "zh": "工作状态面板（HUD）", "en": "Session HUD" },
   "Pet.hudToggleDescription": { "zh": "点击或悬停宠物时查看活跃 Agent、所属项目、实时状态与快捷跳转。", "en": "Click or hover the pet to view active Agents, projects, live status, and quick jumps." },
   "Pet.permissionBubbleToggle": { "zh": "权限与请求气泡", "en": "Permission & request bubble" },
-  "Pet.permissionBubbleToggleDescription": { "zh": "Agent 需要授权或回答时在宠物旁弹出交互气泡，可直接处理并与主窗口同步。", "en": "Show an interactive bubble beside the pet when an Agent needs approval or input, synced with Antumi." },
+  "Pet.permissionBubbleToggleDescription": { "zh": "Agent 需要授权或回答时在宠物旁弹出交互气泡，可直接处理并与主窗口同步。", "en": "Show an interactive bubble beside the pet when an Agent needs approval or input, synced with tutuLab." },
   "Pet.notifyEvents": { "zh": "事件气泡提醒", "en": "Event reminder bubbles" },
   "Pet.notifyEventsDescription": { "zh": "任务完成、执行失败、等待输入或权限请求时在宠物旁弹出气泡提醒。", "en": "Show reminder bubbles for completed turns, failures, input prompts, and approval requests." },
   "Pet.notifySound": { "zh": "通知音效", "en": "Notification sound" },
@@ -1588,20 +1588,20 @@ export const MESSAGES = {
   "Pet.hudActiveCount": { "zh": "{count} 活跃", "en": "{count} active" },
   "Pet.hudPendingCount": { "zh": "{count} 待处理", "en": "{count} pending" },
   "Pet.hudEmpty": { "zh": "当前没有进行中的 Agent 工作", "en": "No active Agent work right now" },
-  "Pet.hudEmptyHint": { "zh": "可直接新建会话，或打开 Antumi 查看最近记录。", "en": "Start a new conversation or open Antumi to browse recent work." },
+  "Pet.hudEmptyHint": { "zh": "可直接新建会话，或打开 tutuLab 查看最近记录。", "en": "Start a new conversation or open tutuLab to browse recent work." },
   "Pet.hudPendingBanner": { "zh": "{count} 项请求等待处理", "en": "{count} {count, plural, one {request waiting} other {requests waiting}}" },
   "Pet.hudHandleNow": { "zh": "立即处理", "en": "Review" },
-  "Pet.hudOpenMain": { "zh": "打开主窗口", "en": "Open Antumi" },
+  "Pet.hudOpenMain": { "zh": "打开主窗口", "en": "Open tutuLab" },
   "Pet.hudNewSession": { "zh": "新建会话", "en": "New session" },
   "Pet.hudTeamBadge": { "zh": "团队", "en": "Team" },
   "Pet.hudTaskBadge": { "zh": "任务", "en": "Task" },
   "Pet.hudManagedWorkspace": { "zh": "临时工作区", "en": "Scratch workspace" },
   "Pet.hudUnread": { "zh": "未读", "en": "Unread" },
   "Pet.permissionBubbleLabel": { "zh": "权限与请求处理", "en": "Permission & request prompt" },
-  "Pet.permissionOpenInAntumi": { "zh": "在主窗口打开", "en": "Open in Antumi" },
-  "Pet.permissionCollapse": { "zh": "暂时收起（请求保留在主窗口）", "en": "Hide for now (stays open in Antumi)" },
+  "Pet.permissionOpenIntutuLab": { "zh": "在主窗口打开", "en": "Open in tutuLab" },
+  "Pet.permissionCollapse": { "zh": "暂时收起（请求保留在主窗口）", "en": "Hide for now (stays open in tutuLab)" },
   "Pet.menuAriaLabel": { "zh": "宠物快捷菜单", "en": "Pet quick actions" },
-  "Pet.menuOpenAntumi": { "zh": "打开 Antumi 主窗口", "en": "Open Antumi" },
+  "Pet.menuOpentutuLab": { "zh": "打开 tutuLab 主窗口", "en": "Open tutuLab" },
   "Pet.menuNewConversation": { "zh": "新建会话", "en": "New conversation" },
   "Pet.menuSelectProject": { "zh": "选择项目新建会话", "en": "New session in project" },
   "Pet.menuPickFolder": { "zh": "选择其他文件夹…", "en": "Choose folder…" },
@@ -1617,9 +1617,9 @@ export const MESSAGES = {
   "Pet.miniRestoreTitle": { "zh": "退出迷你模式", "en": "Exit mini mode" },
   "Pet.style": { "zh": "宠物风格", "en": "Pet style" },
   "Pet.createYourOwn": { "zh": "创作与导入指南", "en": "Creation & import guide" },
-  "Pet.creationDescription": { "zh": "查看 Antumi 原生宠物制作规范，以及 Codex Pet 资源导入与图集说明。", "en": "Learn Antumi native pet specs alongside Codex Pet import and spritesheet guidelines." },
+  "Pet.creationDescription": { "zh": "查看 tutuLab 原生宠物制作规范，以及 Codex Pet 资源导入与图集说明。", "en": "Learn tutuLab native pet specs alongside Codex Pet import and spritesheet guidelines." },
   "Pet.copyCreationGuide": { "zh": "复制当前指南", "en": "Copy current guide" },
-  "Pet.guideTabNative": { "zh": "Antumi 原生宠物创作指南", "en": "Antumi native pet guide" },
+  "Pet.guideTabNative": { "zh": "tutuLab 原生宠物创作指南", "en": "tutuLab native pet guide" },
   "Pet.guideTabCodex": { "zh": "Codex Pet 导入与创作说明", "en": "Codex Pet import & spec" },
   "Pet.centerTitle": { "zh": "宠物中心", "en": "Pet Center" },
   "Pet.tabOfficial": { "zh": "官方宠物", "en": "Official" },
@@ -1629,7 +1629,7 @@ export const MESSAGES = {
   "Pet.useNow": { "zh": "使用", "en": "Use" },
   "Pet.updateAvailable": { "zh": "可更新", "en": "Update" },
   "Pet.previewAction": { "zh": "预览", "en": "Preview" },
-  "Pet.formatNative": { "zh": "Antumi 原生", "en": "Antumi Native" },
+  "Pet.formatNative": { "zh": "tutuLab 原生", "en": "tutuLab Native" },
   "Pet.formatCodexV1": { "zh": "Codex V1", "en": "Codex V1" },
   "Pet.formatCodexV2": { "zh": "Codex V2", "en": "Codex V2" },
   "Pet.sourceBuiltin": { "zh": "内置", "en": "Built-in" },
@@ -1638,7 +1638,7 @@ export const MESSAGES = {
   "Pet.sourceCodex": { "zh": "Codex", "en": "Codex" },
   "Pet.sourcePetdex": { "zh": "Petdex", "en": "Petdex" },
   "Pet.importTitle": { "zh": "导入本地与 Codex 宠物", "en": "Import local & Codex pets" },
-  "Pet.importDescription": { "zh": "支持 Antumi 原生格式或 Codex Pet V1/V2 压缩包与文件夹；导入会复制到 Antumi 目录，不会修改或删除原始文件。", "en": "Supports Antumi native or Codex Pet V1/V2 ZIPs and folders. Imported files are copied into Antumi without modifying or deleting originals." },
+  "Pet.importDescription": { "zh": "支持 tutuLab 原生格式或 Codex Pet V1/V2 压缩包与文件夹；导入会复制到 tutuLab 目录，不会修改或删除原始文件。", "en": "Supports tutuLab native or Codex Pet V1/V2 ZIPs and folders. Imported files are copied into tutuLab without modifying or deleting originals." },
   "Pet.importZip": { "zh": "导入 ZIP 包", "en": "Import ZIP" },
   "Pet.importFolder": { "zh": "导入文件夹", "en": "Import folder" },
   "Pet.scanCodex": { "zh": "扫描本机 Codex 宠物", "en": "Scan local Codex pets" },
@@ -1653,7 +1653,7 @@ export const MESSAGES = {
   "Pet.importSuccessRenamed": { "zh": "已重命名为「{id}」并导入使用。", "en": "Imported as \"{id}\" and set as active pet." },
   "Pet.importConflictPrompt": { "zh": "已存在同 ID 宠物（{id}），可选择覆盖更新或自动重命名导入。", "en": "A pet with ID \"{id}\" already exists. Replace it or import under a new ID." },
   "Pet.importBuiltinProtected": { "zh": "内置宠物不可覆盖，请使用「重命名导入」。", "en": "Built-in pet cannot be overwritten. Use \"Import as copy\" instead." },
-  "Pet.importErrorFormat": { "zh": "未识别到受支持的 Antumi 或 Codex 宠物资源格式。", "en": "Unsupported pet resource format. Expected Antumi native or Codex Pet V1/V2." },
+  "Pet.importErrorFormat": { "zh": "未识别到受支持的 tutuLab 或 Codex 宠物资源格式。", "en": "Unsupported pet resource format. Expected tutuLab native or Codex Pet V1/V2." },
   "Pet.importErrorMissing": { "zh": "缺少必要文件（如 manifest.json、pet.json 或 spritesheet.webp）。", "en": "Missing required pet files (such as manifest.json, pet.json, or spritesheet.webp)." },
   "Pet.importErrorImage": { "zh": "图片已损坏、尺寸不符或使用了不支持的动图 WebP。", "en": "Image is corrupted, dimensions do not match the spec, or animated WebP is used." },
   "Pet.importErrorZip": { "zh": "ZIP 压缩包无效、损坏或包含不安全路径。", "en": "ZIP archive is invalid, corrupted, or contains unsafe paths." },
@@ -1683,7 +1683,7 @@ export const MESSAGES = {
   "Pet.communityInstalled": { "zh": "已安装", "en": "Installed" },
   "Pet.communityPreviewLoading": { "zh": "加载预览…", "en": "Loading…" },
   "Pet.communityPreviewFailed": { "zh": "预览不可用", "en": "Preview unavailable" },
-  "Pet.communityDisclaimer": { "zh": "以下宠物由 Petdex 社区用户上传，Antumi 不审核，也不代表角色版权方授权。", "en": "These pets are uploaded by Petdex community users. Antumi does not review them and is not affiliated with or licensed by any character rights holders." },
+  "Pet.communityDisclaimer": { "zh": "以下宠物由 Petdex 社区用户上传，tutuLab 不审核，也不代表角色版权方授权。", "en": "These pets are uploaded by Petdex community users. tutuLab does not review them and is not affiliated with or licensed by any character rights holders." },
   "Pet.communityTakedown": { "zh": "申请下架", "en": "Request takedown" },
   "Pet.authorBy": { "zh": "作者：{author}", "en": "By {author}" },
   "Pet.licenseLabel": { "zh": "授权", "en": "License" },
@@ -1706,7 +1706,7 @@ export const MESSAGES = {
   "Pet.animSit": { "zh": "坐下", "en": "Sit" },
   "Pet.animNap": { "zh": "打盹", "en": "Nap" },
   "Pet.animGaze": { "zh": "V2 注视", "en": "V2 Gaze" },
-  "Pet.clay": { "zh": "Antumi · 软陶", "en": "Antumi · Clay" },
+  "Pet.clay": { "zh": "tutuLab · 软陶", "en": "tutuLab · Clay" },
   "Pet.clayDescription": { "zh": "圆润、好奇的橙色小探险家", "en": "A round, curious orange explorer" },
   "Pet.moss": { "zh": "MOSS · 毛毡", "en": "MOSS · Felt" },
   "Pet.mossDescription": { "zh": "柔软、安静的薄荷绿小伙伴", "en": "A soft, quiet mint-green companion" },
@@ -1748,7 +1748,7 @@ export const MESSAGES = {
   "agentCli.checkUpgrade": {"zh": "检查并升级", "en": "Check and upgrade"},
   "agentCli.checkUpgradeHint": {"zh": "检查新版本，有更新时自动安装", "en": "Checks for new versions and installs automatically"},
   "agentCli.orRunInTerminal": {"zh": "也可在终端运行：", "en": "Or run in a terminal:"},
-  "agentCli.upgradeUnavailableInApp": {"zh": "当前无法在 Antumi 内升级，可在终端运行：", "en": "Upgrades are unavailable in Antumi. Run in a terminal:"},
+  "agentCli.upgradeUnavailableInApp": {"zh": "当前无法在 tutuLab 内升级，可在终端运行：", "en": "Upgrades are unavailable in tutuLab. Run in a terminal:"},
   "agentCli.backendOutdatedUpgradeHint": {"zh": "当前后台暂不支持在应用内升级，可在终端运行：", "en": "This backend does not support in-app upgrades. Run in a terminal:"},
   "agentCli.check": {"zh": "检查更新", "en": "Check for updates"},
   "agentCli.output": {"zh": "查看升级输出", "en": "View upgrade output"},
@@ -1766,12 +1766,12 @@ export const MESSAGES = {
   "agentCli.unknown": {"zh": "暂时无法确认最新版本", "en": "Latest version could not be confirmed"},
   "agentCli.latestUncompared": {"zh": "已查到最新版本 {version}，尚未完成版本比较", "en": "Latest version {version} found; version comparison is incomplete"},
   "agentCli.updateTo": {"zh": "可更新至 {version}", "en": "Update available: {version}"},
-  "agentCli.uncheckedLatest": {"zh": "Antumi 验证到 {checked}，还没验证过 {latest}。", "en": "Antumi was checked with {checked}, not yet with {latest}."},
-  "agentCli.uncheckedCurrent": {"zh": "这个版本比 Antumi 验证过的 {checked} 新。", "en": "This release is newer than {checked}, the last one Antumi was checked with."},
+  "agentCli.uncheckedLatest": {"zh": "tutuLab 验证到 {checked}，还没验证过 {latest}。", "en": "tutuLab was checked with {checked}, not yet with {latest}."},
+  "agentCli.uncheckedCurrent": {"zh": "这个版本比 tutuLab 验证过的 {checked} 新。", "en": "This release is newer than {checked}, the last one tutuLab was checked with."},
   "agentCli.rollback": {"zh": "用不了时可以退回：", "en": "If it stops working, go back:"},
   "agentCli.rollbackTo": {"zh": "用不了时可以退回 {checked}。", "en": "If it stops working, go back to {checked}."},
   "agentCli.backendNotice": {"zh": "当前暂时无法在这里升级 Agent，不影响已安装 Agent 的使用。", "en": "Agent upgrades are currently unavailable here. Installed agents can still be used."},
-  "agentCli.backendNoticeDetails": {"zh": "正在运行的 Antumi 后台尚不支持升级。重启后台会中断 Agent 进程，需要等运行中的工作结束后再处理；只关闭窗口不会重启后台。", "en": "The running Antumi backend does not support upgrades yet. Restarting it interrupts agent processes, so ongoing work must finish first. Closing the window does not restart the backend."},
+  "agentCli.backendNoticeDetails": {"zh": "正在运行的 tutuLab 后台尚不支持升级。重启后台会中断 Agent 进程，需要等运行中的工作结束后再处理；只关闭窗口不会重启后台。", "en": "The running tutuLab backend does not support upgrades yet. Restarting it interrupts agent processes, so ongoing work must finish first. Closing the window does not restart the backend."},
   "InstalledAgentsSettings.backend": {"zh":"运行后端","en":"Runtime backend"},
   "InstalledAgentsSettings.backendAuto": {"zh":"自动","en":"Auto"},
   "InstalledAgentsSettings.backendActive": {"zh":"当前使用：{active} · 切换后对新对话生效","en":"Active: {active} · applies to new conversations"},
@@ -1783,7 +1783,7 @@ export const MESSAGES = {
   "InstalledAgentsSettings.signInUnknown": {"zh": "尚未确认登录状态", "en": "Sign-in status has not been confirmed"},
   "agentCli.active": {"zh": "该 Agent 仍有进程在运行（包括空闲会话、登录或临时调用），退出后再升级。", "en": "This agent still has a running process, including idle chats, sign-in, or temporary calls. Exit it before upgrading."},
   "agentCli.busy": {"zh": "另一个 CLI 升级正在进行，请稍后重试。", "en": "Another CLI upgrade is in progress. Try again later."},
-  "agentCli.daemonOutdated": {"zh": "当前后台版本不支持升级；待运行中的工作结束后重启 Antumi 后台。", "en": "This backend does not support upgrades. Restart the Antumi backend after running work has finished."},
+  "agentCli.daemonOutdated": {"zh": "当前后台版本不支持升级；待运行中的工作结束后重启 tutuLab 后台。", "en": "This backend does not support upgrades. Restart the tutuLab backend after running work has finished."},
   "agentCli.changed": {"zh": "CLI 路径或安装来源已变化，请重新检查更新。", "en": "The CLI path or installation source changed. Check for updates again."},
   "agentCli.network": {"zh": "未能查询最新版本，请检查网络后重试。", "en": "Could not query the latest version. Check your connection and retry."},
   "agentCli.unchangedHint": {"zh": "命令已完成，但版本未变化；请查看输出确认安装状态。", "en": "The command finished but the version did not change. Review the output to confirm installation status."},
@@ -2176,13 +2176,13 @@ export const MESSAGES = {
     "zh": "预览",
     "en": "Preview"
   },
-  "chatTools.viewAntumiRecords": {
-    "zh": "查看 Antumi 记录",
-    "en": "View Antumi records"
+  "chatTools.viewTutuLabRecords": {
+    "zh": "查看 tutuLab 记录",
+    "en": "View tutuLab records"
   },
-  "chatTools.readAntumiRecords": {
-    "zh": "读取 Antumi 记录",
-    "en": "Read Antumi records"
+  "chatTools.readTutuLabRecords": {
+    "zh": "读取 tutuLab 记录",
+    "en": "Read tutuLab records"
   },
   "chatTools.readFiles": {
     "zh": "读取 {count} 个文件",
@@ -2598,9 +2598,9 @@ export const MESSAGES = {
     "zh": "页面尺寸",
     "en": "Page size"
   },
-  "BrowserPanel.pagesAreDisplayedInTheAntumiApp": {
-    "zh": "页面在 Antumi 应用里显示",
-    "en": "Pages are displayed in the Antumi app"
+  "BrowserPanel.pagesAreDisplayedInTheTutuLabApp": {
+    "zh": "页面在 tutuLab 应用里显示",
+    "en": "Pages are displayed in the tutuLab app"
   },
   "BrowserPanel.tabOfConversation": {
     "zh": "{value1} · 会话：{value2}",
@@ -2614,9 +2614,9 @@ export const MESSAGES = {
     "zh": "会话",
     "en": "Conversation"
   },
-  "BrowserPanel.theBrowserRunsInTheAntumiAppCore": {
-    "zh": "浏览器在 Antumi 应用里运行，core 还没有连上它。",
-    "en": "The browser runs in the Antumi app. Core has not connected to it yet."
+  "BrowserPanel.theBrowserRunsInTheTutuLabAppCore": {
+    "zh": "浏览器在 tutuLab 应用里运行，core 还没有连上它。",
+    "en": "The browser runs in the tutuLab app. Core has not connected to it yet."
   },
   "BrowserPanel.isConnectingToTheBrowser": {
     "zh": "{value1} 正在连接浏览器…",
@@ -2909,9 +2909,9 @@ export const MESSAGES = {
     "zh": "删除",
     "en": "Delete"
   },
-  "ChatCommandSettings.connectToAntumiCoreToView": {
-    "zh": "连接到 Antumi core 后才能查看。",
-    "en": "Connect to Antumi core to view."
+  "ChatCommandSettings.connectToTutuLabCoreToView": {
+    "zh": "连接到 tutuLab core 后才能查看。",
+    "en": "Connect to tutuLab core to view."
   },
   "ChatCommandSettings.noCommandsYetTypeInTheComposerTo": {
     "zh": "还没有命令。在聊天输入框里输入 / 就能选用这里的命令。",
@@ -3991,9 +3991,9 @@ export const MESSAGES = {
     "zh": "Agent 停下来问的原因：{value1}",
     "en": "Why Agent is asking: {value1}"
   },
-  "ChatRequestCards.runInATabInAntumiSTerminal": {
-    "zh": "在 Antumi 的终端面板里开一个标签运行，你能看到输出，随时可以停掉。{value1}",
-    "en": "Run in a tab in Antumi's terminal panel. You can see output and stop it anytime.{value1}"
+  "ChatRequestCards.runInATabInTutuLabSTerminal": {
+    "zh": "在 tutuLab 的终端面板里开一个标签运行，你能看到输出，随时可以停掉。{value1}",
+    "en": "Run in a tab in tutuLab's terminal panel. You can see output and stop it anytime.{value1}"
   },
   "ChatRequestCards.directory": {
     "zh": "目录：{value1}",
@@ -4392,8 +4392,8 @@ export const MESSAGES = {
     "en": "Only {value1} was found on this computer. Install another external agent and scan again in Settings → External agents to enable handoffs."
   },
   "ConversationActions.deleteThisConversationAndItsChatHistoryProject": {
-    "zh": "删除这条会话及其聊天记录？项目目录或 Antumi 托管目录都会保留，不会改动其中的文件。",
-    "en": "Delete this conversation and its chat history? Project and Antumi-managed directories and their files will be kept."
+    "zh": "删除这条会话及其聊天记录？项目目录或 tutuLab 托管目录都会保留，不会改动其中的文件。",
+    "en": "Delete this conversation and its chat history? Project and tutuLab-managed directories and their files will be kept."
   },
   "ConversationActions.actionsForConversation": {
     "zh": "会话「{value1}」的操作",
@@ -5269,8 +5269,8 @@ export const MESSAGES = {
     "en": "Count"
   },
   "DailyBars.dailyTrends": {
-    "zh": "Antumi 里的工作",
-    "en": "Work in Antumi"
+    "zh": "tutuLab 里的工作",
+    "en": "Work in tutuLab"
   },
   "DailyBars.tasksconversationsquickRequests": {
     "zh": "{value1}任务{value2}对话{value3}轻量请求",
@@ -7068,8 +7068,8 @@ export const MESSAGES = {
     "en": "CLI not found"
   },
   "InstalledAgentsSettings.appDetectedInstallItsCliToUseIt": {
-    "zh": "已检测到 {value1} App，安装 CLI 后即可在 Antumi 中使用。",
-    "en": "{value1} app detected. Install its CLI to use it in Antumi."
+    "zh": "已检测到 {value1} App，安装 CLI 后即可在 tutuLab 中使用。",
+    "en": "{value1} app detected. Install its CLI to use it in tutuLab."
   },
   "InstalledAgentsSettings.install": {
     "zh": "安装：",
@@ -7168,16 +7168,16 @@ export const MESSAGES = {
     "en": "Available to install"
   },
   "InstalledAgentsSettings.foundOnThisComputerButCannotRunIn": {
-    "zh": "在这台电脑上找到了，但还不能在 Antumi 里运行；命令能响应版本，不代表已登录或支持聊天。",
-    "en": "Found on this computer but cannot run in Antumi yet. A version response does not confirm sign-in or chat support."
+    "zh": "在这台电脑上找到了，但还不能在 tutuLab 里运行；命令能响应版本，不代表已登录或支持聊天。",
+    "en": "Found on this computer but cannot run in tutuLab yet. A version response does not confirm sign-in or chat support."
   },
-  "InstalledAgentsSettings.antumiSearchesTheseDirectoriesForCommands": {
-    "zh": "Antumi 在这些目录里找命令（{value1} 个）",
-    "en": "Antumi searches these directories for commands ({value1})"
+  "InstalledAgentsSettings.tutulabSearchesTheseDirectoriesForCommands": {
+    "zh": "tutuLab 在这些目录里找命令（{value1} 个）",
+    "en": "tutuLab searches these directories for commands ({value1})"
   },
   "InstalledAgentsSettings.pathUsedByCoreAndAgentsPlusCommon": {
-    "zh": "core 和外部智能体启动时用的 PATH，另外也会查常见目录里的 App。CLI 装在别处时，把它的目录加进 PATH 后重启 Antumi。",
-    "en": "PATH used by core and external agents, plus common app directories. If your CLI is elsewhere, add its directory to PATH and restart Antumi."
+    "zh": "core 和外部智能体启动时用的 PATH，另外也会查常见目录里的 App。CLI 装在别处时，把它的目录加进 PATH 后重启 tutuLab。",
+    "en": "PATH used by core and external agents, plus common app directories. If your CLI is elsewhere, add its directory to PATH and restart tutuLab."
   },
   "KnowledgeBaseSettings.chooseObsidianVault": {
     "zh": "选择 Obsidian 知识库",
@@ -7284,8 +7284,8 @@ export const MESSAGES = {
     "en": "Fill"
   },
   "McpSettingsSection.useLowercaseLettersNumbersStartingWithALetter": {
-    "zh": "只能用小写字母、数字和 - _，以字母或数字开头；antumi 留给 Antumi 自己",
-    "en": "Use lowercase letters, numbers, - _, starting with a letter or number; antumi is reserved"
+    "zh": "只能用小写字母、数字和 - _，以字母或数字开头；tutulab 留给 tutuLab 自己",
+    "en": "Use lowercase letters, numbers, - _, starting with a letter or number; tutulab is reserved"
   },
   "McpSettingsSection.agentToolNamesIncludeThisNameEG": {
     "zh": "Agent 里看到的工具名会带上它，如 github · create_issue",
@@ -7339,9 +7339,9 @@ export const MESSAGES = {
     "zh": "添加{what}",
     "en": "Add {what}"
   },
-  "McpSettingsSection.valuesAreStoredOnlyInAntumiSLocal": {
-    "zh": "值只存在本机 Antumi 的凭据文件里，之后这里只显示键名；Agent 的配置、命令行和 Antumi 的日志里都不会出现。",
-    "en": "Values are stored only in Antumi's local credentials file. Only key names are shown afterward; values never appear in Agent config, command lines, or Antumi logs."
+  "McpSettingsSection.valuesAreStoredOnlyInTutuLabSLocal": {
+    "zh": "值只存在本机 tutuLab 的凭据文件里，之后这里只显示键名；Agent 的配置、命令行和 tutuLab 的日志里都不会出现。",
+    "en": "Values are stored only in tutuLab's local credentials file. Only key names are shown afterward; values never appear in Agent config, command lines, or tutuLab logs."
   },
   "McpSettingsSection.shareWithAgents": {
     "zh": "交给哪些 Agent",
@@ -7400,16 +7400,16 @@ export const MESSAGES = {
     "en": "No MCP servers in any Agent's user configuration."
   },
   "McpSettingsSection.aServerWithThisNameAlreadyExistsIn": {
-    "zh": "同名的服务器已经在 Antumi 里了，勾选后改个名字",
-    "en": "A server with this name already exists in Antumi. Select it and rename it"
+    "zh": "同名的服务器已经在 tutuLab 里了，勾选后改个名字",
+    "en": "A server with this name already exists in tutuLab. Select it and rename it"
   },
   "McpSettingsSection.import": {
     "zh": "导入 {value1}",
     "en": "Import {value1}"
   },
-  "McpSettingsSection.nameForInAntumi": {
-    "zh": "{value1} 在 Antumi 里的名字",
-    "en": "Name for {value1} in Antumi"
+  "McpSettingsSection.nameForIntutuLab": {
+    "zh": "{value1} 在 tutuLab 里的名字",
+    "en": "Name for {value1} in tutuLab"
   },
   "McpSettingsSection.notSharedBackToItsOriginalAgentIt": {
     "zh": "不会再交给它原来所在的 Agent：那里已经有了，交两次会启动两份。",
@@ -7936,7 +7936,7 @@ export const MESSAGES = {
     "zh": "安装插件",
     "en": "Install plugin"
   },
-  "PluginSettings.notAgentPlugins": {"zh": "这里是 Antumi 的插件，用来从 GitHub、Jira 等导入任务。Agent 自己的插件不在这里，照常生效，在 Agent 里管理（Claude Code 用 /plugin）；它们的全局技能见「技能 → 本机技能」。", "en": "These are Antumi's plugins, which import tasks from GitHub, Jira and the like. An agent's own plugins are not here and work as ever; manage them in the agent (/plugin in Claude Code). Their global skills are under Skills → On this machine."},
+  "PluginSettings.notAgentPlugins": {"zh": "这里是 tutuLab 的插件，用来从 GitHub、Jira 等导入任务。Agent 自己的插件不在这里，照常生效，在 Agent 里管理（Claude Code 用 /plugin）；它们的全局技能见「技能 → 本机技能」。", "en": "These are tutuLab's plugins, which import tasks from GitHub, Jira and the like. An agent's own plugins are not here and work as ever; manage them in the agent (/plugin in Claude Code). Their global skills are under Skills → On this machine."},
   "PluginSettings.loadingPlugins": {
     "zh": "正在读取插件…",
     "en": "Loading plugins…"
@@ -7957,9 +7957,9 @@ export const MESSAGES = {
     "zh": "已停用",
     "en": "Disabled"
   },
-  "PluginSettings.bundledWithAntumi": {
-    "zh": "旧版随 Antumi 安装",
-    "en": "Installed by an earlier Antumi version"
+  "PluginSettings.bundledWithtutuLab": {
+    "zh": "旧版随 tutuLab 安装",
+    "en": "Installed by an earlier tutuLab version"
   },
   "PluginSettings.pluginEnabled": {
     "zh": "插件已启用",
@@ -8098,8 +8098,8 @@ export const MESSAGES = {
     "en": "Finding listening ports…"
   },
   "PortsPanel.noListeningPortsFoundStartADevelopmentService": {
-    "zh": "没有发现监听端口。可在 Antumi 终端中启动开发服务。",
-    "en": "No listening ports found. Start a development service in Antumi's terminal."
+    "zh": "没有发现监听端口。可在 tutuLab 终端中启动开发服务。",
+    "en": "No listening ports found. Start a development service in tutuLab's terminal."
   },
   "PortsPanel.listeningPortsGroups": {
     "zh": "{value1} 个监听端口 · {value2} 个分组",
@@ -8170,8 +8170,8 @@ export const MESSAGES = {
     "en": "· On failure, keep running and send output to Agent to fix"
   },
   "ProjectConfigDialog.commandsRunInYourLoginShellAtThe": {
-    "zh": "命令由你的登录 shell 在 worktree 根目录运行，可用 $ANTUMI_ROOT_PATH（项目）和 $ANTUMI_WORKTREE_PATH。文件保存在项目里，建议提交到 Git，同项目的人用 Antumi 也会生效；都清空则删除这个文件。",
-    "en": "Commands run in your login shell at the worktree root. $ANTUMI_ROOT_PATH (project) and $ANTUMI_WORKTREE_PATH are available. Configuration is saved in the project; commit it to share with teammates using Antumi. Clearing all fields deletes this file."
+    "zh": "命令由你的登录 shell 在 worktree 根目录运行，可用 $TUTULAB_ROOT_PATH（项目）和 $TUTULAB_WORKTREE_PATH。文件保存在项目里，建议提交到 Git，同项目的人用 tutuLab 也会生效；都清空则删除这个文件。",
+    "en": "Commands run in your login shell at the worktree root. $TUTULAB_ROOT_PATH (project) and $TUTULAB_WORKTREE_PATH are available. Configuration is saved in the project; commit it to share with teammates using tutuLab. Clearing all fields deletes this file."
   },
   "ProjectPicker.noProject": {
     "zh": "无项目",
@@ -8277,9 +8277,9 @@ export const MESSAGES = {
     "zh": "允许并继续",
     "en": "Allow and continue"
   },
-  "RequestPopup.openInAntumi": {
-    "zh": "在 Antumi 中打开",
-    "en": "Open in Antumi"
+  "RequestPopup.openIntutuLab": {
+    "zh": "在 tutuLab 中打开",
+    "en": "Open in tutuLab"
   },
   "RequestPopup.collapseShowAgainForNewRequests": {
     "zh": "收起，有新的请求再弹出",
@@ -8807,8 +8807,8 @@ export const MESSAGES = {
     "en": "Colored prompt"
   },
   "SettingsPage.forZshWithoutACustomPromptUseColors": {
-    "zh": "zsh 未自定义提示符时，换成带颜色和 git 分支的提示符，命令失败时 % 变红。只影响 Antumi 新开的终端，不改 ~/.zshrc。",
-    "en": "For zsh without a custom prompt, use colors and Git branch information, with a red % after command failures. Affects new Antumi terminals only; does not edit ~/.zshrc."
+    "zh": "zsh 未自定义提示符时，换成带颜色和 git 分支的提示符，命令失败时 % 变红。只影响 tutuLab 新开的终端，不改 ~/.zshrc。",
+    "en": "For zsh without a custom prompt, use colors and Git branch information, with a red % after command failures. Affects new tutuLab terminals only; does not edit ~/.zshrc."
   },
   "SettingsPage.systemNotifications": {
     "zh": "系统通知",
@@ -8921,9 +8921,9 @@ export const MESSAGES = {
     "zh": "正在询问…",
     "en": "Checking…"
   },
-  "SettingsPage.notConnectedTheBrowserRunsInTheAntumi": {
-    "zh": "没有连上：浏览器在 Antumi 应用里运行",
-    "en": "Not connected: the browser runs in the Antumi app"
+  "SettingsPage.notConnectedTheBrowserRunsInThetutuLab": {
+    "zh": "没有连上：浏览器在 tutuLab 应用里运行",
+    "en": "Not connected: the browser runs in the tutuLab app"
   },
   "SettingsPage.starting": {
     "zh": "正在启动",
@@ -9121,9 +9121,9 @@ export const MESSAGES = {
     "zh": "通过 Claude in Chrome 扩展，用你已登录的 Chrome 打开、点击和填写网页。需先装好扩展，下次启动起生效。",
     "en": "Use the Claude in Chrome extension to open, click, and fill pages in your signed-in Chrome. Requires the extension; applies at next start."
   },
-  "SettingsPage.letAgentsReadYourAntumiRecords": {
-    "zh": "让 Agent 读你在 Antumi 里的记录",
-    "en": "Let Agents read your Antumi records"
+  "SettingsPage.letAgentsReadYourTutuLabRecords": {
+    "zh": "让 Agent 读你在 tutuLab 里的记录",
+    "en": "Let Agents read your tutuLab records"
   },
   "SettingsPage.agentsCanListAndReadYourConversationsTasks": {
     "zh": "Agent 可只读地列出和读取你的会话、任务和群聊（含其他 Agent 的），比如让定时任务总结本周工作。关闭后立即生效，正在运行的 Agent 也读不到。",
@@ -9149,9 +9149,9 @@ export const MESSAGES = {
     "zh": "已经记下的",
     "en": "Already recorded"
   },
-  "SettingsPage.storedInAntumiSessionsSessionWireUpTo": {
-    "zh": "{value1}存在 ~/.antumi/sessions/<会话>/wire/，每段最多 50 MB，7 天后自动删除。含文件内容和命令输出，分享前请检查。",
-    "en": "{value1}Stored in ~/.antumi/sessions/<session>/wire/, up to 50 MB per segment, automatically deleted after 7 days. Contains file content and command output; review before sharing."
+  "SettingsPage.storedInTutuLabSessionsSessionWireUpTo": {
+    "zh": "{value1}存在 ~/.tutulab/sessions/<会话>/wire/，每段最多 50 MB，7 天后自动删除。含文件内容和命令输出，分享前请检查。",
+    "en": "{value1}Stored in ~/.tutulab/sessions/<session>/wire/, up to 50 MB per segment, automatically deleted after 7 days. Contains file content and command output; review before sharing."
   },
   "SettingsPage.segmentsTotal": {
     "zh": "{value1} 段，共 {value2}。",
@@ -9348,7 +9348,7 @@ export const MESSAGES = {
   },
   "SettingsPage.runDescription": {"zh": "同时运行的 Agent 数量，以及 Agent 工作时是否保持电脑唤醒。", "en": "How many agents run at once, and whether the computer stays awake while they work."},
   "SettingsPage.runAndPermissions": {"zh": "运行与权限", "en": "Run & permissions"},
-  "SettingsPage.runAndPermissionsDescription": {"zh": "并发上限、保持电脑唤醒、预约运行权限，以及浏览器和记录访问。", "en": "Concurrency limits, keeping the computer awake, scheduled run permissions, and access to your browser and Antumi records."},
+  "SettingsPage.runAndPermissionsDescription": {"zh": "并发上限、保持电脑唤醒、预约运行权限，以及浏览器和记录访问。", "en": "Concurrency limits, keeping the computer awake, scheduled run permissions, and access to your browser and tutuLab records."},
   "SettingsPage.perAgentLimits": {"zh": "各 Agent 的上限", "en": "Per-agent limits"},
   "SettingsPage.adjust": {"zh": "调整", "en": "Adjust"},
   "SettingsPage.permissions": {"zh": "权限", "en": "Permissions"},
@@ -9543,9 +9543,9 @@ export const MESSAGES = {
     "zh": "调试",
     "en": "Debug"
   },
-  "SettingsPage.rawDataExchangedBetweenAntumiAndAgents": {
-    "zh": "Antumi 与 Agent 之间的原始数据。",
-    "en": "Raw data exchanged between Antumi and Agents."
+  "SettingsPage.rawDataExchangedBetweenTutuLabAndAgents": {
+    "zh": "tutuLab 与 Agent 之间的原始数据。",
+    "en": "Raw data exchanged between tutuLab and Agents."
   },
   "SettingsPage.logs": {
     "zh": "日志",
@@ -10447,17 +10447,17 @@ export const MESSAGES = {
     "zh": "{value1}新建团队",
     "en": "{value1}New team"
   },
-  "StatusBar.connectingToAntumiCoreReconnectsAutomaticallyAfterDisconnection": {
-    "zh": "正在连接 Antumi core，断开后会自动重连",
-    "en": "Connecting to Antumi core; reconnects automatically after disconnection"
+  "StatusBar.connectingToTutuLabCoreReconnectsAutomaticallyAfterDisconnection": {
+    "zh": "正在连接 tutuLab core，断开后会自动重连",
+    "en": "Connecting to tutuLab core; reconnects automatically after disconnection"
   },
   "StatusBar.lastConnectionFailure": {
     "zh": "上次失败：{value1}",
     "en": "Last attempt failed: {value1}"
   },
-  "StatusBar.noRunningAntumiCoreFoundStartPnpmDev": {
-    "zh": "没有找到正在运行的 Antumi core，先启动 pnpm dev:core",
-    "en": "No running Antumi core found. Start pnpm dev:core first"
+  "StatusBar.noRunningTutuLabCoreFoundStartPnpmDev": {
+    "zh": "没有找到正在运行的 tutuLab core，先启动 pnpm dev:core",
+    "en": "No running tutuLab core found. Start pnpm dev:core first"
   },
   "StatusBar.help": {
     "zh": "帮助",
@@ -10480,12 +10480,12 @@ export const MESSAGES = {
     "en": "Submit a GitHub issue"
   },
   "StatusBar.scanCommunityQr": {
-    "zh": "使用微信扫描二维码加入 Antumi 交流群。",
-    "en": "Scan the QR code with WeChat to join the Antumi community group."
+    "zh": "使用微信扫描二维码加入 tutuLab 交流群。",
+    "en": "Scan the QR code with WeChat to join the tutuLab community group."
   },
   "StatusBar.communityQr": {
-    "zh": "Antumi 交流群二维码",
-    "en": "QR code for the Antumi community group"
+    "zh": "tutuLab 交流群二维码",
+    "en": "QR code for the tutuLab community group"
   },
   "StatusBar.settings": {
     "zh": "设置",
@@ -10531,9 +10531,9 @@ export const MESSAGES = {
     "zh": "保持唤醒：{value1}",
     "en": "Keep awake: {value1}"
   },
-  "StatusBar.manageAntumiWorktrees": {
-    "zh": "管理 Antumi 建的 worktree",
-    "en": "Manage Antumi worktrees"
+  "StatusBar.manageTutuLabWorktrees": {
+    "zh": "管理 tutuLab 建的 worktree",
+    "en": "Manage tutuLab worktrees"
   },
   "StatusBar.worktrees": {
     "zh": "{count} 个 worktree{value2}",
@@ -11840,9 +11840,9 @@ export const MESSAGES = {
     "zh": "清理所选（{value1} 个）",
     "en": "Clean selected ({value1})"
   },
-  "WorktreeManager.noAntumiWorktrees": {
-    "zh": "没有 Antumi 建的 worktree。",
-    "en": "No Antumi worktrees."
+  "WorktreeManager.noTutuLabWorktrees": {
+    "zh": "没有 tutuLab 建的 worktree。",
+    "en": "No tutuLab worktrees."
   },
   "chatSurface.uncommittedProjectChangesMayIncludeYourOwnClick": {
     "zh": "项目里还没提交的改动，也可能有你自己的；点开检查器看",
@@ -11924,9 +11924,9 @@ export const MESSAGES = {
     "zh": "发消息就会接着聊",
     "en": "Send a message to continue"
   },
-  "coreStore.notConnectedToAntumiCore": {
-    "zh": "尚未连接到 Antumi core",
-    "en": "Not connected to Antumi core"
+  "coreStore.notConnectedToTutuLabCore": {
+    "zh": "尚未连接到 tutuLab core",
+    "en": "Not connected to tutuLab core"
   },
   "dashboardModel.unchanged": {
     "zh": "持平",
@@ -12346,7 +12346,7 @@ export const MESSAGES = {
   },
   "labels.worktreeRootNotAbsolute": {"zh": "worktree 存放位置要写绝对路径", "en": "The worktree location must be an absolute path"},
   "labels.worktreeRootNotDirectory": {"zh": "worktree 存放位置不是文件夹", "en": "The worktree location is not a folder"},
-  "labels.worktreeRootInHome": {"zh": "worktree 不能放在 Antumi 的数据目录里", "en": "Worktrees cannot go inside Antumi’s data folder"},
+  "labels.worktreeRootInHome": {"zh": "worktree 不能放在 tutuLab 的数据目录里", "en": "Worktrees cannot go inside tutuLab’s data folder"},
   "labels.worktreeRootInGit": {"zh": "worktree 不能放在 Git 仓库里，否则仓库会多出未跟踪的目录", "en": "Worktrees cannot go inside a Git repository, where they would show up as untracked folders"},
   "labels.worktreeRootUnwritable": {"zh": "无法创建或写入这个文件夹", "en": "This folder cannot be created or written to"},
   "labels.worktreeRootUnavailable": {"zh": "worktree 存放位置不可用，请确认磁盘已连接，或在设置里换一个位置", "en": "The worktree location is unavailable. Check that its disk is connected, or pick another location in Settings"},
@@ -12439,9 +12439,9 @@ export const MESSAGES = {
     "zh": "找不到 Agent 命令（claude 或 codex），请先安装并确认它在 PATH 里",
     "en": "Agent command (claude or codex) not found. Install it and ensure it is on PATH"
   },
-  "labels.thisWindowsCommandRequiresCmdAntumiStartsAgents": {
-    "zh": "Windows 上这个命令只能经由 cmd 运行，Antumi 不经过 shell 启动 Agent；请改用 npm、pnpm 或 Volta 安装，或安装原生 .exe 版本",
-    "en": "This Windows command requires cmd. Antumi starts Agents without a shell; install through npm, pnpm or Volta, or use a native .exe"
+  "labels.thisWindowsCommandRequiresCmdTutuLabStartsAgents": {
+    "zh": "Windows 上这个命令只能经由 cmd 运行，tutuLab 不经过 shell 启动 Agent；请改用 npm、pnpm 或 Volta 安装，或安装原生 .exe 版本",
+    "en": "This Windows command requires cmd. tutuLab starts Agents without a shell; install through npm, pnpm or Volta, or use a native .exe"
   },
   "labels.openCodeUpgradeRequired": {
     "zh": "请将 OpenCode 升级至 2.0 或更高版本",
@@ -12587,13 +12587,13 @@ export const MESSAGES = {
     "zh": "浏览器没有运行",
     "en": "Browser is not running"
   },
-  "labels.theBrowserRunsInTheAntumiAppOpen": {
-    "zh": "浏览器在 Antumi 应用里运行，先打开 Antumi 应用",
-    "en": "The browser runs in the Antumi app. Open Antumi first"
+  "labels.theBrowserRunsInTheTutuLabAppOpen": {
+    "zh": "浏览器在 tutuLab 应用里运行，先打开 tutuLab 应用",
+    "en": "The browser runs in the tutuLab app. Open tutuLab first"
   },
-  "labels.antumiAppAndCoreVersionsDifferUpdateThem": {
-    "zh": "Antumi 应用和 core 版本不一致，请一起升级",
-    "en": "Antumi app and core versions differ. Update them together"
+  "labels.tutulabAppAndCoreVersionsDifferUpdateThem": {
+    "zh": "tutuLab 应用和 core 版本不一致，请一起升级",
+    "en": "tutuLab app and core versions differ. Update them together"
   },
   "labels.tabHasBeenClosed": {
     "zh": "标签页已经关闭",
@@ -12632,8 +12632,8 @@ export const MESSAGES = {
     "en": "The agent has not confirmed it stopped. Try again."
   },
   "labels.runningDaemonIsTooOldForChatRestart": {
-    "zh": "Antumi 后台（daemon）是旧版本，重启后才能用：等正在跑的 Agent 和终端结束，退出 Antumi，结束 Antumi 的后台进程再重新打开。从源码运行时重启 pnpm dev:daemon。",
-    "en": "Antumi's backend (daemon) is an older version and needs a restart: once running agents and terminals are done, quit Antumi, end its backend process and open it again. From source, restart pnpm dev:daemon."
+    "zh": "tutuLab 后台（daemon）是旧版本，重启后才能用：等正在跑的 Agent 和终端结束，退出 tutuLab，结束 tutuLab 的后台进程再重新打开。从源码运行时重启 pnpm dev:daemon。",
+    "en": "tutuLab's backend (daemon) is an older version and needs a restart: once running agents and terminals are done, quit tutuLab, end its backend process and open it again. From source, restart pnpm dev:daemon."
   },
   "labels.earlierChatHistoryNotFound": {
     "zh": "找不到更早的聊天记录",
@@ -12751,7 +12751,7 @@ export const MESSAGES = {
   "ChatProjects.addProjectWhenIdle": {"zh": "等当前回合和委派结束后，可以添加项目", "en": "Add a project after the current turn and delegations finish"},
   "ChatProjects.addProjectConfirmation": {"zh": "将「{project}」添加到当前会话？聊天记录会保留，下一轮将在项目目录中运行。已有文件留在 {path}。", "en": "Add {project} to this chat? The chat history stays here and the next turn runs in the project folder. Existing files stay in {path}."},
   "labels.conversationProjectFixed": {"zh": "只有未归档、无项目且由你直接发起的会话可以添加主项目", "en": "A primary project can only be added to an unarchived projectless chat you started directly"},
-  "labels.conversationsWithoutAProjectRunInAntumiS": {
+  "labels.conversationsWithoutAProjectRunInTutuLabS": {
     "zh": "会话需要先有主项目，才能添加附加项目",
     "en": "The conversation needs a primary project before you can add other projects"
   },
@@ -12923,9 +12923,9 @@ export const MESSAGES = {
     "zh": "Git 操作失败",
     "en": "Git operation failed"
   },
-  "labels.invalidProjectConfigurationAntumiProjectJson": {
-    "zh": "项目配置 .antumi/project.json 有误",
-    "en": "Invalid project configuration .antumi/project.json"
+  "labels.invalidProjectConfigurationTutuLabProjectJson": {
+    "zh": "项目配置 .tutulab/project.json 有误",
+    "en": "Invalid project configuration .tutulab/project.json"
   },
   "labels._2502": {
     "zh": "{year}年{value2}",
@@ -13071,9 +13071,9 @@ export const MESSAGES = {
     "zh": "赤陶",
     "en": "Terracotta"
   },
-  "palettes.antumiDefaultNeutralGraysWithTerracotta": {
-    "zh": "Antumi 的默认，中性灰阶配赤陶色",
-    "en": "Antumi default: neutral grays with terracotta"
+  "palettes.tutulabDefaultNeutralGraysWithTerracotta": {
+    "zh": "tutuLab 的默认，中性灰阶配赤陶色",
+    "en": "tutuLab default: neutral grays with terracotta"
   },
   "palettes.indigo": {
     "zh": "靛蓝",
@@ -13757,8 +13757,8 @@ export const MESSAGES = {
     "en": "New version {version}"
   },
   "AppUpdate.available": {
-    "zh": "Antumi {version} 可以更新了",
-    "en": "Antumi {version} is available"
+    "zh": "tutuLab {version} 可以更新了",
+    "en": "tutuLab {version} is available"
   },
   "AppUpdate.current": {
     "zh": "当前版本 {version}",
@@ -13794,15 +13794,15 @@ export const MESSAGES = {
   },
   "AppUpdate.installing": {
     "zh": "正在安装，完成后自动重启…",
-    "en": "Installing; Antumi restarts when done…"
+    "en": "Installing; tutuLab restarts when done…"
   },
   "AppUpdate.restartNote": {
-    "zh": "只重启 Antumi 的窗口，正在运行的 Agent 和终端不受影响。",
-    "en": "Only the Antumi window restarts; running agents and terminals carry on."
+    "zh": "只重启 tutuLab 的窗口，正在运行的 Agent 和终端不受影响。",
+    "en": "Only the tutuLab window restarts; running agents and terminals carry on."
   },
   "AppUpdate.manualMac": {
-    "zh": "下载后打开 dmg，把 Antumi 拖进「应用程序」替换旧版本。打开时被拦的话，到 系统设置 → 隐私与安全性 点「仍要打开」。",
-    "en": "Open the dmg and drag Antumi into Applications to replace the old version. If macOS blocks it, go to System Settings → Privacy & Security and click Open Anyway."
+    "zh": "下载后打开 dmg，把 tutuLab 拖进「应用程序」替换旧版本。打开时被拦的话，到 系统设置 → 隐私与安全性 点「仍要打开」。",
+    "en": "Open the dmg and drag tutuLab into Applications to replace the old version. If macOS blocks it, go to System Settings → Privacy & Security and click Open Anyway."
   },
   "AppUpdate.manualWindows": {
     "zh": "下载后运行安装程序，它会替换旧版本。",
@@ -13838,7 +13838,7 @@ export const MESSAGES = {
   },
   "AppUpdate.errorBadInstaller": {
     "zh": "安装包内容不对",
-    "en": "the installer is not the expected Antumi build"
+    "en": "the installer is not the expected tutuLab build"
   },
   "AppUpdate.updates": {
     "zh": "更新",
@@ -13901,12 +13901,12 @@ export const MESSAGES = {
     "en": "Looks for a new version on GitHub every 6 hours."
   },
   "AppUpdate.restartNoteWindows": {
-    "zh": "安装时 Antumi 会关闭，装好后自动重新打开。所有 Agent 和终端都停下后才能安装。",
-    "en": "Antumi closes while it installs and reopens when done. It installs only once no agent or terminal is running."
+    "zh": "安装时 tutuLab 会关闭，装好后自动重新打开。所有 Agent 和终端都停下后才能安装。",
+    "en": "tutuLab closes while it installs and reopens when done. It installs only once no agent or terminal is running."
   },
   "AppUpdate.errorBackendUnresponsive": {
-    "zh": "Antumi 后台没有按时退出，安装程序没有运行；稍后重试",
-    "en": "the Antumi backend did not stop in time, so the installer did not run; try again shortly"
+    "zh": "tutuLab 后台没有按时退出，安装程序没有运行；稍后重试",
+    "en": "the tutuLab backend did not stop in time, so the installer did not run; try again shortly"
   },
   "AppUpdate.stopAndInstall": {
     "zh": "停止并安装",
@@ -13921,12 +13921,12 @@ export const MESSAGES = {
     "en": "Task: {title}"
   },
   "AppUpdate.coreUnresponsive": {
-    "zh": "未能确认 Antumi 核心服务已退出，请重试",
-    "en": "could not confirm the Antumi core has exited. Try again"
+    "zh": "未能确认 tutuLab 核心服务已退出，请重试",
+    "en": "could not confirm the tutuLab core has exited. Try again"
   },
   "AppUpdate.daemonUnresponsive": {
-    "zh": "未能确认 Antumi 进程管理服务已退出，请重试",
-    "en": "could not confirm the Antumi session daemon has exited. Try again"
+    "zh": "未能确认 tutuLab 进程管理服务已退出，请重试",
+    "en": "could not confirm the tutuLab session daemon has exited. Try again"
   },
   "AppUpdate.blockerTerminal": {
     "zh": "终端：{title}",
@@ -13963,17 +13963,17 @@ export const MESSAGES = {
   "ModelProviderSettings.customHint": { "zh": "自己填地址、Key 和模型", "en": "Your own address, key and models" },
   "ModelProviderSettings.verified": { "zh": "已验证", "en": "Verified" },
   "ModelProviderSettings.unverified": { "zh": "未验证", "en": "Unverified" },
-  "ModelProviderSettings.unverifiedHint": { "zh": "「未验证」的预设按各家文档填好，还没在 Antumi 里用真 Key 实测过。", "en": "Unverified presets follow each vendor's docs and have not been tried with a real key in Antumi yet." },
+  "ModelProviderSettings.unverifiedHint": { "zh": "「未验证」的预设按各家文档填好，还没在 tutuLab 里用真 Key 实测过。", "en": "Unverified presets follow each vendor's docs and have not been tried with a real key in tutuLab yet." },
   "ModelProviderSettings.newApiMonitor": { "zh": "监控 New API 额度", "en": "Monitor New API quota" },
   "ModelProviderSettings.newApiThreshold": { "zh": "低额度阈值（站点额度单位）", "en": "Low quota threshold (site quota units)" },
-  "ModelProviderSettings.keyHint": { "zh": "只存在本机的 Antumi 里，不进 Agent 的配置、命令行和日志。", "en": "Kept only in Antumi on this machine, never in an agent's configuration, command line or logs." },
+  "ModelProviderSettings.keyHint": { "zh": "只存在本机的 tutuLab 里，不进 Agent 的配置、命令行和日志。", "en": "Kept only in tutuLab on this machine, never in an agent's configuration, command line or logs." },
   "ModelProviderSettings.smallJobs": { "zh": "标题、翻译、提交说明", "en": "Titles, translations and commit messages" },
   "ModelProviderSettings.smallJobsProvider": { "zh": "用服务商的小模型", "en": "On the provider's small model" },
   "ModelProviderSettings.smallJobsAccount": { "zh": "用 Agent 自己的账号", "en": "On the agent's own account" },
   "ModelProviderSettings.smallJobsOff": { "zh": "不做", "en": "Not done" },
-  "ModelProviderSettings.smallJobsHint": { "zh": "这些是 Antumi 自己发的小请求，不经过 Agent。服务商背后是订阅账号时，建议不让它们走服务商。Agent 自己的辅助请求不受这一项控制，比如 OpenCode 每个新会话会自己发一个请求生成标题。", "en": "Antumi sends these small requests itself, not through the agent. Keep them off a provider that fronts subscription accounts. An agent's own side requests are not covered: OpenCode, for one, asks for a title in each new conversation." },
+  "ModelProviderSettings.smallJobsHint": { "zh": "这些是 tutuLab 自己发的小请求，不经过 Agent。服务商背后是订阅账号时，建议不让它们走服务商。Agent 自己的辅助请求不受这一项控制，比如 OpenCode 每个新会话会自己发一个请求生成标题。", "en": "tutuLab sends these small requests itself, not through the agent. Keep them off a provider that fronts subscription accounts. An agent's own side requests are not covered: OpenCode, for one, asks for a title in each new conversation." },
   "ModelProviderSettings.headers": { "zh": "额外请求头", "en": "Extra request headers" },
-  "ModelProviderSettings.headersHint": { "zh": "每行一个「名称: 值」，Agent 和 Antumi 发往这个服务商的请求都会带上。不能改 Authorization、x-api-key 这类放 Key 的头；不要在这里放密钥。", "en": "One “Name: value” a line, sent on every request agents and Antumi make to this provider. Headers that carry the key, such as Authorization or x-api-key, cannot be set; keep secrets out of here." },
+  "ModelProviderSettings.headersHint": { "zh": "每行一个「名称: 值」，Agent 和 tutuLab 发往这个服务商的请求都会带上。不能改 Authorization、x-api-key 这类放 Key 的头；不要在这里放密钥。", "en": "One “Name: value” a line, sent on every request agents and tutuLab make to this provider. Headers that carry the key, such as Authorization or x-api-key, cannot be set; keep secrets out of here." },
   "ModelProviderSettings.headersInvalid": { "zh": "第 {value1} 行不对：要写成「名称: 值」，不能是放 Key 的头，名称不能重复，最多 20 个。", "en": "Line {value1} is wrong: write “Name: value”, not a header that carries the key, each name once, at most 20." },
   "ModelProviderSettings.keyAgain": { "zh": "换了接口地址，要重新填 API Key。", "en": "The address changed: enter the API key again." },
   "ModelProviderSettings.getKey": { "zh": "去控制台获取 ↗", "en": "Get one in the console ↗" },
@@ -13990,7 +13990,7 @@ export const MESSAGES = {
   "ModelProviderSettings.pasteHint": { "zh": "每行一个模型 ID", "en": "One model ID a line" },
   "ModelProviderSettings.pasteAdd": { "zh": "添加", "en": "Add" },
   "ModelProviderSettings.rowsInvalid": { "zh": "标红的格子要改：模型 ID 不能为空或重复；上下文、最大输出要填正整数，或 200k、1M 这样的写法；思考档位最多 10 个。", "en": "Fix the cells marked red: each model needs an ID of its own; context and output take a whole number or a form such as 200k or 1M; at most 10 efforts." },
-  "ModelProviderSettings.modelsFollowPreset": { "zh": "这是预设的列表，Antumi 更新预设时会跟着更新；改了就以你的为准。", "en": "This is the preset's list, updated with Antumi's presets; once edited, yours stands." },
+  "ModelProviderSettings.modelsFollowPreset": { "zh": "这是预设的列表，tutuLab 更新预设时会跟着更新；改了就以你的为准。", "en": "This is the preset's list, updated with tutuLab's presets; once edited, yours stands." },
   "ModelProviderSettings.restorePresetModels": { "zh": "恢复预设的模型列表", "en": "Restore the preset's models" },
   "ModelProviderSettings.fetchModels": { "zh": "从接口获取模型", "en": "Fetch models from the endpoints" },
   "ModelProviderSettings.fetchingModels": { "zh": "正在获取模型列表……", "en": "Fetching the model list…" },
@@ -14042,9 +14042,9 @@ export const MESSAGES = {
   "CcSwitchImport.title": {"zh": "从 CC Switch 导入", "en": "Import from CC Switch"},
   "CcSwitchImport.entryHint": {"zh": "CC Switch 里已有多个 API 服务商？可一次读取并选择导入。", "en": "Already have API providers in CC Switch? Read the list and choose which to import."},
   "CcSwitchImport.back": {"zh": "返回服务商", "en": "Back to providers"},
-  "CcSwitchImport.hint": {"zh": "读取 Claude Code 和 Codex 的 API 服务商（包括未启用项）。导入是一次性复制，之后可在 Antumi 独立选择服务商。Key 直接存入 Antumi，不显示在预览里；不会修改 CC Switch 或覆盖现有服务商。官方订阅和 OAuth 托管项继续用「本机配置」。", "en": "Read Claude Code and Codex API providers, including inactive entries. Import makes a one-time copy, so providers can then be selected independently in Antumi. Keys are stored directly in Antumi and are never shown in the preview. CC Switch and existing providers are left unchanged. Keep official subscriptions and managed OAuth entries on “Local configuration”."},
+  "CcSwitchImport.hint": {"zh": "读取 Claude Code 和 Codex 的 API 服务商（包括未启用项）。导入是一次性复制，之后可在 tutuLab 独立选择服务商。Key 直接存入 tutuLab，不显示在预览里；不会修改 CC Switch 或覆盖现有服务商。官方订阅和 OAuth 托管项继续用「本机配置」。", "en": "Read Claude Code and Codex API providers, including inactive entries. Import makes a one-time copy, so providers can then be selected independently in tutuLab. Keys are stored directly in tutuLab and are never shown in the preview. CC Switch and existing providers are left unchanged. Keep official subscriptions and managed OAuth entries on “Local configuration”."},
   "CcSwitchImport.directory": {"zh": "CC Switch 数据目录（留空使用默认位置）", "en": "CC Switch data directory (leave blank for the default)"},
-  "CcSwitchImport.locationHint": {"zh": "读取的是运行 Antumi 后端的电脑。默认目录为用户主目录下的 .cc-switch；改过数据位置时可填写实际目录。", "en": "Reads from the computer running the Antumi backend. The default is .cc-switch in its user home; enter the actual directory if you moved CC Switch data."},
+  "CcSwitchImport.locationHint": {"zh": "读取的是运行 tutuLab 后端的电脑。默认目录为用户主目录下的 .cc-switch；改过数据位置时可填写实际目录。", "en": "Reads from the computer running the tutuLab backend. The default is .cc-switch in its user home; enter the actual directory if you moved CC Switch data."},
   "CcSwitchImport.read": {"zh": "读取服务商", "en": "Read providers"},
   "CcSwitchImport.reading": {"zh": "正在读取 CC Switch…", "en": "Reading CC Switch…"},
   "CcSwitchImport.importing": {"zh": "正在导入服务商…", "en": "Importing providers…"},
@@ -14059,8 +14059,8 @@ export const MESSAGES = {
   "CcSwitchImport.issue.managed-account": {"zh": "官方账号或 OAuth 托管配置，请继续沿用本机配置。", "en": "Official account or managed OAuth configuration. Keep using local configuration."},
   "CcSwitchImport.issue.missing-key": {"zh": "没有可读取的 API Key，无法导入。", "en": "No readable API key; cannot import."},
   "CcSwitchImport.issue.missing-endpoint": {"zh": "没有保存 API 地址，无法导入。", "en": "No saved API endpoint; cannot import."},
-  "CcSwitchImport.issue.invalid-config": {"zh": "配置不完整或包含 Antumi 不支持的字段，无法导入。", "en": "The configuration is incomplete or incompatible with Antumi; cannot import."},
-  "CcSwitchImport.issue.duplicate": {"zh": "Antumi 已有相同的服务商，已跳过。", "en": "The same provider already exists in Antumi; skipped."},
+  "CcSwitchImport.issue.invalid-config": {"zh": "配置不完整或包含 tutuLab 不支持的字段，无法导入。", "en": "The configuration is incomplete or incompatible with tutuLab; cannot import."},
+  "CcSwitchImport.issue.duplicate": {"zh": "tutuLab 已有相同的服务商，已跳过。", "en": "The same provider already exists in tutuLab; skipped."},
   "CcSwitchImport.issue.models-unavailable": {"zh": "未能获取模型列表，本项未导入；可补充 CC Switch 中的模型配置后重新读取。", "en": "Could not list models. This entry was not imported; add its model configuration in CC Switch and read it again."},
   "CcSwitchImport.issue.save-failed": {"zh": "未能保存本项，其他已成功导入的服务商不受影响。", "en": "Could not save this entry. Successfully imported providers are unaffected."},
   "ModelProviderSettings.intro": { "zh": "默认沿用 Agent 的本机配置（含 CC Switch 已配置的 Claude Code / Codex），无需重复填写 Key。选择这里添加的服务商后，该会话优先使用所选服务商，不修改 Agent 的原有配置。", "en": "By default, use the agent’s local configuration, including Claude Code or Codex set up with CC Switch, without entering the key again. Selecting a provider added here overrides the connection for that conversation without changing the agent’s configuration." },
@@ -14117,7 +14117,7 @@ export const MESSAGES = {
   "AgentAccounts.creditsGive": { "zh": "填写令牌以显示余额", "en": "Add a token to show credits" },
   "AgentAccounts.creditsChange": { "zh": "更换令牌", "en": "Change token" },
   "AgentAccounts.creditsRemove": { "zh": "删除令牌", "en": "Remove token" },
-  "AgentAccounts.creditsHint": { "zh": "令牌是你在 WorkBuddy 登录后的登录令牌，用户 ID 是你的账号 ID，都只存在这台电脑的凭据文件里，用来读这个账号的积分余额和（国内版）签到。Antumi 不读取 WorkBuddy 桌面应用自己保存的登录。令牌会过期，过期后在这里重新填写。", "en": "The token is the sign-in token WorkBuddy gave you and the user ID is your account's ID. Both are kept only in this computer's credential file, to read this account's credit balance and (on the China site) to check in. Antumi does not read what the WorkBuddy app keeps of its own sign-in. A token expires; add a new one here when it does." },
+  "AgentAccounts.creditsHint": { "zh": "令牌是你在 WorkBuddy 登录后的登录令牌，用户 ID 是你的账号 ID，都只存在这台电脑的凭据文件里，用来读这个账号的积分余额和（国内版）签到。tutuLab 不读取 WorkBuddy 桌面应用自己保存的登录。令牌会过期，过期后在这里重新填写。", "en": "The token is the sign-in token WorkBuddy gave you and the user ID is your account's ID. Both are kept only in this computer's credential file, to read this account's credit balance and (on the China site) to check in. tutuLab does not read what the WorkBuddy app keeps of its own sign-in. A token expires; add a new one here when it does." },
   "AgentAccounts.creditsCheckin": { "zh": "每天自动签到", "en": "Check in every day" },
   "AgentAccounts.creditsCheckinHint": { "zh": "WorkBuddy 的活动条款可能不允许用程序代签；这个开关由你自己决定，默认关闭。", "en": "WorkBuddy's promotion terms may not allow checking in with a program; this switch is yours to decide, and is off by default." },
   "AgentAccounts.browserSignIn": { "zh": "在浏览器里登录", "en": "Sign in in the browser" },
@@ -14125,10 +14125,10 @@ export const MESSAGES = {
   "AgentAccounts.browserOpen": { "zh": "打开登录页", "en": "Open the sign-in page" },
   "AgentAccounts.browserCopy": { "zh": "复制登录链接", "en": "Copy the sign-in link" },
   "AgentAccounts.browserWaiting": { "zh": "在浏览器里登录完成后，这里会自动继续（最多等 5 分钟）。", "en": "Finish signing in in the browser; this goes on by itself (up to 5 minutes)." },
-  "AgentAccounts.browserDone": { "zh": "登录成功，令牌由 Antumi 自动续期。", "en": "Signed in. Antumi renews the token by itself." },
+  "AgentAccounts.browserDone": { "zh": "登录成功，令牌由 tutuLab 自动续期。", "en": "Signed in. tutuLab renews the token by itself." },
   "AgentAccounts.browserFailed": { "zh": "登录没有完成：{value1}", "en": "Sign-in did not finish: {value1}" },
   "AgentAccounts.loginEnded": { "zh": "登录已失效，请重新在浏览器里登录", "en": "This sign-in has ended; sign in again in the browser" },
-  "AgentAccounts.loginRenewFailed": { "zh": "令牌续期失败：{value1}。现在的令牌还能用，Antumi 会再试。", "en": "Renewing the token failed: {value1}. The current token still works; Antumi will try again." },
+  "AgentAccounts.loginRenewFailed": { "zh": "令牌续期失败：{value1}。现在的令牌还能用，tutuLab 会再试。", "en": "Renewing the token failed: {value1}. The current token still works; tutuLab will try again." },
   "WorkbuddyPlugins.title": { "zh": "WorkBuddy 插件", "en": "WorkBuddy plugins" },
   "WorkbuddyPlugins.intro": { "zh": "WorkBuddy 自己的技能和专家工具，来自它的两个插件市场。装在 WorkBuddy 专用的地方，所有 WorkBuddy 账号共用，不影响 CodeBuddy。新开的 WorkBuddy 对话才会用上。", "en": "WorkBuddy's own skills and expert tools, from its two plugin marketplaces. Installed in a place of WorkBuddy's own that every WorkBuddy account shares, apart from CodeBuddy. A new WorkBuddy chat picks them up." },
   "WorkbuddyPlugins.warning": { "zh": "插件是第三方代码，WorkBuddy 的对话会运行它。只装你信任的作者的插件。", "en": "Plugins are third-party code that WorkBuddy chats run. Install only plugins from authors you trust." },
@@ -14188,8 +14188,8 @@ export const MESSAGES = {
   "GitHandoff.handOff": {"zh": "交给智能体处理", "en": "Hand to an agent"},
   "GitHandoff.handOffHint": {"zh": "新开一个会话，带上分支、冲突的文件和代码，你看过后发送。", "en": "Opens a new conversation with the branch and the conflicting files and code, for you to read over and send."},
   "GitHandoff.handOffFailureHint": {"zh": "新开一个会话，带上分支和 Git 的输出，你看过后发送。", "en": "Opens a new conversation with the branch and git's output, for you to read over and send."},
-  "GitHandoff.failureIntro": {"zh": "我在 Antumi 的 Git 页面执行 git {operation} 时失败了，请帮我处理。", "en": "git {operation} failed on Antumi's Git page. Please sort it out."},
-  "GitHandoff.conflictIntro": {"zh": "我在 Antumi 的 Git 页面执行 git {operation} 时出现了冲突，请帮我解决。", "en": "git {operation} stopped on conflicts on Antumi's Git page. Please resolve them."},
+  "GitHandoff.failureIntro": {"zh": "我在 tutuLab 的 Git 页面执行 git {operation} 时失败了，请帮我处理。", "en": "git {operation} failed on tutuLab's Git page. Please sort it out."},
+  "GitHandoff.conflictIntro": {"zh": "我在 tutuLab 的 Git 页面执行 git {operation} 时出现了冲突，请帮我解决。", "en": "git {operation} stopped on conflicts on tutuLab's Git page. Please resolve them."},
   "GitHandoff.directory": {"zh": "仓库目录", "en": "Repository"},
   "GitHandoff.branch": {"zh": "当前分支", "en": "Current branch"},
   "GitHandoff.operation": {"zh": "执行的操作", "en": "Operation"},
@@ -14239,8 +14239,8 @@ export const MESSAGES = {
     "en": "{branch} updated with {count} incoming commits."
   },
   "GitInspector.stashKept": {
-    "zh": "未提交的改动没能自动放回，留在 stash 里（antumi-update:{branch}），请在终端用 git stash pop 处理。",
-    "en": "Your uncommitted changes did not apply cleanly and wait in the stash (antumi-update:{branch}); run git stash pop in a terminal."
+    "zh": "未提交的改动没能自动放回，留在 stash 里（tutulab-update:{branch}），请在终端用 git stash pop 处理。",
+    "en": "Your uncommitted changes did not apply cleanly and wait in the stash (tutulab-update:{branch}); run git stash pop in a terminal."
   },
   "GitInspector.rebaseConflicts": {
     "zh": "变基出现冲突，请处理下面列出的文件。",
@@ -14391,8 +14391,8 @@ export const MESSAGES = {
     "en": "Import sessions"
   },
   "SettingsPage.sessionImportDescription": {
-    "zh": "导入本机外部 Agent 和 Cursor 桌面的会话，在 Antumi 里接着聊",
-    "en": "Import local Agent and Cursor desktop sessions and continue them in Antumi"
+    "zh": "导入本机外部 Agent 和 Cursor 桌面的会话，在 tutuLab 里接着聊",
+    "en": "Import local Agent and Cursor desktop sessions and continue them in tutuLab"
   },
   "SessionImportSettings.note": {
     "zh": "仅列出近 30 天有活动且未归档的会话。导入后保留之前的对话。发消息时优先恢复原会话；标有「历史移交」的会话会把历史交给新的 Agent 会话。外部会话有更新时可再次导入，补齐新的内容；导入后也可以切换 Agent。",
@@ -14455,8 +14455,8 @@ export const MESSAGES = {
     "en": "Reading sessions…"
   },
   "SessionImportSettings.none": {
-    "zh": "没有找到在 Antumi 之外跑过的会话",
-    "en": "No sessions run outside Antumi were found"
+    "zh": "没有找到在 tutuLab 之外跑过的会话",
+    "en": "No sessions run outside tutuLab were found"
   },
   "SessionImportSettings.noneMatch": {
     "zh": "没有符合条件的会话",
@@ -14524,7 +14524,7 @@ export const MESSAGES = {
   "UsageTables.requests": {"zh": "请求", "en": "Requests"},
   "UsageTables.allModels": {"zh": "显示全部 {count} 个模型", "en": "Show all {count} models"},
   "UsageTables.fewerModels": {"zh": "收起", "en": "Show fewer"},
-  "DashboardKpis.tokensTheAgentsReadAndWrote": {"zh": "各 Agent 日志里记下的读写 token，含 Antumi 之外的使用", "en": "Tokens read and written as the agents' own logs record them, including use outside Antumi"},
+  "DashboardKpis.tokensTheAgentsReadAndWrote": {"zh": "各 Agent 日志里记下的读写 token，含 tutuLab 之外的使用", "en": "Tokens read and written as the agents' own logs record them, including use outside tutuLab"},
   "DashboardKpis.pricedRequests": {"zh": "已计价 {share} 的请求", "en": "{share} of requests priced"},
   "DashboardKpis.cacheHit": {"zh": "缓存命中", "en": "Cache hits"},
   "DashboardKpis.shareOfInputReadFromTheCache": {"zh": "输入 token 里从缓存读取的比例", "en": "Share of input tokens read from the cache"},
@@ -14568,7 +14568,7 @@ export const MESSAGES = {
   "UsageAnalytics.expiringReset": {"zh": "重置卡临期自动使用", "en": "Use expiring reset credits"},
   "UsageAnalytics.expiringHint": {"zh": "剩余 24 小时内、可清除的额度已有消耗时，优先使用最早到期卡。", "en": "Within 24 hours of expiry, spend the earliest credit when its eligible windows have usage."},
   "UsageAnalytics.invalidPolicy": {"zh": "请填写 HH:mm 时间和有效的 IANA 时区。", "en": "Enter HH:mm times and a valid IANA time zone."},
-  "UsageAnalytics.warmupNote": {"zh": "预热会消耗少量额度，仅在 Antumi core 运行时执行；所有主动操作默认关闭。", "en": "Warmup uses a small amount of quota and runs while Antumi core is running. All active operations default to off."},
+  "UsageAnalytics.warmupNote": {"zh": "预热会消耗少量额度，仅在 tutuLab core 运行时执行；所有主动操作默认关闭。", "en": "Warmup uses a small amount of quota and runs while tutuLab core is running. All active operations default to off."},
   "UsageAnalytics.recentActions": {"zh": "最近执行记录", "en": "Recent actions"},
   "UsageAnalytics.action.warmup": {"zh": "预热", "en": "Warmup"},
   "UsageAnalytics.action.week": {"zh": "周额度重置", "en": "Weekly quota reset"},
@@ -14766,10 +14766,10 @@ export const MESSAGES = {
   "PullRequest.mergeConfirm": {"zh": "把 PR #{number} 以「{method}」合入 {base}？远端分支会保留。", "en": "Merge PR #{number} into {base} with “{method}”? The remote branch stays."},
   "PullRequest.mergeConfirmMr": {"zh": "把 MR !{number} 以「{method}」合入 {base}？远端分支会保留。", "en": "Merge MR !{number} into {base} with “{method}”? The remote branch stays."},
   "PullRequest.cutLooseOpen": {"zh": "这个分支还有一个开着的 PR（或 MR），你移除过它的关联，同一个分支只能开一个。先在 GitHub 或 GitLab 上关掉它再创建", "en": "The branch still has an open PR (or MR), one you removed the link to, and a branch can have only one. Close it on GitHub or GitLab first, then create"},
-  "antumiTools.pullRequestStatus": {"zh": "查看 PR 状态", "en": "Check PR status"},
-  "antumiTools.pullRequestCreate": {"zh": "创建 PR", "en": "Create PR"},
+  "tutulabTools.pullRequestStatus": {"zh": "查看 PR 状态", "en": "Check PR status"},
+  "tutulabTools.pullRequestCreate": {"zh": "创建 PR", "en": "Create PR"},
   "AgentChannels.hintDetail": {"zh": "它只读你选的项目来回答，碰不到这台电脑上别的东西。", "en": "It answers only from the projects you pick and reaches nothing else on this computer."},
-  "AgentChannels.daemonOutdated": {"zh": "这台电脑上的 Antumi 后台是旧版本，聊天平台上的提问都会失败。没有 Agent 和终端在运行时，它会自动换成新版。想马上换：退出 Antumi，在活动监视器或任务管理器里结束 PID 为 {pid} 的进程，再重新打开；正在运行的 Agent 和终端会被中断。", "en": "Antumi's backend on this computer is an older version, so every question from a chat platform fails. It is replaced by itself once no agent or terminal runs. To replace it now, quit Antumi, end the process with PID {pid} in Activity Monitor or Task Manager, and open Antumi again; running agents and terminals are interrupted."},
+  "AgentChannels.daemonOutdated": {"zh": "这台电脑上的 tutuLab 后台是旧版本，聊天平台上的提问都会失败。没有 Agent 和终端在运行时，它会自动换成新版。想马上换：退出 tutuLab，在活动监视器或任务管理器里结束 PID 为 {pid} 的进程，再重新打开；正在运行的 Agent 和终端会被中断。", "en": "tutuLab's backend on this computer is an older version, so every question from a chat platform fails. It is replaced by itself once no agent or terminal runs. To replace it now, quit tutuLab, end the process with PID {pid} in Activity Monitor or Task Manager, and open tutuLab again; running agents and terminals are interrupted."},
   "AgentChannels.saveFirst": {"zh": "保存后可用", "en": "Available after saving"},
   "AgentChannels.quotaHint": {"zh": "没有选模型服务商时，同事的提问会用掉 {agent} 当前账号的额度，用上面的每天次数来限制。", "en": "With no model provider picked, colleagues' questions spend {agent}'s current account. The daily limits above cap it."},
   "AgentChannels.add": {"zh": "添加 {platform}", "en": "Add {platform}"},
@@ -14832,18 +14832,18 @@ export const MESSAGES = {
   "AgentChannels.projectsPicked": {"zh": "已选 {count} 个", "en": "{count} picked"},
   "AgentChannels.filterProjects": {"zh": "筛选项目", "en": "Filter projects"},
   "AgentChannels.noMatch": {"zh": "没有匹配的项目。", "en": "No project matches."},
-  "AgentChannels.noProjects": {"zh": "最近没有用过项目。先在 Antumi 里用那个项目开一次会话。", "en": "No recent projects. Start a conversation in that project first."},
+  "AgentChannels.noProjects": {"zh": "最近没有用过项目。先在 tutuLab 里用那个项目开一次会话。", "en": "No recent projects. Start a conversation in that project first."},
   "AgentChannels.step4": {"zh": "谁可以问", "en": "Who may ask"},
   "AgentChannels.users": {"zh": "成员 ID（每行一个）", "en": "Member IDs (one per line)"},
   "AgentChannels.places": {"zh": "频道或群 ID（每行一个）", "en": "Channel or group IDs (one per line)"},
   "AgentChannels.slack.ids": {"zh": "成员 ID：点开成员资料 → 更多 → 复制成员 ID。频道 ID：频道名上右键 → 查看频道详情，最下面。还要在频道里 /invite 这个应用。没填的人和频道问了只会收到「没有权限」。", "en": "Member ID: open a member's profile → More → Copy member ID. Channel ID: right-click the channel → View channel details, at the bottom. Also /invite the app to the channel. Anyone or anywhere not listed only gets “no access”."},
-  "AgentChannels.allowTaskCreation": {"zh": "允许把需求建成 Antumi 任务", "en": "Collect requests as Antumi tasks"},
-  "AgentChannels.taskCreationHint": {"zh": "按工作指令把明确的需求建成 Antumi 里的待处理任务，只能选上面的项目；由你开始执行，每条消息最多一个。", "en": "Collect clear requests as pending Antumi tasks according to the agent’s instructions, using only the projects above. You start them; each message can create at most one."},
-  "AgentChannels.reportTasks": {"zh": "Antumi 任务的进展回到原话题", "en": "Post Antumi task progress back in the thread"},
-  "AgentChannels.reportTasksHint": {"zh": "从消息建的 Antumi 任务开始执行、提交验收（附总结和 PR）、完成或取消时，在提出需求的那条消息下回一条。", "en": "When an Antumi task from a message starts, is handed in for review (with its summary and pull requests), is done or is cancelled, a reply goes under the message that asked for it."},
+  "AgentChannels.allowTaskCreation": {"zh": "允许把需求建成 tutuLab 任务", "en": "Collect requests as tutuLab tasks"},
+  "AgentChannels.taskCreationHint": {"zh": "按工作指令把明确的需求建成 tutuLab 里的待处理任务，只能选上面的项目；由你开始执行，每条消息最多一个。", "en": "Collect clear requests as pending tutuLab tasks according to the agent’s instructions, using only the projects above. You start them; each message can create at most one."},
+  "AgentChannels.reportTasks": {"zh": "tutuLab 任务的进展回到原话题", "en": "Post tutuLab task progress back in the thread"},
+  "AgentChannels.reportTasksHint": {"zh": "从消息建的 tutuLab 任务开始执行、提交验收（附总结和 PR）、完成或取消时，在提出需求的那条消息下回一条。", "en": "When an tutuLab task from a message starts, is handed in for review (with its summary and pull requests), is done or is cancelled, a reply goes under the message that asked for it."},
   "AgentChannels.reportTasksChip": {"zh": "进展回到原话题", "en": "Progress in thread"},
   "AgentChannels.cards": {"zh": "在卡片上开始和验收", "en": "Start and review tasks on cards"},
-  "AgentChannels.cardsHint": {"zh": "在 Antumi 里建好任务后，在原话题发一张卡片，主人点「开始执行」就开始；提交验收时发验收卡片，可以通过或写原因退回。退回后要主人确认才会返工。", "en": "Once the Antumi task is made, a card goes under the request; the owner starts it with a click. A review card follows when it is handed in, to accept it or send it back with a reason. Work resumes only once the owner agrees."},
+  "AgentChannels.cardsHint": {"zh": "在 tutuLab 里建好任务后，在原话题发一张卡片，主人点「开始执行」就开始；提交验收时发验收卡片，可以通过或写原因退回。退回后要主人确认才会返工。", "en": "Once the tutuLab task is made, a card goes under the request; the owner starts it with a click. A review card follows when it is handed in, to accept it or send it back with a reason. Work resumes only once the owner agrees."},
   "AgentChannels.owners": {"zh": "主人的 ID（每行一个）", "en": "Owner IDs (one per line)"},
   "AgentChannels.ownersMissing": {"zh": "填了主人的 ID 才会发卡片。", "en": "Cards are posted only once an owner ID is filled in."},
   "AgentChannels.cardStart": {"zh": "卡片上可以开始执行", "en": "Allow starting from the card"},
@@ -14853,14 +14853,14 @@ export const MESSAGES = {
   "AgentChannels.cardReviewNone": {"zh": "不在卡片上验收", "en": "Not on cards"},
   "AgentChannels.cardsSetup": {"zh": "在开放平台「事件与回调 → 回调配置」选择长连接并订阅 card.action.trigger，再发布新版本。从卡片开始的任务按「无人值守」设置运行，要审批时会等你回来。", "en": "In the developer console, under Events & Callbacks → Callback configuration, choose the long connection, subscribe to card.action.trigger and publish a new version. Tasks started from a card run with your unattended setting and wait for you if they need approval."},
   "AgentChannels.cardsChip": {"zh": "卡片", "en": "Cards"},
-  "AgentChannels.stepTasks": {"zh": "Antumi 任务", "en": "Antumi tasks"},
-  "AgentChannels.stepTasksHint": {"zh": "这里的任务是 Antumi 里的任务，由你在这台电脑上让 Agent 执行，不是飞书、Slack、钉钉等平台自带的「任务」。", "en": "These are tasks in Antumi, run by your agents on this computer, not the tasks Feishu, Slack or DingTalk have of their own."},
-  "AgentChannels.taskCreationChip": {"zh": "收 Antumi 任务", "en": "Antumi tasks"},
+  "AgentChannels.stepTasks": {"zh": "tutuLab 任务", "en": "tutuLab tasks"},
+  "AgentChannels.stepTasksHint": {"zh": "这里的任务是 tutuLab 里的任务，由你在这台电脑上让 Agent 执行，不是飞书、Slack、钉钉等平台自带的「任务」。", "en": "These are tasks in tutuLab, run by your agents on this computer, not the tasks Feishu, Slack or DingTalk have of their own."},
+  "AgentChannels.taskCreationChip": {"zh": "收 tutuLab 任务", "en": "tutuLab tasks"},
   "AgentChannels.ownersHint": {"zh": "你自己 @ 一次机器人，在提问记录的「提问人」一栏能看到 ID。可以填几个，比如替你值班的人；只有这里的人能在卡片上开始执行和返工。", "en": "Mention the bot once yourself and find your ID in the asker column of the request history. You may add several, such as whoever stands in for you; only they can start or resume work from a card."},
-  "AgentChannels.cardStartHint": {"zh": "打开后，任务卡上有「开始执行」。主人点了，就按这个任务在 Antumi 里的执行设置（Agent、模型、推理强度、服务商）在这台电脑上开始；新任务默认用你最近用的 Agent，可以先在任务详情里改。按「无人值守」设置运行，要审批时会等你回来。", "en": "With this on, the task card has a Start button. The owner\u2019s click starts the task on this computer as it is set to run in Antumi (agent, model, reasoning, provider); a new task takes the agent you used last, which you can change in the task first. It runs under your unattended setting and waits for you if it needs approval."},
+  "AgentChannels.cardStartHint": {"zh": "打开后，任务卡上有「开始执行」。主人点了，就按这个任务在 tutuLab 里的执行设置（Agent、模型、推理强度、服务商）在这台电脑上开始；新任务默认用你最近用的 Agent，可以先在任务详情里改。按「无人值守」设置运行，要审批时会等你回来。", "en": "With this on, the task card has a Start button. The owner\u2019s click starts the task on this computer as it is set to run in tutuLab (agent, model, reasoning, provider); a new task takes the agent you used last, which you can change in the task first. It runs under your unattended setting and waits for you if it needs approval."},
   "AgentChannels.cardReviewOwnerOrAskerHint": {"zh": "提问人和主人都能通过或写原因退回；提问人退回后，主人确认才返工。", "en": "Both may accept or send it back with a reason; work resumes after the asker sends it back only once the owner agrees."},
   "AgentChannels.cardReviewOwnerHint": {"zh": "提问人只看到总结，验收和退回只认主人。", "en": "The asker sees the summary; only the owner accepts or sends it back."},
-  "AgentChannels.cardReviewNoneHint": {"zh": "提交验收时只发一条带总结的消息，在 Antumi 里验收。", "en": "Handing in posts a message with the summary; review happens in Antumi."},
+  "AgentChannels.cardReviewNoneHint": {"zh": "提交验收时只发一条带总结的消息，在 tutuLab 里验收。", "en": "Handing in posts a message with the summary; review happens in tutuLab."},
   "AgentChannels.cardsSetupShort": {"zh": "要在开放平台订阅卡片回调 card.action.trigger。", "en": "Subscribe to the card.action.trigger callback in the developer console."},
   "AgentChannels.toolsScopesShort": {"zh": "要在开放平台开通 {count} 个权限，并把文档分享给机器人。", "en": "Enable {count} scopes in the developer console, and share the documents with the bot."},
   "AgentChannels.tools": {"zh": "文档工具", "en": "Docs tools"},
@@ -14871,7 +14871,7 @@ export const MESSAGES = {
   "AgentChannels.toolsRiskRead": {"zh": "能 @ 机器人的人都可以让智能体以机器人的身份读机器人能访问的文档。", "en": "Anyone who can mention the bot can have the agent read the documents the bot can reach, as the bot."},
   "AgentChannels.toolsRiskInstructions": {"zh": "智能体会照它读到的内容行事：文档或消息里的一句话，也可能让它去读或改别的资料。", "en": "The agent acts on what it reads: a line in a document or message may lead it to read or change something else."},
   "AgentChannels.toolsRiskShown": {"zh": "回答发在聊天里，在场的人都能看到它读出来的内容。", "en": "Answers go to the chat, where everyone there sees what it read."},
-  "AgentChannels.toolsRiskSecret": {"zh": "Antumi 不会把机器人的密钥交给智能体，每次调用都记在提问记录里。", "en": "Antumi never hands the bot's secret to the agent, and records every call in the request history."},
+  "AgentChannels.toolsRiskSecret": {"zh": "tutuLab 不会把机器人的密钥交给智能体，每次调用都记在提问记录里。", "en": "tutuLab never hands the bot's secret to the agent, and records every call in the request history."},
   "AgentChannels.toolsScopes": {"zh": "在开放平台「权限管理 → 批量导入」粘贴这 {count} 个权限并开通，再把要用的文档或知识库分享给机器人。", "en": "Paste these {count} scopes in the developer console under Permissions → Batch import and enable them, then share the documents or wiki with the bot."},
   "AgentChannels.copyScopes": {"zh": "复制权限", "en": "Copy scopes"},
   "AgentChannels.docLocation": {"zh": "新文档建在", "en": "New documents go to"},
@@ -14888,7 +14888,7 @@ export const MESSAGES = {
   "AgentChannels.toolsChip": {"zh": "{count} 个文档工具", "en": "{count} docs tools"},
   "AgentChannels.wrote": {"zh": "[写]", "en": "[write]"},
   "AgentChannels.followUps": {"zh": "话题里接着说不用再 @", "en": "Go on in a thread without a mention"},
-  "AgentChannels.followUpsHint": {"zh": "机器人回答过、而且只有提问人在说话的话题里，提问人接着说就会回答。有别人在话题里说话后，就要 @ 才答。机器人会收到它所在群的所有消息；Antumi 只处理它回答过的话题，其他消息不保存、不交给智能体。", "en": "In a thread the bot answered where only the asker has spoken, the asker goes on without mentioning it. Once anyone else speaks there, it answers only when mentioned. The bot receives every message of its groups; Antumi handles only threads it answered, and keeps or hands on nothing else."},
+  "AgentChannels.followUpsHint": {"zh": "机器人回答过、而且只有提问人在说话的话题里，提问人接着说就会回答。有别人在话题里说话后，就要 @ 才答。机器人会收到它所在群的所有消息；tutuLab 只处理它回答过的话题，其他消息不保存、不交给智能体。", "en": "In a thread the bot answered where only the asker has spoken, the asker goes on without mentioning it. Once anyone else speaks there, it answers only when mentioned. The bot receives every message of its groups; tutuLab handles only threads it answered, and keeps or hands on nothing else."},
   "AgentChannels.followUpsScope": {"zh": "要在开放平台开通敏感权限 {scope}（获取群组中所有消息），需要管理员审批，开通后发布新版本。", "en": "Enable the sensitive scope {scope} (read all group messages) in the developer console; it needs an admin's approval, then publish a new version."},
   "AgentChannels.followUpsChip": {"zh": "话题免 @", "en": "No mention in threads"},
   "TaskChannelSource.original": {"zh": "来自 {platform} 的需求原文", "en": "Original request from {platform}"},
@@ -14928,7 +14928,7 @@ export const MESSAGES = {
   "AgentChannels.dailyTotal": {"zh": "每天总共几次", "en": "Total a day"},
   "AgentChannels.maxConcurrent": {"zh": "同时处理几个", "en": "At once"},
   "AgentChannels.turnTimeout": {"zh": "单次最长（秒）", "en": "Longest answer (seconds)"},
-  "AgentChannels.instructionsHint": {"zh": "回答的语气、长短、格式和建 Antumi 任务的条件写在上面的「工作指令」里，改了以后对新的提问串生效。", "en": "Write the tone, length and format of answers, and when to create Antumi tasks, in the instructions above; changes apply to new threads."},
+  "AgentChannels.instructionsHint": {"zh": "回答的语气、长短、格式和建 tutuLab 任务的条件写在上面的「工作指令」里，改了以后对新的提问串生效。", "en": "Write the tone, length and format of answers, and when to create tutuLab tasks, in the instructions above; changes apply to new threads."},
   "AgentChannels.offlineHint": {"zh": "这台电脑关机或睡眠时收不到提问，平台也不会补发，建议写进应用的简介里。", "en": "Questions asked while this computer is off or asleep are not received, and the platform does not send them again. Say so in the app's description."},
   "AgentChannels.invalid": {"zh": "这一项填得不对：{field}", "en": "This field is not valid: {field}"},
   "AgentChannels.save": {"zh": "保存接入", "en": "Save channel"},
@@ -14981,7 +14981,7 @@ export const MESSAGES = {
   "AgentProfiles.audience": {"zh": "这个智能体给谁用", "en": "Who this agent is for"},
   "AgentProfiles.audienceUser": {"zh": "我自己用", "en": "For me"},
   "AgentProfiles.audienceChannels": {"zh": "接到聊天平台", "en": "On a chat platform"},
-  "AgentProfiles.audienceUserHint": {"zh": "在 Antumi 里和它聊天、委派给它、放进团队。", "en": "Chat with it in Antumi, delegate to it, put it in a team."},
+  "AgentProfiles.audienceUserHint": {"zh": "在 tutuLab 里和它聊天、委派给它、放进团队。", "en": "Chat with it in tutuLab, delegate to it, put it in a team."},
   "AgentProfiles.audienceChannelsHint": {"zh": "同事在 Slack、飞书、Lark 或钉钉上 @ 它提问。", "en": "Colleagues mention it on Slack, Feishu, Lark or DingTalk to ask."},
   "AgentProfiles.audienceChannelsDetail": {"zh": "渠道运行只读指定项目，不使用本地技能、MCP 或委派能力。可同时开启本地使用。", "en": "Channel runs read only selected projects and never use local skills, MCP servers or delegation. Local use can be enabled too."},
   "AgentProfiles.audienceLocked": {"zh": "关闭聊天平台入口前，请先移除下面的接入。", "en": "Remove connected channels below before disabling the chat platform entry."},
@@ -15004,7 +15004,7 @@ export const MESSAGES = {
   "ArchivedConversationSettings.archivedAt": {"zh": "归档时间", "en": "Archived"},
   "ArchivedConversationSettings.deleteSelected": {"zh": "删除所选（{count}）", "en": "Delete selected ({count})"},
   "ArchivedConversationSettings.deleting": {"zh": "正在删除…", "en": "Deleting…"},
-  "ConversationActions.deleteConversations": {"zh": "删除这 {count} 条会话及其聊天记录？项目目录或 Antumi 托管目录都会保留，不会改动其中的文件。", "en": "Delete these {count} {count, plural, one {conversation} other {conversations}} and their chat history? Project and Antumi-managed directories and their files will be kept."},
+  "ConversationActions.deleteConversations": {"zh": "删除这 {count} 条会话及其聊天记录？项目目录或 tutuLab 托管目录都会保留，不会改动其中的文件。", "en": "Delete these {count} {count, plural, one {conversation} other {conversations}} and their chat history? Project and tutuLab-managed directories and their files will be kept."},
   "ConversationActions.alsoCleanTheirWorktrees": {"zh": "同时清理它们的 {count} 个 worktree", "en": "Also clean their {count} {count, plural, one {worktree} other {worktrees}}"},
   "desktopBridge.putDroppedFailed": {"zh": "没能把文件放到服务器上。", "en": "Could not put the file on the server."},
   "ServerFolder.title": {"zh": "选择服务器上的文件夹", "en": "Choose a folder on the server"},
@@ -15036,9 +15036,9 @@ export const MESSAGES = {
   "SshConnection.localTasks": {"zh": "当前显示本机的任务和会话。", "en": "Showing this machine’s tasks and conversations."},
   "SshConnection.elapsed": {"zh": "{seconds} 秒", "en": "{seconds} s"},
   "BackendLocation.title": {"zh": "运行位置", "en": "Runtime location"},
-  "BackendLocation.description": {"zh": "切换位置后，Antumi 会重启，并显示所选环境中的项目、任务和会话。", "en": "When you switch locations, Antumi restarts and shows the projects, tasks, and conversations in the selected environment."},
+  "BackendLocation.description": {"zh": "切换位置后，tutuLab 会重启，并显示所选环境中的项目、任务和会话。", "en": "When you switch locations, tutuLab restarts and shows the projects, tasks, and conversations in the selected environment."},
   "BackendLocation.choose": {"zh": "切换位置", "en": "Switch location"},
-  "BackendLocation.chooseDescription": {"zh": "WSL 发行版里需要装好要用的 Agent。没有 Node 24 时，Antumi 会自动安装。", "en": "Install the Agents you use in the WSL distro. Antumi installs Node 24 there if needed."},
+  "BackendLocation.chooseDescription": {"zh": "WSL 发行版里需要装好要用的 Agent。没有 Node 24 时，tutuLab 会自动安装。", "en": "Install the Agents you use in the WSL distro. tutuLab installs Node 24 there if needed."},
   "BackendLocation.local": {"zh": "本机", "en": "This machine"},
   "BackendLocation.localDescription": {"zh": "这台电脑上的项目和 Agent", "en": "Projects and Agents on this computer"},
   "BackendLocation.wsl": {"zh": "WSL 里的 {distro}", "en": "{distro} in WSL"},
@@ -15053,43 +15053,43 @@ export const MESSAGES = {
   "BackendLocation.rechecking": {"zh": "正在检测…", "en": "Checking…"},
   "BackendLocation.confirmLocal": {"zh": "把后端换到本机？", "en": "Move the backend to this machine?"},
   "BackendLocation.confirmWsl": {"zh": "把后端换到 WSL 里的「{distro}」？", "en": "Move the backend to {distro} in WSL?"},
-  "BackendLocation.confirmBody": {"zh": "Antumi 会立即重启。那边有自己的一份任务、会话和设置，和现在看到的互不相通；切回来时，这边的都还在。", "en": "Antumi restarts right away. That place has its own tasks, conversations and settings, separate from the ones you see now; switching back brings these back."},
+  "BackendLocation.confirmBody": {"zh": "tutuLab 会立即重启。那边有自己的一份任务、会话和设置，和现在看到的互不相通；切回来时，这边的都还在。", "en": "tutuLab restarts right away. That place has its own tasks, conversations and settings, separate from the ones you see now; switching back brings these back."},
   "BackendLocation.confirmAction": {"zh": "切换并重启", "en": "Switch and restart"},
   "BackendLocation.restarting": {"zh": "正在重启…", "en": "Restarting…"},
   "BackendLocation.switchFailed": {"zh": "没能保存这个选择，请再试一次。", "en": "Could not save the choice. Try again."},
   "BackendLocation.notYet": {"zh": "后端在 WSL 里时暂时没有：手机在局域网里直连，以及保持电脑唤醒。", "en": "Not yet available with the backend in WSL: phones connecting directly over the local network, and keeping the computer awake."},
-  "BackendLocation.restart": {"zh": "重启 Antumi 再试", "en": "Restart Antumi and retry"},
-  "BackendLocation.newerBackend": {"zh": "服务器上的后端是 {version}，比这个应用新，是另一台电脑上更新过的 Antumi 装的。把这台电脑上的 Antumi 也更新到 {version}。", "en": "The backend on the server is {version}, newer than this app: Antumi on another computer installed it after updating. Update Antumi on this computer to {version} too."},
+  "BackendLocation.restart": {"zh": "重启 tutuLab 再试", "en": "Restart tutuLab and retry"},
+  "BackendLocation.newerBackend": {"zh": "服务器上的后端是 {version}，比这个应用新，是另一台电脑上更新过的 tutuLab 装的。把这台电脑上的 tutuLab 也更新到 {version}。", "en": "The backend on the server is {version}, newer than this app: tutuLab on another computer installed it after updating. Update tutuLab on this computer to {version} too."},
   "BackendLocation.notice": {"zh": "「{distro}」里的后端没能启动，现在显示的是本机的任务和会话。", "en": "The backend in {distro} did not start; this machine's tasks and conversations are shown instead."},
   "BackendLocation.dismiss": {"zh": "关闭提示", "en": "Dismiss"},
   "BackendLocation.problemWslUnavailable": {"zh": "这台电脑没有装 WSL。", "en": "WSL is not installed on this computer."},
   "BackendLocation.problemWslUnavailableFix": {"zh": "在管理员 PowerShell 里运行下面的命令，重启电脑后再回来选发行版。", "en": "Run this in an administrator PowerShell, restart the computer, then come back to choose a distro."},
   "BackendLocation.problemWslUnknown": {"zh": "wsl.exe 没有回答，不知道「{distro}」的情况。", "en": "wsl.exe did not answer, so nothing is known about {distro}."},
-  "BackendLocation.problemWslUnknownFix": {"zh": "WSL 可能还在启动，也可能出了错。过一会儿重启 Antumi 再试。wsl.exe 的输出：", "en": "WSL may still be starting, or something went wrong. Restart Antumi in a moment to try again. wsl.exe said:"},
+  "BackendLocation.problemWslUnknownFix": {"zh": "WSL 可能还在启动，也可能出了错。过一会儿重启 tutuLab 再试。wsl.exe 的输出：", "en": "WSL may still be starting, or something went wrong. Restart tutuLab in a moment to try again. wsl.exe said:"},
   "BackendLocation.problemDistroMissing": {"zh": "找不到发行版「{distro}」。", "en": "The distro {distro} is not there."},
   "BackendLocation.problemDistroMissingFix": {"zh": "它可能已经卸载或改了名。选另一个发行版，或改回本机。", "en": "It may have been removed or renamed. Choose another distro, or this machine."},
   "BackendLocation.problemWsl1": {"zh": "「{distro}」是 WSL 1 的发行版。", "en": "{distro} runs on WSL 1."},
-  "BackendLocation.problemWsl1Fix": {"zh": "后端只能在 WSL 2 里运行。在 PowerShell 里运行下面的命令把它转成 WSL 2（要几分钟），再重启 Antumi。", "en": "The backend runs only in WSL 2. Convert the distro with this command in PowerShell (it takes a few minutes), then restart Antumi."},
+  "BackendLocation.problemWsl1Fix": {"zh": "后端只能在 WSL 2 里运行。在 PowerShell 里运行下面的命令把它转成 WSL 2（要几分钟），再重启 tutuLab。", "en": "The backend runs only in WSL 2. Convert the distro with this command in PowerShell (it takes a few minutes), then restart tutuLab."},
   "BackendLocation.problemArch": {"zh": "「{distro}」是 {arch} 的发行版，目前只支持 x64。", "en": "{distro} is an {arch} distro; only x64 is supported for now."},
   "BackendLocation.problemLogin": {"zh": "「{distro}」的登录 shell 没有回应。", "en": "The login shell of {distro} did not answer."},
-  "BackendLocation.problemLoginFix": {"zh": "Antumi 要从登录 shell 取 PATH。在终端里打开这个发行版，看能不能正常进入、没有卡住或报错，再重启 Antumi。", "en": "Antumi reads the PATH from the login shell. Open the distro in a terminal and check that it starts without hanging or errors, then restart Antumi."},
+  "BackendLocation.problemLoginFix": {"zh": "tutuLab 要从登录 shell 取 PATH。在终端里打开这个发行版，看能不能正常进入、没有卡住或报错，再重启 tutuLab。", "en": "tutuLab reads the PATH from the login shell. Open the distro in a terminal and check that it starts without hanging or errors, then restart tutuLab."},
   "BackendLocation.problemNodeMissing": {"zh": "「{distro}」里找不到 Node。", "en": "Node was not found in {distro}."},
   "BackendLocation.problemNodeOld": {"zh": "「{distro}」里的 Node 是 {version}，需要 24 以上。", "en": "Node in {distro} is {version}; 24 or later is needed."},
   "BackendLocation.problemNodeFound": {"zh": "找到的是 {path}。", "en": "Found at {path}."},
-  "BackendLocation.problemNodeFix": {"zh": "后端用发行版里的 Node，要 24 以上，而且要是登录 shell 的 PATH 上默认的那个：装了新版但没设成默认，Antumi 也找不到。装好后重启 Antumi。", "en": "The backend uses the distro's own Node, 24 or later, and it must be the default one on the login shell's PATH: a newer Node that is installed but not the default is not found. Restart Antumi once it is in place."},
+  "BackendLocation.problemNodeFix": {"zh": "后端用发行版里的 Node，要 24 以上，而且要是登录 shell 的 PATH 上默认的那个：装了新版但没设成默认，tutuLab 也找不到。装好后重启 tutuLab。", "en": "The backend uses the distro's own Node, 24 or later, and it must be the default one on the login shell's PATH: a newer Node that is installed but not the default is not found. Restart tutuLab once it is in place."},
   "BackendLocation.problemNodeNvm": {"zh": "用 nvm 的：", "en": "With nvm:"},
   "BackendLocation.problemNodeApt": {"zh": "没有 nvm（Ubuntu、Debian）：", "en": "Without nvm (Ubuntu, Debian):"},
   "BackendLocation.problemNodeDownload": {"zh": "没能在「{distro}」里装好 Node 24。", "en": "Could not set up Node 24 in {distro}."},
   "BackendLocation.problemNodeDownloadSsh": {"zh": "没能在「{host}」上装好 Node 24。", "en": "Could not set up Node 24 on {host}."},
-  "BackendLocation.problemNodeDownloadFix": {"zh": "那里没有 Node 24 时，Antumi 会自己装一份：从 nodejs.org 或国内镜像下载，下不了就从这台电脑传过去。这次没有成功，原因在下面。也可以自己装好 Node 24 再重启 Antumi。", "en": "Where there is no Node 24, Antumi sets one up itself: downloaded from nodejs.org or a mirror in China, or sent from this computer when that fails. This time it did not work; the reason is below. You can also install Node 24 yourself and restart Antumi."},
+  "BackendLocation.problemNodeDownloadFix": {"zh": "那里没有 Node 24 时，tutuLab 会自己装一份：从 nodejs.org 或国内镜像下载，下不了就从这台电脑传过去。这次没有成功，原因在下面。也可以自己装好 Node 24 再重启 tutuLab。", "en": "Where there is no Node 24, tutuLab sets one up itself: downloaded from nodejs.org or a mirror in China, or sent from this computer when that fails. This time it did not work; the reason is below. You can also install Node 24 yourself and restart tutuLab."},
   "BackendLocation.problemInstall": {"zh": "没能把后端装进「{distro}」。", "en": "Could not install the backend in {distro}."},
   "BackendLocation.problemPty": {"zh": "「{distro}」的系统库太旧。", "en": "The system libraries in {distro} are too old."},
   "BackendLocation.problemPtyFix": {"zh": "后端的终端组件按 Ubuntu 20.04 编译，需要同样新或更新的系统库。换一个新些的发行版，或升级这个。", "en": "The backend's terminal component is built for Ubuntu 20.04 and later system libraries. Use a newer distro, or upgrade this one."},
   "BackendLocation.problemPtyLoad": {"zh": "「{distro}」里的后端没能加载终端组件。", "en": "The backend in {distro} could not load its terminal component."},
-  "BackendLocation.problemPtyLoadFix": {"zh": "多半是 Antumi 安装包的问题，与这台机器无关。更新 Antumi 后再试；还不行，请把下面的报错通过「反馈」发给我们。", "en": "This is most likely a problem with Antumi's package, not this machine. Update Antumi and try again; if it persists, send us the error below through Feedback."},
+  "BackendLocation.problemPtyLoadFix": {"zh": "多半是 tutuLab 安装包的问题，与这台机器无关。更新 tutuLab 后再试；还不行，请把下面的报错通过「反馈」发给我们。", "en": "This is most likely a problem with tutuLab's package, not this machine. Update tutuLab and try again; if it persists, send us the error below through Feedback."},
   "BackendLocation.problemStart": {"zh": "「{distro}」里的后端没能启动。", "en": "The backend in {distro} did not start."},
   "BackendLocation.problemStartFix": {"zh": "完整日志在发行版里的 {log}。", "en": "The full log is in {log} inside the distro."},
-  "BackendLocation.chooseDescriptionSsh": {"zh": "远程服务器需要运行 Linux、装好要用的 Agent，并支持 SSH 免密码登录。没有 Node 24 时，Antumi 会自动安装。", "en": "The server must run Linux, have the Agents you use installed, and allow SSH login without a password prompt. Antumi installs Node 24 there if needed."},
+  "BackendLocation.chooseDescriptionSsh": {"zh": "远程服务器需要运行 Linux、装好要用的 Agent，并支持 SSH 免密码登录。没有 Node 24 时，tutuLab 会自动安装。", "en": "The server must run Linux, have the Agents you use installed, and allow SSH login without a password prompt. tutuLab installs Node 24 there if needed."},
   "BackendLocation.ssh": {"zh": "服务器 {host}", "en": "{host} over SSH"},
   "BackendLocation.sshOption": {"zh": "远程服务器（SSH）…", "en": "Remote server (SSH)…"},
   "BackendLocation.sshOptionDescription": {"zh": "在一台 Linux 服务器上运行，用 ssh 连接", "en": "Run on a Linux server, reached with ssh"},
@@ -15102,14 +15102,14 @@ export const MESSAGES = {
   "BackendLocation.noticeSsh": {"zh": "服务器「{host}」上的后端没能启动，现在显示的是本机的任务和会话。", "en": "The backend on {host} did not start; this machine's tasks and conversations are shown instead."},
   "BackendLocation.notYetSsh": {"zh": "后端在服务器上时暂时没有：手机在局域网里直连、保持唤醒。", "en": "Not yet available with the backend on a server: phones connecting over the local network, and keeping the computer awake."},
   "BackendLocation.problemSshUnavailable": {"zh": "这台电脑上找不到 ssh。", "en": "No ssh client was found on this computer."},
-  "BackendLocation.problemSshUnavailableFix": {"zh": "Antumi 用系统自带的 OpenSSH 客户端。Windows 上在「设置 → 系统 → 可选功能」里添加「OpenSSH 客户端」，再重启 Antumi。", "en": "Antumi uses the system's own OpenSSH client. On Windows, add OpenSSH Client under Settings → System → Optional features, then restart Antumi."},
+  "BackendLocation.problemSshUnavailableFix": {"zh": "tutuLab 用系统自带的 OpenSSH 客户端。Windows 上在「设置 → 系统 → 可选功能」里添加「OpenSSH 客户端」，再重启 tutuLab。", "en": "tutuLab uses the system's own OpenSSH client. On Windows, add OpenSSH Client under Settings → System → Optional features, then restart tutuLab."},
   "BackendLocation.problemSshHostKey": {"zh": "还没有确认过「{host}」的主机密钥，或者它变了。", "en": "The host key of {host} has not been accepted yet, or it changed."},
-  "BackendLocation.problemSshHostKeyFix": {"zh": "在终端里用下面的命令连一次，核对并接受主机密钥，再重启 Antumi。ssh 的输出：", "en": "Connect once from a terminal with the command below, check and accept the host key, then restart Antumi. ssh said:"},
+  "BackendLocation.problemSshHostKeyFix": {"zh": "在终端里用下面的命令连一次，核对并接受主机密钥，再重启 tutuLab。ssh 的输出：", "en": "Connect once from a terminal with the command below, check and accept the host key, then restart tutuLab. ssh said:"},
   "BackendLocation.problemSshAuth": {"zh": "登录「{host}」要输入密码或口令。", "en": "Logging in to {host} asks for a password or passphrase."},
-  "BackendLocation.problemSshAuthFix": {"zh": "Antumi 只能用不需要输入的方式登录：把密钥加进 ssh-agent（ssh-add），或在 ~/.ssh/config 里给它配好密钥。在终端里 ssh 能不问密码直接登录后，重启 Antumi。ssh 的输出：", "en": "Antumi can only log in without being asked anything: add your key to ssh-agent (ssh-add), or set the key for this host in ~/.ssh/config. Once ssh logs in from a terminal without asking, restart Antumi. ssh said:"},
+  "BackendLocation.problemSshAuthFix": {"zh": "tutuLab 只能用不需要输入的方式登录：把密钥加进 ssh-agent（ssh-add），或在 ~/.ssh/config 里给它配好密钥。在终端里 ssh 能不问密码直接登录后，重启 tutuLab。ssh 的输出：", "en": "tutuLab can only log in without being asked anything: add your key to ssh-agent (ssh-add), or set the key for this host in ~/.ssh/config. Once ssh logs in from a terminal without asking, restart tutuLab. ssh said:"},
   "BackendLocation.problemSshUnreachable": {"zh": "连不上「{host}」。", "en": "Could not connect to {host}."},
-  "BackendLocation.problemSshUnreachableFix": {"zh": "检查地址、网络和 ~/.ssh/config，过一会儿重启 Antumi 再试。ssh 的输出：", "en": "Check the address, the network and ~/.ssh/config, then restart Antumi in a moment. ssh said:"},
-  "BackendLocation.problemSshSharedStorage": {"zh": "「{host}」上的 Antumi 数据位于共享文件系统（{filesystem}）。", "en": "Antumi data on {host} is on a shared filesystem ({filesystem})."},
+  "BackendLocation.problemSshUnreachableFix": {"zh": "检查地址、网络和 ~/.ssh/config，过一会儿重启 tutuLab 再试。ssh 的输出：", "en": "Check the address, the network and ~/.ssh/config, then restart tutuLab in a moment. ssh said:"},
+  "BackendLocation.problemSshSharedStorage": {"zh": "「{host}」上的 tutuLab 数据位于共享文件系统（{filesystem}）。", "en": "tutuLab data on {host} is on a shared filesystem ({filesystem})."},
   "BackendLocation.problemSshSharedStorageFix": {"zh": "把数据目录移到这台服务器的本地磁盘后重启；或固定连接这一台服务器并接受共享存储，数据库仍在共享盘上，可靠性低于本地磁盘。", "en": "Move the data folder to this server’s local disk and restart, or pin the connection to this one server and accept shared storage; the database then stays on the shared disk, which is less reliable than local storage."},
   "BackendLocation.acceptSharedStorage": {"zh": "接受共享存储并重启", "en": "Accept shared storage and restart"},
   "BackendLocation.saveServer": {"zh": "保存这台服务器", "en": "Save this server"},
@@ -15117,18 +15117,18 @@ export const MESSAGES = {
   "BackendLocation.saveServerFailed": {"zh": "没能保存服务器列表，请再试一次。", "en": "Could not save the server list. Try again."},
   "BackendLocation.savedServer": {"zh": "已保存", "en": "Saved"},
   "BackendLocation.allowSharedStorage": {"zh": "允许共享数据目录", "en": "Allow a shared data folder"},
-  "BackendLocation.allowSharedStorageDescription": {"zh": "「{host}」上的 Antumi 数据位于共享文件系统时仍允许连接。只应固定连接这一台服务器；更改后 Antumi 会重启。", "en": "Allow connecting when Antumi's data on {host} is on a shared filesystem. Keep the backend on this one server; the app restarts after a change."},
-  "BackendLocation.confirmSharedStorage": {"zh": "「{host}」上的 Antumi 数据位于共享文件系统。接受后请只在这一台服务器上运行后端；数据库仍在共享盘上，可靠性低于本地磁盘。", "en": "Antumi data on {host} is on a shared filesystem. After accepting, run the backend on this one server only; the database stays on the shared disk, which is less reliable than local storage."},
+  "BackendLocation.allowSharedStorageDescription": {"zh": "「{host}」上的 tutuLab 数据位于共享文件系统时仍允许连接。只应固定连接这一台服务器；更改后 tutuLab 会重启。", "en": "Allow connecting when tutuLab's data on {host} is on a shared filesystem. Keep the backend on this one server; the app restarts after a change."},
+  "BackendLocation.confirmSharedStorage": {"zh": "「{host}」上的 tutuLab 数据位于共享文件系统。接受后请只在这一台服务器上运行后端；数据库仍在共享盘上，可靠性低于本地磁盘。", "en": "tutuLab data on {host} is on a shared filesystem. After accepting, run the backend on this one server only; the database stays on the shared disk, which is less reliable than local storage."},
   "BackendLocation.confirmSharedStorageAction": {"zh": "接受并重启", "en": "Accept and restart"},
   "BackendLocation.problemOs": {"zh": "「{host}」运行的是 {os}，后端只能运行在 Linux 上。", "en": "{host} runs {os}; the backend runs on Linux only."},
   "BackendLocation.problemArchSsh": {"zh": "「{host}」是 {arch}，后端只有 x86_64 和 aarch64 的。", "en": "{host} is {arch}; the backend is built for x86_64 and aarch64 only."},
   "BackendLocation.problemLinger": {"zh": "「{host}」会在 ssh 断开时结束你的所有进程。", "en": "{host} ends all your processes when ssh disconnects."},
-  "BackendLocation.problemLingerFix": {"zh": "这台服务器的 systemd 开着 KillUserProcesses，后端和 Agent 会随连接一起被结束。在服务器上运行下面的命令让你的进程留下来，再重启 Antumi。", "en": "systemd on this server has KillUserProcesses on, so the backend and Agents would end with the connection. Run the command below on the server to keep your processes, then restart Antumi."},
+  "BackendLocation.problemLingerFix": {"zh": "这台服务器的 systemd 开着 KillUserProcesses，后端和 Agent 会随连接一起被结束。在服务器上运行下面的命令让你的进程留下来，再重启 tutuLab。", "en": "systemd on this server has KillUserProcesses on, so the backend and Agents would end with the connection. Run the command below on the server to keep your processes, then restart tutuLab."},
   "BackendLocation.problemLoginSsh": {"zh": "「{host}」的登录 shell 没有回应。", "en": "The login shell on {host} did not answer."},
-  "BackendLocation.problemLoginSshFix": {"zh": "Antumi 要从登录 shell 取 PATH。在终端里 ssh 上去，看能不能正常进入、没有卡住或报错，再重启 Antumi。", "en": "Antumi reads the PATH from the login shell. ssh in from a terminal and check that it starts without hanging or errors, then restart Antumi."},
+  "BackendLocation.problemLoginSshFix": {"zh": "tutuLab 要从登录 shell 取 PATH。在终端里 ssh 上去，看能不能正常进入、没有卡住或报错，再重启 tutuLab。", "en": "tutuLab reads the PATH from the login shell. ssh in from a terminal and check that it starts without hanging or errors, then restart tutuLab."},
   "BackendLocation.problemNodeMissingSsh": {"zh": "「{host}」上找不到 Node。", "en": "Node was not found on {host}."},
   "BackendLocation.problemNodeOldSsh": {"zh": "「{host}」上的 Node 是 {version}，需要 24 以上。", "en": "Node on {host} is {version}; 24 or later is needed."},
-  "BackendLocation.problemNodeFixSsh": {"zh": "后端用服务器上的 Node，要 24 以上，而且要是登录 shell 的 PATH 上默认的那个：装了新版但没设成默认，Antumi 也找不到。装好后重启 Antumi。", "en": "The backend uses the server's own Node, 24 or later, and it must be the default one on the login shell's PATH: a newer Node that is installed but not the default is not found. Restart Antumi once it is in place."},
+  "BackendLocation.problemNodeFixSsh": {"zh": "后端用服务器上的 Node，要 24 以上，而且要是登录 shell 的 PATH 上默认的那个：装了新版但没设成默认，tutuLab 也找不到。装好后重启 tutuLab。", "en": "The backend uses the server's own Node, 24 or later, and it must be the default one on the login shell's PATH: a newer Node that is installed but not the default is not found. Restart tutuLab once it is in place."},
   "BackendLocation.problemInstallSsh": {"zh": "没能把后端装到「{host}」上。", "en": "Could not install the backend on {host}."},
   "BackendLocation.problemPtySsh": {"zh": "「{host}」的系统库太旧。", "en": "The system libraries on {host} are too old."},
   "BackendLocation.problemPtySshFix": {"zh": "后端的终端组件按 Ubuntu 20.04 编译，需要同样新或更新的 glibc 和 C++ 系统库。", "en": "The backend's terminal component is built for Ubuntu 20.04: it needs the same or newer glibc and C++ system libraries."},
@@ -15152,14 +15152,14 @@ export const MESSAGES = {
   "Updates.gotIt": {"zh": "知道了", "en": "Got it"},
   "Updates.currentRelease": {"zh": "本次更新", "en": "What’s new"},
   "Updates.badge": {"zh": "{count} 项可用更新", "en": "{count} {count, plural, one {update} other {updates}} available"},
-  "CloseConfirm.title": {"zh": "关闭 Antumi", "en": "Close Antumi"},
-  "CloseConfirm.description": {"zh": "最小化到系统托盘会保持通知与内置浏览器运行，随时可从托盘图标重新打开；直接退出仅关闭桌面窗口，后台运行中的 Agent 不受影响。", "en": "Minimizing to the system tray keeps notifications and the built-in browser running so you can reopen Antumi from the tray icon. Quitting closes only the desktop window; Agents running in the background are not affected."},
+  "CloseConfirm.title": {"zh": "关闭 tutuLab", "en": "Close tutuLab"},
+  "CloseConfirm.description": {"zh": "最小化到系统托盘会保持通知与内置浏览器运行，随时可从托盘图标重新打开；直接退出仅关闭桌面窗口，后台运行中的 Agent 不受影响。", "en": "Minimizing to the system tray keeps notifications and the built-in browser running so you can reopen tutuLab from the tray icon. Quitting closes only the desktop window; Agents running in the background are not affected."},
   "CloseConfirm.remember": {"zh": "记住我的选择", "en": "Remember my choice"},
   "CloseConfirm.cancel": {"zh": "取消", "en": "Cancel"},
   "CloseConfirm.quit": {"zh": "直接退出", "en": "Quit"},
   "CloseConfirm.minimizeToTray": {"zh": "最小化到托盘", "en": "Minimize to tray"},
   "SettingsPage.general": {"zh": "通用", "en": "General"},
-  "SettingsPage.generalDescription": {"zh": "管理界面语言和 Antumi 的常用偏好。", "en": "Manage the interface language and everyday Antumi preferences."},
+  "SettingsPage.generalDescription": {"zh": "管理界面语言和 tutuLab 的常用偏好。", "en": "Manage the interface language and everyday tutuLab preferences."},
   "WindowTray.title": {"zh": "窗口与托盘", "en": "Window & tray"},
   "WindowTray.closeActionLabel": {"zh": "点击关闭按钮时", "en": "When closing the window"},
   "WindowTray.closeActionDescription": {"zh": "最小化到系统托盘会保持通知和内置浏览器运行，可从托盘图标重新打开；直接退出仅关闭桌面窗口，后台运行的 Agent 不受影响。", "en": "Minimizing to the system tray keeps notifications and the built-in browser running and lets you reopen from the tray icon. Quitting closes only the desktop window; Agents running in the background are not affected."},
@@ -15167,20 +15167,20 @@ export const MESSAGES = {
   "WindowTray.optionQuit": {"zh": "直接退出", "en": "Quit"},
   "WindowTray.optionAsk": {"zh": "关闭时询问", "en": "Ask every time"},
   "Startup.title": {"zh": "启动", "en": "Startup"},
-  "Startup.openAtLoginLabel": {"zh": "登录时启动 Antumi", "en": "Launch Antumi at login"},
-  "Startup.openAtLoginDescription": {"zh": "打开后，下次登录系统时自动启动 Antumi；关闭后需要自己手动打开。", "en": "When on, Antumi starts the next time you sign in. When off, you open it yourself."},
+  "Startup.openAtLoginLabel": {"zh": "登录时启动 tutuLab", "en": "Launch tutuLab at login"},
+  "Startup.openAtLoginDescription": {"zh": "打开后，下次登录系统时自动启动 tutuLab；关闭后需要自己手动打开。", "en": "When on, tutuLab starts the next time you sign in. When off, you open it yourself."},
   "labels.invalidProxyUrl": {"zh": "代理地址格式无效，请输入如 http://127.0.0.1:7897 的有效地址", "en": "Invalid proxy address. Enter a valid URL such as http://127.0.0.1:7897."},
   "labels.unsupportedProxyProtocol": {"zh": "不支持此代理协议，请使用 HTTP、HTTPS 或 SOCKS5 地址", "en": "Unsupported proxy protocol. Use an HTTP, HTTPS, or SOCKS5 address."},
-  "labels.agentProxyUnavailable": {"zh": "当前连接的 Antumi Core 不支持本地 CLI 代理管理", "en": "The connected Antumi Core does not support local CLI proxy management."},
+  "labels.agentProxyUnavailable": {"zh": "当前连接的 tutuLab Core 不支持本地 CLI 代理管理", "en": "The connected tutuLab Core does not support local CLI proxy management."},
   "AgentProxy.title": {"zh": "代理", "en": "Proxy"},
   "AgentProxy.description": {"zh": "管理本地 CLI 智能体的全局代理与平台级策略，新启动的 CLI 进程立即生效。", "en": "Manage global proxy settings and per-CLI policies for local Agent CLIs. Changes apply immediately to newly started CLI processes."},
-  "AgentProxy.disconnected": {"zh": "未连接到 Antumi Core", "en": "Not connected to Antumi Core"},
+  "AgentProxy.disconnected": {"zh": "未连接到 tutuLab Core", "en": "Not connected to tutuLab Core"},
   "AgentProxy.loading": {"zh": "正在读取代理配置…", "en": "Loading proxy settings…"},
   "AgentProxy.loadingHint": {"zh": "连接就绪后即可查看系统代理并调整各 CLI 代理策略。", "en": "System proxy detection and per-CLI policies will appear once settings load."},
   "AgentProxy.onServer": {"zh": "当前连接的是远程或 WSL 后端：系统代理检测与代理地址均针对后端所在主机生效，不会把本机地址注入远程环境。", "en": "Connected to a remote or WSL backend: system proxy detection and proxy addresses apply on that backend host, not this desktop."},
   "AgentProxy.globalTitle": {"zh": "全局代理", "en": "Global proxy"},
   "AgentProxy.mode": {"zh": "代理模式", "en": "Proxy mode"},
-  "AgentProxy.modeDescription": {"zh": "决定各本地 CLI 默认使用的代理来源。已运行的会话需重启或新建会话后生效，无需重启 Antumi。", "en": "Chooses the default proxy source for local CLIs. Running sessions pick up changes when restarted; Antumi itself does not need a restart."},
+  "AgentProxy.modeDescription": {"zh": "决定各本地 CLI 默认使用的代理来源。已运行的会话需重启或新建会话后生效，无需重启 tutuLab。", "en": "Chooses the default proxy source for local CLIs. Running sessions pick up changes when restarted; tutuLab itself does not need a restart."},
   "AgentProxy.modeNone": {"zh": "不使用代理", "en": "No proxy"},
   "AgentProxy.modeSystem": {"zh": "跟随系统代理", "en": "Follow system"},
   "AgentProxy.modeManual": {"zh": "手动配置代理", "en": "Manual"},
@@ -15193,7 +15193,7 @@ export const MESSAGES = {
   "AgentProxy.systemSourceLinux": {"zh": "来源：Linux GNOME 系统代理", "en": "Source: Linux GNOME system proxy"},
   "AgentProxy.systemRefresh": {"zh": "刷新检测", "en": "Refresh"},
   "AgentProxy.systemRefreshing": {"zh": "正在检测…", "en": "Checking…"},
-  "AgentProxy.envDetectedNote": {"zh": "检测到当前环境已设置代理变量（{summary}）：「跟随全局」会优先保留它们，「使用代理」会按 Antumi 全局配置覆盖。", "en": "Inherited proxy environment variables detected ({summary}): Follow global preserves them, while Use proxy enforces Antumi’s global setting."},
+  "AgentProxy.envDetectedNote": {"zh": "检测到当前环境已设置代理变量（{summary}）：「跟随全局」会优先保留它们，「使用代理」会按 tutuLab 全局配置覆盖。", "en": "Inherited proxy environment variables detected ({summary}): Follow global preserves them, while Use proxy enforces tutuLab’s global setting."},
   "AgentProxy.address": {"zh": "代理地址", "en": "Proxy address"},
   "AgentProxy.addressDescription": {"zh": "支持 HTTP、HTTPS 与 SOCKS5 地址（如 http://127.0.0.1:7897）；具体协议兼容性以各 CLI 实际支持能力为准。", "en": "Supports HTTP, HTTPS, and SOCKS5 addresses (for example http://127.0.0.1:7897). Actual protocol support depends on each CLI."},
   "AgentProxy.advanced": {"zh": "高级设置", "en": "Advanced settings"},
@@ -15239,8 +15239,8 @@ export const MESSAGES = {
   "AgentProxy.notInstalledGroup": {"zh": "未安装的 CLI（{count}）", "en": "Not installed CLIs ({count})"},
   "AgentProxy.notInstalledBadge": {"zh": "未安装", "en": "Not installed"},
   "AgentProxy.helpSummary": {"zh": "代理优先级、作用范围与 TUN 限制说明", "en": "How proxy priority, scope, and TUN limits work"},
-  "AgentProxy.helpPriority": {"zh": "「跟随全局」优先保留你显式设置的代理环境变量，否则按 Antumi 全局代理运行；「使用代理」强制使用 Antumi 全局解析出的代理；「不使用代理」会移除目标 CLI 子进程继承的代理环境变量。", "en": "Follow global preserves explicit proxy environment variables before applying Antumi’s global setting. Use proxy always applies Antumi’s global proxy. No proxy strips inherited proxy variables from the CLI subprocess."},
-  "AgentProxy.helpScope": {"zh": "新开的内置终端按「跟随全局」取代理。各 CLI 的代理策略覆盖账号登录终端、ACP 与普通会话、模型列表获取、额度查询及 CLI 安装升级，不修改操作系统全局环境变量，也不影响 Antumi 自身无关请求。", "en": "New interactive terminals follow the global proxy policy. Per-CLI policies cover sign-in terminals, ACP and chat sessions, model catalog probes, quota queries, and CLI install/upgrade without modifying OS environment variables or unrelated Antumi requests."},
+  "AgentProxy.helpPriority": {"zh": "「跟随全局」优先保留你显式设置的代理环境变量，否则按 tutuLab 全局代理运行；「使用代理」强制使用 tutuLab 全局解析出的代理；「不使用代理」会移除目标 CLI 子进程继承的代理环境变量。", "en": "Follow global preserves explicit proxy environment variables before applying tutuLab’s global setting. Use proxy always applies tutuLab’s global proxy. No proxy strips inherited proxy variables from the CLI subprocess."},
+  "AgentProxy.helpScope": {"zh": "新开的内置终端按「跟随全局」取代理。各 CLI 的代理策略覆盖账号登录终端、ACP 与普通会话、模型列表获取、额度查询及 CLI 安装升级，不修改操作系统全局环境变量，也不影响 tutuLab 自身无关请求。", "en": "New interactive terminals follow the global proxy policy. Per-CLI policies cover sign-in terminals, ACP and chat sessions, model catalog probes, quota queries, and CLI install/upgrade without modifying OS environment variables or unrelated tutuLab requests."},
   "AgentProxy.helpTun": {"zh": "注意：「不使用代理」仅清理代理环境变量，无法绕过系统级 TUN、虚拟网卡或透明代理；各 CLI 对 HTTP、HTTPS、SOCKS5 的实际支持能力以其自身实现为准。", "en": "Note: No proxy only clears proxy environment variables and cannot bypass OS-level TUN or transparent proxies. HTTP, HTTPS, and SOCKS5 support depends on each CLI’s own implementation."},
   "ProfileEditor.memory": {"zh": "记忆", "en": "Memory"},
   "ProfileEditor.memoryOff": {"zh": "已关闭", "en": "Off"},
@@ -15516,7 +15516,7 @@ export const MESSAGES = {
   "Voice.clearCustomModel": {"zh": "恢复托管目录", "en": "Use managed folder"},
   "Voice.customModelInvalid": {"zh": "所选文件夹中未同时找到 model.int8.onnx（或 model.onnx）和 tokens.txt。", "en": "Could not find both model.int8.onnx (or model.onnx) and tokens.txt in that folder."},
   "Voice.manualLinksLabel": {"zh": "官方与镜像安装链接", "en": "Official & mirror download links"},
-  "Voice.manualLinksDescription": {"zh": "安装包不包含模型文件；你也可以直接打开以下官方或国内镜像页面手动获取。", "en": "No models ship inside Antumi; open any official or mirror page below to inspect or download manually."},
+  "Voice.manualLinksDescription": {"zh": "安装包不包含模型文件；你也可以直接打开以下官方或国内镜像页面手动获取。", "en": "No models ship inside tutuLab; open any official or mirror page below to inspect or download manually."},
   "Voice.linkRuntimeGithub": {"zh": "sherpa-onnx 运行时 (GitHub)", "en": "sherpa-onnx runtime (GitHub)"},
   "Voice.linkModelMirrorHf": {"zh": "SenseVoiceSmall 模型 (HF-Mirror)", "en": "SenseVoiceSmall (HF-Mirror)"},
   "Voice.linkModelMirrorMs": {"zh": "SenseVoiceSmall 模型 (魔搭 ModelScope)", "en": "SenseVoiceSmall (ModelScope)"},
@@ -15598,7 +15598,7 @@ export const MESSAGES = {
   "Voice.hotwordsLabel": {"zh": "自定义术语纠偏（热词替换）", "en": "Custom jargon fixes (hotwords)"},
   "Voice.hotwordsDescription": {"zh": "每行一条「误识别 => 正确词」，零 Token 即时修正口述中常见英文缩写或项目名。", "en": "One rule per line ('wrong => right') to fix recurring technical acronyms or project names with zero tokens."},
   "Voice.hotwordsPlaceholder": {"zh": "例如：\nSST => STT\nTPR => 提 PR\n反重力 => Antigravity", "en": "Example:\nSST => STT\nTPR => open PR"},
-  "Voice.errPermission": {"zh": "未获得麦克风权限，请在系统隐私设置中允许 Antumi 访问麦克风。", "en": "Microphone permission denied. Allow Antumi to access the microphone in system privacy settings."},
+  "Voice.errPermission": {"zh": "未获得麦克风权限，请在系统隐私设置中允许 tutuLab 访问麦克风。", "en": "Microphone permission denied. Allow tutuLab to access the microphone in system privacy settings."},
   "Voice.errNoMic": {"zh": "未检测到可用麦克风设备，请检查音频输入设备连接。", "en": "No microphone device found. Check your audio input connection."},
   "Voice.errDeviceBusy": {"zh": "麦克风正被其他应用占用，请关闭占用后重试。", "en": "The microphone is busy in another application."},
   "Voice.errNotInstalled": {"zh": "本地语音模型尚未安装，请先下载或切换到 OpenAI 兼容接口。", "en": "Local voice model is not installed yet. Download it or switch to an OpenAI-compatible API."},
@@ -15662,8 +15662,8 @@ export const MESSAGES = {
   "labels.discussionPresetNameTaken": {"zh": "已有同名的群聊配置，请换一个名称", "en": "A group chat config with that name already exists"},
   "labels.discussionPresetChairInvalid": {"zh": "主持人必须是成员列表中的一员", "en": "The chair must be one of the members"},
   "labels.discussionPresetInvalid": {"zh": "群聊配置格式无效", "en": "Invalid group chat config"},
-  "labels.discussionPresetsUnavailable": {"zh": "当前连接的 Antumi Core 不支持群聊配置", "en": "The connected Antumi Core does not support group chat configs"},
-  "labels.codingRulesUnsupported": {"zh": "当前连接的 Antumi Core 不支持统一编码规则", "en": "The connected Antumi Core does not support unified coding rules"},
+  "labels.discussionPresetsUnavailable": {"zh": "当前连接的 tutuLab Core 不支持群聊配置", "en": "The connected tutuLab Core does not support group chat configs"},
+  "labels.codingRulesUnsupported": {"zh": "当前连接的 tutuLab Core 不支持统一编码规则", "en": "The connected tutuLab Core does not support unified coding rules"},
   "labels.codingRuleNotFound": {"zh": "这条编码规则已经被删除了", "en": "This coding rule no longer exists"},
   "labels.codingRuleProjectRequired": {"zh": "项目级编码规则需要指定有效的项目目录", "en": "Project-scoped coding rules require a valid project directory"},
   "labels.codingRuleNativeNotFound": {"zh": "找不到该原生规则文件或无权读取", "en": "Native rule file not found or not allowed"},
@@ -15673,7 +15673,7 @@ export const MESSAGES = {
   "CodingRules.masterToggle": {"zh": "启用跨 Agent 统一编码规则", "en": "Enable unified cross-agent coding rules"},
   "CodingRules.masterToggleDescription": {"zh": "默认关闭。开启后，普通会话、任务、委派与保存智能体会在启动阶段自动按条件注入匹配的规则，不改写项目或 Agent 原生配置文件。", "en": "Off by default. When enabled, matching rules are injected into new stages for conversations, tasks, delegations, and saved agents without modifying native files."},
   "CodingRules.disabledTitle": {"zh": "统一编码规则尚未开启", "en": "Unified coding rules are off"},
-  "CodingRules.disabledHint": {"zh": "关闭状态下不读取规则库、不扫描项目文件，也不向任何 Agent 注入额外上下文。", "en": "While off, Antumi performs zero rule queries, disk scans, or prompt injections."},
+  "CodingRules.disabledHint": {"zh": "关闭状态下不读取规则库、不扫描项目文件，也不向任何 Agent 注入额外上下文。", "en": "While off, tutuLab performs zero rule queries, disk scans, or prompt injections."},
   "CodingRules.disabledSavedCount": {"zh": "你已保存 {count} 条规则，开启后将按配置生效。", "en": "You have {count} saved rules ready once enabled."},
   "CodingRules.turnOn": {"zh": "开启编码规则", "en": "Enable coding rules"},
   "CodingRules.emptyTitle": {"zh": "还没有编码规则", "en": "No coding rules yet"},
@@ -15746,7 +15746,7 @@ export const MESSAGES = {
   "CodingRules.previewRendered": {"zh": "查看注入内容原文", "en": "Show rendered injection block"},
   "CodingRules.previewUnmatched": {"zh": "未命中规则（{count}）", "en": "Unmatched rules ({count})"},
   "CodingRules.nativeTitle": {"zh": "原生规则文件（只读）", "en": "Native rule files (read-only)"},
-  "CodingRules.nativeHint": {"zh": "以下原生规则文件由对应 Agent CLI 自行读取，Antumi 不会改写它们。", "en": "Native rule files are loaded directly by each Agent CLI. Antumi displays them read-only."},
+  "CodingRules.nativeHint": {"zh": "以下原生规则文件由对应 Agent CLI 自行读取，tutuLab 不会改写它们。", "en": "Native rule files are loaded directly by each Agent CLI. tutuLab displays them read-only."},
   "CodingRules.nativeEmpty": {"zh": "未发现当前上下文的原生规则文件。", "en": "No native rule files found for this context."},
   "CodingRules.nativeProject": {"zh": "项目", "en": "Project"},
   "CodingRules.nativeGlobal": {"zh": "用户全局", "en": "User global"},
@@ -15827,15 +15827,15 @@ export const MESSAGES = {
   "CodingRules.importWarnEncodingFallback": {"zh": "检测到非 UTF-8 编码，已按 {encoding} 自动解码，建议核对正文无乱码。", "en": "Detected non-UTF-8 encoding and decoded as {encoding}; please review text."},
   "CodingRules.importWarnConverted": {"zh": "已从 {format} 文档提取正文为 Markdown，保存前建议核对格式。", "en": "Extracted content from {format} into Markdown; review formatting before saving."},
   "CodingRules.importWarnProjectPathCleared": {"zh": "出于安全考虑已清除原文件中的本地路径，如需绑定项目请手动选择。", "en": "Cleared machine-local projectPath from the imported file; pick a local project manually if needed."},
-  "CodingRules.importWarnFallbackRaw": {"zh": "该 {format} 文件不是 Antumi 规则包格式，已按原文导入到规则正文。", "en": "This {format} file is not an Antumi rule bundle; imported verbatim into rule content."},
+  "CodingRules.importWarnFallbackRaw": {"zh": "该 {format} 文件不是 tutuLab 规则包格式，已按原文导入到规则正文。", "en": "This {format} file is not an tutuLab rule bundle; imported verbatim into rule content."},
   "CodingRules.nativeFilterAll": {"zh": "全部 Agent（{count}）", "en": "All agents ({count})"},
   "CodingRules.nativeFilterCurrent": {"zh": "当前预览 Agent（{count}）", "en": "Selected agent ({count})"},
   "CodingRules.nativeReadByCurrent": {"zh": "当前预览会读取", "en": "Read by previewed agent"},
   "CodingRules.trashNative": {"zh": "移入回收站", "en": "Move to Trash"},
   "CodingRules.trashingNative": {"zh": "移入中…", "en": "Moving…"},
   "CodingRules.trashNativeConfirmTitle": {"zh": "将原生规则文件移入回收站？", "en": "Move native rule file to Trash?"},
-  "CodingRules.trashNativeConfirmUser": {"zh": "路径：{path}\n\n文件将移入系统回收站（可随时还原），不会被永久删除。移除后，脱离 Antumi 直接在终端或 IDE 单独运行对应 Agent 时，将不再自动加载此文件。", "en": "Path: {path}\n\nThis file will be moved to the system Trash (recoverable) rather than permanently deleted. Running the agent outside Antumi will no longer load it automatically."},
-  "CodingRules.trashNativeConfirmProject": {"zh": "路径：{path}\n\n文件将移入系统回收站（可随时还原）。移除后，脱离 Antumi 单独运行对应 Agent 时将不再加载此文件；且此文件位于项目目录内，可能产生 Git 变更，团队协作仓库请谨慎操作。", "en": "Path: {path}\n\nThis file will be moved to the system Trash (recoverable). Running the agent outside Antumi will no longer load it, and removing a project file may create Git changes in a shared repository."},
+  "CodingRules.trashNativeConfirmUser": {"zh": "路径：{path}\n\n文件将移入系统回收站（可随时还原），不会被永久删除。移除后，脱离 tutuLab 直接在终端或 IDE 单独运行对应 Agent 时，将不再自动加载此文件。", "en": "Path: {path}\n\nThis file will be moved to the system Trash (recoverable) rather than permanently deleted. Running the agent outside tutuLab will no longer load it automatically."},
+  "CodingRules.trashNativeConfirmProject": {"zh": "路径：{path}\n\n文件将移入系统回收站（可随时还原）。移除后，脱离 tutuLab 单独运行对应 Agent 时将不再加载此文件；且此文件位于项目目录内，可能产生 Git 变更，团队协作仓库请谨慎操作。", "en": "Path: {path}\n\nThis file will be moved to the system Trash (recoverable). Running the agent outside tutuLab will no longer load it, and removing a project file may create Git changes in a shared repository."},
   "CodingRules.trashNativeConfirmButton": {"zh": "移入回收站", "en": "Move to Trash"},
   "CodingRules.trashNativeSuccess": {"zh": "已将「{path}」移入系统回收站，如需恢复可在回收站还原。", "en": "Moved \"{path}\" to the system Trash. Restore it from Trash if needed."},
   "CodingRules.trashNativeRemoteUnsupported": {"zh": "当前后端运行在 WSL 或远程服务器上，暂不支持通过本机回收站删除远端规则文件。", "en": "The backend is running on WSL or a remote server; moving remote rule files to the local Trash is not supported."},

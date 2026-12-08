@@ -2,8 +2,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { processOwner, Task, type Conversation, type HostedPort, type Terminal } from '@antumi/protocol'
-import { daemonSchemas } from '@antumi/protocol/node'
+import { processOwner, Task, type Conversation, type HostedPort, type Terminal } from '@tutulab/protocol'
+import { daemonSchemas } from '@tutulab/protocol/node'
 import { fakeChatDaemon } from './fake-chat-agent'
 import { ownedPorts, PortService } from './port-service'
 import type { SessionHost } from './daemon-client'
@@ -59,7 +59,7 @@ describe('port ownership in core', () => {
   })
 
   it('associates a user terminal in a task worktree with that task', () => {
-    const task = Task.parse({ id: taskId, title: 'Task', details: '', status: 'running', conversationId: chatId, agent: 'claude', repos: [{ path: '/repo', worktreePath: '/worktree', branch: 'antumi/task' }], dependsOn: [], createdAt: 0, updatedAt: 0 })
+    const task = Task.parse({ id: taskId, title: 'Task', details: '', status: 'running', conversationId: chatId, agent: 'claude', repos: [{ path: '/repo', worktreePath: '/worktree', branch: 'tutulab/task' }], dependsOn: [], createdAt: 0, updatedAt: 0 })
     expect(ownedPorts([{ ...port, cwd: '/worktree/frontend' }], { ...base, terminals: [{ ...terminal, conversationId: null }], tasks: [task] })[0]).toMatchObject({ taskId, conversationId: chatId })
   })
 
@@ -77,7 +77,7 @@ describe('port ownership in core', () => {
     expect(ownedPorts([{ ...stray, owner: processOwner({ kind: 'conversation', id: chatId, stageId: otherId }) }], stopped)[0])
       .toMatchObject({ terminalId: null, conversationId: chatId, cwd: '/project/frontend' })
     expect(ownedPorts([{ ...stray, owner: `terminal:${terminalId}` }], stopped)[0]).toMatchObject({ terminalId, conversationId: chatId })
-    // Nothing it names is still here, or it names nothing Antumi knows: it stays out.
+    // Nothing it names is still here, or it names nothing tutuLab knows: it stays out.
     expect(ownedPorts([{ ...stray, owner: `conversation:${otherId}` }, { ...stray, owner: 'conversation:nope' }, stray], stopped)).toEqual([])
     // An empty session never matches a conversation that has none.
     expect(ownedPorts([stray], { ...base, conversations: [{ ...conversation(), sessionId: '' }] })).toEqual([])
@@ -86,10 +86,10 @@ describe('port ownership in core', () => {
 
 describe('PortService', () => {
   it('reads labels from each worktree, detects edits, and keeps discovery working with malformed labels', async () => {
-    const root = mkdtempSync(path.join(os.tmpdir(), 'antumi-ports-'))
+    const root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-ports-'))
     roots.push(root)
-    mkdirSync(path.join(root, '.antumi'))
-    const file = path.join(root, '.antumi', 'ports.json')
+    mkdirSync(path.join(root, '.tutulab'))
+    const file = path.join(root, '.tutulab', 'ports.json')
     const context = { ...base, terminals: [{ ...terminal, cwd: root }], conversations: [conversation(chatId, root)] }
     const fake = daemonWith([{ ...port, cwd: path.join(root, 'frontend') }])
     const service = new PortService(fake.daemon, () => context)
@@ -104,7 +104,7 @@ describe('PortService', () => {
   it('reports an old daemon without pretending its empty result means there are no ports', async () => {
     const fake = daemonWith([])
     fake.fail(new Error('unknown-method'))
-    expect(await new PortService(fake.daemon, () => base).list()).toEqual({ ports: [], problem: '当前 daemon 不支持端口管理，请重启 Antumi daemon。' })
+    expect(await new PortService(fake.daemon, () => base).list()).toEqual({ ports: [], problem: '当前 daemon 不支持端口管理，请重启 tutuLab daemon。' })
   })
 
   it('rechecks ownership before stopping and refuses a stale or unknown service', async () => {

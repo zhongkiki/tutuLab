@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AgentUsage, QuotaAdvice, UsageWindow } from '@antumi/protocol'
+import type { AgentUsage, QuotaAdvice, UsageWindow } from '@tutulab/protocol'
 import { adviceText, alternativeAgent, spacedText } from './quota-advice-text'
 import { formatClock } from './usage-format'
 

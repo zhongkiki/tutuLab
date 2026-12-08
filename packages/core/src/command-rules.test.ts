@@ -89,7 +89,7 @@ describe('wrappedShellScript', () => {
 describe('readOnlyCommand', () => {
   it('lets reading, searching and git and gh reads through, piped or chained', () => {
     for (const command of [
-      'gh issue view 26 --repo flyhero/antumi', 'gh pr diff 12', 'gh search issues crash', 'git log --oneline -5', 'git -C ../api show HEAD',
+      'gh issue view 26 --repo zhongkiki/tutuLab', 'gh pr diff 12', 'gh search issues crash', 'git log --oneline -5', 'git -C ../api show HEAD',
       'git branch -a', 'rg "a|b" src 2>/dev/null', 'cat package.json | jq .version', 'cd packages/core && grep -rn takeover src | head -20',
       'find . -name "*.ts" -newer x', 'ls -la\nwc -l README.md'
     ]) expect(readOnlyCommand(command), command).toBe(true)

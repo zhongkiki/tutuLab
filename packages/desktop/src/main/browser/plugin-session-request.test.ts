@@ -1,6 +1,6 @@
 import { EventEmitter } from 'node:events'
 import { describe, expect, it, vi } from 'vitest'
-import { PluginBrowserRequest } from '@antumi/protocol'
+import { PluginBrowserRequest } from '@tutulab/protocol'
 import { pluginSessionRequest } from './plugin-session-request'
 
 const request = PluginBrowserRequest.options[3].parse({ action: 'request', site: 'forum', path: '/posts', method: 'POST', body: 'hello', headers: { 'x-csrf-token': 'csrf' } })

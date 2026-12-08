@@ -8,7 +8,7 @@ export const codexProviderModels = (provider: Pick<ProviderLaunch, 'models' | 'd
 // assumes a small window for one it does not know (0.160.1), so a model is told otherwise where the
 // provider says so.
 export function codexProviderLaunch(provider: ProviderLaunch, model: string | undefined): { args: string[]; env: Record<string, string> } {
-  const name = `antumi-${provider.providerId}`
+  const name = `tutulab-${provider.providerId}`
   const chosen = model ?? provider.defaultModel
   const entry = { name, base_url: provider.endpoint.baseUrl, env_key: PROVIDER_KEY_ENV, wire_api: 'responses' }
   const headers = Object.entries(provider.headers)

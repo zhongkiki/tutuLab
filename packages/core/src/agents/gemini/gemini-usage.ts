@@ -2,7 +2,7 @@ import { fetchWithAgentProxy } from '../../agent-proxy'
 import { readFile, readdir, realpath } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
-import type { UsageWindow } from '@antumi/protocol'
+import type { UsageWindow } from '@tutulab/protocol'
 import { fetchUsageJson, parseJson, UsageFetchError, type UsageReading } from '../../usage-source'
 import { geminiAuthType, geminiHome, geminiSignedIn, requireGemini } from './gemini-cli'
 

@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite'
-import type { BrowserSite } from '@antumi/protocol'
+import type { BrowserSite } from '@tutulab/protocol'
 
 // Sites the user allowed the agents' browser in every conversation, by exact host name: allowing
 // www.zhihu.com leaves zhuanlan.zhihu.com to ask. Rows live in `browser_sites`, which TaskStore's

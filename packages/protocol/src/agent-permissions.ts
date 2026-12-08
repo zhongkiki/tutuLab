@@ -35,14 +35,14 @@ export function heldMode(profile: Permitted, offered: readonly string[]): Delega
   return mode ? WIDEST_FIRST.slice(WIDEST_FIRST.indexOf(mode)).find((each) => offered.includes(each)) ?? null : null
 }
 
-// Whether Antumi answers for the user in a run of it nobody watches. Not where the user holds it to
+// Whether tutuLab answers for the user in a run of it nobody watches. Not where the user holds it to
 // a mode that asks: that is as far as they let it go, watched or not, so it waits for them.
 export function answersUnattended(profile: Permitted): boolean {
   const mode = agentMode(profile)
   return mode === null || mode === 'bypass'
 }
 
-// Whether Antumi answers its approvals for the user where someone does watch: it is set to allow
+// Whether tutuLab answers its approvals for the user where someone does watch: it is set to allow
 // everything, its agent has no mode that does (Hermes asks before a dangerous command in every
 // one), and the conversation is in the widest mode the agent has, so the user has not turned it
 // down there. An agent that has such a mode is never answered for this way: a conversation of it

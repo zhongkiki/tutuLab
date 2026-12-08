@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { RpcConnection } from '@antumi/protocol'
+import type { RpcConnection } from '@tutulab/protocol'
 import { clipMiddle, historyToolsOverCore, parseWhen } from './mcp-history-tools'
 import { createMcpHandler } from './mcp-server'
 
@@ -9,7 +9,7 @@ const OLD = '00000000-0000-4000-8000-000000000002'
 const TASK = '00000000-0000-4000-8000-000000000003'
 const TASK_CHAT = '00000000-0000-4000-8000-000000000004'
 
-const conversation = (id: string, title: string, at: number, agent = 'claude') => ({ id, title, agent, projectPaths: ['/code/antumi'], createdAt: at, updatedAt: at, archivedAt: null })
+const conversation = (id: string, title: string, at: number, agent = 'claude') => ({ id, title, agent, projectPaths: ['/code/tutulab'], createdAt: at, updatedAt: at, archivedAt: null })
 const message = (conversationId: string, role: 'user' | 'assistant', text: string, at: number, agent = 'codex') => ({ conversationId, role, text, agent, createdAt: at })
 
 // A core that answers each method as the test says.
@@ -38,7 +38,7 @@ describe('history tools', () => {
   it('lists what had activity in a stretch, any agent\'s, newest first, the asking one marked', async () => {
     const { text } = await tools.call('list', { since: '2026-10-05', until: '2026-10-11' })
     expect(text).toContain('现在是 2026-10-10 12:00。共 2 条：')
-    expect(text.indexOf(`会话 ${CHAT}「修登录页」· Codex · antumi · 就是这条会话`)).toBeLessThan(text.indexOf(`任务 ${TASK}「加缓存」· 已完成 · Claude Code · api`))
+    expect(text.indexOf(`会话 ${CHAT}「修登录页」· Codex · tutulab · 就是这条会话`)).toBeLessThan(text.indexOf(`任务 ${TASK}「加缓存」· 已完成 · Claude Code · api`))
     expect(text).not.toContain('上个月的事')
     expect((await tools.call('list', { query: 'redis' })).text).toContain(`共 1 条：\n- 任务 ${TASK}`)
     expect((await tools.call('list', { since: 'last week' })).isError).toBe(true)
@@ -46,7 +46,7 @@ describe('history tools', () => {
 
   it('marks a conversation that waits on the user', async () => {
     const waiting = historyToolsOverCore(fakeCore({ ...answers, 'conversations.list': () => [{ ...conversation(CHAT, '修登录页', day(8), 'codex'), chat: { turn: 'awaiting' } }] }), null, () => day(10))
-    expect((await waiting.call('list', {})).text).toContain(`会话 ${CHAT}「修登录页」· Codex · antumi · 在等用户回答或确认`)
+    expect((await waiting.call('list', {})).text).toContain(`会话 ${CHAT}「修登录页」· Codex · tutulab · 在等用户回答或确认`)
   })
 
   it('reads what was said, by any agent, within the stretch asked, and a task with its details', async () => {
@@ -66,8 +66,8 @@ describe('history tools', () => {
   })
 
   it('reads an explicit conversation URL and refuses a deleted id without substituting a matching title', async () => {
-    expect((await tools.call('read', { id: `antumi://conversation/${CHAT}` })).text).toContain('修好了，是 z-index')
-    const gone = await tools.call('read', { id: 'antumi://conversation/ffffffff-0000-4000-8000-000000000001' })
+    expect((await tools.call('read', { id: `tutulab://conversation/${CHAT}` })).text).toContain('修好了，是 z-index')
+    const gone = await tools.call('read', { id: 'tutulab://conversation/ffffffff-0000-4000-8000-000000000001' })
     expect(gone.isError).toBe(true)
     expect(gone.text).toContain('可能已删除')
     expect(gone.text).not.toContain('修好了')
@@ -116,7 +116,7 @@ describe('history tools', () => {
       return JSON.stringify(response?.result)
     }
     expect(await listed(true)).toContain('history_read')
-    expect(await listed(true)).toContain('antumi://conversation/<id>')
+    expect(await listed(true)).toContain('tutulab://conversation/<id>')
     expect(await listed(false)).not.toContain('history_')
   })
 
@@ -129,8 +129,8 @@ describe('history tools', () => {
     for (const kind of ['list', 'read'] as const) {
       const refused = await history.call(kind, { id: CHAT })
       expect(refused.isError).toBe(true)
-      expect(refused.text).toContain('关闭了读取 Antumi 记录')
+      expect(refused.text).toContain('关闭了读取 tutuLab 记录')
     }
-    expect((await history.call('read', { id: `antumi://conversation/${CHAT}` })).isError).toBe(true)
+    expect((await history.call('read', { id: `tutulab://conversation/${CHAT}` })).isError).toBe(true)
   })
 })

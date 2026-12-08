@@ -6,7 +6,7 @@ Captured on 2026-12-04 on Windows 11 from the official installed `kiro-cli 3.8.2
 - `kiro-session.jsonl`: `initialize` (`protocolVersion: 1`, `loadSession: true`, image & HTTP/SSE
   MCP capabilities, `strictSessionLoad: true`), `session/new` with `additionalDirectories` returning
   Kiro V3's workflow `mode` (`vibe`, `spec`, `plan`, …), `model` options with
-  `_meta.kiro.rateMultiplier`, and `autopilot` (`on`/`off`), followed by Antumi's initial switch of
+  `_meta.kiro.rateMultiplier`, and `autopilot` (`on`/`off`), followed by tutuLab's initial switch of
   `autopilot` from `on` to `off` (Supervised), `session_info_update` (`context_usage`), and
   `available_commands_update`.
 - `kiro-resume.jsonl`: `session/load` with `_meta: { kiro: { requireExisting: true } }` restoring

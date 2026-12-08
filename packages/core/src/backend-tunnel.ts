@@ -1,7 +1,7 @@
 import { mkdir, readdir, readFile, rm, stat } from 'node:fs/promises'
 import path from 'node:path'
 import type { Readable, Writable } from 'node:stream'
-// Relative, not '@antumi/protocol/node': the helper is bundled alone, and the package index would
+// Relative, not '@tutulab/protocol/node': the helper is bundled alone, and the package index would
 // bring zod and every schema with it.
 import { writePrivateJson } from '../../protocol/src/node/private-file'
 import { listenLoopback, openStdioTunnel, readFirstLine, sentinelLine, TUNNEL_TARGETS, type TunnelHelperConfig } from '../../protocol/src/node/stdio-tunnel'

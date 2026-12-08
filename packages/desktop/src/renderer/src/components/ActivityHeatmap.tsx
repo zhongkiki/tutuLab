@@ -1,5 +1,5 @@
 import { localized, t, tr } from '../i18n'
-import type { DashboardDay } from '@antumi/protocol'
+import type { DashboardDay } from '@tutulab/protocol'
 import { activity, dayLabel, heatLevels, monthLabels, streaks, weeks } from '../dashboard-model'
 
 const WEEKDAYS = localized(() => ([t('ActivityHeatmap.mon'), '', t('ActivityHeatmap.wed'), '', t('ActivityHeatmap.fri'), '', t('ActivityHeatmap.sun')]))

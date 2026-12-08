@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { Environment, Terminal } from '@antumi/protocol'
+import type { Environment, Terminal } from '@tutulab/protocol'
 import { AgentCliInstaller, agentCliInstallations } from './agent-cli-installation'
 import { cursorInstallation } from './agents/cursor/cursor-cli'
 

@@ -26,7 +26,7 @@ const LOGIN_SCRIPT = [
 ].join('\n')
 
 // Unique per ask: a banner or rc file printing to stdout cannot fake one.
-const newMark = () => `__ANTUMI_${randomBytes(8).toString('hex')}_`
+const newMark = () => `__TUTULAB_${randomBytes(8).toString('hex')}_`
 
 // The command each shell runs: echo and printenv read the same in sh, bash, zsh and fish, where
 // "$PATH" would not ($PATH is a list in fish).

@@ -1,6 +1,6 @@
 import { useLayoutEffect } from 'react'
 import { create } from 'zustand'
-import { MAX_CHAT_IMAGES, chatReferencesIn, parseQuotes, type ChatImage, type ChatReference } from '@antumi/protocol'
+import { MAX_CHAT_IMAGES, chatReferencesIn, parseQuotes, type ChatImage, type ChatReference } from '@tutulab/protocol'
 import { saidText } from './chat-state'
 import { identifyQuotes, readQuotes } from './chat-quotes'
 import { composerDraft, saveComposerEdit, type ComposerDraft } from './composer-drafts'

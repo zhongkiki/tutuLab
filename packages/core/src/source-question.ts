@@ -1,4 +1,4 @@
-import type { SourceComment, SourceOwnership, SourceUser, WritebackPerson } from '@antumi/protocol'
+import type { SourceComment, SourceOwnership, SourceUser, WritebackPerson } from '@tutulab/protocol'
 
 // An automatic run asking on its issue and waiting for the answer (docs/SOURCE-AUTO-INVESTIGATION.md,
 // 在事项上提问): whether it may ask, whom it mentions, and which reply takes it on.
@@ -47,7 +47,7 @@ type Reply = Pick<SourceComment, 'id' | 'createdAt' | 'authorId' | 'bot'>
 const after = (comment: Reply, question: AskedQuestion) => comment.createdAt > (question.postedAt ?? question.askedAt)
 
 // Whether a comment is the answer that takes the agent on: written after the question, not by
-// Antumi, not by a bot, and by someone the question was for or the source trusts. One whose author
+// tutuLab, not by a bot, and by someone the question was for or the source trusts. One whose author
 // cannot be told never is, as a plugin from before comment authors gives none.
 export function wakes(comment: Reply, question: AskedQuestion, policy: ReplyPolicy): boolean {
   return after(comment, question) && !policy.own.has(comment.id) && heard(comment, question, policy)

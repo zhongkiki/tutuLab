@@ -71,7 +71,7 @@ describe('the note a caller\'s message carries', () => {
     const text = note?.text ?? ''
     const order = ['在等用户处理', '等确认的', '在等你回答', '问了的', '在进行', '在跑的', '交回了、等用户验收', '交回的'].map((word) => text.indexOf(word))
     expect(order.every((at, index) => at >= 0 && (index === 0 || at > order[index - 1]!))).toBe(true)
-    expect(text).toContain('antumi_agent_reply')
+    expect(text).toContain('tutulab_agent_reply')
     // Its signature does not depend on the order things are listed in.
     expect(workNote([item({ id: 'o', waits: 'owner' }), item({ id: 'g' })], null)?.signature).toBe(workNote([item({ id: 'g' }), item({ id: 'o', waits: 'owner' })], null)?.signature)
   })

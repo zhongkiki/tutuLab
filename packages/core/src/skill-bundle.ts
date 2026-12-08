@@ -2,12 +2,12 @@ import { createHash, randomBytes } from 'node:crypto'
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
-import { CommitSha, SkillName, SkillRepoId, type SkillEntry, type SkillRef, type SkillRepo } from '@antumi/protocol'
+import { CommitSha, SkillName, SkillRepoId, type SkillEntry, type SkillRef, type SkillRepo } from '@tutulab/protocol'
 import { Rejection } from './rejection'
 
-// The one plugin every bundle is, so a skill keeps its name (antumi-skills:<skill>) and the
+// The one plugin every bundle is, so a skill keeps its name (tutulab-skills:<skill>) and the
 // agent's prompt its text from one start to the next.
-export const BUNDLE_PLUGIN = { name: 'antumi-skills', version: '1.0.0' } as const
+export const BUNDLE_PLUGIN = { name: 'tutulab-skills', version: '1.0.0' } as const
 const BUNDLE_FORMAT_VERSION = 2
 // Skills are text with a few scripts; a bundle past this is not one.
 export const MAX_BUNDLE_BYTES = 32 * 1024 * 1024

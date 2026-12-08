@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import type { ChatDriver, ChatStageOptions } from '../../chat-driver'
 import { AcpDriver } from '../acp/acp-driver'
 import { kiro } from './kiro-adapter'
@@ -222,7 +222,7 @@ describe('Kiro CLI ACP v3', () => {
     const [denyShell] = driver.due()
     expect(denyShell).toEqual({ jsonrpc: '2.0', id: 8, result: { outcome: { outcome: 'selected', optionId: 'reject' } } })
     driver.apply({ dir: 'out', at: 1850, frame: denyShell })
-    expect(items(driver, 'approval')[1]).toMatchObject({ resolution: 'denied', detail: '只读模式，Antumi 已拒绝执行非只读命令' })
+    expect(items(driver, 'approval')[1]).toMatchObject({ resolution: 'denied', detail: '只读模式，tutuLab 已拒绝执行非只读命令' })
 
     // Kiro V3 _meta.kiro.consent fs_write and shell requests are auto-denied even without toolCall.kind/rawInput.
     driver.apply({
@@ -246,7 +246,7 @@ describe('Kiro CLI ACP v3', () => {
     const [denyConsentWrite] = driver.due()
     expect(denyConsentWrite).toEqual({ jsonrpc: '2.0', id: 9, result: { outcome: { outcome: 'selected', optionId: 'reject' } } })
     driver.apply({ dir: 'out', at: 1920, frame: denyConsentWrite })
-    expect(items(driver, 'approval')[2]).toMatchObject({ resolution: 'denied', title: '/work/src/index.ts', detail: '只读模式，Antumi 已拒绝修改 /work/src/index.ts' })
+    expect(items(driver, 'approval')[2]).toMatchObject({ resolution: 'denied', title: '/work/src/index.ts', detail: '只读模式，tutuLab 已拒绝修改 /work/src/index.ts' })
 
     driver.apply({
       dir: 'in',
@@ -269,7 +269,7 @@ describe('Kiro CLI ACP v3', () => {
     const [denyConsentShell] = driver.due()
     expect(denyConsentShell).toEqual({ jsonrpc: '2.0', id: 10, result: { outcome: { outcome: 'selected', optionId: 'reject' } } })
     driver.apply({ dir: 'out', at: 1960, frame: denyConsentShell })
-    expect(items(driver, 'approval')[3]).toMatchObject({ resolution: 'denied', title: 'npm run build', detail: '只读模式，Antumi 已拒绝执行非只读命令' })
+    expect(items(driver, 'approval')[3]).toMatchObject({ resolution: 'denied', title: 'npm run build', detail: '只读模式，tutuLab 已拒绝执行非只读命令' })
 
     // Confirmed read-only commands remain available for normal approval.
     driver.apply({
@@ -295,8 +295,8 @@ describe('Kiro CLI ACP v3', () => {
   })
 
   it('normalizes Kiro MCP tool names (@server/tool, mcp__server__tool, mcp_server_tool) and parses dialect helpers', () => {
-    const dialect = createKiroDialect(['antumi', 'echo_srv', 'echo__srv'])
-    expect(dialect.toolName?.(undefined, undefined, '@antumi/show_preview')).toBe('antumi.show_preview')
+    const dialect = createKiroDialect(['tutulab', 'echo_srv', 'echo__srv'])
+    expect(dialect.toolName?.(undefined, undefined, '@tutulab/show_preview')).toBe('tutulab.show_preview')
     expect(dialect.toolName?.(undefined, undefined, 'mcp__echo__srv__ping_now')).toBe('echo__srv.ping_now')
     expect(dialect.toolName?.(undefined, undefined, 'mcp_echo_srv_get_status')).toBe('echo_srv.get_status')
     expect(dialect.toolName?.({ serverName: 'docs', toolName: 'search' }, undefined, 'tool')).toBe('docs.search')

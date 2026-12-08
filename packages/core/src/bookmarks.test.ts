@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { MAX_BOOKMARKS, type Bookmark } from '@antumi/protocol'
+import { MAX_BOOKMARKS, type Bookmark } from '@tutulab/protocol'
 import { BookmarkStore } from './bookmarks'
 import { TaskStore } from './task-store'
 
@@ -15,8 +15,8 @@ describe('BookmarkStore', () => {
   let store: BookmarkStore
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-bookmarks-'))
-    database = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-bookmarks-'))
+    database = path.join(root, 'tutulab.db')
     tasks = new TaskStore(database)
     emitted = []
     clock = 1000

@@ -1,4 +1,4 @@
-import type { SourceWritebackConfig, WritebackLane, WritebackOptions, WritebackPerson } from '@antumi/protocol'
+import type { SourceWritebackConfig, WritebackLane, WritebackOptions, WritebackPerson } from '@tutulab/protocol'
 
 export type WritebackDraft = { rules: SourceWritebackConfig; lanes: WritebackLane[]; options: WritebackOptions }
 

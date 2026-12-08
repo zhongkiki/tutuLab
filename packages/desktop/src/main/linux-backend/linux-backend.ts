@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { z } from 'zod'
-import { CoreEndpoint } from '@antumi/protocol'
+import { CoreEndpoint } from '@tutulab/protocol'
 import type { LinuxBackendProblem } from '../../shared/backend-location'
 import type { LinuxArch } from './bundled-archive'
 import type { LinuxResult, LinuxTarget } from './linux-target'
@@ -43,7 +43,7 @@ export const said = (result: LinuxResult) => (result.stderr.trim() || result.std
 const INSTALL_SCRIPT = [
   'set -e',
   'umask 077',
-  'root="$HOME/.antumi/backend"',
+  'root="$HOME/.tutulab/backend"',
   'dir="$root/$1"',
   'tmp="$root/.$1.$$"',
   'mkdir -p "$root"',
@@ -63,7 +63,7 @@ const INSTALL_SCRIPT = [
 
 // Removes the folders of other builds, but for one a process still runs from: a daemon kept for
 // the sessions it runs, or an MCP server an agent started from it. Likewise the Node versions
-// Antumi installed for other builds. $1 is this build's folder, $2 the Node version it installs.
+// tutuLab installed for other builds. $1 is this build's folder, $2 the Node version it installs.
 const TIDY_SCRIPT = [
   'tidy() {',
   '  root=$1',
@@ -75,8 +75,8 @@ const TIDY_SCRIPT = [
   '    rm -rf "$dir"',
   '  done',
   '}',
-  'tidy "$HOME/.antumi/backend" "$1"',
-  'tidy "$HOME/.antumi/node" "$2"'
+  'tidy "$HOME/.tutulab/backend" "$1"',
+  'tidy "$HOME/.tutulab/node" "$2"'
 ].join('\n')
 
 const Started = z.object({ start: z.array(z.enum(['daemon', 'core'])) })
@@ -117,7 +117,7 @@ export async function findLinuxBackendPlace(target: LinuxTarget, folder: string,
   const node = await findLinuxExecutable(target, 'node', options.searchPath ? options.searchPath(login.path) : login.path)
   if (node.status === 'unknown') return problem({ kind: 'start', detail: 'could not look for node' })
   const version = node.status === 'found' ? (await target.run([node.path, '--version'])).stdout.trim() : null
-  const place = (found: string) => ({ ok: true as const, place: { node: found, dir: `${login.home}/.antumi/backend/${folder}`, home: login.home, path: login.path } })
+  const place = (found: string) => ({ ok: true as const, place: { node: found, dir: `${login.home}/.tutulab/backend/${folder}`, home: login.home, path: login.path } })
   if (node.status === 'found' && version !== null && nodeIsNewEnough(version)) return place(node.path)
   if (options.arch) {
     const managed = await ensureManagedNode(target, login.home, options.arch, options.fetchNode ?? null, options.report)
@@ -146,7 +146,7 @@ async function install(target: LinuxTarget, place: LinuxBackendPlace, folder: st
 
 // Starts one of them the way launch() in backend.ts does: so that quitting the app never touches it.
 export async function launchLinuxBackend(target: LinuxTarget, place: LinuxBackendPlace, name: 'daemon' | 'core'): Promise<void> {
-  await target.launch(name, [place.node, `${place.dir}/${name}.mjs`], { PATH: place.path, ANTUMI_MCP_JS: `${place.dir}/mcp.mjs` })
+  await target.launch(name, [place.node, `${place.dir}/${name}.mjs`], { PATH: place.path, TUTULAB_MCP_JS: `${place.dir}/mcp.mjs` })
 }
 
 // The core serving that machine's home, if one answers there. Null when none does or it could not
@@ -203,7 +203,7 @@ export async function ensureLinuxBackend(options: LinuxBackendOptions): Promise<
 
   const launched = Date.now()
   const until = launched + (options.startWaitMs ?? START_WAIT_MS)
-  const log = `${place.home}/.antumi/logs/core.log${options.where ?? ''}`
+  const log = `${place.home}/.tutulab/logs/core.log${options.where ?? ''}`
   for (;;) {
     const { answer } = await control(target, place, Endpoint, ['endpoint'])
     if (answer?.endpoint) {

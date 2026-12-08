@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { quotaAlertText, type QuotaAlert } from '@antumi/protocol'
+import { quotaAlertText, type QuotaAlert } from '@tutulab/protocol'
 import { clearProviderQuotaAlerts, dismissProviderQuotaAlert, setSettingsOpen, useCore } from '../core-store'
 import { getLocale, t } from '../i18n'
 import { usePreferences } from '../preferences'

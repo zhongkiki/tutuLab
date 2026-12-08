@@ -2,14 +2,14 @@ import { existsSync, statSync } from 'node:fs'
 import { chmod, rename, rm } from 'node:fs/promises'
 import path from 'node:path'
 import { randomBytes } from 'node:crypto'
-import type { AgentKind } from '@antumi/protocol'
+import type { AgentKind } from '@tutulab/protocol'
 import { Rejection } from '../../rejection'
 import type { CreditsAuth } from './workbuddy-credits'
 import type { VideoModel, VideoRequest, VideoState } from './workbuddy-video'
 
 // What a WorkBuddy conversation films with: its own account's sign-in, never another's, and only in a conversation of the WorkBuddy
 // agent. A video is started, then followed; once done, it is downloaded into the conversation's own folder (where an agent's output
-// for the user goes) and its path given, since Antumi's chat shows pictures and pages but plays no video.
+// for the user goes) and its path given, since tutuLab's chat shows pictures and pages but plays no video.
 export type FilmingDeps = {
   conversations: { get(id: string): { agent: AgentKind }; accountOf(id: string, agent: AgentKind): string; outputDirectory(id: string): Promise<string> }
   accounts: { drawAuth(agent: AgentKind, id: string): Promise<CreditsAuth | null> }

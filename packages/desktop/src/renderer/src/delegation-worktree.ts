@@ -1,4 +1,4 @@
-import { agentCallOpen, type AgentCall } from '@antumi/protocol'
+import { agentCallOpen, type AgentCall } from '@tutulab/protocol'
 import { effortLabel } from './components/ChatOptionsBar'
 import { t } from './i18n'
 

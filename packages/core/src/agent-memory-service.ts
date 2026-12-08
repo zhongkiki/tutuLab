@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { MAX_MEMORY_CHARS, savesMemoryDirectly, MAX_PENDING_MEMORIES, MAX_REVIEW_PENDING, isHelper, isLocked, memoryCapacity, memoryUse, type AgentMemory, type AgentMemorySource, type AgentProfile, type Conversation, type ConversationMemory, type MemoryScope, type MemoryWrite } from '@antumi/protocol'
+import { MAX_MEMORY_CHARS, savesMemoryDirectly, MAX_PENDING_MEMORIES, MAX_REVIEW_PENDING, isHelper, isLocked, memoryCapacity, memoryUse, type AgentMemory, type AgentMemorySource, type AgentProfile, type Conversation, type ConversationMemory, type MemoryScope, type MemoryWrite } from '@tutulab/protocol'
 import type { AgentMemoryNote, AgentMemoryStore, MemoryFields } from './agent-memory-store'
 import { redact } from './channel-output'
 import { mainCheckout } from './git-workspaces'
@@ -19,7 +19,7 @@ function gitFailure(error: unknown): string {
 export type MemoryDeps = {
   chats: { get(id: string): Conversation; isUnattended(id: string): boolean }
   profiles: { saved(id: string): AgentProfile | null; available(conversationId: string): AgentProfile[] }
-  // Whether the task's text was written outside Antumi: a tracker's issue, a chat platform's asker.
+  // Whether the task's text was written outside tutuLab: a tracker's issue, a chat platform's asker.
   taskFromOutside(taskId: string): boolean
   // The squad run a member's conversation names: its task, and its leader's conversation.
   squadRun(runId: string): { taskId: string; leaderConversationId: string | null } | null

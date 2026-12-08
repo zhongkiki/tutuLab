@@ -85,8 +85,8 @@ describe('a task a conversation handed out', () => {
   })
 
   it('says what each repo holds when it comes back', () => {
-    const outcome = { branch: 'antumi/fix-login', head: 'abc', commits: 2, changes: 1, error: null }
-    expect(taskOutcomeText([{ path: '/work/app', branch: 'antumi/fix-login', base: 'def', outcome }])).toBe('（app：分支 `antumi/fix-login`，2 个提交，1 个未提交文件）')
+    const outcome = { branch: 'tutulab/fix-login', head: 'abc', commits: 2, changes: 1, error: null }
+    expect(taskOutcomeText([{ path: '/work/app', branch: 'tutulab/fix-login', base: 'def', outcome }])).toBe('（app：分支 `tutulab/fix-login`，2 个提交，1 个未提交文件）')
     expect(taskOutcomeText([{ path: '/work/app', branch: 'b', base: null, outcome: { ...outcome, branch: 'main', commits: 0, changes: 0 } }])).toBe('（app：分支 `b`，0 个提交，0 个未提交文件，没有改动，当前在分支 `main`）')
     expect(taskOutcomeText([])).toBe('（任务没有可读的分支。）')
   })

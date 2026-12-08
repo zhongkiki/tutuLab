@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import type { Page } from 'playwright-core'
-import type { HostTab } from '@antumi/protocol/node'
-import type { BrowserConsole, BrowserViewport } from '@antumi/protocol'
+import type { HostTab } from '@tutulab/protocol/node'
+import type { BrowserConsole, BrowserViewport } from '@tutulab/protocol'
 import { HostError } from './host-error'
 import { BrowserNetwork } from './browser-network'
 

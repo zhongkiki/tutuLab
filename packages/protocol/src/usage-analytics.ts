@@ -7,7 +7,7 @@ import { ScheduledQuotaReset, scheduledQuotaReset } from './quota-resets'
 export const UsageEvent = ModelTokens.extend({
   id: z.string(), agent: AgentKind, account: z.string().nullable(), identity: z.string().nullable(),
   at: z.number(), session: z.string().nullable(), turn: z.string().nullable(), cwd: z.string().nullable(),
-  source: z.enum(['antumi', 'external']), origin: z.enum(['transcript', 'live', 'quick', 'warmup', 'cursor']),
+  source: z.enum(['tutulab', 'external']), origin: z.enum(['transcript', 'live', 'quick', 'warmup', 'cursor']),
   costKind: z.enum(['reported', 'estimated']).nullable(),
   precision: z.enum(['request', 'session']).default('request'), startedAt: z.number().optional()
 })
@@ -17,7 +17,7 @@ export const UsageFilter = z.object({
     try { new Intl.DateTimeFormat('en', { timeZone: zone }); return true } catch { return false }
   }),
   agent: AgentKind.optional(), account: z.string().nullable().optional(), identity: z.string().nullable().optional(), model: z.string().nullable().optional(),
-  source: z.enum(['antumi', 'external']).optional()
+  source: z.enum(['tutulab', 'external']).optional()
 })
 export type UsageFilter = z.infer<typeof UsageFilter>
 export const UsageTotals = z.object({

@@ -1,8 +1,8 @@
 import { getLocale, t, tr } from '../i18n'
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode, type RefObject, type HTMLAttributes } from 'react'
 import type { EditorView } from '@codemirror/view'
-import { forChannels, canDelegate, takesWork } from '@antumi/protocol'
-import type { AgentKind, DelegationTarget, SquadCallTarget, ProjectFileMatch, RpcParams } from '@antumi/protocol'
+import { forChannels, canDelegate, takesWork } from '@tutulab/protocol'
+import type { AgentKind, DelegationTarget, SquadCallTarget, ProjectFileMatch, RpcParams } from '@tutulab/protocol'
 import { useCore, useFileMentionsSupported } from '../core-store'
 import { fileTarget, insertMention, matchConversations, matchProjects, mentionQuery, placeMention, type MentionedText, type MentionTarget } from '../chat-mentions'
 import type { SetText } from './ChatMentionField'
@@ -210,7 +210,7 @@ export function useChatMentionMenu({ value, setText, setValue, roots, cwd, agent
       detail: [profile.description || agentLabel(profile.agent), quotaOf(targets.find((each) => each.profileId === profile.id))].filter(Boolean).join(' · '),
       icon: <AgentAvatar id={profile.id} />
     }))
-    // Named in the text only: the agent finds it by name among those antumi_agent_list returns.
+    // Named in the text only: the agent finds it by name among those tutulab_agent_list returns.
     const directRows = direct.filter((entry) => entry.name.toLocaleLowerCase().includes(query.toLocaleLowerCase())).map((entry): MentionEntry => ({
       key: `agent:${entry.agent}`, group: 'profiles', target: null, name: entry.name, detail: [t('AgentProfiles.engine'), quotaOf(entry)].filter(Boolean).join(' · '), opens: null,
       icon: <AgentIcon agent={entry.agent} />

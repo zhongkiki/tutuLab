@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { CONTEXT_COMPACTED } from '@antumi/protocol'
+import { CONTEXT_COMPACTED } from '@tutulab/protocol'
 import { z } from 'zod'
 import { clip, type ChatItemBody } from '../../chat-items'
 import { findFiles, parseLine, readHead, readLines, SummaryCache, timeOf, titleOf, type Transcript, type TranscriptEntry, type TranscriptMessage, type TranscriptSource, type TranscriptSummary } from '../../agent-transcripts'
@@ -156,7 +156,7 @@ function toolItem(block: Block, result: Result | undefined): ChatItemBody | null
   }
 }
 
-// A Claude Code session as Antumi's chat shows one: the user's prompts, the replies, thinking and
+// A Claude Code session as tutuLab's chat shows one: the user's prompts, the replies, thinking and
 // tool calls with their results, a turn closing each prompt.
 export function claudeTranscript(texts: readonly string[]): Transcript {
   const lines = texts.flatMap((text) => {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { AgentKind, AgentProfile, CodingRulesPreview } from '@antumi/protocol'
+import type { AgentKind, AgentProfile, CodingRulesPreview } from '@tutulab/protocol'
 import {
   openCodingRulesSettings,
   previewCodingRules,

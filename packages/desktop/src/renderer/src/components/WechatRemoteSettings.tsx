@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState } from 'react'
-import { WECHAT_MAX_CONVERSATIONS, WechatRemoteNotification, canBindWechatAgent, canBindWechatConversation, type AgentProfile, type Conversation, type RpcConnection, type WechatRemoteNotifications, type WechatRemoteStatus } from '@antumi/protocol'
+import { WECHAT_MAX_CONVERSATIONS, WechatRemoteNotification, canBindWechatAgent, canBindWechatConversation, type AgentProfile, type Conversation, type RpcConnection, type WechatRemoteNotifications, type WechatRemoteStatus } from '@tutulab/protocol'
 import { askConfirm } from '../confirm-dialog'
 import { perform, useCore } from '../core-store'
 import { t } from '../i18n'

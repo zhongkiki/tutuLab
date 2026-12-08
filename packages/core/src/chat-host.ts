@@ -1,13 +1,13 @@
 import { stripAnsi } from './ansi-text'
 import { randomUUID } from 'node:crypto'
-import { agentDescriptor, ANTUMI_REQUEST_PREFIX, isAntumiRequest, type AgentKind, type ChatReference, type ChatImage, type ChatItem, type ChatOption, type ChatQueued, type ChatTurnActivity, type Conversation, type ConversationDoing, type ConversationRequest, type FileRewind } from '@antumi/protocol'
+import { agentDescriptor, TUTULAB_REQUEST_PREFIX, isTutuLabRequest, type AgentKind, type ChatReference, type ChatImage, type ChatItem, type ChatOption, type ChatQueued, type ChatTurnActivity, type Conversation, type ConversationDoing, type ConversationRequest, type FileRewind } from '@tutulab/protocol'
 import type { AttachmentStore } from './attachment-store'
 import { NO_FILES_TO_REWIND, type ChatAnswer, type ChatDriver, type ChatImageFile, type ChatOutgoing, type ChatRecord, type ChatStageOptions, type StageMessage } from './chat-driver'
 import { ChatLog, type LoggedRecord } from './chat-log'
 import { stderrExcerpt, type ChatStartSnapshot } from './chat-start-report'
 import { canRestoreChatQueueEntry, chatDeliveryStatus } from './chat-delivery-status'
 import { clip, turnReply } from './chat-items'
-import type { AntumiAsk, AntumiResolution } from './antumi-requests'
+import type { TutuLabAsk, TutuLabResolution } from './tutulab-requests'
 import { adapterOf } from './agents'
 import type { SessionHost } from './daemon-client'
 import { LineFramer } from './line-framer'
@@ -694,29 +694,29 @@ export class ChatHost {
     }
   }
 
-  // Antumi's own question to the user, put to the running stage as an approval: logged first like
+  // tutuLab's own question to the user, put to the running stage as an approval: logged first like
   // everything else, so a replay shows it, and answered through answer() rather than the agent.
-  ask(conversationId: string, ask: AntumiAsk): string {
+  ask(conversationId: string, ask: TutuLabAsk): string {
     const live = this.running(conversationId)
-    const requestId = `${ANTUMI_REQUEST_PREFIX}${ask.kind}:${randomUUID()}`
+    const requestId = `${TUTULAB_REQUEST_PREFIX}${ask.kind}:${randomUUID()}`
     this.record(live, { dir: 'ask', at: this.now(), requestId, ask })
     this.flush(live)
     return requestId
   }
 
-  answer(conversationId: string, requestId: string, resolution: AntumiResolution, message?: string, chosen?: string): void {
+  answer(conversationId: string, requestId: string, resolution: TutuLabResolution, message?: string, chosen?: string): void {
     const live = this.liveOf(conversationId)
     if (!live) return
     this.record(live, { dir: 'answer', at: this.now(), requestId, resolution, ...(message ? { message } : {}), ...(chosen ? { chosen } : {}) })
     this.flush(live)
   }
 
-  // Antumi's questions a replayed stage left open: nothing waits on them any more.
+  // tutuLab's questions a replayed stage left open: nothing waits on them any more.
   cancelAsks(conversationId: string): void {
     const live = this.liveOf(conversationId)
     if (!live) return
     for (const item of live.driver.items.list()) {
-      if (item.kind === 'approval' && item.resolution === null && isAntumiRequest(item.requestId)) {
+      if (item.kind === 'approval' && item.resolution === null && isTutuLabRequest(item.requestId)) {
         this.record(live, { dir: 'answer', at: this.now(), requestId: item.requestId, resolution: 'cancelled' })
       }
     }
@@ -772,7 +772,7 @@ export class ChatHost {
     await Promise.all(sent)
   }
 
-  // A note of Antumi's own in the running chat.
+  // A note of tutuLab's own in the running chat.
   note(conversationId: string, level: 'info' | 'warning' | 'error', text: string): void {
     const live = this.running(conversationId)
     this.record(live, { dir: 'note', at: this.now(), level, text })
@@ -1201,7 +1201,7 @@ export class ChatHost {
       if (live.silence) live.silence.noticed = true
       this.record(live, {
         dir: 'note', at: this.now(), id: `silent:${ref}`, level: 'warning',
-        text: `${agentDescriptor(live.agent).label} 已有 5 分钟没有新的可见进展（上次进展：${new Date(at).toISOString()}）。它可能仍在思考或等待服务响应；可以继续等待，也可以停止本轮。Antumi 不会自动重发。`
+        text: `${agentDescriptor(live.agent).label} 已有 5 分钟没有新的可见进展（上次进展：${new Date(at).toISOString()}）。它可能仍在思考或等待服务响应；可以继续等待，也可以停止本轮。tutuLab 不会自动重发。`
       })
       this.flush(live)
     }, SILENCE_NOTICE_MS)
@@ -1257,7 +1257,7 @@ export class ChatHost {
     live.watch = null
     // Stopped by the user while it was still silent: what is left to offer is a retry.
     if (watch.noticed && !watch.stalled && watch.firstFrameAt === null) {
-      this.stallNotice(live, watch, 'warning', `${agentDescriptor(live.agent).label} 一直没有回应，这一轮已停止。Antumi 不会自动重发，以免重复执行已经开始的操作。`, 'retry')
+      this.stallNotice(live, watch, 'warning', `${agentDescriptor(live.agent).label} 一直没有回应，这一轮已停止。tutuLab 不会自动重发，以免重复执行已经开始的操作。`, 'retry')
     }
   }
 
@@ -1278,7 +1278,7 @@ export class ChatHost {
     if (this.lives.get(live.sessionId) !== live || live.watch !== watch || watch.firstFrameAt !== null) return
     watch.timer = null
     watch.stalled = true
-    this.stallNotice(live, watch, 'warning', `${agentDescriptor(live.agent).label} ${Math.round(timeout / 1000)} 秒没有回应，本轮正在停止。Antumi 不会自动重发，以免重复执行已经开始的操作。`, 'retry')
+    this.stallNotice(live, watch, 'warning', `${agentDescriptor(live.agent).label} ${Math.round(timeout / 1000)} 秒没有回应，本轮正在停止。tutuLab 不会自动重发，以免重复执行已经开始的操作。`, 'retry')
     this.trace(live, 'first-frame-timeout', watch)
     let frames: unknown[] = []
     try {

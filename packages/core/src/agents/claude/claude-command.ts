@@ -1,5 +1,5 @@
-import { agentDescriptor, RESERVED_MCP_SERVER_NAME } from '@antumi/protocol'
-import { antumiReadTools, type AgentCommand } from '../../agent-command'
+import { agentDescriptor, RESERVED_MCP_SERVER_NAME } from '@tutulab/protocol'
+import { tutulabReadTools, type AgentCommand } from '../../agent-command'
 import { startNote } from '../../agent-prompt'
 import type { AgentLaunch } from '../agent-adapter'
 import { claudeLaunchModelId, claudeModelId, claudeProviderEnv } from './claude-provider'
@@ -44,7 +44,7 @@ export const READ_ANYWHERE_TOOLS = ['Read', 'Glob', 'Grep']
 const NO_AUTO_MEMORY: readonly string[] = ['--settings', JSON.stringify({ autoMemoryEnabled: false, env: { CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1' } })]
 
 // Locked down: no tool of Claude's own (--tools ""), no settings, MCP, skills or plugins of the
-// user's, only Antumi's server and the tools named on it. --restricted keeps the file tools out
+// user's, only tutuLab's server and the tools named on it. --restricted keeps the file tools out
 // should a later CLI add one, and refuses bypass. Nothing of the launch that names a folder or a
 // file is passed on. --restricted alone already starts without auto memory; --setting-sources ""
 // does not, so the switch is passed all the same.
@@ -96,11 +96,11 @@ export function claudeCommand(launch: AgentLaunch): AgentCommand {
     ...(knowledgeBase && !knowledgeBase.write ? claudeReadRules([`${knowledgeBase.path}/**`]) : []),
     // Reference projects likewise: read without asking, never a working folder.
     ...claudeReadRules(references.map((dir) => `${dir}/**`)),
-    // Antumi's tools that only read ask nothing. The rest Claude asks about, and core answers for
-    // the user (antumiToolAnswer) but for a terminal command, a pull request and a skill install,
-    // left to the mode the user set. (Codex asks nothing for Antumi's MCP tools, so for it the site
+    // tutuLab's tools that only read ask nothing. The rest Claude asks about, and core answers for
+    // the user (tutulabToolAnswer) but for a terminal command, a pull request and a skill install,
+    // left to the mode the user set. (Codex asks nothing for tutuLab's MCP tools, so for it the site
     // gate in core is the only check.)
-    ...(mcp ? antumiReadTools(todos, hasStepProgress).map((tool) => `mcp__${RESERVED_MCP_SERVER_NAME}__${tool}`) : [])
+    ...(mcp ? tutulabReadTools(todos, hasStepProgress).map((tool) => `mcp__${RESERVED_MCP_SERVER_NAME}__${tool}`) : [])
   ]
   const denials = claudeEditDenials([...(fenced?.dirs ?? []), ...references])
   const note = startNote({ knowledgeBase, instructions: launch.instructions, stepProgress: hasStepProgress, todos: Boolean(mcp) && todos })
@@ -130,13 +130,13 @@ export function claudeCommand(launch: AgentLaunch): AgentCommand {
     // A vault it may write is a working folder, edits in it going by the mode as a project's do.
     ...(knowledgeBase?.write ? ['--add-dir', knowledgeBase.path] : []),
     ...(note ? ['--append-system-prompt', note] : []),
-    // Antumi's skills as a plugin: read, not a working folder.
+    // tutuLab's skills as a plugin: read, not a working folder.
     ...(skills ? ['--plugin-dir', skills.dir] : []),
     ...(denials.length ? ['--disallowedTools', denials.join(',')] : []),
     ...(reads.length ? ['--allowedTools', reads.join(',')] : []),
     // Beside the user's own MCP configuration, which Claude still loads: not --strict-mcp-config.
     ...(Object.keys(servers).length ? ['--mcp-config', JSON.stringify({ mcpServers: servers })] : []),
-    // Claude in Chrome, either way, so Antumi's setting wins over Claude Code's own default.
+    // Claude in Chrome, either way, so tutuLab's setting wins over Claude Code's own default.
     ...(userBrowser === undefined ? [] : [userBrowser ? '--chrome' : '--no-chrome'])
   ] }
 }

@@ -27,7 +27,7 @@ export const mcode: AgentAdapter = {
   permissionModes: Object.keys(dialect.modes),
   fallbackMode: 'ask',
   session: { preassignedId: false, folderBound: true, nativeFork: 'none' },
-  mcpApproval: 'antumi',
+  mcpApproval: 'tutulab',
   optionsFromState: true,
   maintenance: { packageName: '@minimax-ai/code' },
   installation: (platform) => ({ agent: 'mcode', shell: platform === 'win32' ? 'powershell' : 'bash', command: 'npm install -g @minimax-ai/code' }),

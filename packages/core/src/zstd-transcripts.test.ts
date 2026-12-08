@@ -7,7 +7,7 @@ import { readZstdLines } from './zstd-transcripts'
 
 let dir: string
 let file: string
-beforeEach(() => { dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-frames-')); file = path.join(dir, 'session.zstd') })
+beforeEach(() => { dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-frames-')); file = path.join(dir, 'session.zstd') })
 afterEach(() => rmSync(dir, { recursive: true, force: true }))
 it('reads concatenated checksummed frames and UTF-8 split across frames', async () => {
   const bytes = Buffer.from('第一条\n第二条\n')

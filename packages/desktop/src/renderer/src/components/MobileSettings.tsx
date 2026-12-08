@@ -4,7 +4,7 @@ import { WechatRemoteSettings } from './WechatRemoteSettings'
 import {
   MOBILE_BRIDGE_DEFAULT_PORT, MOBILE_DEFAULT_PORT, MOBILE_EXTRA_HOSTS_MAX, MOBILE_RELAY_DEFAULT_PORT, MobileBridgeAddress, MobileExtraHost, PROJECT_GITHUB_URL,
   type MobileAccess, type MobileBridge, type MobileDevice, type MobilePairing, type MobileRelay, type MobileRelaySetup, type MobileStatus
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { askConfirm } from '../confirm-dialog'
 import { openGuide, perform, useCore } from '../core-store'
 import { t } from '../i18n'
@@ -14,7 +14,7 @@ import { CopyButton } from './CopyButton'
 import { Segmented, SettingsGroup, SettingsRow, Toggle } from './SettingsControls'
 import { BellIcon, DownloadIcon, GlobeIcon, PhoneIcon } from './icons'
 
-// 设置 → 手机 (docs/MOBILE.md): connection methods, with device pairing shared by Antumi Mobile.
+// 设置 → 手机 (docs/MOBILE.md): connection methods, with device pairing shared by tutuLab Mobile.
 
 export function useMobileSupported(): boolean {
   return useCore((s) => s.rpc?.features.some((feature) => feature === 'mobile' || feature === 'wechat-remote') ?? false)
@@ -106,14 +106,14 @@ export function MobileSettings() {
       </SettingsGroup>
       {phones && status && (
         <div className="mobile-app-settings" hidden={active.id === 'wechat'}>
-          <AntumiMobileSettings status={status} onStatus={apply} />
+          <TutuLabMobileSettings status={status} onStatus={apply} />
         </div>
       )}
     </>
   )
 }
 
-function AntumiMobileSettings({ status, onStatus }: { status: MobileStatus; onStatus: (status: MobileStatus | null) => void }) {
+function TutuLabMobileSettings({ status, onStatus }: { status: MobileStatus; onStatus: (status: MobileStatus | null) => void }) {
   return (
     <>
       <SettingsGroup title={t('MobileSettings.app')} icon={<PhoneIcon />}>

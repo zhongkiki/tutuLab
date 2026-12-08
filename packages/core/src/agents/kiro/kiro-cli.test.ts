@@ -10,7 +10,7 @@ describe('Kiro CLI discovery, detection, and catalog isolation', () => {
   let bin: string
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-kiro-cli-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-kiro-cli-'))
     bin = path.join(root, 'bin')
     mkdirSync(bin, { recursive: true })
     vi.spyOn(os, 'homedir').mockReturnValue(root)

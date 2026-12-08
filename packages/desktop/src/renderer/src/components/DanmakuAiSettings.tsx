@@ -6,7 +6,7 @@ import {
   MIN_DANMAKU_HOURLY_REQUESTS,
   type AgentKind,
   type DanmakuStatus
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { useProviderCatalog } from '../agent-models'
 import { loadDanmakuStatus, useCore, useDanmakuSupported } from '../core-store'
 import type { DanmakuPreferences, DanmakuSource } from '../danmaku-preferences'

@@ -1,4 +1,4 @@
-import type { AgentKind, ChatImage } from '@antumi/protocol'
+import type { AgentKind, ChatImage } from '@tutulab/protocol'
 import { Rejection } from '../../rejection'
 import type { CreditsAuth } from './workbuddy-credits'
 import type { DrawRequest, ImageModel } from './workbuddy-images'

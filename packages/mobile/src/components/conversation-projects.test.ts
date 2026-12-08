@@ -1,6 +1,6 @@
 import { isValidElement, type ReactElement, type ReactNode } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { Conversation } from '@antumi/protocol'
+import { Conversation } from '@tutulab/protocol'
 
 vi.mock('react-native', () => ({
   Pressable: 'Pressable',
@@ -48,8 +48,8 @@ const sample = Conversation.parse({
   title: 'Fix colors',
   titleLocked: false,
   agent: 'codex',
-  workspacePath: '/work/antumi',
-  projectPaths: ['/work/antumi'],
+  workspacePath: '/work/tutulab',
+  projectPaths: ['/work/tutulab'],
   managedWorkspace: false,
   sessionId: null,
   createdAt: 1,
@@ -60,7 +60,7 @@ describe('ProjectConversations folder color', () => {
   it('tints real project folders with the theme token for the synced color', () => {
     const theme = useTheme()
     const tree = ProjectConversations({
-      group: { key: 'project:/work/antumi', name: 'antumi', path: '/work/antumi', conversations: [sample] },
+      group: { key: 'project:/work/tutulab', name: 'tutulab', path: '/work/tutulab', conversations: [sample] },
       color: 'purple',
       duplicateName: false,
       folded: true,

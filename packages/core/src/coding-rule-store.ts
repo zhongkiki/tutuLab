@@ -8,7 +8,7 @@ import {
   MAX_CODING_RULES,
   StageRuleSnapshot,
   UnmatchedCodingRule
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { Rejection } from './rejection'
 
 const RULE_SELECT = `SELECT id, name, description, content, scope, project_path AS projectPath,

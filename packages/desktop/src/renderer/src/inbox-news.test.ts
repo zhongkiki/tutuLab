@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { SourceInbox, SourceIssue } from '@antumi/protocol'
+import type { SourceInbox, SourceIssue } from '@tutulab/protocol'
 import { hasFreshIssues, inboxNoticesBetween, seenAfter, shownInboxes } from './inbox-news'
 import type { ActiveInbox } from './source-inboxes'
 

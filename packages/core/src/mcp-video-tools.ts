@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { RpcConnection } from '@antumi/protocol'
+import type { RpcConnection } from '@tutulab/protocol'
 
 export const VIDEO_TOOL = 'workbuddy_video'
 
@@ -32,7 +32,7 @@ export function videoToolsOverCore(withCore: <T>(work: (rpc: RpcConnection) => P
     if (starting && (!a.model || !a.prompt)) return text('要拍视频，model 和 prompt 都要给；只想看有哪些模型，什么都不给。', true)
     try {
       return await withCore(async (rpc): Promise<McpResult> => {
-        if (!rpc.features.includes('workbuddy-video')) return text('这个版本的 Antumi 不支持用 WorkBuddy 拍视频。', true)
+        if (!rpc.features.includes('workbuddy-video')) return text('这个版本的 tutuLab 不支持用 WorkBuddy 拍视频。', true)
         if (a.task) {
           const followed = await rpc.call('workbuddy.followVideo', { conversationId, task: a.task })
           switch (followed.state) {

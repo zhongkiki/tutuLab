@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import type { GeminiAuth, ProviderEndpoint } from '@antumi/protocol'
+import type { GeminiAuth, ProviderEndpoint } from '@tutulab/protocol'
 import { fetchWithAgentProxy } from './agent-proxy'
 
 // One request to a model provider, as an agent would send it over that wire: what testing a
@@ -186,7 +186,7 @@ export async function askProvider(call: ProviderCall, prompt: string, { maxToken
   let attempt = await send(headers)
   if ('ok' in attempt) return attempt
   if (!attempt.response.ok && needsOpenCodeSession(attempt.response.status, attempt.text, headers)) {
-    const sessionId = `ses_antumi_${randomUUID()}`
+    const sessionId = `ses_tutulab_${randomUUID()}`
     const retried = await send({ ...headers, [OPENCODE_SESSION_HEADER]: sessionId })
     if ('ok' in retried) return retried
     if (retried.response.ok || !(retried.response.status === 400 && MISSING_OPENCODE_SESSION.test(retried.text))) {

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest'
-import { AgentProfile, createRpcClient, RpcRequest, type Routine, type RpcConnection } from '@antumi/protocol'
+import { AgentProfile, createRpcClient, RpcRequest, type Routine, type RpcConnection } from '@tutulab/protocol'
 import { PATROL_PROMPT, patrolBlocker, patrolBlockerText, patrolFields, patrolRoutine, setPatrol } from './agent-patrol'
 import { useCore } from './core-store'
 
@@ -50,7 +50,7 @@ describe('patrolFields', () => {
   })
 
   it('asks for what the plan names, no repeats, at most five, and nothing when nothing deserves it', () => {
-    for (const part of ['等我验收的任务', '在等我回答或确认的会话', '失败的定时任务运行', '收件箱里指派给我的事项', '常驻项目里失败的检查', 'user_todo_list', '最多记 5 条', 'user_todo_add', '什么都不记', 'antumi_work_list']) {
+    for (const part of ['等我验收的任务', '在等我回答或确认的会话', '失败的定时任务运行', '收件箱里指派给我的事项', '常驻项目里失败的检查', 'user_todo_list', '最多记 5 条', 'user_todo_add', '什么都不记', 'tutulab_work_list']) {
       expect(PATROL_PROMPT).toContain(part)
     }
   })

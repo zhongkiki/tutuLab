@@ -15,13 +15,13 @@ describe('commitAndPush', () => {
   let remote: string
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-commit-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-commit-'))
     repo = path.join(root, 'repo')
     remote = path.join(root, 'remote.git')
     execFileSync('git', ['init', '--bare', '-q', remote])
     execFileSync('git', ['init', '-q', '-b', 'main', repo])
-    git(repo, 'config', 'user.name', 'Antumi Test')
-    git(repo, 'config', 'user.email', 'antumi@example.com')
+    git(repo, 'config', 'user.name', 'tutuLab Test')
+    git(repo, 'config', 'user.email', 'tutulab@example.com')
     git(repo, 'remote', 'add', 'origin', remote)
   })
 

@@ -1,13 +1,13 @@
 import { localized, t } from './i18n'
-import { BROWSER_HOST_TOOL, browserToolKind, isBrowserBookmarksTool, CODEX_IMAGE_GENERATION, historyToolKind, isCommandTool, isPreviewTool, isTerminalRunTool, mcpToolParts, terminalToolKind, todoToolKind, type TodoToolKind, type BrowserToolKind, type ChatItem, type ChatToolStatus, type TerminalToolKind } from '@antumi/protocol'
+import { BROWSER_HOST_TOOL, browserToolKind, isBrowserBookmarksTool, CODEX_IMAGE_GENERATION, historyToolKind, isCommandTool, isPreviewTool, isTerminalRunTool, mcpToolParts, terminalToolKind, todoToolKind, type TodoToolKind, type BrowserToolKind, type ChatItem, type ChatToolStatus, type TerminalToolKind } from '@tutulab/protocol'
 import { browserOperation } from './browser-activity'
-import { antumiToolPresentation, antumiToolTitle, type SavedAgents } from './antumi-tool-presentation'
+import { tutulabToolPresentation, tutulabToolTitle, type SavedAgents } from './tutulab-tool-presentation'
 import { isMemoryTool, memoryToolLabel, memoryToolTitle } from './memory-tool-presentation'
 
 type ToolItem = Extract<ChatItem, { kind: 'tool' }>
 
 // Shared with the phone, which shows calls the same way.
-export { commandExitCode, commandKeyword, diffCounts, formatTokens, isCommandTool, isSubagent, subagentBrief, toolDisplayStatus, toolRunStatus } from '@antumi/protocol'
+export { commandExitCode, commandKeyword, diffCounts, formatTokens, isCommandTool, isSubagent, subagentBrief, toolDisplayStatus, toolRunStatus } from '@tutulab/protocol'
 
 // Both agents' tool names, in words; an unknown one shows as the agent named it.
 const TOOL_LABEL: Record<string, string> = localized(() => ({
@@ -34,7 +34,7 @@ const TOOL_LABEL: Record<string, string> = localized(() => ({
   spawnAgent: t('chatTools.subAgent'),
   TodoWrite: t('chatTools.toDos'),
   ExitPlanMode: t('chatTools.plan'),
-  // Antumi's own question about a site its browser is to open, shown among the approvals.
+  // tutuLab's own question about a site its browser is to open, shown among the approvals.
   [BROWSER_HOST_TOOL]: t('chatTools.openWebsite'),
   // Cursor names a call only by its ACP kind.
   read: t('chatTools.read'),
@@ -45,7 +45,7 @@ const TOOL_LABEL: Record<string, string> = localized(() => ({
   think: t('chatTools.thinking')
 }))
 
-// Antumi's browser tools, in words.
+// tutuLab's browser tools, in words.
 const BROWSER_LABEL: Record<BrowserToolKind, string> = localized(() => ({
   navigate: t('chatTools.openPage'),
   snapshot: t('chatTools.pageSnapshot'),
@@ -77,8 +77,8 @@ const TODO_LABEL: Record<TodoToolKind, string> = localized(() => ({ list: t('cha
 
 // status: how the call stands, where what it is called depends on it (a memory kept, or refused).
 export function toolLabel(name: string, display?: ToolDisplay | null, status?: ChatToolStatus): string {
-  const antumi = antumiToolPresentation(name)
-  if (antumi) return t(antumi.label)
+  const tutulab = tutulabToolPresentation(name)
+  if (tutulab) return t(tutulab.label)
   const memory = memoryToolLabel(name, status)
   if (memory) return memory
   if (isPreviewTool(name)) return t('chatTools.preview')
@@ -86,7 +86,7 @@ export function toolLabel(name: string, display?: ToolDisplay | null, status?: C
   const todo = todoToolKind(name)
   if (todo) return TODO_LABEL[todo]
   const history = historyToolKind(name)
-  if (history) return history === 'list' ? t('chatTools.viewAntumiRecords') : t('chatTools.readAntumiRecords')
+  if (history) return history === 'list' ? t('chatTools.viewTutuLabRecords') : t('chatTools.readTutuLabRecords')
   if (isTerminalRunTool(name)) return TERMINAL_LABEL.run
   const terminal = terminalToolKind(name)
   if (terminal) return TERMINAL_LABEL[terminal]
@@ -95,10 +95,10 @@ export function toolLabel(name: string, display?: ToolDisplay | null, status?: C
   return TOOL_LABEL[name] ?? mcpToolLabel(name, display) ?? name
 }
 
-// What a call was given, as its row says it: Antumi's own tools by what they act on, the rest as
+// What a call was given, as its row says it: tutuLab's own tools by what they act on, the rest as
 // the agent's driver titled them.
 export function toolTitle(tool: Pick<ToolItem, 'name' | 'title' | 'input' | 'output' | 'status'>, agents?: SavedAgents): string {
-  return antumiToolTitle(tool, agents) ?? memoryToolTitle(tool) ?? tool.title
+  return tutulabToolTitle(tool, agents) ?? memoryToolTitle(tool) ?? tool.title
 }
 
 export type ToolIconKind = 'read' | 'edit' | 'terminal' | 'search' | 'browser' | 'browser-control' | 'image' | 'agent' | 'list' | 'memory' | 'tool'
@@ -113,8 +113,8 @@ const TOOL_ICONS: Record<string, ToolIconKind> = {
 }
 
 export function toolIconKind(name: string, display?: ToolDisplay | null): ToolIconKind {
-  const antumi = antumiToolPresentation(name)
-  if (antumi) return antumi.icon
+  const tutulab = tutulabToolPresentation(name)
+  if (tutulab) return tutulab.icon
   if (isTerminalRunTool(name) || terminalToolKind(name)) return 'terminal'
   if (browserToolKind(name) === 'screenshot' || isPreviewTool(name)) return 'image'
   if (browserOperation(name, display) !== null) return 'browser-control'

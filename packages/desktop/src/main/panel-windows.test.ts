@@ -67,7 +67,7 @@ it('waits for the initial snapshot before answering a close and ignores repeated
   expect(window.webContents.send).not.toHaveBeenCalled()
   window.webContents.loaded()
   expect(window.webContents.send.mock.calls).toEqual([
-    ['antumi:panel-command', initial], ['antumi:panel-request-close']
+    ['tutulab:panel-command', initial], ['tutulab:panel-request-close']
   ])
   panels.dock('files', { ...handoff, docked: 'files' })
   expect(window.destroyed).toBe(true)
@@ -107,7 +107,7 @@ it('sends commands and close requests after did-finish-load while Electron still
   panels.send('files', { type: 'show-files' })
   window.close()
   expect(window.webContents.send.mock.calls).toEqual([
-    ['antumi:panel-command', { type: 'show-files' }], ['antumi:panel-request-close']
+    ['tutulab:panel-command', { type: 'show-files' }], ['tutulab:panel-request-close']
   ])
 })
 

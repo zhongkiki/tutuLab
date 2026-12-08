@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { antumiToolName } from './chat'
+import { tutulabToolName } from './chat'
 
 // What a saved agent (AgentProfile) keeps from one run to the next, held by core rather than in a
 // file its CLI edits: agents run in a dozen CLIs, some read-only, and core may be on another
@@ -98,14 +98,14 @@ export function memoryUse(memories: readonly Pick<AgentMemory, 'project' | 'stat
   return memories.reduce((sum, memory) => sum + (memory.status === 'active' && memory.project === project ? memory.text.length : 0), 0)
 }
 
-// The agent's own tools for it, through Antumi's MCP server.
+// The agent's own tools for it, through tutuLab's MCP server.
 export const MEMORY_TOOLS = ['save', 'forget'] as const
 export type MemoryToolKind = (typeof MEMORY_TOOLS)[number]
 export function memoryToolName(kind: MemoryToolKind): string {
   return `memory_${kind}`
 }
 export function memoryToolKind(name: string): MemoryToolKind | null {
-  const own = antumiToolName(name)
+  const own = tutulabToolName(name)
   return MEMORY_TOOLS.find((kind) => own === memoryToolName(kind)) ?? null
 }
 
@@ -151,4 +151,4 @@ export function parseMemoryWrite(output: string): MemoryWriteSummary | null {
 }
 
 // A caller's tool for leaving an entry with an agent it may call, beside the tools it delegates with.
-export const MEMORY_NOTE_TOOL = 'antumi_agent_remember'
+export const MEMORY_NOTE_TOOL = 'tutulab_agent_remember'

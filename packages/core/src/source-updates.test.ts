@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { SourceComment, SourceCommentOptions, SourceCommentPage, SourceDelivery, SourceSnapshot, SourceUpdateTarget } from '@antumi/protocol'
+import type { SourceComment, SourceCommentOptions, SourceCommentPage, SourceDelivery, SourceSnapshot, SourceUpdateTarget } from '@tutulab/protocol'
 import { SourceUpdates, type SourceUpdateOwner, type SourceDeliveryReceipt } from './source-updates'
 import { SourceUpdateStore, transferSourceUpdates } from './source-update-store'
 import { TaskStore } from './task-store'
@@ -52,7 +52,7 @@ describe('watched issue updates', () => {
       receipt: (delivery) => receipts.get(delivery.ref) ?? null, changed: () => {} }, () => now)
   }
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-source-updates-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-source-updates-'))
     tasks = new TaskStore(path.join(root, 'test.db'))
     store = new SourceUpdateStore(path.join(root, 'test.db'))
     owners = [{ target, source, snapshot: baseline, active: true, conversationId: 'chat', sendBlocker: null }]
@@ -111,7 +111,7 @@ describe('watched issue updates', () => {
       expect(updates.summary(target)).toMatchObject({ active: false, unread: 0, pending: 0 })
     } finally { db.close() }
   })
-  it('takes a comment Antumi posted itself as neither new nor to send', async () => {
+  it('takes a comment tutuLab posted itself as neither new nor to send', async () => {
     updates.setOwnComments(() => new Set(['ours']))
     comments.push(comment('ours', 2000), comment('theirs', 2000))
     await updates.poll()
@@ -268,7 +268,7 @@ describe('watched issue updates', () => {
     await vi.advanceTimersByTimeAsync(0)
     now += 2 * 60_000
     await vi.advanceTimersByTimeAsync(2 * 60_000)
-    expect(error).toHaveBeenCalledWith('[antumi-core] syncing source comments failed:', expect.objectContaining({ message: 'unreadable row' }))
+    expect(error).toHaveBeenCalledWith('[tutulab-core] syncing source comments failed:', expect.objectContaining({ message: 'unreadable row' }))
     updates.setQuestions({ awaiting: () => [], synced: () => {} })
     comments.push(comment('later', 3000))
     now += 15 * 60_000

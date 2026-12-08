@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { createContext, useContext } from 'react'
-import type { AgentKind, ChatItem, Conversation, SourceUpdateTarget } from '@antumi/protocol'
+import type { AgentKind, ChatItem, Conversation, SourceUpdateTarget } from '@tutulab/protocol'
 import type { PlanItem } from '../chat-state'
 import { showBrowserPanel, showConversationChanges, showConversationPlan, showInspectorFile } from '../core-store'
 import { insideProjects, locateInspectorFile, type ChatEdit } from '../inspector-file'

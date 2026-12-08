@@ -1,11 +1,11 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { agentAdvice, forecastUsage, type AgentUsage, type QuotaAdvice, type UsageForecast, type UsageWindow } from '@antumi/protocol'
+import { agentAdvice, forecastUsage, type AgentUsage, type QuotaAdvice, type UsageForecast, type UsageWindow } from '@tutulab/protocol'
 import { MeterHint, UsageWindowRow } from './UsageBar'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), addEventListener() {}, removeEventListener() {} })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), addEventListener() {}, removeEventListener() {} })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 

@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { gitTargetKey, type AgentKind, type GitTarget } from '@antumi/protocol'
+import { gitTargetKey, type AgentKind, type GitTarget } from '@tutulab/protocol'
 import { perform, useCommitMessageSupported, useCore, type CoreState } from './core-store'
 import { usePreferences } from './preferences'
 

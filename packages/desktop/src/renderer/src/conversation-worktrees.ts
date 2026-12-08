@@ -1,4 +1,4 @@
-import { checkCleanWorktree, type ManagedWorktree } from '@antumi/protocol'
+import { checkCleanWorktree, type ManagedWorktree } from '@tutulab/protocol'
 import { t } from './i18n'
 import { showError, useCore } from './core-store'
 import { reasonText } from './labels'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AgentKind } from '@antumi/protocol'
+import type { AgentKind } from '@tutulab/protocol'
 import { FormatSuggestions, formatSuggestionPrompt, parseFormatSuggestion } from './discussion-format-suggestion'
 
 // A quick request that answers what it is told to, and remembers who it asked.

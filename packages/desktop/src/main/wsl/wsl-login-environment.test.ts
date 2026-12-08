@@ -57,7 +57,7 @@ describe('loginEnvironment', () => {
     expect(first?.slice(0, 5)).toEqual(['-d', 'Ubuntu', '--exec', '/bin/sh', '-c'])
     expect(first?.[6]).toBe('sh')
     const mark = markOf(first ?? [])
-    expect(mark).toMatch(/^__ANTUMI_[0-9a-f]{16}_$/)
+    expect(mark).toMatch(/^__TUTULAB_[0-9a-f]{16}_$/)
     expect(first?.[8]).toBe(`echo ${mark}path; printenv PATH; echo ${mark}home; printenv HOME; echo ${mark}end`)
     expect(markOf(second ?? [])).not.toBe(mark)
   })
@@ -71,7 +71,7 @@ describe('loginEnvironment', () => {
   })
 
   it('does not take a marker of another ask, or a banner that looks like one', async () => {
-    const { host } = windowsHost(() => ({ code: 0, stdout: '__ANTUMI_0000000000000000_/bin/sh\n__ANTUMI_0000000000000000_path\n/evil\n__ANTUMI_0000000000000000_home\n/x\n__ANTUMI_0000000000000000_end\n' }))
+    const { host } = windowsHost(() => ({ code: 0, stdout: '__TUTULAB_0000000000000000_/bin/sh\n__TUTULAB_0000000000000000_path\n/evil\n__TUTULAB_0000000000000000_home\n/x\n__TUTULAB_0000000000000000_end\n' }))
     expect(await loginEnvironment('Ubuntu', { host })).toBeNull()
   })
 
@@ -85,7 +85,7 @@ describe('loginEnvironment', () => {
 })
 
 describe('parseLoginEnvironment', () => {
-  const mark = '__ANTUMI_abc_'
+  const mark = '__TUTULAB_abc_'
 
   it('reads CRLF output', () => {
     expect(parseLoginEnvironment(`${mark}/usr/bin/zsh\r\n${mark}path\r\n/usr/bin\r\n${mark}home\r\n/root\r\n${mark}end\r\n`, mark)).toEqual({ path: '/usr/bin', home: '/root', shell: '/usr/bin/zsh' })

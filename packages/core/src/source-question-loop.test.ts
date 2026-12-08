@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { NO_WRITEBACK_OPTIONS, type SourceDelivery, type SourceUpdateTarget, type SourceWrite, type TaskSource, type WritebackOptions } from '@antumi/protocol'
+import { NO_WRITEBACK_OPTIONS, type SourceDelivery, type SourceUpdateTarget, type SourceWrite, type TaskSource, type WritebackOptions } from '@tutulab/protocol'
 import { TaskStore } from './task-store'
 import { SourceQuestionStore } from './source-question-store'
 import { REPLY_INTRO, SourceQuestionLoop, type QuestionSubject } from './source-question-loop'
@@ -90,7 +90,7 @@ describe('questions on the issue', () => {
   const settled = () => new Promise((resolve) => setTimeout(resolve, 0))
 
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-source-questions-'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-source-questions-'))
     tasks = new TaskStore(path.join(dir, 'core.db'))
     store = new SourceQuestionStore(path.join(dir, 'core.db'))
     events = new SourceRunEvents(path.join(dir, 'core.db'))
@@ -411,7 +411,7 @@ describe('questions on the issue', () => {
       expect(loop.state(subject())).toMatchObject({ kind: 'undelivered', question: { reason: '到截止时间也没能送达' } })
     })
 
-    it('does not wake on a passer-by, a bot or Antumi itself, and tells of a reply it cannot place', async () => {
+    it('does not wake on a passer-by, a bot or tutuLab itself, and tells of a reply it cannot place', async () => {
       await posted()
       comments.push(comment('c-1', { authorId: 'passer' }), comment('c-2', { bot: true }))
       expect(loop.state(subject())).toMatchObject({ kind: 'waiting' })

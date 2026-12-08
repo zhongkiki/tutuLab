@@ -270,7 +270,7 @@ async function secure({ url, socket }: Opened, options: MobileConnectOptions): P
     options.signal?.addEventListener('abort', close, { once: true })
     // Gone again while the others were being closed.
     if (socket.readyState !== OPEN) throw new MobileConnectError(`cannot reach ${url}`, 'unreachable')
-    const opening: MobileOpening = { antumi: 'mobile', v: MOBILE_PROTOCOL_VERSION, mode: options.mode, ...(options.pairing ? { pairing: options.pairing.id } : {}) }
+    const opening: MobileOpening = { tutulab: 'mobile', v: MOBILE_PROTOCOL_VERSION, mode: options.mode, ...(options.pairing ? { pairing: options.pairing.id } : {}) }
     socket.send(JSON.stringify(opening))
     const handshake = new NoiseHandshake({
       pattern: options.mode === 'pair' ? 'XXpsk3' : 'XX',
@@ -308,7 +308,7 @@ async function secure({ url, socket }: Opened, options: MobileConnectOptions): P
       try {
         client.receive(withUnsupportedItems(text, placeholder))
       } catch (error) {
-        console.error('[antumi-mobile] a message handler failed:', error)
+        console.error('[tutulab-mobile] a message handler failed:', error)
       }
     }
     let starting = false

@@ -1,4 +1,4 @@
-import { AgentProxySettings } from '@antumi/protocol'
+import { AgentProxySettings } from '@tutulab/protocol'
 import { AgentProxyService, setActiveAgentProxy } from '../../agent-proxy'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
@@ -23,7 +23,7 @@ let own: string
 const credential = { client_id: 'client', client_secret: 'secret', refresh_token: 'refresh' }
 beforeEach(async () => {
   // macOS's tmpdir is behind a symlink; the tests compare real paths.
-  root = await realpath(await mkdtemp(path.join(os.tmpdir(), 'antumi-agy-accounts-')))
+  root = await realpath(await mkdtemp(path.join(os.tmpdir(), 'tutulab-agy-accounts-')))
   own = path.join(root, 'own')
   vi.stubEnv('GEMINI_HOME', own)
   setAntigravityRuntimeMode('managed-acp')
@@ -463,7 +463,7 @@ it('reuses standalone agy CLI file credentials for the default account without m
   await expect(readFile(agyCliTokenFile())).rejects.toMatchObject({ code: 'ENOENT' })
   expect(await readAntigravityMeta()).toMatchObject({ verified: { sub: 'cli-sub', email: 'cli@example.com', refreshHash: refreshHash('cli-refresh') }, syncBaseline: null })
 
-  // Launching / preparing agy-cli seeds Antumi's isolated directory and preserves extra fields.
+  // Launching / preparing agy-cli seeds tutuLab's isolated directory and preserves extra fields.
   vi.mocked(fetch).mockClear()
   await syncForAntigravityBackendSwitch(undefined, 'agy-cli')
   expect(fetch).not.toHaveBeenCalled()
@@ -510,7 +510,7 @@ it('imports an expired standalone agy CLI token without blocking launch on silen
   expect(await readAntigravityMeta()).toMatchObject({ verified: null, emailHint: 'expired@example.com', syncBaseline: { agyCliRefreshHash: refreshHash('expired-refresh'), authoritative: 'agy-cli' } })
 })
 
-it('keeps added accounts, existing Antumi credentials, explicit login, and logout isolated from standalone agy CLI tokens', async () => {
+it('keeps added accounts, existing tutuLab credentials, explicit login, and logout isolated from standalone agy CLI tokens', async () => {
   setAntigravityRuntimeMode('agy-cli')
   const [primaryFile, legacyFile] = standaloneAgyCliTokenFiles()
   await writePrivateJson(primaryFile!, agyCredential('standalone-refresh', 'standalone-access'))
@@ -532,8 +532,8 @@ it('keeps added accounts, existing Antumi credentials, explicit login, and logou
   // Explicit post-login sync still requires agy acp --login to write its own token file.
   await expect(syncAfterAntigravityLogin(undefined, 'agy-cli')).rejects.toThrow('file-based token')
 
-  // Once Antumi has its own credential (managed or agy-cli), standalone credentials are ignored.
-  await writePrivateJson(antigravityTokenFile(), { ...credential, refresh_token: 'antumi-managed' })
+  // Once tutuLab has its own credential (managed or agy-cli), standalone credentials are ignored.
+  await writePrivateJson(antigravityTokenFile(), { ...credential, refresh_token: 'tutulab-managed' })
   vi.mocked(fetch).mockImplementation(async (url) => {
     const address = String(url)
     if (address.endsWith('/token')) return Response.json({ access_token: 'managed-access', expires_in: 3600 })
@@ -542,9 +542,9 @@ it('keeps added accounts, existing Antumi credentials, explicit login, and logou
   })
   expect(await readAntigravityIdentity()).toEqual({ sub: 'managed-sub', email: 'managed@example.com' })
   await syncForAntigravityBackendSwitch(undefined, 'agy-cli')
-  expect((await readAgyCliCredential())?.token.refresh_token).toBe('antumi-managed')
+  expect((await readAgyCliCredential())?.token.refresh_token).toBe('tutulab-managed')
 
-  // Antumi logout removes only Antumi files and leaves standalone agy CLI credentials untouched.
+  // tutuLab logout removes only tutuLab files and leaves standalone agy CLI credentials untouched.
   const logout = await antigravityAccounts.authCommand?.('logout', own)
   if (!logout) throw new Error('missing logout')
   await promisify(execFile)(logout.command, logout.args, { env: { ...process.env, ...logout.env } })

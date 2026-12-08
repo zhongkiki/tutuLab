@@ -1,4 +1,4 @@
-import type { Task } from '@antumi/protocol'
+import type { Task } from '@tutulab/protocol'
 import type { PullRequestService } from './pull-request-service'
 import { Rejection } from './rejection'
 import type { Reopen } from './source-fix-store'

@@ -7,7 +7,7 @@ import {
   type RpcConnection,
   type UsageHistory,
   type UsageTotals
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import {
   agentGraph,
   agentShares,
@@ -109,12 +109,12 @@ describe('usage report helpers', () => {
     expect(sameDrill({ agent: 'claude', account: null }, { agent: 'claude' })).toBe(false)
 
     // Selecting model M then account A on the same agent before snapshot updates preserves both filters.
-    const afterModel = mergeModelDrill({ source: 'antumi' }, { agent: 'claude', model: 'opus' })
-    expect(afterModel).toEqual({ source: 'antumi', agent: 'claude', model: 'opus' })
+    const afterModel = mergeModelDrill({ source: 'tutulab' }, { agent: 'claude', model: 'opus' })
+    expect(afterModel).toEqual({ source: 'tutulab', agent: 'claude', model: 'opus' })
     const afterAccount = mergeAccountDrill(afterModel, { agent: 'claude', account: 'work', identity: 'a@b.com' })
-    expect(afterAccount).toEqual({ source: 'antumi', agent: 'claude', model: 'opus', account: 'work', identity: 'a@b.com' })
+    expect(afterAccount).toEqual({ source: 'tutulab', agent: 'claude', model: 'opus', account: 'work', identity: 'a@b.com' })
     expect(mergeModelDrill(afterAccount, { agent: 'claude', model: 'sonnet' })).toEqual({
-      source: 'antumi',
+      source: 'tutulab',
       agent: 'claude',
       model: 'sonnet',
       account: 'work',

@@ -1,6 +1,6 @@
 import { useContext, useMemo, useState } from 'react'
 import { localized, t } from '../i18n'
-import type { ChatItem, ChatToolStatus } from '@antumi/protocol'
+import type { ChatItem, ChatToolStatus } from '@tutulab/protocol'
 import { browserActivity } from '../browser-activity'
 import { ChatBrowserTabs } from '../browser-state'
 import { browserRunTabs, hostLine } from '../chat-browser'

@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useEffect, useRef, useState } from 'react'
-import type { ResolvedFile } from '@antumi/protocol'
+import type { ResolvedFile } from '@tutulab/protocol'
 import { showError } from '../core-store'
 import { canOpenFile, canRevealFile, installedOpenWithApps, openWith, type OpenWithApp } from '../desktop-bridge'
 import { FILE_MANAGER, openResolvedFile, revealResolvedFile } from '../file-actions'

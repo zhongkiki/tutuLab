@@ -2,7 +2,7 @@ import { mkdir, readdir, readFile, lstat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fromBuffer } from 'yauzl'
 import { prerelease, rcompare, satisfies, valid, validRange } from 'semver'
-import { PluginManifest, type PluginInstallSource } from '@antumi/protocol'
+import { PluginManifest, type PluginInstallSource } from '@tutulab/protocol'
 import { z } from 'zod'
 import { networkFailure } from './network-failure'
 import { pluginEnvironment } from './plugin-process'
@@ -21,16 +21,16 @@ function allowedFile(name: string): boolean {
   return /\.(?:m?js|cjs|json|md|txt|map|html|css|svg|png|jpe?g|webp|gif)$/i.test(name) || /^(?:LICENSE|NOTICE)$/i.test(path.basename(name))
 }
 
-export async function readManifest(root: string, antumiVersion: string): Promise<PluginManifest> {
+export async function readManifest(root: string, tutulabVersion: string): Promise<PluginManifest> {
   const file = path.join(root, 'manifest.json')
   const info = await lstat(file)
   if (!info.isFile() || info.size > 128 * 1024) throw new Error('插件 manifest 无效或过大')
   const raw: unknown = JSON.parse(await readFile(file, 'utf8'))
   const engines = z.object({ engines: z.object({ antumi: z.string() }) }).parse(raw).engines
   // Beta hosts share the contract with stable releases.
-  if (!validRange(engines.antumi) || !satisfies(antumiVersion, engines.antumi, { includePrerelease: true })) throw new Error('插件版本无效或不兼容当前 Antumi')
+  if (!validRange(engines.antumi) || !satisfies(tutulabVersion, engines.antumi, { includePrerelease: true })) throw new Error('插件版本无效或不兼容当前 tutuLab')
   const manifest = PluginManifest.parse(raw)
-  if (!valid(manifest.version)) throw new Error('插件版本无效或不兼容当前 Antumi')
+  if (!valid(manifest.version)) throw new Error('插件版本无效或不兼容当前 tutuLab')
   if (new Set(manifest.contributes.sources.map((source) => source.id)).size !== manifest.contributes.sources.length) throw new Error('插件重复声明了来源')
   for (const source of manifest.contributes.sources) {
     if (new Set(source.settings.map((field) => field.key)).size !== source.settings.length) throw new Error('插件重复声明了设置字段')
@@ -194,7 +194,7 @@ async function prefixedReleaseFromSite(source: GitHubSource, prefix: string): Pr
 
 async function request(url: string, init: RequestInit = {}): Promise<Response> {
   try {
-    return await fetch(url, { ...init, headers: { 'User-Agent': 'Antumi', ...init.headers }, signal: AbortSignal.timeout(60_000) })
+    return await fetch(url, { ...init, headers: { 'User-Agent': 'tutuLab', ...init.headers }, signal: AbortSignal.timeout(60_000) })
   } catch (error) {
     throw networkFailure(url, error)
   }

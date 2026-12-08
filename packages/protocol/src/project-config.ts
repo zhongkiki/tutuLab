@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-// A project's own `.antumi/project.json`, read from the project's checkout rather than a worktree,
+// A project's own `.tutulab/project.json`, read from the project's checkout rather than a worktree,
 // so an agent editing its copy changes nothing that runs.
 // copy: files the user names, from the project into each new worktree; nothing is copied by
 // default, since what git ignores also holds caches, builds and local credentials.

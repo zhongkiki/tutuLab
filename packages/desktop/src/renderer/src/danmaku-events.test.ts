@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Conversation, Discussion, SquadRun, Task } from '@antumi/protocol'
+import { Conversation, Discussion, SquadRun, Task } from '@tutulab/protocol'
 import { DanmakuActivityTracker, latestSquadRuns, type DanmakuCoreSlice } from './danmaku-events'
 
 const CONV_1 = '11111111-1111-4111-8111-111111111111'

@@ -4,7 +4,7 @@ import path from 'node:path'
 import os from 'node:os'
 import { randomUUID } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Conversation, Task, type GitTarget } from '@antumi/protocol'
+import { Conversation, Task, type GitTarget } from '@tutulab/protocol'
 import { GitService } from './git-service'
 import { committedDiff, filesBetween } from './git-repository'
 import { GitFavoriteStore } from './git-favorite-store'
@@ -44,17 +44,17 @@ describe('Git management', () => {
   const record = vi.fn()
   const commit = (name: string, content: string, message = name) => { writeFileSync(path.join(repo, name), content); git(repo, 'add', '--', name); git(repo, 'commit', '-q', '-m', message); return git(repo, 'rev-parse', 'HEAD') }
   beforeEach(() => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-git-management-')))
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-git-management-')))
     repo = path.join(root, 'repo'); remote = path.join(root, 'origin.git')
     git(root, 'init', '-q', '--bare', '-b', 'main', remote)
     git(root, 'init', '-q', '-b', 'main', repo)
-    git(repo, 'config', 'user.name', 'Antumi Test'); git(repo, 'config', 'user.email', 'test@example.com')
+    git(repo, 'config', 'user.name', 'tutuLab Test'); git(repo, 'config', 'user.email', 'test@example.com')
     git(repo, 'remote', 'add', 'origin', remote)
     commit('file.txt', 'base\n', 'initial')
     git(repo, 'push', '-q', '-u', 'origin', 'main')
     conversations = [Conversation.parse({ id: randomUUID(), title: 'test', titleLocked: false, agent: 'claude', workspacePath: repo, projectPaths: [repo], managedWorkspace: false, sessionId: null, createdAt: 0, updatedAt: 0 })]
     tasks = []; launching = false; record.mockClear()
-    const database = path.join(root, 'antumi.db')
+    const database = path.join(root, 'tutulab.db')
     store = new TaskStore(database)
     favorites = new GitFavoriteStore(database)
     service = new GitService({ get: (id) => { const task = tasks.find((task) => task.id === id); if (!task) throw new Error('task missing'); return task }, list: () => tasks, isLaunching: () => launching }, {
@@ -155,7 +155,7 @@ describe('Git management', () => {
     git(repo, 'switch', '-q', 'topic')
     const direct: GitTarget = { kind: 'project', project: repo }
     writeFileSync(path.join(repo, 'saved.txt'), 'saved before an earlier update\n')
-    git(repo, 'stash', 'push', '--include-untracked', '--message', 'antumi-update:topic')
+    git(repo, 'stash', 'push', '--include-untracked', '--message', 'tutulab-update:topic')
     const stash = git(repo, 'rev-parse', 'stash')
     expect(await service.execute(direct, { kind: 'rebase', ref: 'refs/heads/main' })).toEqual({ state: 'conflicts' })
     expect(await service.status(direct)).toMatchObject({ rebase: true, conflicts: ['file.txt'] })
@@ -290,7 +290,7 @@ describe('Git management', () => {
 
   it('removes a worktree while an agent works in another checkout of its repository, but not during a Git operation', async () => {
     const worktree = path.join(root, 'worktree')
-    git(repo, 'worktree', 'add', '-q', '-b', 'antumi/done', worktree)
+    git(repo, 'worktree', 'add', '-q', '-b', 'tutulab/done', worktree)
     conversations[0]!.sessionId = 'agent'; conversations[0]!.chat = { turn: 'running' }
     await service.withRepositoryLock([worktree], async () => { git(repo, 'worktree', 'remove', worktree) })
     expect(git(repo, 'worktree', 'list')).not.toContain(worktree)
@@ -309,13 +309,13 @@ describe('Git management', () => {
 
   it('lists upstreams and worktree holders and protects task branches even after cleanup', async () => {
     const worktree = path.join(root, 'worktree')
-    git(repo, 'worktree', 'add', '-q', '-b', 'antumi/task', worktree)
-    tasks.push(Task.parse({ id: 'task', title: 'task', details: '', status: 'done', repos: [{ path: repo, worktreePath: worktree, branch: 'antumi/task' }], dependsOn: [], agent: 'claude', createdAt: 0, updatedAt: 0 }))
+    git(repo, 'worktree', 'add', '-q', '-b', 'tutulab/task', worktree)
+    tasks.push(Task.parse({ id: 'task', title: 'task', details: '', status: 'done', repos: [{ path: repo, worktreePath: worktree, branch: 'tutulab/task' }], dependsOn: [], agent: 'claude', createdAt: 0, updatedAt: 0 }))
     expect(await service.status(target)).toMatchObject({ branch: 'main', upstream: 'origin/main', changes: 0 })
-    expect((await service.status(target)).branches.find((branch) => branch.name === 'antumi/task')).toMatchObject({ protected: true, worktree })
-    await expect(service.execute(target, { kind: 'delete', ref: 'refs/heads/antumi/task' })).rejects.toMatchObject({ reason: 'git-protected' })
+    expect((await service.status(target)).branches.find((branch) => branch.name === 'tutulab/task')).toMatchObject({ protected: true, worktree })
+    await expect(service.execute(target, { kind: 'delete', ref: 'refs/heads/tutulab/task' })).rejects.toMatchObject({ reason: 'git-protected' })
     git(repo, 'worktree', 'remove', worktree); tasks[0]!.repos[0]!.worktreePath = null
-    await expect(service.execute(target, { kind: 'rename', ref: 'refs/heads/antumi/task', name: 'new' })).rejects.toMatchObject({ reason: 'git-protected' })
+    await expect(service.execute(target, { kind: 'rename', ref: 'refs/heads/tutulab/task', name: 'new' })).rejects.toMatchObject({ reason: 'git-protected' })
   })
 
   it('rejects foreign directories, busy or starting agents and task checkouts', async () => {
@@ -413,7 +413,7 @@ describe('Git management', () => {
     const records = Array.from({ length: 110 }, (_, index) => {
       const subject = `commit ${index}`
       const parent = index === 0 ? tip : `:${index}`
-      return `commit refs/heads/main\nmark :${index + 1}\ncommitter Antumi Test <test@example.com> ${1_700_000_000 + index} +0000\ndata ${subject.length}\n${subject}\nfrom ${parent}\n\n`
+      return `commit refs/heads/main\nmark :${index + 1}\ncommitter tutuLab Test <test@example.com> ${1_700_000_000 + index} +0000\ndata ${subject.length}\n${subject}\nfrom ${parent}\n\n`
     })
     execFileSync('git', ['-C', repo, 'fast-import', '--quiet'], { input: records.join('') })
     const first = await service.history(target, 'HEAD', 0, '')
@@ -423,7 +423,7 @@ describe('Git management', () => {
     expect(second.commits).toHaveLength(11); expect(second.next).toBeNull()
     expect(new Set([...first.commits, ...second.commits].map((commit) => commit.sha)).size).toBe(111)
     expect((await service.history(target, 'HEAD', 0, 'commit 0')).commits).toHaveLength(1)
-    expect((await service.history(target, 'HEAD', 0, 'Antumi Test')).commits).toHaveLength(100)
+    expect((await service.history(target, 'HEAD', 0, 'tutuLab Test')).commits).toHaveLength(100)
   })
 
   it('compares divergence, fast-forwards pull and refuses a divergent pull', async () => {

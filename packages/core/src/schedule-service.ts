@@ -27,7 +27,7 @@ import {
   type ScheduleTaskBlocker,
   type Task,
   type UnattendedMode
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { CONTINUE_TEXT } from './agent-prompt'
 import { checkUnattended } from './agents'
 import type { ConversationService } from './conversation-service'

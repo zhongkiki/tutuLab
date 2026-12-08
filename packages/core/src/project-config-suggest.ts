@@ -1,7 +1,7 @@
 import { readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
-import { tidyProjectConfig, type ProjectConfig } from '@antumi/protocol'
+import { tidyProjectConfig, type ProjectConfig } from '@tutulab/protocol'
 import { gitTopLevel } from './workspace'
 
 // What a project's own files at its top level say about it: whether one is there, and its text.

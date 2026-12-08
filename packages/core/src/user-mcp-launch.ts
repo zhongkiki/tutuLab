@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process'
 import readline from 'node:readline'
 import type { Readable, Writable } from 'node:stream'
-import { antumiPaths, planLaunch } from '@antumi/protocol/node'
+import { tutulabPaths, planLaunch } from '@tutulab/protocol/node'
 import { CredentialStore } from './credential-store'
 import { McpHttpSession } from './mcp-http'
 import { ReadOnlyToolFilter } from './mcp-read-only-filter'
@@ -10,19 +10,19 @@ import { GEMINI_RELAY_ENV } from './agents/antigravity/gemini-relay'
 import { PROVIDER_KEY_ENV, PROVIDER_MARK_ENV } from './provider-launch'
 
 // What an agent starts in place of one of the user's MCP servers (mcp-main --run): it reads the
-// server and its secrets from Antumi's files, so neither the agent's configuration, its command line
-// nor Antumi's logs ever hold them. A command is started with its env added and the agent's stdio
+// server and its secrets from tutuLab's files, so neither the agent's configuration, its command line
+// nor tutuLab's logs ever hold them. A command is started with its env added and the agent's stdio
 // handed straight to it; an address is reached over HTTP, this process carrying the messages.
 // readOnly: the agent sees and calls only the server's read-only tools (see ReadOnlyToolFilter), so
 // this process carries a command's messages too.
 export async function runUserMcp(home: string, name: string, readOnly = false): Promise<void> {
-  const paths = antumiPaths(home)
+  const paths = tutulabPaths(home)
   const credentials = new CredentialStore(paths.credentials)
   await credentials.load()
   const store = new McpServerStore(paths.mcpServers, credentials)
   await store.load()
   const server = store.resolve(name)
-  if (!server) throw new Error(`Antumi 里没有名为 ${name} 的 MCP 服务器`)
+  if (!server) throw new Error(`tutuLab 里没有名为 ${name} 的 MCP 服务器`)
   const filter = readOnly ? new ReadOnlyToolFilter() : null
   if (server.transport.type === 'stdio') await runCommand(server.transport, filter)
   else await bridge(server.transport, filter)
@@ -36,14 +36,14 @@ function agentMessage(line: string): Record<string, unknown> | null {
   try {
     message = JSON.parse(line)
   } catch {
-    console.error('antumi mcp: 收到的不是 JSON-RPC 消息，已忽略')
+    console.error('tutulab mcp: 收到的不是 JSON-RPC 消息，已忽略')
     return null
   }
   return message && typeof message === 'object' && !Array.isArray(message) ? Object.fromEntries(Object.entries(message)) : null
 }
 
 // What the user's server starts with of this launcher's environment. ELECTRON_RUN_AS_NODE is set
-// where the launcher runs as Antumi's bundled Node, which the server is not. An agent on a model
+// where the launcher runs as tutuLab's bundled Node, which the server is not. An agent on a model
 // provider passes its environment on, the provider's key with it, which the server is not given;
 // nor where ZCode's file with the key is (zcode-provider.ts).
 export function serverEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
@@ -126,7 +126,7 @@ async function bridge(transport: Extract<ResolvedMcpServer['transport'], { type:
       continue
     }
     const sent = session.send(passed.forward, write).catch((error: unknown) => {
-      console.error(`antumi mcp: ${error instanceof Error ? error.message : String(error)}`)
+      console.error(`tutulab mcp: ${error instanceof Error ? error.message : String(error)}`)
     })
     inFlight.add(sent)
     void sent.finally(() => inFlight.delete(sent))

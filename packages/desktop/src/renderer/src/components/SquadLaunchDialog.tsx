@@ -1,7 +1,7 @@
 import { SupportActions } from './ContactAuthor'
 import { t, tr } from '../i18n'
 import { useEffect, useRef, useState } from 'react'
-import { agentSupportsSquadPlanning, ChatPermissionMode, checkSquadStart, squadModes, type SquadPlanRef, type Task } from '@antumi/protocol'
+import { agentSupportsSquadPlanning, ChatPermissionMode, checkSquadStart, squadModes, type SquadPlanRef, type Task } from '@tutulab/protocol'
 import { dismissError, openChatWhileStarting, perform, selectSquad, useCore, useReadsByInstruction, useSquadMemberModesSupported } from '../core-store'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { reasonText } from '../labels'

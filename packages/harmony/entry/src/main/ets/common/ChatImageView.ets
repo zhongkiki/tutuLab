@@ -69,7 +69,7 @@ export struct ChatImageView {
       decoded.set(this.picture.id, pixels);
       this.pixels = pixels;
     } catch (error) {
-      console.error(`[antumi] image ${this.picture.id} failed: ${JSON.stringify(error)}`);
+      console.error(`[tutulab] image ${this.picture.id} failed: ${JSON.stringify(error)}`);
       this.failed = true;
     }
   }
@@ -110,7 +110,7 @@ export struct ChatImageView {
       }
       this.saved = say('saved_to_photos');
     } catch (error) {
-      console.error(`[antumi] save to photos failed: ${JSON.stringify(error)}`);
+      console.error(`[tutulab] save to photos failed: ${JSON.stringify(error)}`);
       this.saved = say('save_to_photos_failed');
     }
     setTimeout(() => {

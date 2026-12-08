@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { DirectoryEntry } from '@antumi/protocol'
+import type { DirectoryEntry } from '@tutulab/protocol'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { useCore } from '../core-store'
 import { t } from '../i18n'

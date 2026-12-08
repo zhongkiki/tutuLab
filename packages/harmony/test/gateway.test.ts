@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { base64Url, decodePairingCode as protocolDecode } from '@antumi/protocol'
+import { base64Url, decodePairingCode as protocolDecode } from '@tutulab/protocol'
 import { connectMobile, computerUrls, MobileConnectError, type MobileConnection } from '../entry/src/main/ets/link/connector'
 import { keyPairFromPrivate, type NoiseKeyPair } from '../entry/src/main/ets/link/noise'
 import { decodePairingCode } from '../entry/src/main/ets/link/pairing'

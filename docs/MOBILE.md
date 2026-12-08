@@ -1,16 +1,16 @@
 # 手机端
 
-> 状态：阶段一和阶段二已实现；原计划的阶段三（公共中转服务）不做，改为经用户自己服务器上的 Antumi 中转或 WireGuard（见「网络与发现」）。已在 GitHub Releases 发布正式签名的 APK（`mobile-v0.1.x`），见文末「实现状态与验证」。
+> 状态：阶段一和阶段二已实现；原计划的阶段三（公共中转服务）不做，改为经用户自己服务器上的 tutuLab 中转或 WireGuard（见「网络与发现」）。已在 GitHub Releases 发布正式签名的 APK（`mobile-v0.1.x`），见文末「实现状态与验证」。
 
-手机端是 Antumi 的又一个客户端，用来离开电脑时跟进会话：看 Agent 在做什么、回答它的确认和提问、发一句话让它继续、必要时打断它。写代码、看 diff、管理 Git 和设置仍在电脑上做。
+手机端是 tutuLab 的又一个客户端，用来离开电脑时跟进会话：看 Agent 在做什么、回答它的确认和提问、发一句话让它继续、必要时打断它。写代码、看 diff、管理 Git 和设置仍在电脑上做。
 
 目前有 Android 版和鸿蒙原生版，都不上应用商店，在 GitHub Releases 提供安装包：Android 版是 APK，鸿蒙版是未签名的 HAP，要用自己的华为账号签名后安装（见「鸿蒙原生版」）；iOS 见「分发」。
 
-不需要服务器：手机和电脑在同一个局域网，或者都连着用户自己的 Tailscale / ZeroTier 时可用；有自己的服务器时也可以经它转发（见「经自己服务器上的 Antumi 中转」和「经自己的服务器中转」）。Android 开着「后台连接」时，不装推送工具也能收到本地会话通知。App 关着时的提醒经手机上的 UnifiedPush 应用（如 ntfy）推给 App，或者发到一个 ntfy 这类推送地址（见「通知」）。不装这类工具、在外面直接连回电脑，不在范围内。
+不需要服务器：手机和电脑在同一个局域网，或者都连着用户自己的 Tailscale / ZeroTier 时可用；有自己的服务器时也可以经它转发（见「经自己服务器上的 tutuLab 中转」和「经自己的服务器中转」）。Android 开着「后台连接」时，不装推送工具也能收到本地会话通知。App 关着时的提醒经手机上的 UnifiedPush 应用（如 ntfy）推给 App，或者发到一个 ntfy 这类推送地址（见「通知」）。不装这类工具、在外面直接连回电脑，不在范围内。
 
 ## 个人微信远程
 
-在桌面端「设置 → 手机 → 连接方式 → 微信远程」，用个人微信扫码，按提示填写验证码，选择一个智能体或普通对话并确认授权。每个 core 支持一个账号。配对后，可以在「微信可用对话」授权智能体和普通对话，合计至多 12 个，微信一次操作其中一个。此入口独立于 Antumi Mobile 的设备配对，使用期间保持 core 在线。
+在桌面端「设置 → 手机 → 连接方式 → 微信远程」，用个人微信扫码，按提示填写验证码，选择一个智能体或普通对话并确认授权。每个 core 支持一个账号。配对后，可以在「微信可用对话」授权智能体和普通对话，合计至多 12 个，微信一次操作其中一个。此入口独立于 tutuLab Mobile 的设备配对，使用期间保持 core 在线。
 
 ### 连智能体
 
@@ -53,7 +53,7 @@
 
 设置页显示「等待微信消息」时，在机器人私聊里再发送一次 `/status`。待发结果最多保留 10 分钟。切换会清除上一个对话的待发内容、审批码和回答码，并保留桌面授予的对话权限。可在「微信可用对话」撤销授权。重启后旧审批码和回答码会失效。关闭功能可保留配对，解除配对会清除本地凭据。
 
-core 按[腾讯 iLink 协议](https://github.com/Tencent/openclaw-weixin/blob/main/docs/protocol.md)核对扫码账号及私聊发送者，使用独立的传输子进程。回复依赖 iLink 提供的会话上下文。发送结果无法确认时，Antumi 不自动重发。
+core 按[腾讯 iLink 协议](https://github.com/Tencent/openclaw-weixin/blob/main/docs/protocol.md)核对扫码账号及私聊发送者，使用独立的传输子进程。回复依赖 iLink 提供的会话上下文。发送结果无法确认时，tutuLab 不自动重发。
 
 ## 信任模型
 
@@ -98,7 +98,7 @@ Agent、任务和会话仍在电脑上跑，手机断开不影响它们。电脑
 └──────────────────────────┘
 ```
 
-分工：**core 持久化设备、裁决每个请求能不能做；gateway 只管网络和加密。** 两边共用的数据结构在 `protocol/src/mobile.ts`（只依赖 zod，进主入口），Noise、分片和手机端的连接器在 `@antumi/protocol/mobile` 子入口（桌面端不加载）。
+分工：**core 持久化设备、裁决每个请求能不能做；gateway 只管网络和加密。** 两边共用的数据结构在 `protocol/src/mobile.ts`（只依赖 zod，进主入口），Noise、分片和手机端的连接器在 `@tutulab/protocol/mobile` 子入口（桌面端不加载）。
 
 ### 为什么网关是独立进程
 
@@ -125,7 +125,7 @@ Agent、任务和会话仍在电脑上跑，手机断开不影响它们。电脑
 
 ## 网络与发现
 
-「设置 → 手机」的「连接方式」下可查看局域网、Tailscale、WireGuard、Antumi 中转和微信远程。前四个标签页共用 Antumi 手机 App 的设备配对、端口和通知设置。
+「设置 → 手机」的「连接方式」下可查看局域网、Tailscale、WireGuard、tutuLab 中转和微信远程。前四个标签页共用 tutuLab 手机 App 的设备配对、端口和通知设置。
 
 - 网关监听所有网卡（`::`，不支持 IPv6 时退回 `0.0.0.0`）上的固定端口（默认 7820，可改），只接受私有地址来的连接。没有做「选择网卡」的设置：监听全部、靠地址过滤，电脑换网络时不用重新配置。
 - 来源地址过滤只是减少暴露面的辅助手段，身份只认配对密钥：
@@ -141,9 +141,9 @@ Agent、任务和会话仍在电脑上跑，手机断开不影响它们。电脑
 - **没有做 mDNS。** 新版 React Native 只支持新架构，现有的 mDNS 原生库不确定能用，又没法真机验证，所以改为：每次连上时网关在欢迎消息里带上电脑当前的地址，手机更新自己保存的地址列表。只要有一个地址还连得上（MagicDNS 名一般一直能用），之后换了 IP 也能找到；全都连不上时重新扫码，同一部手机重新配对会沿用原来的设备 ID。
 - 电脑休眠会断线。手机显示「电脑离线，上次在线 …」，提示可以在电脑上打开保持唤醒（已有的 `system.setAwakeMode`）。
 
-### 经自己服务器上的 Antumi 中转
+### 经自己服务器上的 tutuLab 中转
 
-设置 → 手机 → 连接方式 里的「Antumi 中转」：用户在自己的 Linux 服务器上装一个 Antumi 中转（bridge），电脑的网关主动连过去，手机经它连回电脑。手机上不用装别的，走 TCP，不占手机的 VPN。中转只按消息转发手机连接里的 Noise 密文，没有任何一方的密钥，读不了也改不了内容，冒充不了电脑（手机核对配对时记下的公钥）。作者的中转按邀请共用：设置页给出作者的微信，地址在微信里给，不写进 App，这样人数、带宽和滥用都控制在作者手里；它只是一台普通的 Antumi 中转，没有别的机制。
+设置 → 手机 → 连接方式 里的「tutuLab 中转」：用户在自己的 Linux 服务器上装一个 tutuLab 中转（bridge），电脑的网关主动连过去，手机经它连回电脑。手机上不用装别的，走 TCP，不占手机的 VPN。中转只按消息转发手机连接里的 Noise 密文，没有任何一方的密钥，读不了也改不了内容，冒充不了电脑（手机核对配对时记下的公钥）。作者的中转按邀请共用：设置页给出作者的微信，地址在微信里给，不写进 App，这样人数、带宽和滥用都控制在作者手里；它只是一台普通的 tutuLab 中转，没有别的机制。
 
 - **连接**（`core/src/bridge-protocol.ts`）：网关对 `/v1/computer/<id>` 保持一条控制连接；手机连 `/v1/phone/<id>`，中转在控制连接上告诉网关 `incoming` 和一个流编号，网关再开 `/v1/accept/<id>/<流>`，中转把两条连接按消息原样对接，文本和二进制都保留。网关拿到的这条连接和端口上来的手机连接一样走握手（`gateway.ts` 的 `admit`），只是不查来源地址，失败限速按 `bridge:<手机地址>` 分开算。
 - **身份**：中转 ID（16 字节随机数）只出现在二维码和欢迎消息里；电脑另有 32 字节的密钥，只留在电脑上（`<home>/mobile/bridge.json`，0600）。中转第一次见到某个 ID 时记下密钥的 SHA-256，之后别的密钥一律拒绝，所以知道 ID 的人（比如被撤销的手机）也冒充不了电脑。半年没出现的 ID 会被中转忘掉。
@@ -157,7 +157,7 @@ Agent、任务和会话仍在电脑上跑，手机断开不影响它们。电脑
 设置 → 手机 → 连接方式 里的「WireGuard」：用户自己的 Linux 服务器跑 WireGuard，在手机和电脑之间转发。电脑上不装 VPN、不要管理员权限；内容照旧是 Noise 端到端加密，服务器只经手密文，也冒充不了电脑（手机核对配对时记下的公钥）。
 
 - **密钥**：填好服务器地址后，core 生成服务器、电脑、手机三对 WireGuard 密钥（X25519，Node 的 `crypto`），存进 `<home>/mobile/relay.json`（0600）。换服务器时密钥不变；停用时删除。
-- **服务器**：设置页复制的脚本（`relay-config.ts` 的 `relayServerScript`）装 `wireguard-tools`，写 `/etc/wireguard/wg-antumi.conf`，打开 `ip_forward`，用 iptables 放行隧道内的转发，systemd 开机启动，开着 firewalld 或 ufw 时一并放行。脚本里只有服务器自己的私钥和另外两方的公钥；可以重复执行。
+- **服务器**：设置页复制的脚本（`relay-config.ts` 的 `relayServerScript`）装 `wireguard-tools`，写 `/etc/wireguard/wg-tutulab.conf`，打开 `ip_forward`，用 iptables 放行隧道内的转发，systemd 开机启动，开着 firewalld 或 ufw 时一并放行。脚本里只有服务器自己的私钥和另外两方的公钥；可以重复执行。
 - **带宽整形**：用户填了服务器带宽时，隧道接口上加 htb + fq_codel，按带宽的 93% 匀速发出。云服务器的限速遇到超出的突发会成片丢包，而 wireproxy 的用户态 TCP 发送是一阵一阵的：在 3Mbps 的服务器上实测，电脑发往手机不整形只有约 35 KB/s，整形后约 315 KB/s；服务器自己的 TCP 不受影响，不整形也能跑满。
 - **电脑**：手机访问打开时，core 运行 [wireproxy](https://github.com/windtf/wireproxy)（用户态的 WireGuard，不建网卡），和网关一样是 core 的子进程，意外退出后按退避重启（`mobile-relay.ts`）。它的 `TCPServerTunnel` 把隧道里发往 `10.77.0.2:<网关端口>` 的连接交给 `127.0.0.1:<网关端口>`。
   - wireproxy 不打包进安装包：第一次用时从 GitHub 下载固定版本（v1.1.3），压缩包的 SHA-256 必须和代码里记下的一致，解出的程序放进 `<home>/mobile/bin`（`wireproxy.ts`）。没有对应构建的系统显示不支持。
@@ -184,19 +184,19 @@ Agent、任务和会话仍在电脑上跑，手机断开不影响它们。电脑
                            └──拒绝 / 2 分钟超时 / 取消 / 换码 / 网关重启──▶ 已拒绝
 ```
 
-1. 电脑在 设置 → 手机 里点「添加手机」，core 生成一次性配对码（32 字节随机数，5 分钟有效），显示二维码：地址、端口、电脑长期公钥、配对 ID 和配对码、协议版本。扫不了码时可以复制配对链接，在手机上点开（`antumi://pair?…`，App 注册了这个链接）或粘贴进去。
+1. 电脑在 设置 → 手机 里点「添加手机」，core 生成一次性配对码（32 字节随机数，5 分钟有效），显示二维码：地址、端口、电脑长期公钥、配对 ID 和配对码、协议版本。扫不了码时可以复制配对链接，在手机上点开（`tutulab://pair?…`，App 注册了这个链接）或粘贴进去。
 2. 手机生成自己的长期密钥对，用配对码做 `XXpsk3` 握手。握手里收到的电脑公钥必须等于二维码里的，否则中止。配对码不对时握手在最后一步失败，码保留给持有正确码的手机。
 3. 握手成功的那一刻，网关和 core 都把配对码标为已用：同一个码只有第一个成功的握手有效，之后无论结果如何都不能再用。
 4. 进入「待确认」：这个连接上只走配对状态消息，不转发任何 RPC。手机上显示一个 6 位确认码，由握手摘要（handshake hash）算出。
 5. 电脑上出现确认框：设备名（仅供显示，不作为身份）、同一个 6 位确认码、「允许查看」「允许查看和操作」「拒绝」。确认结果绑定的是这次握手和手机公钥。
 6. 允许后记入已配对设备，这个连接直接升级为已授权。
 
-没有桌面端、core 跑在服务器上时，原计划用命令行配对（`antumi mobile pair`）。**这一项没有做**：现在的仓库没有面向用户的命令行入口；任何拿着 token 的 core 客户端都可以调 `mobile.*` 方法完成配对。
+没有桌面端、core 跑在服务器上时，原计划用命令行配对（`tutulab mobile pair`）。**这一项没有做**：现在的仓库没有面向用户的命令行入口；任何拿着 token 的 core 客户端都可以调 `mobile.*` 方法完成配对。
 
 ### 密钥和设备存放
 
 - 已配对设备存进 core 数据库的 `mobile_devices` 表：设备 ID（由公钥算出，不接受手机自报）、显示名、平台、公钥、权限、配对时间、最后在线时间。开关、端口和推送地址存在 `mobile_settings` 表。
-- 电脑的长期私钥存在 `~/.antumi/mobile/key.json`，权限 0600，和 `core.json` 同等对待。
+- 电脑的长期私钥存在 `~/.tutulab/mobile/key.json`，权限 0600，和 `core.json` 同等对待。
 - 手机的长期私钥和配对过的电脑存在系统安全存储里（`expo-secure-store`，Android Keystore / iOS 钥匙串，`WHEN_UNLOCKED_THIS_DEVICE_ONLY`），不随备份迁移到新手机，换手机就重新配对。
 
 ### 设备撤销
@@ -263,16 +263,16 @@ core 也按序列化后的 UTF-8 字节数限制手机收到的聊天页，给 R
 - 合并聊天条目用 `(stageId, itemId)`，`replaceStage` 时整段替换；这部分从桌面端 `chat-state.ts` 抽到了 `protocol/src/chat-merge.ts`，两端共用。
 - `send` 带 `ref`，重试时不会重复发。重连时提交的普通发送会先等当前电脑连上。插话只使用提交时的连接。其他写操作在断线中结果不明时不自动重发。
 - 图片和文件的上传都绑定在连接上。从系统选择器返回时若正在重连，会等同一台电脑连上再上传。聊天图片在重连后会重新加载，失败时也可点按重试。
-- 输入框的 ＋ 可以选照片或任意文件。文件经 `attachments.begin` / `append` / `commitFile` 存到电脑的 `~/.antumi/attachments/pasted/<会话>/uploads/`，发送时以文件引用随消息放进 Agent 的提示词；聊天和草稿里显示文件名与大小，不把电脑路径画成正文。
+- 输入框的 ＋ 可以选照片或任意文件。文件经 `attachments.begin` / `append` / `commitFile` 存到电脑的 `~/.tutulab/attachments/pasted/<会话>/uploads/`，发送时以文件引用随消息放进 Agent 的提示词；聊天和草稿里显示文件名与大小，不把电脑路径画成正文。
 - 重连按 1、2、5、10、30 秒退避。回到前台立即重连，Android 已启动后台连接时也会在后台退避，并在默认网络变化后检查现有链路。手动断开与撤销都会暂停对应电脑的自动重连，手动断开的电脑可主动重连，撤销的电脑需要重新配对。
 
 ### Android 后台连接
 
-在手机设置里开启「后台连接」，可从当前电脑的设置查看运行状态。首次配对成功或重新打开 App 时，待 Activity 进入前台后按已保存的设置启动。可见的 Activity 请求启动 `connectedDevice` 前台服务，使用固定编号的低优先级系统状态通知，点开回到 Antumi。服务声明 `FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_CONNECTED_DEVICE` 和普通权限 `CHANGE_NETWORK_STATE`，后者满足 Android 对该服务类型的网络权限前置条件。`ACCESS_NETWORK_STATE` 用于监听当前默认网络，局域网和已有的中转地址照常参与连接。[Android 前台服务类型](https://developer.android.com/develop/background-work/services/fgs/service-types)
+在手机设置里开启「后台连接」，可从当前电脑的设置查看运行状态。首次配对成功或重新打开 App 时，待 Activity 进入前台后按已保存的设置启动。可见的 Activity 请求启动 `connectedDevice` 前台服务，使用固定编号的低优先级系统状态通知，点开回到 tutuLab。服务声明 `FOREGROUND_SERVICE`、`FOREGROUND_SERVICE_CONNECTED_DEVICE` 和普通权限 `CHANGE_NETWORK_STATE`，后者满足 Android 对该服务类型的网络权限前置条件。`ACCESS_NETWORK_STATE` 用于监听当前默认网络，局域网和已有的中转地址照常参与连接。[Android 前台服务类型](https://developer.android.com/develop/background-work/services/fgs/service-types)
 
 服务用原生计时事件驱动同一个 React Native 运行时里的连接控制器。地址竞速、Noise 握手超时、退避和探活都可在 Activity 暂停后运行。网络变化时用现有只读 RPC 探测加密链路，超时后重连并刷新会话、任务和正在看的聊天。关闭后台连接时停止服务，App 已在后台时同时关闭链路。Android 系统或厂商省电策略会推迟计时或限制网络，深度休眠、进程被杀和系统强制停止期间连接无法保证。滑掉最近任务时关闭服务，系统重启进程时也不会自动拉起它。若系统拒绝启动，可回到 App 前台后在设置中点「启动后台连接」。iOS 继续使用前台重连。[Android Doze 与 App Standby](https://developer.android.com/training/monitoring-device-state/doze-standby)
 
-参考了 SmsForwarder 的启动与停止入口、固定状态通知编号、独立渠道和点回应用的模式，Antumi 的服务与通知代码是独立实现。[SmsForwarder 上游（BSD 2-Clause）](https://github.com/pppscn/SmsForwarder/tree/a142f9270624e96b15ecfae53035581354fb6434)
+参考了 SmsForwarder 的启动与停止入口、固定状态通知编号、独立渠道和点回应用的模式，tutuLab 的服务与通知代码是独立实现。[SmsForwarder 上游（BSD 2-Clause）](https://github.com/pppscn/SmsForwarder/tree/a142f9270624e96b15ecfae53035581354fb6434)
 
 多个设备回答同一个请求时，core 是最终裁决者：第一份有效回答生效，后到的收到 `chat-request-gone`，手机提示「这个请求已在其他设备处理」并重新拉取这段聊天。各种 Agent 下的并发回答还没有逐一验证。
 
@@ -281,7 +281,7 @@ core 也按序列化后的 UTF-8 字节数限制手机收到的聊天页，给 R
 手机 App 的旧版本会长时间存在，所以手机和网关之间有单独的 `MOBILE_PROTOCOL_VERSION`（现在是 1），只加可选字段，破坏性改动才升版本；配对码和开场消息都带这个版本。
 
 - 网关作为 core 的客户端照常用 `PROTOCOL_VERSION`，它和 core 总是同一个版本一起发布。
-- 手机端用的是 `@antumi/protocol/mobile` 的 `connectMobile`（握手、分片、欢迎消息），复用 `createRpcClient` 和 schema，不用桌面端的 `connectRpc`。
+- 手机端用的是 `@tutulab/protocol/mobile` 的 `connectMobile`（握手、分片、欢迎消息），复用 `createRpcClient` 和 schema，不用桌面端的 `connectRpc`。
 - 移交：聊天页的选项面板最上面是当前 Agent，点开是移交页（`HandoffScreen`），选电脑上其他可用的 Agent、它起步的权限模式、模型和推理强度，写补充说明后调 `conversations.handoff`。权限模式默认沿用会话当前的（新 Agent 没有时用它的默认），没选的模型和推理强度传 `null`，回到 Agent 的默认，和页面上显示的一致。会话在服务商上时，模型列表按这个服务商取，服务商不支持该 Agent 时取 Agent 自己的。Agent 还在工作时先确认，再带 `stopRunning` 停下它。任务的聊天、智能体会话、群聊成员、小助手、小队成员和归档的会话不提供移交，和电脑上一致。电脑的 core 要带 `mobile-handoff` 功能，旧电脑上不显示入口。
 - `ChatItemList` 会丢弃不认识的聊天条目，所以 `connectMobile` 在解析之前把它们换成一条提示（「这条内容请在电脑上查看」），新版 core 多了一种条目时，旧手机上那段对话不会无声地少一块。
 
@@ -300,7 +300,7 @@ core 也按序列化后的 UTF-8 字节数限制手机收到的聊天页，给 R
 - 派出的活回到发起方（`agent-mobile`）：成员或任务问发起方的问题（`agent-question:` 消息）显示成一行「收到委派成员的提问」，展开是谁问了什么；还没人答的那个可以替发起方回答（选项或自己写，`agentCalls.reply`，core 只认用户身份）。交回的结果和电脑上一样是一行「收到委派结果」，任务的结果写「待验收」。任务到了待验收，输入框上方出现验收卡片：「接受」就是把任务移到完成（`tasks.move`，按任务自己的规则），「打回」写一句话发给任务的会话（`taskCalls.message`，`by: 'user'`）。规则和电脑共用 protocol 的 `taskCallsWaitingOnUser`、`taskCallsToReview`、`deliveredQuestions`，手机这一层在 `src/handed-out.ts`。
 - 智能体（`agent-mobile`）：会话列表右上角的机器人图标打开「智能体」，列出电脑上自己用的智能体（不含归档的和只接聊天平台的），点进去是它的常驻会话和「工作」。常驻会话在手机会话列表里就直接打开；没有就提示到电脑上的智能体页打开，手机不新建（core 对手机连接的 `openHome` 只返回已有的）。「工作」和电脑上智能体页的「工作」「定时任务」一样分组（任务、聊天平台上的对话、进行中的委派、定时任务最近的运行、已完成的任务），只读，点一行打开对应的任务或会话，任务有变化时重新读。权限、工作方式、巡视、记忆和新建智能体会话都只在电脑上。这样只和常驻会话说话就能把一件代码活从提出到验收办完：派出的任务要确认的、问的、交回待验收的，都在常驻会话里处理。
 - 额度：连上后读一次 `usage.list`（四种窗口都要），之后跟 `usage.changed` 更新；电脑没给手机这个权限时就不显示。会话列表在「已连接」下给每个 Agent 一个标签（最紧的窗口，判断用 protocol 的 `quotaVerdict`），点开是各窗口的明细；电脑列表下面是当前电脑的明细卡片；新会话页在选中的 Agent（按所选模型）用满时提示何时重置。没登录、还没读到的 Agent 不显示。文字在 `src/quota-text.ts`。
-- 聊天页照电脑上的样子显示消息流：工具调用用电脑上的名字（命令、编辑、MCP 服务 · 工具、Antumi 自己的工具），连续的几次调用合成一行（「读取 3 个文件，运行 2 个命令」），改了文件的调用显示 +/− 和 diff，子 Agent 显示类型、用量、指令和结果，命令显示非零退出码和后台状态；用户消息里的引用显示成卡片，移交和切换分支的附注去掉；上下文压缩显示成分隔线，可重试的通知带重试按钮，额度用完说明何时恢复，每个回合结束显示用时和 tokens。这些判断和电脑共用 protocol 里的 `tool-calls.ts`、`chat-quotes.ts`、`delegation-delivery.ts`，文字在手机端自己的 `tool-labels.ts`、`chat-text.ts`。
+- 聊天页照电脑上的样子显示消息流：工具调用用电脑上的名字（命令、编辑、MCP 服务 · 工具、tutuLab 自己的工具），连续的几次调用合成一行（「读取 3 个文件，运行 2 个命令」），改了文件的调用显示 +/− 和 diff，子 Agent 显示类型、用量、指令和结果，命令显示非零退出码和后台状态；用户消息里的引用显示成卡片，移交和切换分支的附注去掉；上下文压缩显示成分隔线，可重试的通知带重试按钮，额度用完说明何时恢复，每个回合结束显示用时和 tokens。这些判断和电脑共用 protocol 里的 `tool-calls.ts`、`chat-quotes.ts`、`delegation-delivery.ts`，文字在手机端自己的 `tool-labels.ts`、`chat-text.ts`。
 - 最近打开的 5 个会话（各最近 100 条）缓存在 App 沙盒，离线时可以翻看；取消配对或被撤销时清掉。
 - 聊天里的图片（含 `show_preview` 的预览图）点开看大图时，右上角可以存到手机相册（`src/photo-saving.ts`，经 expo-media-library 写进 MediaStore 的 Pictures）。Android 10 及以上不用权限；更早的系统和 iOS 第一次保存时请求只写权限。不申请读相册的权限：prebuild 会自动套用它的配置插件，加上 `READ_MEDIA_*`，这几项和库自带的 `READ_MEDIA_VISUAL_USER_SELECTED` 都在 app.json 的 `blockedPermissions` 里屏蔽。
 - 聊天页没发出的文字、已上传的图片和文件按会话留在内存里，离开再回来还在；App 被系统结束、换一台电脑、取消配对时清掉。图片和文件在电脑上已经存好，草稿只记它们的 ID 或路径。
@@ -320,15 +320,15 @@ core 也按序列化后的 UTF-8 字节数限制手机收到的聊天页，给 R
 `packages/harmony` 是 HarmonyOS NEXT 上的原生 App（ArkTS，stage 模型，API 26）。纯血鸿蒙不能装 APK（要经卓易通这类兼容层），所以另写了一个。它连同一个网关、走同一套配对和授权，电脑上把它当成又一部手机。
 
 - **功能**：配对（扫码或粘贴配对链接）、会话列表、聊天、回答请求、发文字和图片、新建会话和移交、任务看板、额度、多台电脑、App 锁和离线缓存；另有和桌面端一样的配色、深浅色、自定义背景、Markdown 主题和回复翻译。界面照 Android 版的组件和桌面端的 `DESIGN.md` 画，颜色取所选配色。
-- **@ 和 /**：输入 `@` 列出这个会话能叫的智能体和团队，以及它项目里名字对得上的文件和文件夹（`conversations.searchFiles`，手机不能用可搜任意目录的 `projects.searchFiles`）；开头输入 `/` 列出你自己的命令、Agent 自带的命令和技能。Codex 还支持在正文中连续插入多个技能。新建会话时按所选项目、Agent 和服务商查询首条消息可用的候选；已有会话使用本阶段上报的命令。点一项就把它按 Agent 读得懂的写法放进输入框：能直接读 `@path` 的 Agent（Claude Code、Gemini）写 `@路径`，其余写路径本身；团队写成 `antumi://squad/<id>` 链接；你自己的命令发出时展开成它的提示词，要参数的先只放名字。手机的输入框是纯文本，不像电脑那样显示成小标签。规则照电脑端 `chat-mentions.ts` / `chat-commands.ts`，在 `model/mentions.ts`。
+- **@ 和 /**：输入 `@` 列出这个会话能叫的智能体和团队，以及它项目里名字对得上的文件和文件夹（`conversations.searchFiles`，手机不能用可搜任意目录的 `projects.searchFiles`）；开头输入 `/` 列出你自己的命令、Agent 自带的命令和技能。Codex 还支持在正文中连续插入多个技能。新建会话时按所选项目、Agent 和服务商查询首条消息可用的候选；已有会话使用本阶段上报的命令。点一项就把它按 Agent 读得懂的写法放进输入框：能直接读 `@path` 的 Agent（Claude Code、Gemini）写 `@路径`，其余写路径本身；团队写成 `tutulab://squad/<id>` 链接；你自己的命令发出时展开成它的提示词，要参数的先只放名字。手机的输入框是纯文本，不像电脑那样显示成小标签。规则照电脑端 `chat-mentions.ts` / `chat-commands.ts`，在 `model/mentions.ts`。
 - **立刻插入**：Agent 正在工作、而且能接收插话（阶段的 `steerable`，如 Claude Code）时，输入框里有字就在发送键旁多一个「立刻插入」，用 `conversations.send` 的 `steer` 直接交给正在进行的这一轮；排队中的消息也可以「立刻插入」（`sendQueued` 带 `now`）。不能插话的 Agent 照旧排到回合结束后发送，和电脑端一样。
 - **动效**：照 `DESIGN.md`，只给进行中和等你处理的：在跑的 Agent 头像外一圈运行色缓慢呼吸，列表里等你确认或回答的卡片底色缓慢呼吸；新出现的行和卡片、确认和提问卡片用弹簧轻轻升起，按钮按下有回弹，清单里打勾的那一步跳一下。动效集中在 `common/Motion.ets`；系统打开「减少动画」（辅助功能）时全部停下，状态仍由颜色和文字表达。贴了自定义背景时，聊天输入框用系统的模糊材质（`backgroundBlurStyle`），透出背后的画面。
 - **桌面角标**：App 图标上的数字是等你确认或回答的会话数，就是列表第一段的条数。App 开着时手机自己按列表更新（`platform/Badge.ets`，`notificationManager.setBadgeNumber`，不用权限），只在连上电脑时更新，离线缓存可能是旧的；App 关着时，电脑每发一条华为推送都带上当前数（见「鸿蒙推送」）。两边按同一规则数：protocol 的 `waitingCount` 和手机 `model/conversation.ts` 的 `waitingCount`，测试里核对两者一致。
 - **代码**：ArkTS 编译器不打包 npm 代码，所以 Noise 和它用的 BLAKE2s、ChaCha20-Poly1305、X25519 用 ArkTS 接受的普通 TypeScript 重写（`entry/src/main/ets/link/`），配对、会话、聊天合并等逻辑也在普通 `.ts` 里（`session/`、`model/`）。这些文件在 Node 里由 `packages/harmony/test` 测：对 RFC 和 cacophony 测试向量、和 @noble 逐字节对照、和 protocol 的 Noise 互相握手，会话对着真的网关和 core 跑。界面（`.ets`）只在手机上验证。根目录的 `pnpm typecheck` 和 `pnpm test` 包含这些。
 - **华为的 Kit**：扫码（Scan Kit）和推送（Push Kit）在手机上有，开放的 SDK 里没有，所以运行时按名字加载（`platform/HmsKits.ets`），类型手写；手机上没有时，配对页只给粘贴链接。
 - **构建**：用 HarmonyOS 命令行工具里的 hvigor 在 `packages/harmony` 里跑 `assembleHap -p product=default`，SDK 的位置写在 `local.properties` 的 `sdk.dir`（git 忽略）。打出的是未签名的 HAP，发布步骤见 `docs/RELEASING.md` 的「鸿蒙手机端」。
-- **分发**：鸿蒙手机的普通用户只能从华为应用市场装 App，从外面拿到的包要手机开着开发者模式、并且是给这部手机签过名的才装得上（华为文档 bm 工具的错误码 9568401）。所以 Releases 里放的是**未签名**的 HAP（`Antumi-X.Y.Z-harmony-unsigned.hap`），用户用自己的华为开发者账号（要实名认证）签名后装到自己的手机上。最省事的是「小白调试助手」这类第三方工具（likuai2010/auto-installer，免费，不开源，要登录华为账号）：选中 HAP，它申请调试证书和 profile、签名并安装。用 DevEco Studio 或 SDK 里的 `hap-sign-tool` 手动签也可以。调试签名的包只能装在 profile 里登记过的手机上（每个 profile 最多 100 台），手机要一直开着开发者模式。调试证书和 profile 都会过期：2026-11 用 DevEco 自动签名（勾「Support HarmonyOS」）拿到的证书和 profile 都是 14 天，账号还没实名认证；有文章说实名认证后是 180 天，没核实。过期后 App 打不开，用同一个账号重签再装，配对和设置都在。
-- **推送要自己登记**：推送令牌只发给在 AppGallery Connect 登记过、开了推送服务的 App，电脑也要用同一个项目的服务账号才发得出去（见「鸿蒙推送（Push Kit）」）。下载的包没有客户端 ID，装上后其余功能照常，App 关着时收不到提醒。要推送就自己构建：在自己的 AGC 里建 App、开推送服务，在 `packages/harmony/agc.local.json`（git 忽略）里写 `{ "bundleName": "…", "clientId": "…" }`（`clientId` 是该 App 的 OAuth 客户端 ID），`hvigorfile.ts` 构建时把它们写进 app.json 和 module.json，再用这个包名的 profile 签名。不写时包名是 `app.antumi.harmony`，不关联任何人的 AGC 应用：用不关联 AGC 应用的调试 profile 就能给它签名（`verify-app` 通过），谁都能用自己的账号签，但它也拿不到推送令牌。
+- **分发**：鸿蒙手机的普通用户只能从华为应用市场装 App，从外面拿到的包要手机开着开发者模式、并且是给这部手机签过名的才装得上（华为文档 bm 工具的错误码 9568401）。所以 Releases 里放的是**未签名**的 HAP（`tutuLab-X.Y.Z-harmony-unsigned.hap`），用户用自己的华为开发者账号（要实名认证）签名后装到自己的手机上。最省事的是「小白调试助手」这类第三方工具（likuai2010/auto-installer，免费，不开源，要登录华为账号）：选中 HAP，它申请调试证书和 profile、签名并安装。用 DevEco Studio 或 SDK 里的 `hap-sign-tool` 手动签也可以。调试签名的包只能装在 profile 里登记过的手机上（每个 profile 最多 100 台），手机要一直开着开发者模式。调试证书和 profile 都会过期：2026-11 用 DevEco 自动签名（勾「Support HarmonyOS」）拿到的证书和 profile 都是 14 天，账号还没实名认证；有文章说实名认证后是 180 天，没核实。过期后 App 打不开，用同一个账号重签再装，配对和设置都在。
+- **推送要自己登记**：推送令牌只发给在 AppGallery Connect 登记过、开了推送服务的 App，电脑也要用同一个项目的服务账号才发得出去（见「鸿蒙推送（Push Kit）」）。下载的包没有客户端 ID，装上后其余功能照常，App 关着时收不到提醒。要推送就自己构建：在自己的 AGC 里建 App、开推送服务，在 `packages/harmony/agc.local.json`（git 忽略）里写 `{ "bundleName": "…", "clientId": "…" }`（`clientId` 是该 App 的 OAuth 客户端 ID），`hvigorfile.ts` 构建时把它们写进 app.json 和 module.json，再用这个包名的 profile 签名。不写时包名是 `app.tutulab.harmony`，不关联任何人的 AGC 应用：用不关联 AGC 应用的调试 profile 就能给它签名（`verify-app` 通过），谁都能用自己的账号签，但它也拿不到推送令牌。
 - **限制**：App 离开前台后很快被系统冻结，连接和本地通知都停，App 关着时只靠电脑经华为推送；华为不允许 App 为此保活。界面文字只有中文；没有检查更新，新版本要到 Releases 下载、重新签名安装。
 - **智能体和派出的活没有跟上 Android 版**：没有「委派」页（`agentCalls.list`），委派的子会话等你时要点进子会话回答；没有「智能体」列表、常驻会话入口和「工作」（`agent-mobile`）；发起方会话里不能就地回答成员或派出任务的确认和提问，没有验收卡片（接受、打回），成员问发起方的 `agent-question:` 消息和委派结果消息都显示成原文。它的会话和聊天逻辑是 ArkTS 下单独写的一份（`session/`、`model/`），和 Android 版不共用代码，要补就在那里照 `packages/mobile` 的做法另写。
 - **验证**：`packages/harmony/test` 的 70 个测试。HarmonyOS 7（API 26）真机上装调试证书签名的包：配对、会话列表、读聊天、翻译回复，经华为推送收到提醒、点开进入那个会话。没在真机上试过：在手机上新建会话或任务、移交、App 锁、第二台电脑、背景图片。
@@ -336,7 +336,7 @@ core 也按序列化后的 UTF-8 字节数限制手机收到的聊天页，给 R
 ## 代码组织
 
 - 手机端在 `packages/mobile`，是 pnpm workspace 的正式成员。根目录的 `pnpm typecheck` 包含它；`pnpm test` 跑它不依赖 React Native 的纯逻辑测试。
-- 它直接依赖 `@antumi/protocol`（主入口和 `/mobile` 子入口），不引用 `/node`。加一个手机要用的接口，在同一个提交里改 protocol、core 和手机端，并把方法加进 `MOBILE_METHODS`。
+- 它直接依赖 `@tutulab/protocol`（主入口和 `/mobile` 子入口），不引用 `/node`。加一个手机要用的接口，在同一个提交里改 protocol、core 和手机端，并把方法加进 `MOBILE_METHODS`。
 - 用 Metro 打 JS 包（`expo export --platform android`）在 pnpm 的结构下能直接通过，不需要额外的 `metro.config.js`。
 - 打 APK 不进日常验证，见 `docs/RELEASING.md` 的「Android 手机端」。
 - 安装体积：React Native 和 Expo 让 `pnpm install` 多装几百 MB。如果拖慢了桌面端的开发，改成 orca 的做法（`packages/mobile` 自己的 workspace 和 lockfile），并在根目录的 `typecheck` 里显式加上手机端。
@@ -349,13 +349,13 @@ core 也按序列化后的 UTF-8 字节数限制手机收到的聊天页，给 R
 - 本地用 Gradle 打签名的 APK（没有用 EAS Build），标签 `mobile-vX.Y.Z`，步骤见 `docs/RELEASING.md`。
 - 签名密钥只有一把，离线备份，永远不换：换了密钥，已安装的用户只能卸载重装，本地缓存和配对都会丢。
 - 每种架构一个 APK（`arm64-v8a`、`armeabi-v7a`），每部手机只下载自己那一份。App 的「检查更新」读 GitHub Releases，找到更新的 `mobile-v*` 版本后，按手机支持的架构（`Device.supportedCpuArchitectures`，手机最合适的排在前面）挑对应的 APK（`src/release-apk.ts`）。打开 App 时也会在后台查一次，一天最多一次（GitHub 不登录每个地址每小时 60 次）。找到新版本就在电脑列表和会话列表顶部显示横幅，关掉后这个版本不再提示。检查时间、找到的版本和关掉的版本存在安全存储里（`update-check`）。
-- 「立即更新」把 APK 下载到 App 的缓存，显示进度，支持取消和重试，也可点「在浏览器下载」。下载完成会打开 Android 安装界面。首次安装时，系统可能要求允许 Antumi 安装未知应用，安装会由用户在系统界面确认。发布包使用同一个包名和签名覆盖安装，原有配对和设置随 App 数据保留。
+- 「立即更新」把 APK 下载到 App 的缓存，显示进度，支持取消和重试，也可点「在浏览器下载」。下载完成会打开 Android 安装界面。首次安装时，系统可能要求允许 tutuLab 安装未知应用，安装会由用户在系统界面确认。发布包使用同一个包名和签名覆盖安装，原有配对和设置随 App 数据保留。
 - 安装说明要配图：允许「安装未知来源应用」，以及小米、华为、OPPO 等系统和 Play Protect 的风险提示怎么处理。
 - Google 宣布过要求商店外安装的应用也来自经过身份验证的开发者，分地区逐步执行。发布前要确认当时的政策，必要时注册开发者身份（不需要上架）。
 
 **iOS：只能从源码自己装**
 
-苹果不允许安装任意安装包，Releases 里没有 iOS 版。有 Mac 和 Xcode 的可以在 `packages/mobile` 里跑 `pnpm prebuild:ios` 生成原生工程（不进仓库），再用 `pnpm ios --device` 或 Xcode 装到自己的 iPhone，用免费的 Apple ID 签名也行（7 天后要重装）。Bundle ID 是 `app.antumi.mobile`。iOS 上没有「检查更新」，新版本要重新构建安装；推送、后台连接和本地通知都只有 Android 有。
+苹果不允许安装任意安装包，Releases 里没有 iOS 版。有 Mac 和 Xcode 的可以在 `packages/mobile` 里跑 `pnpm prebuild:ios` 生成原生工程（不进仓库），再用 `pnpm ios --device` 或 Xcode 装到自己的 iPhone，用免费的 Apple ID 签名也行（7 天后要重装）。Bundle ID 是 `app.tutulab.mobile`。iOS 上没有「检查更新」，新版本要重新构建安装；推送、后台连接和本地通知都只有 Android 有。
 
 不上架时唯一面向普通用户的办法是 TestFlight 公开链接，需要苹果开发者账号（每年 99 美元）和测试版审核，目前没有账号。以后两条路：
 
@@ -378,17 +378,17 @@ Android 的「会话通知」默认关闭，可在手机设置里单独开启。
 - 「该提醒什么」的规则抽成了 `protocol/src/conversation-alerts.ts` 的 `conversationAlert`（等你确认、本轮结束、本轮结束并留了问题、Agent 意外退出），桌面端的 `noticesBetween` 改为调用它，文案由各端自己写。例程、额度等提醒仍在桌面端。
 - 推送由 core 的 `MobileService` 判断，而不是原计划的网关：core 本来就一直在线、本来就收到每次会话变化，放在网关里还得多开一个订阅连接。core 启动时先把已经在等的请求补发一次，按「会话 + 提醒种类 + 请求 ID」去重，同一条 30 秒内不重复。
 - 推送地址填 ntfy 主题地址（设置 → 手机 → 推送），core 用 HTTP POST 发一句话（如「有会话在等你确认或回答」），不带会话标题、代码或对话内容：公共 ntfy 服务器看得到推送的内容。Bark 等其他服务只要接受同样的 POST 也能用，没有单独适配。
-- 推送地址的推送带 ntfy 的 `Click` 头，点开就是 `antumi://chat?c=<电脑公钥>&id=<会话 ID>`（`protocol/src/mobile.ts` 的 `encodeChatLink`）：App 连上这台电脑并打开那个会话；电脑没在这部手机上配对过就不处理。链接里只有电脑的公钥和随机的会话 ID，不带标题或内容。手机访问没打开过（电脑还没有密钥）时不带这个头。Bark 等不认 `Click` 的服务照旧只显示那句话。
+- 推送地址的推送带 ntfy 的 `Click` 头，点开就是 `tutulab://chat?c=<电脑公钥>&id=<会话 ID>`（`protocol/src/mobile.ts` 的 `encodeChatLink`）：App 连上这台电脑并打开那个会话；电脑没在这部手机上配对过就不处理。链接里只有电脑的公钥和随机的会话 ID，不带标题或内容。手机访问没打开过（电脑还没有密钥）时不带这个头。Bark 等不认 `Click` 的服务照旧只显示那句话。
 
 ### App 推送（UnifiedPush）
 
-手机设置 → 通知 → 推送通知。推送由手机上的 UnifiedPush 分发应用（ntfy 最常见，F-Droid、应用商店和 GitHub 都有，不需要 Google 服务）收下，再交给 Antumi App 解密并显示，App 关着也能收到。通知标题是会话标题，正文按提醒种类由手机用自己的语言写，点开进入那个会话。
+手机设置 → 通知 → 推送通知。推送由手机上的 UnifiedPush 分发应用（ntfy 最常见，F-Droid、应用商店和 GitHub 都有，不需要 Google 服务）收下，再交给 tutuLab App 解密并显示，App 关着也能收到。通知标题是会话标题，正文按提醒种类由手机用自己的语言写，点开进入那个会话。
 
-- **登记**：手机用 connector 库（`org.unifiedpush.android:connector`，本地 Expo 模块 `packages/mobile/modules/antumi-push`）向分发应用登记，每台配对过的电脑一个 instance（电脑公钥），并带上这台电脑的 VAPID 公钥（`mobile.pushKey`，私钥在 `<home>/mobile/vapid.json`，0600）。分发应用给出推送地址，connector 生成 Web Push 密钥；手机经 `mobile.setPush` 把地址和公钥交给电脑，core 按设备存在 `mobile_settings` 里（`subscriptions`）。只在连上电脑或刚打开开关时登记，分发应用之后的回复只转交，失败不会反复重试。
+- **登记**：手机用 connector 库（`org.unifiedpush.android:connector`，本地 Expo 模块 `packages/mobile/modules/tutulab-push`）向分发应用登记，每台配对过的电脑一个 instance（电脑公钥），并带上这台电脑的 VAPID 公钥（`mobile.pushKey`，私钥在 `<home>/mobile/vapid.json`，0600）。分发应用给出推送地址，connector 生成 Web Push 密钥；手机经 `mobile.setPush` 把地址和公钥交给电脑，core 按设备存在 `mobile_settings` 里（`subscriptions`）。只在连上电脑或刚打开开关时登记，分发应用之后的回复只转交，失败不会反复重试。
 - **发送**：core 在发推送地址的同一时刻，把 `{ v, c: 电脑公钥, id: 会话 ID, alert, title }` 按 RFC 8291（aes128gcm）加密给每台登记过的手机，带 RFC 8292 的 VAPID 签名（`core/src/web-push.ts`，加密对照了 RFC 8291 附录的中间值）。推送服务回 404 或 410 时删掉这个地址；手机下次连上会重新交。ntfy 服务器只看得到密文。
-- **显示**：原生服务（`AntumiPushService`）只认解密成功、电脑公钥和 instance 一致的消息；App 在前台且正看着那个会话时不弹。点通知以新任务打开 `antumi://chat?…`（旧任务带着它最初的链接，进程没了以后会用那个链接重建）。
+- **显示**：原生服务（`TutuLabPushService`）只认解密成功、电脑公钥和 instance 一致的消息；App 在前台且正看着那个会话时不弹。点通知以新任务打开 `tutulab://chat?…`（旧任务带着它最初的链接，进程没了以后会用那个链接重建）。
 - **撤销与停用**：电脑上撤销设备时删掉它的地址；手机取消配对时先告诉电脑再注销那个 instance；关掉开关时注销全部并告诉当前电脑，其他电脑的旧地址之后发不到手机（分发应用丢弃）。
-- **限制**：只有 Android。刚装的 ntfy 没打开过时处于系统的停止状态，收不到登记请求，要先打开一次。小米、华为、OPPO 等系统会拦下唤醒已关闭 App 的请求，Antumi 和 ntfy 都要允许自启动、不限制省电；设置里有一行直达 App 的系统详情页。两种推送都开着时同一件事会收到两条，用 App 推送时可以清空电脑上的推送地址。
+- **限制**：只有 Android。刚装的 ntfy 没打开过时处于系统的停止状态，收不到登记请求，要先打开一次。小米、华为、OPPO 等系统会拦下唤醒已关闭 App 的请求，tutuLab 和 ntfy 都要允许自启动、不限制省电；设置里有一行直达 App 的系统详情页。两种推送都开着时同一件事会收到两条，用 App 推送时可以清空电脑上的推送地址。
 - **验证**：在 Android 模拟器（API 36）上用 ntfy 1.25.2（F-Droid 版）和 ntfy.sh：登记后电脑拿到地址；App 进程被杀掉后推送仍弹出通知、标题正文正确；冷启动点开进入对应会话；正看着的会话不弹，别的照弹。没在小米、华为等真机上验证过后台限制。
 
 ### 鸿蒙推送（Push Kit）
@@ -435,7 +435,7 @@ Android 的通知提交和本地写盘分属两个系统。提交前先记下本
 - 可操作的手机和电脑一样能驱动会话、放宽权限，这是设计如此，和参考项目一致；配对确认框里写明，用户不放心就选「允许查看」。
 - 撤销立即断开该设备所有连接，但不撤回已发的消息、不擦除离线缓存。
 - 分片重组、并发连接、未完成请求都有上限，按设备计算；握手失败按来源地址限速。
-- Antumi 中转不被信任：它只转发 Noise 密文，没有任何密钥；电脑靠只留在本机的密钥向它证明身份，中转首次见到 ID 时记下密钥的哈希。
+- tutuLab 中转不被信任：它只转发 Noise 密文，没有任何密钥；电脑靠只留在本机的密钥向它证明身份，中转首次见到 ID 时记下密钥的哈希。
 - 经服务器中转时服务器不被信任：它只转发 Noise 密文；中转密钥存为 0600，服务器脚本里没有电脑和手机的私钥；下载的 wireproxy 先核对固定的 SHA-256。
 
 ## 实现状态与验证
@@ -445,12 +445,12 @@ Android 的通知提交和本地写盘分属两个系统。提交前先记下本
 - Noise 实现与 cacophony 的 `Noise_XX_25519_ChaChaPoly_BLAKE2s`、`Noise_XXpsk3_25519_ChaChaPoly_BLAKE2s` 测试向量一致。
 - 进程内的端到端测试（`core/src/mobile-link.test.ts`）：真实的 RPC 服务、网关和手机连接器，覆盖配对与确认码一致、授权先于处理函数、通知过滤、超过一条 Noise 消息的大帧、重连、不应答的地址不拖慢连接、拒绝未知设备和冒充的电脑、配对码错误时不消耗、拒绝配对、撤销。
 - 掉线通知（`mobile/src/offline-alerts.test.ts`、`mobile/src/offline-preferences.test.ts`、`mobile/src/session-link.test.ts`）：持续离线超过宽限期才提醒、宽限期内恢复不提醒、每次掉线只一条、可选恢复、关闭设置、手机自己断网时暂停判断、网络恢复后重新给宽限、重启后不重发、系统拒收不算已提醒、切换电脑隔离每台设置、原生通知结果晚于切换或恢复时不误记。
-- 用临时 `ANTUMI_HOME` 起真实的 daemon 和 core，经 RPC 打开手机访问，core fork 出网关子进程，Node 写的「手机」经局域网地址完成配对、调用 RPC、被拒绝写操作、被撤销。
+- 用临时 `TUTULAB_HOME` 起真实的 daemon 和 core，经 RPC 打开手机访问，core fork 出网关子进程，Node 写的「手机」经局域网地址完成配对、调用 RPC、被拒绝写操作、被撤销。
 - 打包后的 `gateway.mjs` 能作为子进程启动监听，IPC 断开即退出。
 - 手机端通过 TypeScript 类型检查，`expo export --platform android` 能打出 Hermes 字节码包。
 
-- Android 模拟器（API 36.1，arm64）上的 release 包，连临时 `ANTUMI_HOME` 的真实 core 和 Claude Code：配对链接打开 App 并完成配对、两边确认码一致、会话列表（等你 / 在跑 / 最近）、聊天页实时更新、在手机上批准写文件（Agent 真的写出了文件）、发文字、发图片（Agent 看到了图）、改权限模式（core 里生效）、在最近项目里新建会话、检查更新、core 退出后显示离线并在它回来后自动重连、撤销后显示被撤销并清掉缓存、同一部手机重新配对沿用原来的设备 ID、中文和英文界面、深色模式。
-- Android 模拟器（API 36.1，arm64）上的独立调试包，连接临时 `ANTUMI_HOME` 的真实 core：长按和左滑打开会话菜单、归档后列表与电脑端记录同步、确认删除和取消删除、纵向滚动不触发菜单、只读连接不提供菜单、权限切换后自动重连并刷新菜单。
+- Android 模拟器（API 36.1，arm64）上的 release 包，连临时 `TUTULAB_HOME` 的真实 core 和 Claude Code：配对链接打开 App 并完成配对、两边确认码一致、会话列表（等你 / 在跑 / 最近）、聊天页实时更新、在手机上批准写文件（Agent 真的写出了文件）、发文字、发图片（Agent 看到了图）、改权限模式（core 里生效）、在最近项目里新建会话、检查更新、core 退出后显示离线并在它回来后自动重连、撤销后显示被撤销并清掉缓存、同一部手机重新配对沿用原来的设备 ID、中文和英文界面、深色模式。
+- Android 模拟器（API 36.1，arm64）上的独立调试包，连接临时 `TUTULAB_HOME` 的真实 core：长按和左滑打开会话菜单、归档后列表与电脑端记录同步、确认删除和取消删除、纵向滚动不触发菜单、只读连接不提供菜单、权限切换后自动重连并刷新菜单。
 - 桌面端的 设置 → 手机 页面：截图核对了开关、状态、二维码、确认框和设备列表。
 
 还没有验证的：

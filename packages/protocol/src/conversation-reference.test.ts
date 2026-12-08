@@ -18,7 +18,7 @@ describe('conversation references', () => {
   it('recognizes only exact conversation URLs and preserves everything else literally', () => {
     expect(conversationReferenceId(conversationReferenceUrl(id))).toBe(id)
     expect(conversationReferenceId(conversationReferenceUrl(id.toUpperCase()))).toBe(id)
-    for (const url of ['antumi://conversation/not-an-id', `${conversationReferenceUrl(id)}/extra`, `${conversationReferenceUrl(id)}?other=1`, 'https://example.com', 'javascript:alert(1)']) {
+    for (const url of ['tutulab://conversation/not-an-id', `${conversationReferenceUrl(id)}/extra`, `${conversationReferenceUrl(id)}?other=1`, 'https://example.com', 'javascript:alert(1)']) {
       expect(conversationReferenceId(url)).toBeNull()
       const text = `**literal** [说明](${url})`
       expect(conversationReferenceParts(text)).toEqual([{ kind: 'text', text }])
@@ -34,7 +34,7 @@ describe('conversation references', () => {
   })
 
   it('removes team URLs from titles while keeping labels and surrounding text', () => {
-    const mention = conversationReference(id, '@开发 [值班]').replace('antumi://conversation/', 'antumi://squad/')
+    const mention = conversationReference(id, '@开发 [值班]').replace('tutulab://conversation/', 'tutulab://squad/')
     expect(plainTeamMentions(`请 ${mention} 检查通知`)).toBe('请 @开发 [值班] 检查通知')
     expect(plainTeamMentions(mention.slice(0, -12))).toBe('@开发 [值班]')
     expect(plainTeamMentions('[团队](https://example.com)')).toBe('[团队](https://example.com)')

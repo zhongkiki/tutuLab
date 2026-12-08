@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
-import { channelPlatform, type AgentWork as Work } from '@antumi/protocol'
+import { channelPlatform, type AgentWork as Work } from '@tutulab/protocol'
 import { workCallText, workHandedOutText, workRunText } from '../agent-work'
 import { timeAgo } from '../conversation-state'
 import { selectConversation, selectTask, setRoutinesOpen, useCore } from '../core-store'

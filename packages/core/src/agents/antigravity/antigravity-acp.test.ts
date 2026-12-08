@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { agentDescriptor, agentSupportsReadOnly, subagentBrief, type ChatItem } from '@antumi/protocol'
+import { agentDescriptor, agentSupportsReadOnly, subagentBrief, type ChatItem } from '@tutulab/protocol'
 import type { AgentLaunch } from '../agent-adapter'
 import { antigravityAccounts } from './antigravity-account'
 import type { ChatRecord, ChatStageOptions } from '../../chat-driver'
@@ -21,7 +21,7 @@ import { backendDataDir, agyCliTokenFile, setAntigravityRuntimeMode } from './an
 import { writePrivateJson } from './antigravity-credentials'
 import { antigravitySessionRoots, discoverAntigravitySessionRoots, antigravityTranscripts } from './antigravity-transcripts'
 
-// As Antigravity ACP 1.4.1 answered on darwin-arm64 (2026-10-22), trimmed to what Antumi reads.
+// As Antigravity ACP 1.4.1 answered on darwin-arm64 (2026-10-22), trimmed to what tutuLab reads.
 const initialized = {
   protocolVersion: 1,
   agentCapabilities: { loadSession: true, promptCapabilities: { image: true, audio: true, embeddedContext: true }, mcpCapabilities: { http: true, sse: true }, sessionCapabilities: { list: {}, resume: {} }, auth: { logout: {} } },
@@ -219,18 +219,18 @@ describe('Antigravity captured activity frames', () => {
     replay()
   })
 
-  it('recognizes eager and lazy Antumi MCP tools without overriding their localized labels', () => {
+  it('recognizes eager and lazy tutuLab MCP tools without overriding their localized labels', () => {
     const { driver, update, replay } = activity()
-    update({ sessionUpdate: 'tool_call', toolCallId: 'eager', name: 'mcp_antumi_user_todo_list', kind: 'other', title: 'Run mcp_antumi_user_todo_list', rawInput: { toolSummary: 'List session user todos' } })
-    update({ sessionUpdate: 'tool_call', toolCallId: 'lazy', name: 'call_mcp_tool', kind: 'execute', title: 'MCP Tool show_preview', rawInput: { ServerName: 'antumi', ToolName: 'show_preview', Arguments: { path: wirePath } } })
-    expect(items(driver, 'tool')[0]).toMatchObject({ name: 'antumi.user_todo_list' })
-    expect(items(driver, 'tool')[1]).toMatchObject({ name: 'antumi.show_preview', title: filePath })
+    update({ sessionUpdate: 'tool_call', toolCallId: 'eager', name: 'mcp_tutulab_user_todo_list', kind: 'other', title: 'Run mcp_tutulab_user_todo_list', rawInput: { toolSummary: 'List session user todos' } })
+    update({ sessionUpdate: 'tool_call', toolCallId: 'lazy', name: 'call_mcp_tool', kind: 'execute', title: 'MCP Tool show_preview', rawInput: { ServerName: 'tutulab', ToolName: 'show_preview', Arguments: { path: wirePath } } })
+    expect(items(driver, 'tool')[0]).toMatchObject({ name: 'tutulab.user_todo_list' })
+    expect(items(driver, 'tool')[1]).toMatchObject({ name: 'tutulab.show_preview', title: filePath })
     for (const tool of items(driver, 'tool')) expect(tool.description).toBeUndefined()
     update({ sessionUpdate: 'tool_call_update', toolCallId: 'lazy', status: 'completed' })
-    expect(items(driver, 'tool')[1]?.name).toBe('antumi.show_preview')
+    expect(items(driver, 'tool')[1]?.name).toBe('tutulab.show_preview')
     expect(items(driver, 'tool')[1]?.execution).toBeUndefined()
     expect(antigravityAgyCliDialect.toolInput?.({ Arguments: { path: wirePath, title: 'Preview' } }, { name: 'call_mcp_tool' })).toEqual({ path: filePath, title: 'Preview' })
-    expect(antigravityAgyCliDialect.toolTitle?.({ title: 'Preview' }, { name: 'antumi.show_preview' })).toBe('Preview')
+    expect(antigravityAgyCliDialect.toolTitle?.({ title: 'Preview' }, { name: 'tutulab.show_preview' })).toBe('Preview')
     replay()
   })
 
@@ -255,10 +255,10 @@ describe('Antigravity captured activity frames', () => {
 
   it.each([{ name: 'call_mcp_tool' }, { kind: 'execute' }])('keeps lazy MCP identity and output on an incremental $name $kind frame', (patch) => {
     const { driver, update, replay } = activity()
-    update({ sessionUpdate: 'tool_call', toolCallId: 'preview', name: 'call_mcp_tool', kind: 'execute', title: 'MCP Tool show_preview', rawInput: { ServerName: '  antumi ', ToolName: ' show_preview  ', Arguments: { path: wirePath } } })
-    expect(items(driver, 'tool')[0]).toMatchObject({ name: 'antumi.show_preview', title: filePath })
+    update({ sessionUpdate: 'tool_call', toolCallId: 'preview', name: 'call_mcp_tool', kind: 'execute', title: 'MCP Tool show_preview', rawInput: { ServerName: '  tutulab ', ToolName: ' show_preview  ', Arguments: { path: wirePath } } })
+    expect(items(driver, 'tool')[0]).toMatchObject({ name: 'tutulab.show_preview', title: filePath })
     update({ sessionUpdate: 'tool_call_update', toolCallId: 'preview', ...patch, title: 'MCP Tool show_preview', status: 'completed', rawOutput: { exit_code: 0, ok: true }, content: [{ type: 'content', content: { type: 'text', text: 'Preview is ready' } }] })
-    expect(items(driver, 'tool')[0]).toMatchObject({ name: 'antumi.show_preview', title: filePath, output: 'Preview is ready', status: 'done' })
+    expect(items(driver, 'tool')[0]).toMatchObject({ name: 'tutulab.show_preview', title: filePath, output: 'Preview is ready', status: 'done' })
     expect(items(driver, 'tool')[0]?.execution).toBeUndefined()
     expect(antigravityAgyCliDialect.toolName?.(undefined, 'call_mcp_tool')).toBe('call_mcp_tool')
     replay()
@@ -271,7 +271,7 @@ describe('Antigravity captured activity frames', () => {
     expect(items(driver, 'tool')[0]).toMatchObject({ title: 'echo hello', description: 'Print hello' })
     expect(dialect.toolDescription?.({}, { name: 'commandExecution' })).toBeNull()
     expect(dialect.toolDescription?.({ toolSummary: 'summary' }, { name: 'read' })).toBeNull()
-    expect(dialect.toolOutput?.({ exit_code: 0, ok: true }, { name: 'antumi.show_preview' })).toBeUndefined()
+    expect(dialect.toolOutput?.({ exit_code: 0, ok: true }, { name: 'tutulab.show_preview' })).toBeUndefined()
     replay()
   })
 
@@ -348,7 +348,7 @@ function configFor(model: string, levels: string[] | null, mode = 'default', mod
 
 describe('Antigravity ACP', () => {
   it('skips the catalog when signed out and removes only its probe session files when signed in', async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), 'antumi-antigravity-catalog-'))
+    const root = await mkdtemp(path.join(os.tmpdir(), 'tutulab-antigravity-catalog-'))
     const previousHome = process.env.GEMINI_HOME
     const sessions = path.join(root, 'antigravity-acp', 'conversations')
     const probeSessionId = 'probe-session'
@@ -483,11 +483,11 @@ describe('Antigravity ACP', () => {
     expect(items(driver, 'state').at(-1)?.models.map((model) => model.efforts)).toEqual([['low', 'medium', 'high'], []])
   })
 
-  it('signs in with Google, then opens a session with Antumi’s MCP server', () => {
+  it('signs in with Google, then opens a session with tutuLab’s MCP server', () => {
     const { driver, sent } = start({ mcp: { command: 'node', args: ['mcp.js'] } })
     expect(sent.map((frame) => frame.method)).toEqual(['initialize', 'authenticate', 'session/new'])
     expect(sent[1]?.params).toEqual({ methodId: 'oauth-personal' })
-    expect(sent[2]?.params).toMatchObject({ cwd: '/project', mcpServers: [{ name: 'antumi', command: 'node', args: ['mcp.js'] }] })
+    expect(sent[2]?.params).toMatchObject({ cwd: '/project', mcpServers: [{ name: 'tutulab', command: 'node', args: ['mcp.js'] }] })
     expect(driver.ready()).toBe(true)
     const state = items(driver, 'state').at(-1)
     expect(state?.models.map((model) => model.id)).toEqual(['gemini-3.8-flash', 'gemini-3.1-pro'])
@@ -517,14 +517,14 @@ describe('Antigravity ACP', () => {
     // Antigravity file write requests are automatically rejected in read-only mode.
     receive({ id: 11, method: 'session/request_permission', params: { sessionId: opened.sessionId, toolCall: { toolCallId: 'w1', title: 'Run write_to_file?', kind: 'edit', locations: [{ path: '/project/src/app.ts' }], rawInput: { TargetFile: '/project/src/app.ts' } }, options } })
     expect(due()).toEqual([{ jsonrpc: '2.0', id: 11, result: { outcome: { outcome: 'selected', optionId: 'no' } } }])
-    expect(items(driver, 'approval')[0]).toMatchObject({ resolution: 'denied', detail: '只读模式，Antumi 已拒绝修改 /project/src/app.ts' })
+    expect(items(driver, 'approval')[0]).toMatchObject({ resolution: 'denied', detail: '只读模式，tutuLab 已拒绝修改 /project/src/app.ts' })
     expect(driver.activity()).toBe('running')
 
     // Announced delete/move calls whose permission frame omits kind are also denied, falling back to reject_always.
     receive({ method: 'session/update', params: { sessionId: opened.sessionId, update: { sessionUpdate: 'tool_call', toolCallId: 'd1', title: 'Delete temp file', kind: 'delete', status: 'pending' } } })
     receive({ id: 13, method: 'session/request_permission', params: { sessionId: opened.sessionId, toolCall: { toolCallId: 'd1', title: 'Delete temp file' }, options: [{ optionId: 'yes', name: 'Allow', kind: 'allow_once' }, { optionId: 'never', name: 'Always reject', kind: 'reject_always' }] } })
     expect(due()).toEqual([{ jsonrpc: '2.0', id: 13, result: { outcome: { outcome: 'selected', optionId: 'never' } } }])
-    expect(items(driver, 'approval').at(-1)).toMatchObject({ resolution: 'denied', detail: '只读模式，Antumi 已拒绝修改文件' })
+    expect(items(driver, 'approval').at(-1)).toMatchObject({ resolution: 'denied', detail: '只读模式，tutuLab 已拒绝修改文件' })
 
     // Mid-turn mode drift out of default fails the stage and cancels the active turn.
     receive({ method: 'session/update', params: { sessionId: opened.sessionId, update: { sessionUpdate: 'current_mode_update', currentModeId: 'auto_edit' } } })
@@ -756,7 +756,7 @@ describe('agy CLI backend', () => {
   })
 
   it('probes and cleans only the selected backend and selected account, including failure paths', async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), 'antumi-agy-catalog-'))
+    const root = await mkdtemp(path.join(os.tmpdir(), 'tutulab-agy-catalog-'))
     const home = path.join(root, 'account')
     const data = backendDataDir('agy-cli', home)
     const id = 'cli-probe'
@@ -799,7 +799,7 @@ describe('agy CLI backend', () => {
   })
 
   it('scans both backends read-only and finds cwd in SQLite metadata without a .meta file', async () => {
-    const root = await mkdtemp(path.join(os.tmpdir(), 'antumi-agy-transcripts-'))
+    const root = await mkdtemp(path.join(os.tmpdir(), 'tutulab-agy-transcripts-'))
     const directories = antigravitySessionRoots({ GEMINI_HOME: root })
     const cwd = path.join(root, 'project with spaces')
     const bytes = (field: number, value: string | Uint8Array): Buffer => {
@@ -832,7 +832,7 @@ describe('agy CLI backend', () => {
 
 
 it('composes agy command and prepare with a single complete argument list and gates bypass flag on explicit allowBypass', async () => {
-  const root = await mkdtemp(path.join(os.tmpdir(), 'antumi-agy-launch-'))
+  const root = await mkdtemp(path.join(os.tmpdir(), 'tutulab-agy-launch-'))
   const requireCli = vi.spyOn(backendRuntime, 'requireAgyCli').mockResolvedValue('/fake/agy')
   const requireInfo = vi.spyOn(backendRuntime, 'requireAgyCliInfo').mockResolvedValue({ path: '/fake/agy', version: '1.5.17', supportsAcp: true, supportsBypass: true })
   try {
@@ -863,13 +863,13 @@ it('composes agy command and prepare with a single complete argument list and ga
 })
 
 it('discovers active and archived agy accounts read-only while preserving backend isolation', async () => {
-  const root = await mkdtemp(path.join(os.tmpdir(), 'antumi-agy-archives-'))
+  const root = await mkdtemp(path.join(os.tmpdir(), 'tutulab-agy-archives-'))
   const own = path.join(root, 'own')
-  const antumi = path.join(root, 'antumi')
-  const removed = path.join(antumi, 'agent-accounts', 'antigravity', 'removed')
-  const active = path.join(antumi, 'agent-accounts', 'antigravity', 'active')
+  const tutulab = path.join(root, 'tutulab')
+  const removed = path.join(tutulab, 'agent-accounts', 'antigravity', 'removed')
+  const active = path.join(tutulab, 'agent-accounts', 'antigravity', 'active')
   vi.stubEnv('GEMINI_HOME', own)
-  vi.stubEnv('ANTUMI_HOME', antumi)
+  vi.stubEnv('TUTULAB_HOME', tutulab)
   const bytes = (field: number, value: string | Uint8Array): Buffer => {
     const body = typeof value === 'string' ? Buffer.from(value) : Buffer.from(value)
     const tag = (field << 3) | 2

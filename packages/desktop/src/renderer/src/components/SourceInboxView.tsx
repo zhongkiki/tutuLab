@@ -5,7 +5,7 @@ import { AutoInvestigationSummary, AutoInvestigationHistory, autoInvestigationSt
 import { SourceCommentBadge } from './SourceUpdatesPanel'
 import { getLocale, t, tr } from '../i18n'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import type { SourceInbox, SourceIssue, Task } from '@antumi/protocol'
+import type { SourceInbox, SourceIssue, Task } from '@tutulab/protocol'
 import { openConversationDraft, perform, selectConversation, selectTask, setInboxOpen, setInboxTab, setSettingsOpen, useCore, useSourceInvestigateSupported } from '../core-store'
 import { defaultAgent } from '../default-agent'
 import { sourceProblemText } from '../labels'

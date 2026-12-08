@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { ChatCommand, RpcConnection, RpcParams } from '@antumi/protocol'
+import type { ChatCommand, RpcConnection, RpcParams } from '@tutulab/protocol'
 import { useCore } from './core-store'
 
 type CommandQuery = RpcParams<'conversations.chatCommands'>

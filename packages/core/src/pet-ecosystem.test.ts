@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, readdir, rm, symlink, utimes, writeFile } fro
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { CodexPetResourceData, isCodexPetResource, PetCommunityEntry, type PetCommunitySearchResult } from '@antumi/protocol'
+import { CodexPetResourceData, isCodexPetResource, PetCommunityEntry, type PetCommunitySearchResult } from '@tutulab/protocol'
 import nativeManifest from '../../desktop/src/renderer/src/assets/pets/clay-manifest.json'
 import { PetLibrary } from './pet-library'
 import { communityThumbnailUrl, MAX_COMMUNITY_PREVIEW_CACHE, MAX_COMMUNITY_THUMBNAIL_CACHE, PetCommunity } from './pet-community'
@@ -78,7 +78,7 @@ describe('shared pet resource ecosystem', () => {
   let home: string, root: string, library: PetLibrary
   const fetcher = vi.fn<typeof fetch>()
   beforeEach(async () => {
-    home = await mkdtemp(path.join(os.tmpdir(), 'antumi-ecosystem-')); root = path.join(home, 'library')
+    home = await mkdtemp(path.join(os.tmpdir(), 'tutulab-ecosystem-')); root = path.join(home, 'library')
     fetcher.mockReset()
     fetcher.mockImplementation(async (url) => {
       if (String(url).includes('/search?')) return new Response(JSON.stringify(response()))

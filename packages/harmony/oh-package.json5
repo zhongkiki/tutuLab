@@ -1,8 +1,8 @@
 {
   "modelVersion": "6.0.0",
-  "name": "antumi-harmony",
+  "name": "tutulab-harmony",
   "version": "0.1.0",
-  "description": "Antumi phone app for HarmonyOS NEXT",
+  "description": "tutuLab phone app for HarmonyOS NEXT",
   "main": "",
   "author": "",
   "license": "Apache-2.0",

@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { AgentProfile, type Conversation } from '@antumi/protocol'
+import { AgentProfile, type Conversation } from '@tutulab/protocol'
 import { ConversationMark, ConversationStatus } from './ConversationStatus'
 
 const conversation: Conversation = {

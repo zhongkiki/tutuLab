@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AgentProfile, AutoInvestigationConfig } from '@antumi/protocol'
+import { AgentProfile, AutoInvestigationConfig } from '@tutulab/protocol'
 import { bareHubRunMode, hubChoices, hubRunMode, withCoordinator } from './source-hub'
 
 const id = (n: number) => `00000000-0000-4000-8000-00000000000${n}`

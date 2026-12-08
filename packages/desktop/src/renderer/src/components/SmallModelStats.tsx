@@ -1,5 +1,5 @@
 import { t, tr } from '../i18n'
-import type { SmallModelStats as Stats } from '@antumi/protocol'
+import type { SmallModelStats as Stats } from '@tutulab/protocol'
 import { coverage, dollars, SMALL_MODEL_LABELS } from '../model-cost-format'
 import { compact } from '../stat-format'
 

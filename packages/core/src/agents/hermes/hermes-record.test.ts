@@ -6,11 +6,11 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { AcpDriver } from '../acp/acp-driver'
 import { hermesDialect } from './hermes-dialect'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 
 const record = process.env.RUN_HERMES_RECORD === '1' || process.env.RUN_HERMES_RECORD === 'approval'
-const APPROVAL_PROMPT = '用 write_file 工具把内容 antumi 写入 /tmp/antumi-edit-test.txt，然后只回复 OK。'
-const PROMPT = '用 terminal 工具运行 echo antumi-hermes-smoke 这条命令，然后只回复 DONE。'
+const APPROVAL_PROMPT = '用 write_file 工具把内容 tutulab 写入 /tmp/tutulab-edit-test.txt，然后只回复 OK。'
+const PROMPT = '用 terminal 工具运行 echo tutulab-hermes-smoke 这条命令，然后只回复 DONE。'
 const HERE = new URL('.', import.meta.url).pathname
 const CWD = process.cwd()
 

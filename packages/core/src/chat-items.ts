@@ -1,4 +1,4 @@
-import { validChatReferences, type ChatModelRequest, type ChatReference, type ChatItem } from '@antumi/protocol'
+import { validChatReferences, type ChatModelRequest, type ChatReference, type ChatItem } from '@tutulab/protocol'
 
 // An item as a driver writes it; the book stamps the stage, revision and first-seen time.
 export type ChatItemBody = ChatItem extends infer Item

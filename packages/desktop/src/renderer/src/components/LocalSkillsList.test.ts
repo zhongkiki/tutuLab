@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { SkillRepo } from '@antumi/protocol'
-import { antumiSkillAgents } from './LocalSkillsList'
+import type { SkillRepo } from '@tutulab/protocol'
+import { tutulabSkillAgents } from './LocalSkillsList'
 
 const commit = 'a'.repeat(40)
 const repo = (id: string, activation: SkillRepo['activation']): SkillRepo => ({
@@ -8,9 +8,9 @@ const repo = (id: string, activation: SkillRepo['activation']): SkillRepo => ({
   skills: [{ name: 'deploy', description: 'd', dir: 'skills/deploy', problem: null }, { name: 'review', description: 'r', dir: 'skills/review', problem: null }]
 })
 
-describe('antumiSkillAgents', () => {
+describe('tutulabSkillAgents', () => {
   it('names each enabled skill with the agents that take it, never one that takes no skills', () => {
-    const byName = antumiSkillAgents([
+    const byName = tutulabSkillAgents([
       repo('a', { mode: 'selected', skills: ['deploy'], agents: ['claude', 'codex'] }),
       repo('b', { mode: 'all', skills: [], agents: ['opencode'] })
     ], [])
@@ -20,6 +20,6 @@ describe('antumiSkillAgents', () => {
   })
 
   it('leaves out what is installed but not enabled', () => {
-    expect(antumiSkillAgents([repo('a', { mode: 'selected', skills: [], agents: null })], []).size).toBe(0)
+    expect(tutulabSkillAgents([repo('a', { mode: 'selected', skills: [], agents: null })], []).size).toBe(0)
   })
 })

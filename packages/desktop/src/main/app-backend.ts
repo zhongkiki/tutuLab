@@ -1,7 +1,7 @@
 import type { SpawnOptions } from 'node:child_process'
 import { join } from 'node:path'
-import { compareVersions, type CoreEndpoint } from '@antumi/protocol'
-import { antumiPaths, readCoreEndpoint } from '@antumi/protocol/node'
+import { compareVersions, type CoreEndpoint } from '@tutulab/protocol'
+import { tutulabPaths, readCoreEndpoint } from '@tutulab/protocol/node'
 import type { BackendAccess, BackendLocation, BackendLocationState, BackendProblem, SaveBackendServer, SavedSshServer, SshStartupProgress, SshStartupStage } from '../shared/backend-location'
 import { ensureBackend, replaceOldDaemon, restoreCore } from './backend'
 import { readBackendLocation, writeBackendLocation } from './backend-location'
@@ -95,7 +95,7 @@ export class AppBackend {
         if (!archive) return
         session = new WslSession({ distro: chosen.distro, version: this.options.version, archive, fetchNode: fetchNodeInto(this.options.nodeCache) })
       } else if (chosen.kind === 'ssh') {
-        const real = nodeSshHost(join(antumiPaths().home, 'ssh'))
+        const real = nodeSshHost(join(tutulabPaths().home, 'ssh'))
         const config = this.options.packaged ? undefined : this.options.sshConfig
         const host = config ? { ...real, spawn: (file: string, args: string[], spawnOptions: SpawnOptions) => real.spawn(file, ['-F', config, ...args], spawnOptions) } : real
         session = new SshSession({
@@ -128,7 +128,7 @@ export class AppBackend {
         this.session = session
         return
       }
-      console.error(`[antumi] the backend at ${JSON.stringify(chosen)} did not start: ${JSON.stringify(this.problem)}`)
+      console.error(`[tutulab] the backend at ${JSON.stringify(chosen)} did not start: ${JSON.stringify(this.problem)}`)
       session.stop()
     })()
     return this.decided
@@ -174,7 +174,7 @@ export class AppBackend {
     if (!this.started || this.restoring || Date.now() - this.restoreChecked < RESTORE_CHECK_MS) return
     this.restoring = this.started
       .then(() => (this.session ? undefined : restoreCore()))
-      .catch((error: unknown) => console.error('[antumi] core was not started again', error))
+      .catch((error: unknown) => console.error('[tutulab] core was not started again', error))
       .finally(() => {
         this.restoring = null
         this.restoreChecked = Date.now()
@@ -189,7 +189,7 @@ export class AppBackend {
   // Where the browser host says it listens. Core elsewhere is told through the tunnel instead, and
   // a core of this machine, left running from before, must not find the host as its own.
   browserHostFile(): string {
-    return this.session ? this.options.privateHostFile : antumiPaths().browserHostFile
+    return this.session ? this.options.privateHostFile : tutulabPaths().browserHostFile
   }
 
   browserHostStarted(host: { port: number; token: string }): void {

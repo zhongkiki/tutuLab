@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AgentKind, GlobalResets } from '@antumi/protocol'
+import type { AgentKind, GlobalResets } from '@tutulab/protocol'
 import { codexNewsStale, parseCodexResetsStatus, parseResetStatus, ResetAnnouncements } from './reset-announcements'
 
 const HOUR = 60 * 60_000

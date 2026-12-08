@@ -1,13 +1,13 @@
 import { AppState, PermissionsAndroid, Platform } from 'react-native'
 import { requireOptionalNativeModule } from 'expo'
 import { create } from 'zustand'
-import { quotaAlertText, quotaTarget, MobileWebPushSubscription, type QuotaAlert } from '@antumi/protocol'
-import type { MobileConnection } from '@antumi/protocol/mobile'
+import { quotaAlertText, quotaTarget, MobileWebPushSubscription, type QuotaAlert } from '@tutulab/protocol'
+import type { MobileConnection } from '@tutulab/protocol/mobile'
 import type { Computer } from './storage'
 
 // The phone's own pushes (docs/MOBILE.md, 通知): UnifiedPush through a distributor app such as
 // ntfy, one registration per paired computer, signed for with that computer's VAPID key. The
-// native module (modules/antumi-push) receives, decrypts and shows them with the app closed; here
+// native module (modules/tutulab-push) receives, decrypts and shows them with the app closed; here
 // the user turns them on, and each computer is given its endpoint when the phone connects.
 
 type Native = {
@@ -32,7 +32,7 @@ type Native = {
 }
 
 // Absent on iOS, and from a build made before the module.
-const native = Platform.OS === 'android' ? requireOptionalNativeModule<Native>('AntumiPush') : null
+const native = Platform.OS === 'android' ? requireOptionalNativeModule<Native>('TutuLabPush') : null
 
 // Pushes are on only once the connected computer has saved this phone's subscription.
 export type PushState = { kind: 'off' } | { kind: 'pending' } | { kind: 'on'; computerKey: string } | { kind: 'failed'; reason: string } | { kind: 'unsupported' }

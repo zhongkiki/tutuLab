@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { z } from 'zod'
-import { ChatImage, ChatReference, RPC_ERROR, RpcError, type ChatItem, type ChatQueued } from '@antumi/protocol'
+import { ChatImage, ChatReference, RPC_ERROR, RpcError, type ChatItem, type ChatQueued } from '@tutulab/protocol'
 import { t } from './i18n'
 import { reasonText } from './labels'
 
@@ -23,7 +23,7 @@ const Delivery = z.object({
 })
 export type ChatDelivery = z.infer<typeof Delivery>
 const Deliveries = z.record(z.string(), z.array(Delivery))
-const STORAGE_KEY = 'antumi.chat-deliveries'
+const STORAGE_KEY = 'tutulab.chat-deliveries'
 export const NO_DELIVERIES: readonly ChatDelivery[] = []
 
 export function restoredChatDeliveries(raw: string | null): Record<string, ChatDelivery[]> {

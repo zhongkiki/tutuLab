@@ -1,4 +1,4 @@
-import { conversationAsking, conversationWaiting, isHelper, isLocked, type Conversation, type TaskStatus } from '@antumi/protocol'
+import { conversationAsking, conversationWaiting, isHelper, isLocked, type Conversation, type TaskStatus } from '@tutulab/protocol'
 
 // Live updates deliver internal conversations so approval alerts can still open their chat;
 // the main list mirrors conversations.list(includeTasks, includeDelegates) and shows delegated

@@ -14,7 +14,7 @@ beforeEach(() => {
   secretSpy.mockClear()
   subscribeSpy.mockClear()
   vi.stubGlobal('window', {
-    antumi: {
+    tutulab: {
       voiceTranscribe: async () => ({ ok: true, text: '', durationMs: 0 }),
       voiceInstallState: installSpy,
       voiceSecretState: secretSpy,

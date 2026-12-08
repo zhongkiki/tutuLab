@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
-import { CommentCheckpoint, SourceComment, SourceDelivery, SourceSnapshot, SourceUpdateTarget, TaskSource } from '@antumi/protocol'
+import { CommentCheckpoint, SourceComment, SourceDelivery, SourceSnapshot, SourceUpdateTarget, TaskSource } from '@tutulab/protocol'
 
 export const SourceItem = z.object({
   id: z.string(), source: TaskSource, binding: z.string(), snapshot: SourceSnapshot.nullable(),

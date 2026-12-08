@@ -5,7 +5,7 @@ import {
   type PetCommunitySearchResult,
   type PetCommunitySort,
   type PetLibraryState
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { t } from '../i18n'
 import { cancelPet, installCommunityPet, isLatestPetSelectionIntent, nextPetSelectionIntent, searchCommunityPets } from '../pet-library'
 import { setPreference } from '../preferences'

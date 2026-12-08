@@ -5,8 +5,8 @@ import os from 'node:os'
 import path from 'node:path'
 import readline from 'node:readline'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { antumiPaths } from '@antumi/protocol/node'
-import type { McpServerInput } from '@antumi/protocol'
+import { tutulabPaths } from '@tutulab/protocol/node'
+import type { McpServerInput } from '@tutulab/protocol'
 import { CredentialStore } from './credential-store'
 import { mcpCommand } from './mcp-command'
 import { McpHttpSession } from './mcp-http'
@@ -17,9 +17,9 @@ let home: string
 let http: Server | null = null
 
 beforeEach(() => {
-  home = mkdtempSync(path.join(os.tmpdir(), 'antumi-mcp-launch-'))
+  home = mkdtempSync(path.join(os.tmpdir(), 'tutulab-mcp-launch-'))
   // Source checkouts must ignore a bundle inherited from the installed app that starts them.
-  vi.stubEnv('ANTUMI_MCP_JS', path.join(home, 'installed', 'mcp.mjs'))
+  vi.stubEnv('TUTULAB_MCP_JS', path.join(home, 'installed', 'mcp.mjs'))
 })
 afterEach(() => {
   vi.unstubAllEnvs()
@@ -29,7 +29,7 @@ afterEach(() => {
 })
 
 async function save(input: McpServerInput): Promise<void> {
-  const paths = antumiPaths(home)
+  const paths = tutulabPaths(home)
   const credentials = new CredentialStore(paths.credentials)
   await credentials.load()
   const store = new McpServerStore(paths.mcpServers, credentials)
@@ -150,9 +150,9 @@ describe('an MCP session over HTTP', () => {
 describe('the environment a user server starts with', () => {
   it('leaves out an agent provider key and where ZCode keeps one', () => {
     const env = {
-      PATH: '/bin', ANTUMI_MODEL_PROVIDER: 'zhipu-glm-coding', ANTUMI_MODEL_PROVIDER_KEY: 'sk', ANTHROPIC_AUTH_TOKEN: 'sk', ELECTRON_RUN_AS_NODE: '1',
+      PATH: '/bin', TUTULAB_MODEL_PROVIDER: 'zhipu-glm-coding', TUTULAB_MODEL_PROVIDER_KEY: 'sk', ANTHROPIC_AUTH_TOKEN: 'sk', ELECTRON_RUN_AS_NODE: '1',
       GEMINI_API_KEY: 'gemini-sk', GOOGLE_GEMINI_BASE_URL: 'https://generativelanguage.googleapis.com',
-      ANTUMI_GEMINI_UPSTREAM_URL: 'https://api.khala.online/v1beta', ANTUMI_GEMINI_AUTH: 'api_key', ANTUMI_GEMINI_PROXY: 'direct', ANTUMI_GEMINI_HEADERS: '{"X-Test":"1"}',
+      TUTULAB_GEMINI_UPSTREAM_URL: 'https://api.khala.online/v1beta', TUTULAB_GEMINI_AUTH: 'api_key', TUTULAB_GEMINI_PROXY: 'direct', TUTULAB_GEMINI_HEADERS: '{"X-Test":"1"}',
       ZCODE_DATA_BASE_DIR: '/s/launch/x', ZCODE_PERSONAL_PROVIDER_CONFIG_FILE: '/s/launch/x/.zcode/v2/provider_config.json', ZCODE_CLI_CREDENTIALS_FILE: '/s/launch/x/.zcode/v2/credentials.json'
     }
     expect(serverEnv(env)).toEqual({ PATH: '/bin' })

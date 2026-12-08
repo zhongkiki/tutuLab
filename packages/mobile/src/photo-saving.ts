@@ -15,7 +15,7 @@ export async function saveToPhotos(dataUri: string): Promise<boolean> {
   const asks = Platform.OS === 'ios' || (Platform.OS === 'android' && Platform.Version < 29)
   if (asks && !(await requestPermissionsAsync(true)).granted) return false
   const stamp = new Date().toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-')
-  const file = new File(Paths.cache, `Antumi-${stamp}.${EXTENSIONS[mime] ?? 'png'}`)
+  const file = new File(Paths.cache, `tutuLab-${stamp}.${EXTENSIONS[mime] ?? 'png'}`)
   try {
     await file.write(base64, { encoding: 'base64' })
     await Asset.create(file.uri)

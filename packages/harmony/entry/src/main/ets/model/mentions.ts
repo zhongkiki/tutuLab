@@ -93,10 +93,10 @@ export function pathText(path: string, relative: string | null, directory: boole
   return spaced || slashWord ? `\`${written}\`` : written
 }
 
-// A team's mention: the link core reads as that team (antumi://squad/<id>), labelled @name.
+// A team's mention: the link core reads as that team (tutulab://squad/<id>), labelled @name.
 export function squadText(id: string, name: string): string {
   const label = `@${name}`.replace(/\s+/g, ' ').trim().replace(/[\\[\]<>*_]/g, (mark: string) => `\\${mark}`)
-  return `[${label}](antumi://squad/${id})`
+  return `[${label}](tutulab://squad/${id})`
 }
 
 // The input with [start, end) replaced by a pick's text, set apart by a space from what runs into

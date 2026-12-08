@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { z } from 'zod'
-import { writePrivateJson } from '@antumi/protocol/node'
+import { writePrivateJson } from '@tutulab/protocol/node'
 import { AttachmentStore } from '../../attachment-store'
 import { ConversationService } from '../../conversation-service'
 import { ConversationStore } from '../../conversation-store'
@@ -29,9 +29,9 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 0))
 
 beforeEach(() => {
   nextPromptOutcome = 'complete'
-  root = mkdtempSync(path.join(os.tmpdir(), 'antumi-pi-conversation-'))
+  root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-pi-conversation-'))
   vi.stubEnv('PI_CODING_AGENT_DIR', path.join(root, 'pi-account'))
-  const database = path.join(root, 'antumi.db')
+  const database = path.join(root, 'tutulab.db')
   tasks = new TaskStore(database); store = new ConversationStore(database); projects = new ProjectRegistry(database)
   mkdirSync(path.join(root, 'attachments'))
   daemon = fakeChatDaemon()
@@ -44,10 +44,10 @@ beforeEach(() => {
   const request = daemon.request
   daemon.request = async (method, params) => {
     const result = await request(method, params)
-    // Pi registers Antumi's MCP server from the extension's config, which reports once listed.
+    // Pi registers tutuLab's MCP server from the extension's config, which reports once listed.
     if (method === 'spawnPipe' || method === 'spawnPipeClean') {
-      const config = z.object({ servers: z.object({ antumi: z.object({ args: z.array(z.string()) }) }) }).parse(JSON.parse(Spawn.parse(params).env[PI_CONFIG_ENV] ?? '{}'))
-      const args = config.servers.antumi.args
+      const config = z.object({ servers: z.object({ tutulab: z.object({ args: z.array(z.string()) }) }) }).parse(JSON.parse(Spawn.parse(params).env[PI_CONFIG_ENV] ?? '{}'))
+      const args = config.servers.tutulab.args
       if (!args.includes('--ready-file')) throw new Error('missing MCP ready file')
       await writePrivateJson(args[args.indexOf('--ready-file') + 1]!, { ready: true })
     }
@@ -102,14 +102,14 @@ async function twoTurns(): Promise<string> {
   return created.id
 }
 
-it('starts Pi in RPC mode with Antumi extension, written for this start, and its MCP server reporting once listed', async () => {
+it('starts Pi in RPC mode with tutuLab extension, written for this start, and its MCP server reporting once listed', async () => {
   const created = await service.create('pi', [])
   const { command, args, env } = spawn(0)
   expect(command).toBe('/fake/pi')
   expect(args.slice(0, 2)).toEqual(['--mode', 'rpc'])
   const extension = args[args.indexOf('--extension') + 1]!
   expect(existsSync(extension) && readFileSync(extension, 'utf8')).toBe(PI_EXTENSION_SOURCE)
-  expect(JSON.parse(env[PI_CONFIG_ENV] ?? '{}')).toMatchObject({ mode: 'ask', servers: { antumi: { command: 'node', args: expect.arrayContaining(['--ready-on-list']) } } })
+  expect(JSON.parse(env[PI_CONFIG_ENV] ?? '{}')).toMatchObject({ mode: 'ask', servers: { tutulab: { command: 'node', args: expect.arrayContaining(['--ready-on-list']) } } })
   await service.send(created.id, 'hello'); await settle()
   expect(service.chatPage(created.id).items.filter((item) => item.kind === 'assistant').map((item) => item.kind === 'assistant' && item.text)).toEqual(['echo: hello'])
 })
@@ -121,7 +121,7 @@ it('releases Pi after an MCP timeout and sends the first prompt once from the is
   mkdirSync(profile)
   writeFileSync(path.join(profile, 'auth.json'), '{}')
   writeFileSync(path.join(profile, 'models.json'), '{"providers":{}}')
-  writeFileSync(path.join(profile, 'mcp.json'), '{"mcpServers":{"antumi":{"enabled":false}}}')
+  writeFileSync(path.join(profile, 'mcp.json'), '{"mcpServers":{"tutulab":{"enabled":false}}}')
   writeFileSync(path.join(profile, 'settings.json'), '{"extensions":["-builtin:mcp"]}')
 
   const created = await service.create('pi', [], undefined, { deferStart: true })
@@ -182,7 +182,7 @@ it('starts a platform conversation with scoped project tools, a clean environmen
   expect(daemon.clean.has(0)).toBe(true)
   expect(args).toEqual(expect.arrayContaining(['--no-builtin-tools', '--no-extensions', '--system-prompt']))
   expect(env.PI_CODING_AGENT_DIR).toContain(path.join('launch', service.stages(created.id)[0]!.id))
-  expect(JSON.parse(env[PI_CONFIG_ENV] ?? '{}')).toMatchObject({ lockdown: true, mode: 'readOnly', readTools: ['mcp__antumi__project_list', 'mcp__antumi__project_read'], servers: { antumi: { args: expect.arrayContaining(['--tool-set', 'channel', '--ready-on-list']) } } })
+  expect(JSON.parse(env[PI_CONFIG_ENV] ?? '{}')).toMatchObject({ lockdown: true, mode: 'readOnly', readTools: ['mcp__tutulab__project_list', 'mcp__tutulab__project_read'], servers: { tutulab: { args: expect.arrayContaining(['--tool-set', 'channel', '--ready-on-list']) } } })
   expect(service.list()).toEqual([])
   await service.send(created.id, 'hello', [], false, false, 'question')
   await settle()

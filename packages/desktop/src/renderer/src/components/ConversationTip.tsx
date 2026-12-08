@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { agentDescriptor, type AgentKind } from '@antumi/protocol'
+import { agentDescriptor, type AgentKind } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { useCore } from '../core-store'
 import { sendWayKeys } from '../chat-send-ways'

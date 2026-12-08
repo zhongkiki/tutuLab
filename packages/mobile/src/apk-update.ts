@@ -1,6 +1,6 @@
 import { Alert, AppState, Linking } from 'react-native'
 import { File, Paths } from 'expo-file-system'
-import { PROJECT_GITHUB_URL } from '@antumi/protocol'
+import { PROJECT_GITHUB_URL } from '@tutulab/protocol'
 import { create } from 'zustand'
 import { installApk } from './android-connection'
 import { t } from './i18n'
@@ -18,7 +18,7 @@ export const useApkUpdate = create<{ update: Update | null; visible: boolean; st
 
 let transfer: AbortController | null = null
 let downloadedUrl: string | null = null
-const APK_NAME = 'antumi-update.apk'
+const APK_NAME = 'tutulab-update.apk'
 
 export function downloadInBrowser(update: Update): void {
   void Linking.openURL(update.url).catch(() => Alert.alert(t('updateBrowserFailed')))

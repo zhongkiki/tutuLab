@@ -1,4 +1,4 @@
-import type { AgentCliStatus, AgentKind } from '@antumi/protocol'
+import type { AgentCliStatus, AgentKind } from '@tutulab/protocol'
 
 type CliStatuses = Partial<Record<AgentKind, AgentCliStatus>>
 

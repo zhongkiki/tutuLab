@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { create } from 'zustand'
-import type { SavedChatCommand } from '@antumi/protocol'
+import type { SavedChatCommand } from '@tutulab/protocol'
 
 // A pinned command clicked above the composer, for that conversation's composer to run: it alone
 // knows what is typed there and whether the agent can take a message.

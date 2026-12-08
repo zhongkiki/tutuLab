@@ -1,7 +1,7 @@
 import { rmSync } from 'node:fs'
 import { rm } from 'node:fs/promises'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import type { ChatModel } from '@antumi/protocol'
+import type { ChatModel } from '@tutulab/protocol'
 import { runDriverQuick } from './driver-quick'
 import { QuickRequests, type QuickProvider } from './quick-request'
 import { Rejection } from './rejection'
@@ -9,7 +9,7 @@ import { Rejection } from './rejection'
 // As on Windows while the agent's process tree still holds the folder it ran in.
 vi.mock('node:fs/promises', async (original) => ({
   ...await original<typeof import('node:fs/promises')>(),
-  rm: vi.fn(async () => { throw Object.assign(new Error("EBUSY: resource busy or locked, rmdir 'antumi-quick-x'"), { code: 'EBUSY' }) })
+  rm: vi.fn(async () => { throw Object.assign(new Error("EBUSY: resource busy or locked, rmdir 'tutulab-quick-x'"), { code: 'EBUSY' }) })
 }))
 vi.mock('./driver-quick', () => ({ runDriverQuick: vi.fn(async () => ({ text: 'from the driver', model: 'gemini-3.8-flash', failed: false })) }))
 

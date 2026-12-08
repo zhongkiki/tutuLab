@@ -1,4 +1,4 @@
-import type { ConversationSearchMessage } from '@antumi/protocol'
+import type { ConversationSearchMessage } from '@tutulab/protocol'
 
 const BEFORE = 20
 const AFTER = 60

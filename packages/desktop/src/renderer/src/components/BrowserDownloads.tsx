@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { BrowserDownload } from '@antumi/protocol'
+import type { BrowserDownload } from '@tutulab/protocol'
 import { perform, useCore } from '../core-store'
 import { t } from '../i18n'
 import { Popover } from './Popover'

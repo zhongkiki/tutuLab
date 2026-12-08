@@ -1,6 +1,6 @@
 import { lstat, realpath } from 'node:fs/promises'
 import path from 'node:path'
-import { MAX_AGENT_PREVIEW_BYTES, PREVIEW_EXTENSIONS } from '@antumi/protocol'
+import { MAX_AGENT_PREVIEW_BYTES, PREVIEW_EXTENSIONS } from '@tutulab/protocol'
 import { projectLocation } from './conversation-files'
 import { previewFile, type PreviewRoot } from './preview-files'
 import { Rejection } from './rejection'

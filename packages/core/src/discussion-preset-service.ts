@@ -4,7 +4,7 @@ import {
   DiscussionPresetFields,
   type Discussion,
   type DiscussionPreset
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import type { DiscussionPresetStore } from './discussion-preset-store'
 import { Rejection } from './rejection'
 

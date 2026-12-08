@@ -1,5 +1,5 @@
 import { localized, t } from './i18n'
-import { DEFAULT_DISCUSSION_REVISIONS, DEFAULT_DISCUSSION_ROUNDS, type DiscussionFormat } from '@antumi/protocol'
+import { DEFAULT_DISCUSSION_REVISIONS, DEFAULT_DISCUSSION_ROUNDS, type DiscussionFormat } from '@tutulab/protocol'
 
 // How a new group chat goes, as the page offers it: auto, which takes the format what was written
 // asks for, or one the user picked. Review and research need feature discussion-formats.

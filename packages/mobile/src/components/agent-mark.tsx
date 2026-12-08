@@ -1,5 +1,5 @@
 import Svg, { Defs, LinearGradient, Path, Stop, SvgXml } from 'react-native-svg'
-import type { AgentKind } from '@antumi/protocol'
+import type { AgentKind } from '@tutulab/protocol'
 import { AGENT_BRAND_ARTWORK } from './agent-brand-artwork'
 
 // The desktop's marks and brand artwork, with simplified traced outlines for CodeArts.

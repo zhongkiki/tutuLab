@@ -1,4 +1,4 @@
-import { conversationAsking, conversationWaiting, conversationWorking, handedOutItems, type AgentCall, type AgentWork, type Channel, type Conversation, type Routine, type ScheduledRun, type SquadCall, type Task, type TaskCall } from '@antumi/protocol'
+import { conversationAsking, conversationWaiting, conversationWorking, handedOutItems, type AgentCall, type AgentWork, type Channel, type Conversation, type Routine, type ScheduledRun, type SquadCall, type Task, type TaskCall } from '@tutulab/protocol'
 
 const MAX_TASKS = 100
 const RUNS_PER_ROUTINE = 5

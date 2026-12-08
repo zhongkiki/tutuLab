@@ -1,5 +1,5 @@
 // From the repository root: node packages/desktop/scripts/smoke-chat-edit.mjs
-// Use ANTUMI_CHROMIUM for a locally installed Chromium or Chrome executable.
+// Use TUTULAB_CHROMIUM for a locally installed Chromium or Chrome executable.
 // Use --uploads, --drafts, --commands, --resume-commands, --quotes or --interrupt to run one group.
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
@@ -24,12 +24,12 @@ const server = await createServer({
 let browser
 try {
   await server.listen()
-  browser = await chromium.launch({ executablePath: process.env.ANTUMI_CHROMIUM, headless: true })
+  browser = await chromium.launch({ executablePath: process.env.TUTULAB_CHROMIUM, headless: true })
   console.log('Chromium ' + browser.version() + ' | real ConversationChat/TaskChat, ChatComposer and browser storage | scripted core RPC')
   const image = (key) => key.repeat(64) + '.png'
   const snapshots = (page) => page.evaluate(() => window.trace)
   const calls = async (page, method) => (await snapshots(page)).filter((call) => call.method === method).map((call) => call.params)
-  const ordinaryDraft = (page) => page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('antumi.composer-drafts') ?? '{}'))[0])
+  const ordinaryDraft = (page) => page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('tutulab.composer-drafts') ?? '{}'))[0])
   const open = async (context, query) => {
     const page = await context.newPage()
     page.on('pageerror', (error) => console.error(error))
@@ -120,7 +120,7 @@ try {
         element.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: data }))
       }
     }, { upload, longPaste })
-    const method = upload === 'remote-file' ? 'antumi:put-dropped' : 'attachments.commitText'
+    const method = upload === 'remote-file' ? 'tutulab:put-dropped' : 'attachments.commitText'
     await page.waitForFunction((name) => window.trace.some((call) => call.method === name), method)
     if (upload === 'remote-file') {
       assert.deepEqual(await calls(page, method), [{ path: 'C:/fixture/remote.txt' }])

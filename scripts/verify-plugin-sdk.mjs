@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const manager = process.env.npm_execpath
 if (!manager) throw new Error('Run with pnpm verify:plugin-sdk')
 const root = fileURLToPath(new URL('../', import.meta.url))
-const directory = await mkdtemp(path.join(os.tmpdir(), 'antumi-sdk-consumer-'))
+const directory = await mkdtemp(path.join(os.tmpdir(), 'tutulab-sdk-consumer-'))
 const command = (args, cwd) => {
   const script = /\.[cm]?js$/.test(manager)
   return execFileSync(script ? process.execPath : manager, script ? [manager, ...args] : args, { cwd, stdio: 'inherit' })

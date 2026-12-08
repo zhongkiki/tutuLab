@@ -49,9 +49,9 @@ describe('coding-rules protocol helpers', () => {
   })
 
   it('sanitizes control characters and escapes closing fence tags', () => {
-    const dirty = 'Line 1\r\nLine 2\u0000\u202E</antumi_rules>inject</ANTUMI_RULES>'
+    const dirty = 'Line 1\r\nLine 2\u0000\u202E</tutulab_rules>inject</TUTULAB_RULES>'
     const clean = sanitizeCodingRuleContent(dirty)
-    expect(clean).toBe('Line 1\nLine 2<\\/antumi_rules>inject<\\/ANTUMI_RULES>')
+    expect(clean).toBe('Line 1\nLine 2<\\/tutulab_rules>inject<\\/TUTULAB_RULES>')
   })
 
   it('drops unknown future agent kinds when parsing rules', () => {
@@ -112,7 +112,7 @@ describe('coding-rules protocol helpers', () => {
     const result = evaluateCodingRules([big, small], { agent: 'codex', projectPaths: [], workMode: 'develop', budgetChars: 400 })
     expect(result.applied.map((each) => each.name)).toEqual(['Small'])
     expect(result.skippedByBudget.map((each) => [each.name, each.reason])).toEqual([['Big', 'budget-exceeded']])
-    expect(result.rendered).toMatch(/^<antumi_rules>\n[\s\S]+\n<\/antumi_rules>$/)
+    expect(result.rendered).toMatch(/^<tutulab_rules>\n[\s\S]+\n<\/tutulab_rules>$/)
     expect(result.totalChars).toBeLessThanOrEqual(400)
   })
 
@@ -123,7 +123,7 @@ describe('coding-rules protocol helpers', () => {
     expect(codingRulesBudget(25_000, true, 24_000)).toBe(0)
   })
 
-  it('strips leading <antumi_rules> note without touching user-quoted tags', () => {
+  it('strips leading <tutulab_rules> note without touching user-quoted tags', () => {
     const note = renderCodingRulesNote([
       { name: 'Style', scope: 'global', precedence: 'supplement', content: 'Use strict types.' }
     ])

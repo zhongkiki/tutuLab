@@ -1,6 +1,6 @@
 import { SupportActions } from './ContactAuthor'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { RpcError, type SourceComment, type SourceIssue, type SourceIssuePreview } from '@antumi/protocol'
+import { RpcError, type SourceComment, type SourceIssue, type SourceIssuePreview } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { t } from '../i18n'
@@ -31,7 +31,7 @@ function IssueComments({ provider, instance, issueKey }: { provider: string; ins
     setBusy(true)
     setFailure(null)
     try {
-      if (!rpc) throw new Error(t('coreStore.notConnectedToAntumiCore'))
+      if (!rpc) throw new Error(t('coreStore.notConnectedToTutuLabCore'))
       const page = await rpc.call('sources.issueComments', { provider, instance, key: issueKey, options: { checkpoint: { createdAt: 0, ids: [] }, continuation: next } })
       if (current !== generation.current) return
       setComments((previous) => [...new Map([...previous, ...page.comments].map((comment) => [comment.id, comment])).values()])
@@ -119,7 +119,7 @@ export function InboxIssueDetail({ provider, instance, name, issue, modal, panel
     setViewing(null)
     const load = async () => {
       try {
-        if (!rpc) throw new Error(t('coreStore.notConnectedToAntumiCore'))
+        if (!rpc) throw new Error(t('coreStore.notConnectedToTutuLabCore'))
         const result = await rpc.call('sources.issue', { provider, instance, key: issue.key })
         if (current) setPreview(result)
       } catch (error) {

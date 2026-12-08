@@ -1,4 +1,4 @@
-import type { ModelProvider, ModelProviderModels, ProviderModel, ProviderWire } from '@antumi/protocol'
+import type { ModelProvider, ModelProviderModels, ProviderModel, ProviderWire } from '@tutulab/protocol'
 import { fetchWithAgentProxy } from './agent-proxy'
 import { anthropicBaseUrl, geminiApiBase, geminiRequestHeaders, failureText, limitedProviderText, trimmed, withProviderHeaders } from './provider-request'
 

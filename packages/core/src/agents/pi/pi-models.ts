@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { ChatModel, ProviderModel } from '@antumi/protocol'
+import type { ChatModel, ProviderModel } from '@tutulab/protocol'
 import { providerChatModels, type ProviderLaunch } from '../../provider-launch'
 
 // A model as Pi lists it (get_available_models, get_state, set_model): its provider and id name it.
@@ -18,7 +18,7 @@ export type PiModel = z.infer<typeof PiModel>
 const THINKING_LEVELS = ['off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'] as const
 const OPTIONAL_LEVELS: ReadonlySet<string> = new Set(['xhigh', 'max'])
 
-// Antumi names a Pi model provider/id, the selector Pi itself takes.
+// tutuLab names a Pi model provider/id, the selector Pi itself takes.
 export const piModelId = (model: Pick<PiModel, 'provider' | 'id'>) => `${model.provider}/${model.id}`
 
 export function parsePiModelId(value: string): { provider: string; modelId: string } | null {
@@ -42,9 +42,9 @@ export function piModels(models: readonly PiModel[], current: string | null): Ch
   })
 }
 
-// A model provider as Pi registers one (registerProvider): named for Antumi, so it never clashes
+// A model provider as Pi registers one (registerProvider): named for tutuLab, so it never clashes
 // with one the user configured, and its models as Pi takes them.
-export const piProviderName = (provider: Pick<ProviderLaunch, 'providerId'>) => `antumi-${provider.providerId}`
+export const piProviderName = (provider: Pick<ProviderLaunch, 'providerId'>) => `tutulab-${provider.providerId}`
 
 // A provider's effort levels that Pi has; Pi offers a model exactly these, mapped to themselves.
 const piLevels = (model: ProviderModel) => model.efforts.filter((effort) => THINKING_LEVELS.some((level) => level === effort))
@@ -57,7 +57,7 @@ export function piProviderModels(provider: Pick<ProviderLaunch, 'providerId' | '
 }
 
 // The models as registerProvider takes them. Pi needs a context window and an output limit; where
-// the provider gives none, ones every coding model takes. It reports no prices: Antumi keeps none.
+// the provider gives none, ones every coding model takes. It reports no prices: tutuLab keeps none.
 export function piProviderEntries(provider: Pick<ProviderLaunch, 'models'>): PiProviderModel[] {
   return provider.models.map((model) => {
     const levels = piLevels(model)

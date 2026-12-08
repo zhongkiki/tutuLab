@@ -15,8 +15,8 @@ describe('ConversationStore.idleSince', () => {
   let store: ConversationStore
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-auto-archive-'))
-    const db = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-auto-archive-'))
+    const db = path.join(root, 'tutulab.db')
     clock = 0
     tasks = new TaskStore(db)
     store = new ConversationStore(db, () => clock)

@@ -4,12 +4,12 @@ import type { SandboxExecutionPolicy } from '@deepseek-ai/dsh-sandbox'
 import type {} from '@deepseek-ai/dsh-sandbox-policy'
 import { operationPolicy, runtimeConfig } from './policy'
 
-export default class AntumiFileSystem extends SandboxedFileSystem {
-  private readonly antumi = runtimeConfig()
+export default class TutuLabFileSystem extends SandboxedFileSystem {
+  private readonly tutulab = runtimeConfig()
 
   private async policy(target: FsTarget, policy?: SandboxExecutionPolicy): Promise<SandboxExecutionPolicy> {
     const current = await this.resolve(this.processPath(target))
-    return operationPolicy(policy ?? this.ctx.sandboxPolicy.resolve(), this.processPath(current), this.antumi)
+    return operationPolicy(policy ?? this.ctx.sandboxPolicy.resolve(), this.processPath(current), this.tutulab)
   }
 
   override async writeText(target: FsTarget, content: string, expected?: FsWriteIntent, signal?: AbortSignal, policy?: SandboxExecutionPolicy) {
@@ -32,7 +32,7 @@ export default class AntumiFileSystem extends SandboxedFileSystem {
   override async moveFile(source: FsTarget, destination: FsTarget, options: Parameters<SandboxedFileSystem['moveFile']>[2], signal?: AbortSignal, policy?: SandboxExecutionPolicy) {
     const from = await this.policy(source, policy)
     const to = await this.policy(destination, policy)
-    if (from.workspaceRoot !== to.workspaceRoot) throw new Error('Antumi: move files within one project at a time')
+    if (from.workspaceRoot !== to.workspaceRoot) throw new Error('tutuLab: move files within one project at a time')
     return super.moveFile(source, destination, options, signal, to)
   }
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PluginInfo } from '@antumi/protocol'
+import { PluginInfo } from '@tutulab/protocol'
 import { availablePluginPages, findPluginPage, keptPluginPages, nextPluginPageExpiry, PLUGIN_PAGE_KEEP_MS, pluginPageLabel, pluginPageStateKey } from './plugin-pages'
 
 const plugin = (id: string, enabled: boolean, pages: string[]) => PluginInfo.parse({

@@ -8,8 +8,8 @@ import { z } from 'zod'
 import {
   CORE_FEATURES, MANAGEMENT_EDIT_TOOLS, MANAGEMENT_READ_TOOLS, MANAGEMENT_TOOLS, SquadRun, Task, createRpcClient, rpcSchemas,
   type Conversation, type RpcConnection, type SkillRepo
-} from '@antumi/protocol'
-import { antumiReadTools } from './agent-command'
+} from '@tutulab/protocol'
+import { tutulabReadTools } from './agent-command'
 import { AgentProfileService } from './agent-profile-service'
 import { AgentProfileStore } from './agent-profile-store'
 import { AttachmentStore } from './attachment-store'
@@ -37,7 +37,7 @@ const team = {
 const command = { name: 'review', description: 'Review changes', prompt: 'Review $ARGUMENTS', projectPath: null }
 const routine = { title: 'Daily review', schedule: { kind: 'daily', time: '09:00' }, target: { kind: 'new', agent: 'claude', projectPaths: [], text: 'Review changes' } }
 
-describe('Antumi management MCP', () => {
+describe('tutuLab management MCP', () => {
   let root: string
   let tasks: TaskStore
   let conversationStore: ConversationStore
@@ -63,8 +63,8 @@ describe('Antumi management MCP', () => {
   const output = (result: { content: Array<{ text: string }> }) => result.content.map((part) => part.text).join('')
 
   beforeEach(async () => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-mcp-management-'))
-    const file = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-mcp-management-'))
+    const file = path.join(root, 'tutulab.db')
     tasks = new TaskStore(file)
     conversationStore = new ConversationStore(file)
     projects = new ProjectRegistry(file)
@@ -159,7 +159,7 @@ describe('Antumi management MCP', () => {
     expect(listed?.result).toMatchObject({ tools: expect.arrayContaining(Object.values(MANAGEMENT_TOOLS).map((name) => expect.objectContaining({ name }))) })
     for (const entry of tools) {
       const readOnly = MANAGEMENT_READ_TOOLS.includes(entry.spec.name)
-      expect(antumiReadTools(true).includes(entry.spec.name)).toBe(readOnly)
+      expect(tutulabReadTools(true).includes(entry.spec.name)).toBe(readOnly)
       expect(entry.spec.annotations.readOnlyHint).toBe(readOnly)
       const edit = MANAGEMENT_EDIT_TOOLS.includes(entry.spec.name)
       expect(entry.spec.annotations.idempotentHint).toBe(readOnly || edit || entry.spec.name === MANAGEMENT_TOOLS.skillSetActivation)

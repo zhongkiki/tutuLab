@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { danmakuPersonaKey, type DanmakuCorpusEntry } from '@antumi/protocol'
+import { danmakuPersonaKey, type DanmakuCorpusEntry } from '@tutulab/protocol'
 import type { DanmakuActivity } from './danmaku-events'
 import { fillDanmakuLine, LocalDanmakuBank } from './danmaku-local'
 

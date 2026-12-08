@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { AgentCall, AgentProfile, Conversation, type AgentMemory, type ConversationMessage } from '@antumi/protocol'
+import { AgentCall, AgentProfile, Conversation, type AgentMemory, type ConversationMessage } from '@tutulab/protocol'
 import { AgentMemoryReviews, CALL_FEEDBACK_MESSAGES, CALL_FEEDBACK_MS, REVIEW_BATCH, REVIEW_QUIET_MS, parseProposals, reviewPrompt, type ReviewDeps } from './agent-memory-review'
 import type { ReviewBasis, ReviewProposal } from './agent-memory-service'
 import { Rejection } from './rejection'

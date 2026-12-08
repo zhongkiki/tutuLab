@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { createRpcClient, type Bookmark, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type Bookmark, type RpcConnection } from '@tutulab/protocol'
 import { bookmarkToolsOverCore } from './mcp-bookmark-tools'
 import { createMcpHandler } from './mcp-server'
 

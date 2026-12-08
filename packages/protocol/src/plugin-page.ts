@@ -5,7 +5,7 @@ import { PluginPageMethod } from './plugin'
 // What a plugin's page and the desktop framing it say to each other over postMessage. The page is
 // the plugin's own code in a sandboxed frame: it reaches nothing but this bridge, and every message
 // carries the token the desktop gave the frame in its URL fragment.
-export const PLUGIN_PAGE_SCHEME = 'antumi-plugin'
+export const PLUGIN_PAGE_SCHEME = 'tutulab-plugin'
 export const MAX_PLUGIN_PAGE_STATE = 32 * 1024
 // Room for a picture a page hands its backend to upload, compressed to a few megabytes first.
 export const MAX_PLUGIN_PAGE_PARAMS = 3 * 1024 * 1024

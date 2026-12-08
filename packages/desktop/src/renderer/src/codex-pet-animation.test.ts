@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { PetPose, type CodexPetGrid } from '@antumi/protocol'
+import { PetPose, type CodexPetGrid } from '@tutulab/protocol'
 import { CODEX_ANIMATIONS, codexAnimationFrame, resolveCodexAnimationPlan, resolveCodexLookFrame } from './codex-pet-animation'
 
 const v1: CodexPetGrid = { columns: 8, rows: 9, frameWidth: 192, frameHeight: 208, spriteVersion: 1 }
@@ -39,7 +39,7 @@ describe('Codex Pet animation specification', () => {
     expect(resolveCodexLookFrame(0, -0.25)).toEqual({ row: 10, col: 0 })
     expect(resolveCodexLookFrame(NaN, 1)).toBeNull()
   })
-  it('maps every Antumi pose and preserves static and slow poses', () => {
+  it('maps every tutuLab pose and preserves static and slow poses', () => {
     const rows = [0, 6, 7, 8, 5, 3, 4, 0, 0, 4, 0, 1]
     for (const [index, pose] of PetPose.options.entries()) expect(resolveCodexAnimationPlan({ ...defaults, pose }).row).toBe(rows[index])
     expect(resolveCodexAnimationPlan({ ...defaults, pose: 'sit' }).speed).toBe(0.75)

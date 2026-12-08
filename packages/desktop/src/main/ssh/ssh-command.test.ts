@@ -89,10 +89,10 @@ describe('remoteCommand', () => {
 
 describe('sshArgs', () => {
   it('never prompts, ignores what the config sets for a login, and shares connections where it can', () => {
-    const { host } = fakeHost('/home/me/.antumi/ssh', () => ({ code: 0 }))
+    const { host } = fakeHost('/home/me/.tutulab/ssh', () => ({ code: 0 }))
     const args = sshArgs(host, 'dev@box', 'cmd')
     expect(args.slice(-3)).toEqual(['--', 'dev@box', 'cmd'])
-    for (const option of ['BatchMode=yes', 'RemoteCommand=none', 'ClearAllForwardings=yes', 'RequestTTY=no', 'ControlMaster=auto', 'ControlPath=/home/me/.antumi/ssh/%C']) expect(args).toContain(option)
+    for (const option of ['BatchMode=yes', 'RemoteCommand=none', 'ClearAllForwardings=yes', 'RequestTTY=no', 'ControlMaster=auto', 'ControlPath=/home/me/.tutulab/ssh/%C']) expect(args).toContain(option)
     expect(args[0]).toBe('-T')
     expect(sshArgs({ ...host, controlDir: null }, 'box', 'cmd').some((arg) => arg.startsWith('Control'))).toBe(false)
   })

@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StateCreator } from 'zustand'
-import type { AgentAccount, AgentKind, Environment, EnvironmentCheck } from '@antumi/protocol'
+import type { AgentAccount, AgentKind, Environment, EnvironmentCheck } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { AgentAccountSettings } from './AgentAccountSettings'
 

@@ -22,7 +22,7 @@ describe('readObsidianVaults', () => {
     : { platform: 'linux' as const, homedir: home, env: { XDG_CONFIG_HOME: home } }
 
   beforeEach(() => {
-    home = mkdtempSync(path.join(os.tmpdir(), 'antumi-obsidian-'))
+    home = mkdtempSync(path.join(os.tmpdir(), 'tutulab-obsidian-'))
     mkdirSync(path.dirname(registry()), { recursive: true })
   })
 

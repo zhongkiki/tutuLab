@@ -1,6 +1,6 @@
 import { localized, t, tr } from '../i18n'
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react'
-import type { BrowserTab, BrowserViewport } from '@antumi/protocol'
+import type { BrowserTab, BrowserViewport } from '@tutulab/protocol'
 import { openUserBrowserTab, selectBrowserTab, useConversationAgents, useConversationNames } from '../browser-state'
 import { perform, useCore } from '../core-store'
 import { canShowNativeBrowser, onBrowserFocused, reportBrowserBounds, showNativeBrowserTab } from '../desktop-bridge'
@@ -165,7 +165,7 @@ function NativeStage({ tab }: { tab: BrowserTab }) {
   }, [held])
   return (
     <div ref={stage} className="browser-stage" data-held={held ? '' : undefined}>
-      {!canShowNativeBrowser() && <span className="browser-stage-note">{t('BrowserPanel.pagesAreDisplayedInTheAntumiApp')}</span>}
+      {!canShowNativeBrowser() && <span className="browser-stage-note">{t('BrowserPanel.pagesAreDisplayedInTheTutuLabApp')}</span>}
       {held && frame && <div className="browser-stage-frame" style={{ width: frame.width, height: frame.height }} />}
     </div>
   )
@@ -225,7 +225,7 @@ export function BrowserPanel({ scope, tabs, selectedId }: BrowserPanelTabs) {
   if (status && status.state !== 'ready' && tabs.length === 0) {
     return (
       <div className="browser-empty">
-        {status.state === 'app-closed' && <p>{status.message ?? t('BrowserPanel.theBrowserRunsInTheAntumiAppCore')}</p>}
+        {status.state === 'app-closed' && <p>{status.message ?? t('BrowserPanel.theBrowserRunsInTheTutuLabAppCore')}</p>}
         {status.state === 'starting' && <p>{tr('BrowserPanel.isConnectingToTheBrowser', { value1: <Spinner label={t('BrowserPanel.connecting')} /> })}</p>}
         {status.state === 'error' && <p className="browser-error">{tr('BrowserPanel.browserError', { value1: status.message ?? t('BrowserPanel.unknownError') })}</p>}
       </div>

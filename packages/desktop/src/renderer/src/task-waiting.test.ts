@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Task } from '@antumi/protocol'
+import type { Task } from '@tutulab/protocol'
 import { waitingOn } from './task-waiting'
 
 const task = (id: string, patch: Partial<Task> = {}): Task => ({

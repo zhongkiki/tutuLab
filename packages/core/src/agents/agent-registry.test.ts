@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AGENT_KINDS, agentDescriptor } from '@antumi/protocol'
+import { AGENT_KINDS, agentDescriptor } from '@tutulab/protocol'
 import { adapterOf, checkAdapter } from '.'
 
 describe('agent registry', () => {
@@ -28,9 +28,9 @@ describe('agent registry', () => {
     if (descriptor.legacyBackend !== undefined) expect(backends).toContain(descriptor.legacyBackend)
     // A client is told whether the agent takes a skills bundle only where its command gives one,
     // on its command line or in its environment.
-    const launch = { providerSessionId: null, resume: false, handoffPath: null, extraProjects: [], skills: { dir: '/antumi/skills/bundles/abc' } }
+    const launch = { providerSessionId: null, resume: false, handoffPath: null, extraProjects: [], skills: { dir: '/tutulab/skills/bundles/abc' } }
     const command = adapter.command(launch)
-    expect([...command.args, ...Object.values(command.env ?? {})].some((value) => value.replace(/\\+/g, '/').includes('/antumi/skills/bundles/abc'))).toBe(descriptor.capabilities.skills)
+    expect([...command.args, ...Object.values(command.env ?? {})].some((value) => value.replace(/\\+/g, '/').includes('/tutulab/skills/bundles/abc'))).toBe(descriptor.capabilities.skills)
   })
 
   it.each(AGENT_KINDS)('gives %s a driver for every turn hook it declares', (kind) => {

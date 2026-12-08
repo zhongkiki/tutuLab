@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useContext, useState } from 'react'
-import { isPreviewImage, previewLayout, previewRequest, type ChatImage, type ChatItem } from '@antumi/protocol'
+import { isPreviewImage, previewLayout, previewRequest, type ChatImage, type ChatItem } from '@tutulab/protocol'
 import { openFileInBrowser } from '../browser-state'
 import { useBrowserSupported } from '../core-store'
 import { canRevealFile, revealFile } from '../desktop-bridge'
@@ -55,7 +55,7 @@ export function ChatPreviewCard({ conversationId, item }: { conversationId: stri
 }
 
 // A file the agent asked to show, rendered where it asked. A page or an SVG is a frame that is a
-// page of its own, with no way to the app around it or to the network (main's antumi-preview
+// page of its own, with no way to the app around it or to the network (main's tutulab-preview
 // protocol sets the policy), following the app's light or dark scheme; a picture is an image. It
 // reads the file as it stands now, so a later edit shows on refresh.
 function SinglePreview({ conversationId, item, path, title, stored }: { conversationId: string; item: ToolItem; path: string; title: string | null; stored: ChatImage | null }) {

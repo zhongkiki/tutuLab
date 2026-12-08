@@ -29,7 +29,7 @@ export function updateErrorText(error: string): string {
   return ERROR_TEXT[error]?.() ?? error
 }
 
-const isMac = () => window.antumi?.platform === 'darwin'
+const isMac = () => window.tutulab?.platform === 'darwin'
 
 // What kept the update from installing, each named as the app shows it, with what to do about it.
 function InstallBlockers({ blockers }: { blockers: UpdateState['blockers'] }) {
@@ -50,7 +50,7 @@ function InstallBlockers({ blockers }: { blockers: UpdateState['blockers'] }) {
   const stopAndInstall = async () => {
     const list = rows.map(({ label }) => `• ${label}`).join('\n')
     if (await askConfirm({ message: t('AppUpdate.confirmStop', { list }), confirm: t('AppUpdate.stopAndInstall'), danger: true })) {
-      await window.antumi?.installUpdate?.(rows.map(({ sessionId }) => sessionId))
+      await window.tutulab?.installUpdate?.(rows.map(({ sessionId }) => sessionId))
     }
   }
   return <>
@@ -63,7 +63,7 @@ function InstallBlockers({ blockers }: { blockers: UpdateState['blockers'] }) {
         </> : conversation && <button type="button" className="button" onClick={() => selectConversation(conversation.id)}>{t('AppUpdate.open')}</button>}
       </li>)}
     </ul>
-    {window.antumi?.platform === 'win32' && <button type="button" className="button danger" onClick={() => void stopAndInstall()}>{t('AppUpdate.stopAndInstall')}</button>}
+    {window.tutulab?.platform === 'win32' && <button type="button" className="button danger" onClick={() => void stopAndInstall()}>{t('AppUpdate.stopAndInstall')}</button>}
   </>
 }
 
@@ -150,7 +150,7 @@ export function UpdateSettings() {
       <SettingsRow
         label={t('AppUpdate.automatic')}
         description={t('AppUpdate.automaticDescription')}
-        control={(labelId) => <Toggle labelId={labelId} checked={state.automatic} disabled={savingAutomatic || state.status === 'installing' || !window.antumi?.setUpdateAutomatic} onChange={(value) => void changeAutomatic(value)} />}
+        control={(labelId) => <Toggle labelId={labelId} checked={state.automatic} disabled={savingAutomatic || state.status === 'installing' || !window.tutulab?.setUpdateAutomatic} onChange={(value) => void changeAutomatic(value)} />}
       />
       {automaticError && <p className="update-error" role="alert">{t('AppUpdate.automaticSaveFailed')}<SupportActions error={t('AppUpdate.automaticSaveFailed')} /></p>}
       <SettingsRow

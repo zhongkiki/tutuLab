@@ -1,4 +1,4 @@
-import type { ModelProvider, ModelProviderProbe, ProviderEndpoint } from '@antumi/protocol'
+import type { ModelProvider, ModelProviderProbe, ProviderEndpoint } from '@tutulab/protocol'
 
 type ModelProviderCheck = ModelProviderProbe['checks'][number]
 const REFUSED = new Set([401, 403, 429])

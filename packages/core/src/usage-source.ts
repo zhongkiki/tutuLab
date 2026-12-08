@@ -1,5 +1,5 @@
 import { fetchWithAgentProxy } from './agent-proxy'
-import type { AgentKind, ResetCreditOutcome, ResetCredits, UsageSubscription, UsageWallet, UsageWindow } from '@antumi/protocol'
+import type { AgentKind, ResetCreditOutcome, ResetCredits, UsageSubscription, UsageWallet, UsageWindow } from '@tutulab/protocol'
 
 // What a source is told of the account whose reading it makes: the site it signed in at, and whether
 // it is signed in at all (what the account store already knows, without reading its credentials).
@@ -72,7 +72,7 @@ export async function fetchUsageJson(url: string, headers: Record<string, string
   } catch (error) {
     throw new UsageFetchError('request-failed', error instanceof Error ? error.message : String(error))
   }
-  // Access tokens expire between agent runs; the agent's own CLI refreshes them, Antumi never writes credentials.
+  // Access tokens expire between agent runs; the agent's own CLI refreshes them, tutuLab never writes credentials.
   if (response.status === 401 || response.status === 403) {
     throw new UsageFetchError('auth-expired', `${url} answered ${response.status}`)
   }

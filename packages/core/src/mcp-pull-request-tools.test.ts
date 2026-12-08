@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { Conversation, PULL_REQUEST_TOOLS, createRpcClient, type AgentPullRequestRun, type PullRequestLink, type RpcConnection } from '@antumi/protocol'
+import { Conversation, PULL_REQUEST_TOOLS, createRpcClient, type AgentPullRequestRun, type PullRequestLink, type RpcConnection } from '@tutulab/protocol'
 import { describeLink, pullRequestToolsOverCore } from './mcp-pull-request-tools'
 
 const CONVERSATION = '00000000-0000-4000-8000-000000000001'
 const Frame = z.object({ id: z.number(), method: z.string(), params: z.unknown() })
 
 const link: PullRequestLink = {
-  taskId: 'task', repoPath: '/repo', repo: { host: 'github', owner: 'o', name: 'r' }, number: 7, url: 'https://github.com/o/r/pull/7', headBranch: 'antumi/abc', base: 'main', problem: null, fetchedAt: 1, refreshing: false,
+  taskId: 'task', repoPath: '/repo', repo: { host: 'github', owner: 'o', name: 'r' }, number: 7, url: 'https://github.com/o/r/pull/7', headBranch: 'tutulab/abc', base: 'main', problem: null, fetchedAt: 1, refreshing: false,
   status: { state: 'open', draft: false, title: 'T', headSha: 'a'.repeat(40), base: 'main', mergeable: 'conflicting', mergedAt: null, updatedAt: 0,
     checks: [{ id: 'run:1', name: 'test', state: 'failure', url: 'https://ci/1', completedAt: null }],
     reviews: [{ id: 'review:1', author: 'ann', state: 'changes_requested', body: 'Needs tests\nmore', submittedAt: 0 }],
@@ -36,7 +36,7 @@ function tools(answers: { taskId?: string | null; run?: AgentPullRequestRun; lin
 }
 
 describe('pull request MCP tools', () => {
-  it('asks the user through Antumi, not through the agent: neither tool reads as reaching the outside world', () => {
+  it('asks the user through tutuLab, not through the agent: neither tool reads as reaching the outside world', () => {
     const { status, create } = tools()
     expect(status.spec).toMatchObject({ name: PULL_REQUEST_TOOLS.status, annotations: { readOnlyHint: true, openWorldHint: false } })
     expect(create.spec).toMatchObject({ name: PULL_REQUEST_TOOLS.create, annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false } })

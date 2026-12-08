@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { ChannelFields, type ChannelTaskFeedback, type SourceReport, type Task, type TaskChannelSource, type TaskStatus } from '@antumi/protocol'
+import { ChannelFields, type ChannelTaskFeedback, type SourceReport, type Task, type TaskChannelSource, type TaskStatus } from '@tutulab/protocol'
 import { ChannelStore, type StoredChannel } from './channel-store'
 import { ChannelTaskCards, type CardClick, type CardOut } from './channel-task-cards'
 import { ChannelTaskReports, type ReportPost } from './channel-task-reports'
@@ -88,8 +88,8 @@ describe('task cards', () => {
   }
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-task-cards-'))
-    const database = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-task-cards-'))
+    const database = path.join(root, 'tutulab.db')
     tasks = new TaskStore(database)
     store = new ChannelStore(database)
     store.saveChannel(channel())
@@ -233,7 +233,7 @@ describe('task cards', () => {
     expect(cards.feedback(task.id).map((each) => [each.author, each.usedAt !== null])).toEqual([['ou_asker', true], ['ou_owner', true]])
   })
 
-  it('goes on with the asker\'s reason from Antumi too', async () => {
+  it('goes on with the asker\'s reason from tutuLab too', async () => {
     const task = await collected()
     await handIn(task)
     await press('review', '退回', 'ou_asker', { reason: '按钮颜色不对' })
@@ -255,7 +255,7 @@ describe('task cards', () => {
     store.saveChannel(channel({ taskCards: { start: false, review: null } }))
     const task = await collected()
     expect([...buttons(sends[0]?.content).keys()]).toEqual(['不做'])
-    expect(JSON.stringify(sends[0]?.content)).toContain('请主人在 Antumi 里开始。')
+    expect(JSON.stringify(sends[0]?.content)).toContain('请主人在 tutuLab 里开始。')
     move(task.id, 'running')
     await settle()
     move(task.id, 'review')
@@ -269,10 +269,10 @@ describe('task cards', () => {
     expect(await press('task', '开始执行', 'ou_owner', {}, { tenant: 'T2' })).toMatchObject({ kind: 'error', text: '不能处理其他组织的操作。' })
     expect(await cards.click({ channelId: CHANNEL, eventKey: 'card:x', tenant: 'T1', user: 'ou_owner', place: 'oc_1', messageId: 'om_card', token: 'made-up', form: {} })).toMatchObject({ kind: 'error', text: '这个按钮已失效。' })
     now += 31 * DAY
-    expect(await press('task', '开始执行', 'ou_owner')).toMatchObject({ kind: 'error', text: '按钮已过期，请在 Antumi 里处理。' })
+    expect(await press('task', '开始执行', 'ou_owner')).toMatchObject({ kind: 'error', text: '按钮已过期，请在 tutuLab 里处理。' })
     now -= 31 * DAY
     store.saveChannel(channel({ taskCards: null }))
-    expect(await press('task', '开始执行', 'ou_owner')).toMatchObject({ kind: 'error', text: '主人已关闭卡片操作，请在 Antumi 里处理。' })
+    expect(await press('task', '开始执行', 'ou_owner')).toMatchObject({ kind: 'error', text: '主人已关闭卡片操作，请在 tutuLab 里处理。' })
     store.saveChannel(channel({ enabled: false }))
     expect(await press('task', '开始执行', 'ou_owner')).toMatchObject({ kind: 'error' })
     expect(calls).toEqual([])

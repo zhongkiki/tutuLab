@@ -1,6 +1,6 @@
 import { requireOptionalNativeModule, type NativeModule } from 'expo'
 import { PermissionsAndroid, Platform } from 'react-native'
-import type { ConversationAlert, WorkFailureNotice } from '@antumi/protocol'
+import type { ConversationAlert, WorkFailureNotice } from '@tutulab/protocol'
 import type { ConversationNoticeTarget, NotificationTarget, TaskReviewTarget } from './conversation-notifications'
 import { t } from './i18n'
 
@@ -13,7 +13,7 @@ type Events = {
   network: (event: NetworkSnapshot) => void
 }
 
-declare class AntumiAndroidModule extends NativeModule<Events> {
+declare class TutuLabAndroidModule extends NativeModule<Events> {
   scheduleTimer(id: number, delay: number): void
   cancelTimer(id: number): void
   startConnection(owner: number, channel: string, title: string, body: string): Promise<boolean>
@@ -37,7 +37,7 @@ declare class AntumiAndroidModule extends NativeModule<Events> {
   networkAvailable(): Promise<NetworkSnapshot>
 }
 
-const native = Platform.OS === 'android' ? requireOptionalNativeModule<AntumiAndroidModule>('AntumiAndroid') : null
+const native = Platform.OS === 'android' ? requireOptionalNativeModule<TutuLabAndroidModule>('TutuLabAndroid') : null
 export const installApk = native?.installUpdate?.bind(native)
 const timers = new Map<number, () => void>()
 let nextTimer = 0

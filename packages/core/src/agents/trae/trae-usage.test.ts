@@ -266,7 +266,7 @@ const hasKey = (env: NodeJS.ProcessEnv, name: string) => Object.keys(env).some((
 describe('readTraeUsage over the app server', () => {
   let root: string
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-trae-usage-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-trae-usage-'))
     delete process.env.TRAECLI_LOGIN_URL
     delete process.env.TRAECLI_ACCOUNT_API_HOST
   })
@@ -277,7 +277,7 @@ describe('readTraeUsage over the app server', () => {
 
   it('initializes, reads the account’s rate limits, and stops the process', async () => {
     const server = answering()
-    // A server request and a notification in between are its own traffic, not answers to Antumi.
+    // A server request and a notification in between are its own traffic, not answers to tutuLab.
     server.push('{"id":99,"method":"account/updated","params":{}}\n')
     server.push('{"method":"configWarning","params":{}}\n')
     const reading = await readTraeUsage(undefined, account, { command: process.execPath, spawn: () => server.io })
@@ -398,7 +398,7 @@ describe('readTraeUsage over the app server', () => {
   })
 
   it('gives each account its own folder and site variables, so a saved site never inherits the parent’s', async () => {
-    // The process Antumi was started from names the international site: a China slot must clear it,
+    // The process tutuLab was started from names the international site: a China slot must clear it,
     // an international slot sets its own, and the user's own folder keeps what it was given.
     process.env.TRAECLI_LOGIN_URL = 'https://www.trae.ai'
     process.env.TRAECLI_ACCOUNT_API_HOST = 'https://api-sg-central.trae.ai'

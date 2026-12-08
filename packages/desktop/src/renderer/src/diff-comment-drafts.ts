@@ -13,7 +13,7 @@ const DiffCommentDraftSchema = z.object({
 export type DiffCommentDraft = z.infer<typeof DiffCommentDraftSchema>
 export type ResolvedDiffLinePick = { hunk: number; origin: number; reach: number }
 
-const STORAGE_KEY = 'antumi.diff-comment-drafts'
+const STORAGE_KEY = 'tutulab.diff-comment-drafts'
 
 function keyOf(conversationId: string, diffKey: string): string {
   return JSON.stringify([conversationId, diffKey])

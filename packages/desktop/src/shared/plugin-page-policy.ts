@@ -1,4 +1,4 @@
-import { PLUGIN_PAGE_SCHEME } from '@antumi/protocol'
+import { PLUGIN_PAGE_SCHEME } from '@tutulab/protocol'
 
 // A plugin page runs its own files and nothing else: no inline script, since a page shows HTML from
 // the web (a forum's posts), which must stay inert even where the page's own sanitizer misses. It

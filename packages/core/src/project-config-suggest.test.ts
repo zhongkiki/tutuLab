@@ -52,7 +52,7 @@ describe('suggestProjectConfig', () => {
 
 describe('suggestForProject', () => {
   it("reads the project's top level, from wherever in it it is asked", async () => {
-    const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-suggest-'))
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-suggest-'))
     try {
       execFileSync('git', ['init', '-q', dir])
       writeFileSync(path.join(dir, 'go.mod'), 'module example.com/app\n')

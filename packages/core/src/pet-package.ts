@@ -3,7 +3,7 @@ import { lstat, readFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 import { fromBuffer } from 'yauzl'
 import { z } from 'zod'
-import { PET_FILES, PET_TYPING_FILES, petAssetFiles, PetManifest, CodexPetManifest, CodexPetGrid, PetId, PetVersion, type PetCatalogEntry } from '@antumi/protocol'
+import { PET_FILES, PET_TYPING_FILES, petAssetFiles, PetManifest, CodexPetManifest, CodexPetGrid, PetId, PetVersion, type PetCatalogEntry } from '@tutulab/protocol'
 import { Rejection } from './rejection'
 
 export const MAX_PET_PACKAGE_BYTES = 4 * 1024 * 1024

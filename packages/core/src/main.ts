@@ -13,7 +13,7 @@ import { SourceQuestionLoop } from './source-question-loop'
 import { SourceQuestionStore } from './source-question-store'
 import { git as readGit, gitOrNull } from './git-changes'
 import { linksFor } from './pull-request-readers'
-import type { WorkFailureNotice } from '@antumi/protocol'
+import type { WorkFailureNotice } from '@tutulab/protocol'
 import { SquadCallService } from './squad-call-service'
 import { SquadCallStore } from './squad-call-store'
 import { TaskCallService } from './task-call-service'
@@ -42,9 +42,9 @@ import { randomBytes } from 'node:crypto'
 import { mkdir, realpath, rm, stat } from 'node:fs/promises'
 import path from 'node:path'
 import os from 'node:os'
-import { agentCallOpen, handedOutItems, channelPlatform, isLocked, latestStartedAgent, coreUrl, untrustedSource, SOURCE_REPORT_LIMIT, isStartRef, AGENT_KINDS, agentReadiness, backendChoice, agentDescriptor, agentQuestionCallIds, agentResultCallIds, providerEndpoint, PROTOCOL_VERSION, sourceExecutors, quotaVerdict, sameProjectColors, usageAccount, usageReadable, type AgentAuthentication, type AgentKind, type AgentUsage, type ChatItem, type ChatSettings, type Task, type SourceTaskProposal } from '@antumi/protocol'
+import { agentCallOpen, handedOutItems, channelPlatform, isLocked, latestStartedAgent, coreUrl, untrustedSource, SOURCE_REPORT_LIMIT, isStartRef, AGENT_KINDS, agentReadiness, backendChoice, agentDescriptor, agentQuestionCallIds, agentResultCallIds, providerEndpoint, PROTOCOL_VERSION, sourceExecutors, quotaVerdict, sameProjectColors, usageAccount, usageReadable, type AgentAuthentication, type AgentKind, type AgentUsage, type ChatItem, type ChatSettings, type Task, type SourceTaskProposal } from '@tutulab/protocol'
 import packageJson from '../package.json' with { type: 'json' }
-import { removeCoreEndpoint, antumiPaths, writeCoreEndpoint } from '@antumi/protocol/node'
+import { removeCoreEndpoint, tutulabPaths, writeCoreEndpoint } from '@tutulab/protocol/node'
 import { adapterOf } from './agents'
 import { EnvironmentService } from './environment-check'
 import { AgentRunStore } from './agent-run-store'
@@ -85,7 +85,7 @@ import { UsageAutomation } from './usage-automation'
 import { cursorHistoryReader } from './cursor-usage-history'
 import { warmAccount } from './quota-warmup'
 import type { ResetCreditUse, UsageSource } from './usage-source'
-import { antumiChannelMcpServer, antumiChatMcpServer, userMcpServer } from './antumi-mcp-server'
+import { tutulabChannelMcpServer, tutulabChatMcpServer, userMcpServer } from './tutulab-mcp-server'
 import { SourceConfigStore } from './source-config'
 import { LoginFlows } from './source-login-flow'
 import { migrateLegacyJira } from './source-migration'
@@ -136,15 +136,15 @@ import { claimCoreHome } from './core-home-lock'
 timestampConsole()
 // Any exit Node itself sees says so; a core gone without this line was killed or crashed natively,
 // which on Windows writes nothing at all.
-process.on('exit', (code) => console.log(`[antumi-core] exiting with code ${code}`))
-const paths = antumiPaths()
+process.on('exit', (code) => console.log(`[tutulab-core] exiting with code ${code}`))
+const paths = tutulabPaths()
 await mkdir(paths.home, { recursive: true, mode: 0o700 })
 const homeLock = claimCoreHome(paths.home)
 if (!homeLock) {
-  console.log(`[antumi-core] pid ${process.pid} found another core for this home`)
+  console.log(`[tutulab-core] pid ${process.pid} found another core for this home`)
   process.exit(0)
 }
-console.log(`[antumi-core] pid ${process.pid} initializing`)
+console.log(`[tutulab-core] pid ${process.pid} initializing`)
 await useSystemProxy()
 await mkdir(paths.worktrees, { recursive: true })
 // Read once chat settings are loaded (worktreeRoots.load below), which say which root is current.
@@ -154,7 +154,7 @@ await mkdir(paths.sessions, { recursive: true, mode: 0o700 })
 await mkdir(paths.browser, { recursive: true, mode: 0o700 })
 await mkdir(paths.skills, { recursive: true, mode: 0o700 })
 
-// Before anything opens it: no database yet means this home has never run Antumi.
+// Before anything opens it: no database yet means this home has never run tutuLab.
 const freshInstall = (await stat(paths.database).catch(() => null)) === null
 // TaskStore first: its migrations create every table the other stores read.
 const store = new TaskStore(paths.database)
@@ -248,7 +248,7 @@ const conversations = new ConversationService(
         if (event.type === 'changed') wechat?.conversationChanged(event.conversation.id)
         else if (event.type === 'deleted') wechat?.conversationChanged(event.id)
         else wechat?.observe(event.conversationId, event.items)
-      } catch { console.error('[antumi-core] WeChat remote could not process a conversation event') }
+      } catch { console.error('[tutulab-core] WeChat remote could not process a conversation event') }
     })
     const watchers = (id: string) => [...(server?.connections ?? [])].filter((c) => c.watching.has(id))
     // Its agent gone, the question running in one opened for a chat platform's asker ends.
@@ -291,7 +291,7 @@ const conversations = new ConversationService(
       memories.forgetConversation(event.id)
       workNotes?.forget(event.id)
       void browser.closeForConversation(event.id)
-      void profiles.forgetCalls(event.id).catch((error: unknown) => console.error('[antumi-core] forgetting agent calls failed', error))
+      void profiles.forgetCalls(event.id).catch((error: unknown) => console.error('[tutulab-core] forgetting agent calls failed', error))
     }
     else if (event.type === 'workFailed') notifyWorkFailure(event.notice)
     else if (event.type === 'prompt') {
@@ -342,7 +342,7 @@ const conversations = new ConversationService(
   projects,
   attachments,
   // Read at each agent start, so turning history or to-dos off holds from the next start.
-  (id) => antumiChatMcpServer(paths.home, id, { history: chatSettings.current().readHistory, todos: chatSettings.current().userTodos }),
+  (id) => tutulabChatMcpServer(paths.home, id, { history: chatSettings.current().readHistory, todos: chatSettings.current().userTodos }),
   worktreeRoots,
   wire
 )
@@ -377,7 +377,7 @@ watchBrowserHostFile(paths.browserHostFile, () => browser.hostFileChanged())
 browser.hostFileChanged()
 for (const stale of ['ms-playwright', 'profile']) {
   const dir = path.join(paths.browser, stale)
-  void stat(dir).then(() => rm(dir, { recursive: true, force: true }).then(() => console.log(`[antumi-core] removed ${dir}: the browser now runs in the app`)), () => {})
+  void stat(dir).then(() => rm(dir, { recursive: true, force: true }).then(() => console.log(`[tutulab-core] removed ${dir}: the browser now runs in the app`)), () => {})
 }
 
 const service = new TaskService(
@@ -429,7 +429,7 @@ const credentials = new CredentialStore(paths.credentials)
 await sourceConfig.load()
 await credentials.load()
 await migrateLegacyJira(paths.legacyJiraConfig, sourceConfig, credentials).catch((error: unknown) =>
-  console.error('[antumi-core] migrating jira.json failed; it stays in place:', error)
+  console.error('[tutulab-core] migrating jira.json failed; it stays in place:', error)
 )
 const sources = new SourceService([], sourceConfig, credentials, new LoginFlows(), service, store, attachments, {
   inboxChanged: (inbox) => server?.broadcast('sources.inboxChanged', { inbox }),
@@ -522,7 +522,7 @@ const taskAgent = (): AgentKind | null => {
   return agent && (!check || check.status !== 'missing') ? agent : null
 }
 // A chat platform task on the platform's cards (docs/CHANNEL-LOOP.md): each click does what the
-// same button in Antumi would, with the task's own agent, model and provider, the owner's run
+// same button in tutuLab would, with the task's own agent, model and provider, the owner's run
 // unattended as an automatic one is.
 const channelCards = new ChannelTaskCards(channelStore, {
   task: (id) => service.list().find((each) => each.id === id) ?? null,
@@ -565,7 +565,7 @@ service.setStatusListener(() => {
 })
 service.setSourcePrompt(async (task, conversationId, original, ref) => {
   const snapshot = task.sourceSnapshot
-  // An agent whose task can be written back to drafts the issue's summary for Antumi to post;
+  // An agent whose task can be written back to drafts the issue's summary for tutuLab to post;
   // where the tracker takes no comments there is nothing to post it as. One from a chat platform
   // drafts it for the thread it came from.
   const prompt = task.source && sources.writer(task.source)?.comments ? `${original}\n\n${reportInstruction(task.source.name, sources.writebackRules(task.source.provider, task.source.instance))}`
@@ -608,7 +608,7 @@ const plugins = new PluginService(path.join(paths.home, 'plugins'), packageJson.
   (plugins) => server?.broadcast('plugins.changed', { plugins }), browser)
 await plugins.load()
 const pets = new PetLibrary(path.join(paths.home, 'pets'), {
-  developmentDirectory: process.env.ANTUMI_PET_DIRECTORY,
+  developmentDirectory: process.env.TUTULAB_PET_DIRECTORY,
   changed: (state) => server?.broadcast('pets.changed', state)
 })
 await pets.load()
@@ -769,7 +769,7 @@ const profiles = new AgentProfileService(new AgentProfileStore(paths.database), 
     // An archived agent's routines would only fail at their next occurrence.
     if (profile.archivedAt !== null) routines.pauseFor(profile.id)
     service.profileChanged(profile)
-    try { wechat?.agentChanged(profile) } catch { console.error('[antumi-core] WeChat remote could not process an agent change') }
+    try { wechat?.agentChanged(profile) } catch { console.error('[tutulab-core] WeChat remote could not process an agent change') }
   },
   deleted: (id) => server?.broadcast('agentProfiles.deleted', { id }),
   groups: (groups) => server?.broadcast('agentGroups.changed', { groups }),
@@ -797,7 +797,7 @@ const memories = new AgentMemoryService(memoryStore, {
   squadRun: (id) => squads.runOf(id),
   teamCaller: (taskId) => squadCalls?.callerOf(taskId) ?? null,
   changed: (profileId) => server?.broadcast('agentMemories.changed', { profileId }),
-  unreadable: (directory, reason) => console.error(`[antumi-core] agent memory: ${directory} is given no project entries: ${reason}`)
+  unreadable: (directory, reason) => console.error(`[tutulab-core] agent memory: ${directory} is given no project entries: ${reason}`)
 })
 browser.onPageServed((conversationId) => memories.readOutside(conversationId))
 const memoryNotes = new AgentMemoryNotes(memories)
@@ -895,7 +895,7 @@ channels = new ChannelService(channelStore, {
   handedOutBy: (conversation) => taskCalls?.handedOutBy(conversation) ?? squadCalls?.handedOutBy(conversation) ?? null
 })
 profiles.setChannelGuard((id) => channels?.openings(id) ?? [])
-conversations.setChannelTools({ mcp: (id) => antumiChannelMcpServer(paths.home, id), tools: (id) => channels?.toolNames(id) ?? CHANNEL_TOOL_NAMES, instructions: (id) => channels?.instructions(id) ?? null })
+conversations.setChannelTools({ mcp: (id) => tutulabChannelMcpServer(paths.home, id), tools: (id) => channels?.toolNames(id) ?? CHANNEL_TOOL_NAMES, instructions: (id) => channels?.instructions(id) ?? null })
 conversations.setOwnerAsked((id, requests) => channels?.requestsLeft(id, requests))
 // The backend each agent with several runs new conversations on: told to its adapter at start and
 // on every change, which then reaches its catalog, accounts, check and usage anew.
@@ -1074,7 +1074,7 @@ const modelProviders = new ModelProviderStore(paths.modelProviders, credentials,
 })
 await modelProviders.load()
 conversations.setModelProviders(modelProviders)
-// Handed through Antumi's launcher, so no secret is in an agent's command line or Antumi's logs.
+// Handed through tutuLab's launcher, so no secret is in an agent's command line or tutuLab's logs.
 conversations.setUserMcpProvider((agent, readOnly, selected) => agentDescriptor(agent).capabilities.userMcp ? mcpServers.forAgent(agent).filter((server) => selected == null || selected.includes(server.name)).map((server) => userMcpServer(paths.home, server, readOnly)) : [])
 // Explicit activation takes precedence over the legacy, knowledge-base-provided selection.
 conversations.setSkillsProvider(async (agent, selected) => {
@@ -1122,7 +1122,7 @@ daemon.onEvent((event) => {
     conversations.handleExit(sessionId, event.exitCode)
     terminals.handleExit(sessionId, event.exitCode)
     if (installation) void environment.check(true).then((detected) => cliMaintenance.refreshInstalled(detected))
-      .catch((error: unknown) => console.error('[antumi-core] post-install detection failed', error))
+      .catch((error: unknown) => console.error('[tutulab-core] post-install detection failed', error))
     // An agent that ended is when the numbers most likely moved.
     void usage.refresh()
     refreshAwake()
@@ -1149,13 +1149,13 @@ daemon.onConnect(() => {
       delegationDelivery?.tick()
       await conversations.tidyDelegates()
       await profiles.forgetCalls()
-      void environment.check(true).catch((error: unknown) => console.error('[antumi-core] agent discovery failed', error))
+      void environment.check(true).catch((error: unknown) => console.error('[tutulab-core] agent discovery failed', error))
       // What came due while core or the daemon was away goes now, not at the next tick.
       await schedules.tick()
       sourceInvestigations?.reconciled()
       sourceFixes?.start()
     })
-    .catch((error) => console.error('[antumi-core] reconcile failed', error))
+    .catch((error) => console.error('[tutulab-core] reconcile failed', error))
 })
 
 const sourceName = (provider: string) => sources.list().find((source) => source.provider === provider)?.name ?? provider
@@ -1481,7 +1481,7 @@ wechat = new WechatRemoteService(wechatStore, {
 
 const token = randomBytes(32).toString('hex')
 server = await startRpcServer({
-  port: Number(process.env.ANTUMI_PORT ?? 0),
+  port: Number(process.env.TUTULAB_PORT ?? 0),
   token,
   handlers: createRpcHandlers(service, conversations, projects, gitFavorites, daemon, usage, sources, {
     store: attachments,
@@ -1492,7 +1492,7 @@ server = await startRpcServer({
     { store: pullRequestStore, changed: (taskId, links) => server?.connections.forEach((connection) => connection.notify('pullRequests.changed', { taskId, links: linksFor(connection, links) })), ready: (service) => { pullRequests.current = service } }, browserSites, mobile, channels, squadCalls, writeback, agentProxy, wechat, memories, danmakuCorpus, workbuddy.plugins, discussionPresets, taskCalls, codingRules)
 })
 await writeCoreEndpoint({ port: server.port, token, pid: process.pid, protocolVersion: PROTOCOL_VERSION, version: packageJson.version })
-console.log(`[antumi-core] pid ${process.pid} published endpoint after ${process.uptime().toFixed(1)}s`)
+console.log(`[tutulab-core] pid ${process.pid} published endpoint after ${process.uptime().toFixed(1)}s`)
 mobile.seed(conversations.list(true, true, true))
 await mobile.start(coreUrl({ port: server.port, token }))
 channels.start()
@@ -1514,19 +1514,19 @@ autoArchive.start()
 worktreeAutoClean.start()
 environment.start()
 refreshAwake()
-// Recent projects from before worktrees stopped being offered. One Antumi laid out and has since
+// Recent projects from before worktrees stopped being offered. One tutuLab laid out and has since
 // removed can no longer be traced to its repository: it is only dropped.
 void (async () => {
   await projects.settle()
   for (const folder of projects.recent()) {
     if (await worktreeRoots.rootOf(folder) && !await stat(folder).then(() => true, () => false)) projects.forget(folder)
   }
-})().catch((error: unknown) => console.error('[antumi-core] tidying recent projects failed:', error))
-void conversations.backfillProjectGroups().catch((error: unknown) => console.error('[antumi-core] grouping earlier conversations failed:', error))
+})().catch((error: unknown) => console.error('[tutulab-core] tidying recent projects failed:', error))
+void conversations.backfillProjectGroups().catch((error: unknown) => console.error('[tutulab-core] grouping earlier conversations failed:', error))
 // Stages that ended before turns were kept, counted once in the background.
-void turns.catchUp().catch((error: unknown) => console.error('[antumi-core] counting earlier chat turns failed:', error))
+void turns.catchUp().catch((error: unknown) => console.error('[tutulab-core] counting earlier chat turns failed:', error))
 void analytics.catchUp((stage) => conversations.stageChatItems(stage.conversationId, stage.id), smallModels.endedSince(0))
-  .catch((error: unknown) => console.error('[antumi-core] rebuilding usage history failed:', error))
+  .catch((error: unknown) => console.error('[tutulab-core] rebuilding usage history failed:', error))
 sourceInvestigations.start()
 sources.start()
 sourceUpdates.start()
@@ -1538,7 +1538,7 @@ setInterval(() => void conversations.releaseIdle(), 60_000).unref()
 wire.prune()
 setInterval(() => wire.prune(), 6 * 60 * 60_000).unref()
 // How long it took is what tells a slow machine from a stuck one in a log sent from elsewhere.
-console.log(`[antumi-core] listening on 127.0.0.1:${server.port} (home ${paths.home}) after ${process.uptime().toFixed(1)}s`)
+console.log(`[tutulab-core] listening on 127.0.0.1:${server.port} (home ${paths.home}) after ${process.uptime().toFixed(1)}s`)
 
 let shuttingDown = false
 async function shutdown(): Promise<void> {

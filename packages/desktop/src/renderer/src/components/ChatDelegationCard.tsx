@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { agentCallOpen, checkResumeAgentCall, openQuestion, type AgentCall } from '@antumi/protocol'
+import { agentCallOpen, checkResumeAgentCall, openQuestion, type AgentCall } from '@tutulab/protocol'
 import { openAgentCall, showAgentCalls } from '../agent-calls'
 import { callAvatarMotion } from '../avatar-motion'
 import { useJustFinished } from '../chat-motion'

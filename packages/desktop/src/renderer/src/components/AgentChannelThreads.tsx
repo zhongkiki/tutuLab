@@ -1,4 +1,4 @@
-import type { AgentWork as Work } from '@antumi/protocol'
+import type { AgentWork as Work } from '@tutulab/protocol'
 import { useNow } from '../usage-format'
 import { t } from '../i18n'
 import { Group, ThreadRow } from './AgentWork'

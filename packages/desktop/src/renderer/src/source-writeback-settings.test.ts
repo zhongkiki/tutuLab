@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, expect, it, vi } from 'vitest'
-import { EMPTY_WRITEBACK, createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { EMPTY_WRITEBACK, createRpcClient, type RpcConnection } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { SourceWritebackSettings } from './components/SourceWritebackSettings'
 

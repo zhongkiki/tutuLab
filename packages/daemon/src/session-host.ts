@@ -1,4 +1,4 @@
-import { PROCESS_OWNER_ENV, type AgentKind } from '@antumi/protocol'
+import { PROCESS_OWNER_ENV, type AgentKind } from '@tutulab/protocol'
 import { randomUUID } from 'node:crypto'
 import type {
   DaemonEvent,
@@ -7,7 +7,7 @@ import type {
   DaemonResult,
   SessionInfo,
   SessionIo
-} from '@antumi/protocol/node'
+} from '@tutulab/protocol/node'
 import { OutputBuffer } from './output-buffer'
 import { startPipe } from './pipe-session'
 import { startPty } from './pty-session'

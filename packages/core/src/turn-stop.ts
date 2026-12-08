@@ -1,4 +1,4 @@
-import type { Conversation, SquadRun } from '@antumi/protocol'
+import type { Conversation, SquadRun } from '@tutulab/protocol'
 
 export type TurnStopDeps = {
   conversations: { get(id: string): Pick<Conversation, 'agentCallId' | 'parentConversationId'>; interrupt(id: string): Promise<void> }

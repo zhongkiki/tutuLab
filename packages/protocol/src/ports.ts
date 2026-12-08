@@ -13,7 +13,7 @@ export type PortRef = z.infer<typeof PortRef>
 // What core starts a process under (an agent's chat, a terminal), in an environment variable every
 // process it starts inherits: a server that left the process tree it came from (its shell gone, its
 // agent stopped) still names whose it is. The daemon reads it only where the tree no longer tells.
-export const PROCESS_OWNER_ENV = 'ANTUMI_OWNER'
+export const PROCESS_OWNER_ENV = 'TUTULAB_OWNER'
 export type ProcessOwner = { kind: 'conversation'; id: string; stageId?: string } | { kind: 'terminal'; id: string }
 export function processOwner(owner: ProcessOwner): string {
   return `${owner.kind}:${owner.id}${owner.kind === 'conversation' && owner.stageId ? ':' + owner.stageId : ''}`

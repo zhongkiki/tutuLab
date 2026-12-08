@@ -1,5 +1,5 @@
-import { forChannels } from '@antumi/protocol'
-import type { AgentProfile, Conversation } from '@antumi/protocol'
+import { forChannels } from '@tutulab/protocol'
+import type { AgentProfile, Conversation } from '@tutulab/protocol'
 import { openAgentHome } from './agent-home'
 import { openConversationDraft, selectConversation, useCore } from './core-store'
 import { setPreference, usePreferences } from './preferences'

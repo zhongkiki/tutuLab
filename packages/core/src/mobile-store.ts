@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite'
-import { MobileOfflinePreferences } from '@antumi/protocol'
+import { MobileOfflinePreferences } from '@tutulab/protocol'
 import { z } from 'zod'
-import { MOBILE_DEFAULT_PORT, MOBILE_EXTRA_HOSTS_MAX, MobileAccess, MobileExtraHost, MobilePlatform, MobilePort, MobilePushSubscription, MobilePushUrl } from '@antumi/protocol'
+import { MOBILE_DEFAULT_PORT, MOBILE_EXTRA_HOSTS_MAX, MobileAccess, MobileExtraHost, MobilePlatform, MobilePort, MobilePushSubscription, MobilePushUrl } from '@tutulab/protocol'
 
 // Paired phones and the phone link's settings. Rows live in `mobile_devices` and
 // `mobile_settings`, which TaskStore's migrations create.

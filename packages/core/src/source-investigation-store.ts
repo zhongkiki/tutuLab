@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
 import { Rejection } from './rejection'
 import type { TaskCreationLink } from './task-store'
-import { AutoInvestigationConfig, AutoInvestigationRun, SourceId, SourceTaskDraft } from '@antumi/protocol'
+import { AutoInvestigationConfig, AutoInvestigationRun, SourceId, SourceTaskDraft } from '@tutulab/protocol'
 import { SourceRunFacts } from './source-run-reconcile'
 
 export const InvestigationSettings = z.object({

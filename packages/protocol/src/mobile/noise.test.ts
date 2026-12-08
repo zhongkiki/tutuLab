@@ -53,7 +53,7 @@ describe('Noise against the cacophony vectors', () => {
 })
 
 describe('Noise handshakes', () => {
-  const prologue = new TextEncoder().encode('antumi-test')
+  const prologue = new TextEncoder().encode('tutulab-test')
 
   it('fails XXpsk3 when the two sides hold different keys', () => {
     const psk = new Uint8Array(32).fill(7)
@@ -66,7 +66,7 @@ describe('Noise handshakes', () => {
 
   it('fails when the prologues differ, so a version or mode cannot be swapped in transit', () => {
     const initiator = new NoiseHandshake({ pattern: 'XX', initiator: true, prologue, staticKey: generateKeyPair() })
-    const responder = new NoiseHandshake({ pattern: 'XX', initiator: false, prologue: new TextEncoder().encode('antumi-other'), staticKey: generateKeyPair() })
+    const responder = new NoiseHandshake({ pattern: 'XX', initiator: false, prologue: new TextEncoder().encode('tutulab-other'), staticKey: generateKeyPair() })
     responder.readMessage(initiator.writeMessage())
     expect(() => initiator.readMessage(responder.writeMessage())).toThrow(NoiseError)
   })

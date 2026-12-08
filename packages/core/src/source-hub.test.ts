@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { AgentProfile, AutoInvestigationConfig, agentDescriptor, type SourceTaskProposal } from '@antumi/protocol'
+import { AgentProfile, AutoInvestigationConfig, agentDescriptor, type SourceTaskProposal } from '@tutulab/protocol'
 import { hubAgent, proposalExecutor, sourceExecutorStart, sourceHubLaunch, type HubProfiles } from './source-hub'
 
 const bare = AutoInvestigationConfig.parse({ enabled: true, agent: 'codex', model: 'gpt', effort: 'high', modelProvider: 'kimi', note: 'look' })

@@ -13,8 +13,8 @@ const TOOL_NAMES: Record<string, string> = {
   read: 'read', search: 'search', fetch: 'read_page', delete: 'delete_file', move: 'move_file', think: 'think'
 }
 
-// Antumi's own tools, by the name after its MCP server.
-const ANTUMI_TOOLS: Record<string, string> = {
+// tutuLab's own tools, by the name after its MCP server.
+const TUTULAB_TOOLS: Record<string, string> = {
   show_preview: 'preview', browser_bookmarks: 'find_bookmarks', user_todo_list: 'list_todos', user_todo_add: 'add_todo', user_todo_check: 'check_todo',
   history_list: 'view_records', history_read: 'read_records', terminal_run: 'run_in_terminal', terminal_read: 'read_terminal', terminal_stop: 'stop_terminal',
   browser_navigate: 'browser_navigate', browser_snapshot: 'browser_snapshot', browser_screenshot: 'browser_screenshot', browser_click: 'browser_click',
@@ -25,16 +25,16 @@ const ANTUMI_TOOLS: Record<string, string> = {
 
 const MCP_TOOL = /^mcp__(.+?)__(.+)$/
 
-function antumiToolName(name: string): string | null {
-  if (name.startsWith('mcp__antumi__')) return name.slice('mcp__antumi__'.length)
-  if (name.startsWith('antumi.')) return name.slice('antumi.'.length)
+function tutulabToolName(name: string): string | null {
+  if (name.startsWith('mcp__tutulab__')) return name.slice('mcp__tutulab__'.length)
+  if (name.startsWith('tutulab.')) return name.slice('tutulab.'.length)
   return null
 }
 
 export function toolLabel(tool: ToolCall): string {
-  if (tool.name === 'antumi_terminal_run') return say('tool_run_in_terminal')
-  const own = antumiToolName(tool.name)
-  if (own !== null && ANTUMI_TOOLS[own] !== undefined) return say(`tool_${ANTUMI_TOOLS[own]}`)
+  if (tool.name === 'tutulab_terminal_run') return say('tool_run_in_terminal')
+  const own = tutulabToolName(tool.name)
+  if (own !== null && TUTULAB_TOOLS[own] !== undefined) return say(`tool_${TUTULAB_TOOLS[own]}`)
   const known = TOOL_NAMES[tool.name]
   if (known !== undefined) return say(`tool_${known}`)
   if (tool.displayName !== null) return tool.displayServer !== null ? `${tool.displayServer} · ${tool.displayName}` : tool.displayName
@@ -100,7 +100,7 @@ export function runSummary(tools: ToolCall[]): string {
   const counts = new Map<string, number>()
   const labels = new Map<string, string>()
   for (const tool of tools) {
-    const own = antumiToolName(tool.name)
+    const own = tutulabToolName(tool.name)
     const known = RUN_KIND[tool.name] ?? (own !== null && own.startsWith('browser_') ? 'browser' : undefined)
     const kind = known ?? `tool:${tool.name}`
     if (!counts.has(kind)) {
@@ -192,7 +192,7 @@ export function isPlanApproval(item: ChatItem): boolean {
 // than shown, drawn as a divider.
 export const CONTEXT_COMPACTED = '对话上下文已压缩'
 
-// A mode the agent names that Antumi has no name for shows as the agent says it.
+// A mode the agent names that tutuLab has no name for shows as the agent says it.
 export function modeName(agent: string, mode: string): string {
   return sayIfKnown(`mode_${resourceKey(agent)}_${resourceKey(mode)}`) ?? mode
 }

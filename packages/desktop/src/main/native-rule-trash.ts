@@ -6,7 +6,7 @@ import {
   normalizeRuleProjectKey,
   type CoreEndpoint,
   type NativeRuleFile
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import {
   NativeRuleTrashRequest,
   type NativeRuleTrashResult

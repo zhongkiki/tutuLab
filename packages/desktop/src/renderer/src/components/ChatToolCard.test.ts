@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StateCreator } from 'zustand'
-import { AgentMemory, AgentProfile, RpcRequest, createRpcClient, describeMemoryWrite, type ChatItem, type MemoryWriteOutcome, type RpcConnection } from '@antumi/protocol'
+import { AgentMemory, AgentProfile, RpcRequest, createRpcClient, describeMemoryWrite, type ChatItem, type MemoryWriteOutcome, type RpcConnection } from '@tutulab/protocol'
 import { ChatToolCard, ChatToolRun } from './ChatToolCard'
 import { ChatFindExpansion } from '../chat-disclosure'
 import { StopBackground } from '../background-work'
@@ -10,7 +10,7 @@ import { ChatMemoryOwner, acceptAgentMemory } from '../agent-memories'
 import { useCore } from '../core-store'
 
 const opened = vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
   return new Set<string>()
 })
@@ -36,9 +36,9 @@ const tool = (id: string, changes: Partial<ToolItem> = {}): ToolItem => ({
 })
 const run = (tools: ToolItem[]) => renderToStaticMarkup(createElement(ChatToolRun, { tools }))
 
-describe('Antumi MCP cards', () => {
+describe('tutuLab MCP cards', () => {
   it('shows readable action and resolved object in both card paths, preserving raw details', () => {
-    const item = tool('mcp', { name: 'mcp__antumi__antumi_agent_profile_update', title: 'profile-id',
+    const item = tool('mcp', { name: 'mcp__tutulab__tutulab_agent_profile_update', title: 'profile-id',
       status: 'done', execution: undefined, input: '{"id":"profile-id","description":"New role"}', output: '{"id":"profile-id","name":"Reviewer"}' })
     opened.add('call:stage/mcp')
     opened.add('card:stage/mcp')
@@ -48,13 +48,13 @@ describe('Antumi MCP cards', () => {
       expect(html).toContain('data-kind="agent"')
       expect(html).toContain('New role')
       expect(html).toContain('profile-id')
-      expect(html).not.toContain('antumi · antumi_agent_profile_update')
+      expect(html).not.toContain('tutulab · tutulab_agent_profile_update')
     }
   })
 
   it('preserves failed status and does not present an error output as a result count', () => {
     const html = renderToStaticMarkup(createElement(ChatToolCard, { item: tool('bad-mcp', {
-      name: 'antumi.antumi_skill_list', status: 'failed', execution: undefined, output: 'Connection failed'
+      name: 'tutulab.tutulab_skill_list', status: 'failed', execution: undefined, output: 'Connection failed'
     }) }))
     expect(html).toContain('查看技能')
     expect(html).toContain('data-status="failed"')
@@ -63,8 +63,8 @@ describe('Antumi MCP cards', () => {
 
   it('uses the parsed object beside a running grouped summary too', () => {
     const html = run([
-      tool('first', { name: 'antumi.antumi_skill_list', status: 'done', execution: undefined }),
-      tool('search', { name: 'antumi.antumi_skill_search', status: 'running', at: Date.now(), execution: undefined,
+      tool('first', { name: 'tutulab.tutulab_skill_list', status: 'done', execution: undefined }),
+      tool('search', { name: 'tutulab.tutulab_skill_search', status: 'running', at: Date.now(), execution: undefined,
         title: 'raw driver title', input: '{"query":"design"}' })
     ])
     expect(html).toContain('搜索技能 1 次')
@@ -81,28 +81,28 @@ describe('memory calls', () => {
     tool(id, { name, title: 'driver title', input: JSON.stringify(input), status, execution: undefined })
 
   it('reads what an agent kept or dropped in words, with the entry itself in view', () => {
-    const kept = run([memory('kept', 'mcp__antumi__memory_save', { text: '提交信息用英文', scope: 'everywhere' })])
+    const kept = run([memory('kept', 'mcp__tutulab__memory_save', { text: '提交信息用英文', scope: 'everywhere' })])
     expect(kept).toContain('记住了')
     expect(kept).toContain('title="提交信息用英文"')
     expect(kept).toContain('data-kind="memory"')
     // Prose, not a command: not set in the code face.
     expect(kept).not.toContain('chat-tool-title mono')
     expect(kept).not.toContain('driver title')
-    const dropped = run([memory('dropped', 'antumi.memory_forget', { id: 'k3f9' })])
+    const dropped = run([memory('dropped', 'tutulab.memory_forget', { id: 'k3f9' })])
     expect(dropped).toContain('忘掉了')
     expect(dropped).toContain('title="k3f9"')
   })
 
   it('does not say an entry was kept while the call runs or after core refused it', () => {
-    const refused = run([memory('full', 'antumi.memory_save', { text: '放不下的一条' }, 'failed')])
+    const refused = run([memory('full', 'tutulab.memory_save', { text: '放不下的一条' }, 'failed')])
     expect(refused).toContain('没记住')
     expect(refused).toContain('data-status="failed"')
     expect(refused).not.toContain('记住了')
-    expect(run([memory('going', 'antumi.memory_save', { text: '正在存' }, 'running')])).toContain('存入记忆')
+    expect(run([memory('going', 'tutulab.memory_save', { text: '正在存' }, 'running')])).toContain('存入记忆')
   })
 
   it('names the agent a caller left an entry with, while that agent is still one of the user\'s', () => {
-    const note = memory('note', 'mcp__antumi__antumi_agent_remember', { profileId: REVIEWER, text: '审阅时先看测试' })
+    const note = memory('note', 'mcp__tutulab__tutulab_agent_remember', { profileId: REVIEWER, text: '审阅时先看测试' })
     expect(run([note])).toContain('给智能体留了一条记忆')
     useCore.setState({ agentProfiles: { [REVIEWER]: agent(REVIEWER, '审查员') } })
     const named = run([note])
@@ -117,7 +117,7 @@ describe('a memory write core held for the user', () => {
     AgentMemory.parse({ id, profileId: OWNER, project: null, text: `条目 ${id}`, origin: 'agent', status: 'active', source: null, createdAt: 1, updatedAt: 1, ...fields })
   // The call as core answered it: the sentence its tool opens with, then what it goes on to say.
   const write = (id: string, outcome: MemoryWriteOutcome, status: AgentMemory['status'], changes: Partial<ToolItem> = {}) => tool(`call-${id}`, {
-    name: 'mcp__antumi__memory_save', title: 'driver title', input: JSON.stringify({ text: `条目 ${id}` }), status: 'done', execution: undefined,
+    name: 'mcp__tutulab__memory_save', title: 'driver title', input: JSON.stringify({ text: `条目 ${id}` }), status: 'done', execution: undefined,
     output: `${describeMemoryWrite({ outcome, memory: entry(id, { status }) })}\n这条会话读过外部内容，所以要等用户接受。`, ...changes
   })
   const connect = (features = ['agent-memory']) => {
@@ -214,14 +214,14 @@ describe('a memory write core held for the user', () => {
     expect((await gone).problem).toContain('不在了')
     expect(listed()).toEqual([])
     expect(shown([write('held', 'saved', 'pending')])).toContain('记下后已删除')
-    expect((await acceptAgentMemory(null, { profileId: OWNER, id: 'held' })).problem).toBe('尚未连接到 Antumi core')
+    expect((await acceptAgentMemory(null, { profileId: OWNER, id: 'held' })).problem).toBe('尚未连接到 tutuLab core')
   })
 
   it('goes by the agent a caller\'s entry was left with, not the conversation\'s own', () => {
     connect()
     remember([entry('note', { status: 'pending', profileId: REVIEWER })], REVIEWER)
     remember([])
-    const note = write('note', 'saved', 'pending', { name: 'mcp__antumi__antumi_agent_remember', input: JSON.stringify({ profileId: REVIEWER, text: '审阅时先看测试' }) })
+    const note = write('note', 'saved', 'pending', { name: 'mcp__tutulab__tutulab_agent_remember', input: JSON.stringify({ profileId: REVIEWER, text: '审阅时先看测试' }) })
     const html = shown([note])
     expect(html).toContain('给 审查员 留了一条，待你确认')
     expect(html).toContain('data-memory-accept="note"')
@@ -246,7 +246,7 @@ describe('a memory write core held for the user', () => {
   it('reads a turn\'s many memory calls as one row saying how many wait, each to accept once opened', () => {
     connect()
     remember([entry('a'), entry('b'), entry('h1', { status: 'pending' }), entry('h2', { status: 'pending', replaces: 'a' })])
-    const dropped = tool('call-drop', { name: 'antumi.memory_forget', title: 'k3f9', input: '{"id":"k3f9"}', status: 'done', execution: undefined })
+    const dropped = tool('call-drop', { name: 'tutulab.memory_forget', title: 'k3f9', input: '{"id":"k3f9"}', status: 'done', execution: undefined })
     const refused = write('full', 'saved', 'active', { status: 'failed', output: '没记下：这个项目的记忆最多 3000 字' })
     const tools = [write('a', 'saved', 'active'), write('h1', 'saved', 'pending'), dropped, write('b', 'replaced', 'active'), write('h2', 'replace-held', 'pending'), refused]
     const closed = shown(tools)

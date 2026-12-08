@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n'
 import { memo, useEffect, useState } from 'react'
-import type { Terminal } from '@antumi/protocol'
+import type { Terminal } from '@tutulab/protocol'
 import { addQuote } from '../chat-quotes'
 import { closeTerminal, openTerminal, selectTerminal, setTerminalMaximized, toggleTerminalPanel, useCore, useTerminalCommandsSupported, type CoreState } from '../core-store'
 import { hideThisPanel, quoteFromPanel, thisPanelKind } from '../panel-window-page'

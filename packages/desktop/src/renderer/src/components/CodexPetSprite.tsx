@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react'
-import type { CodexPetGrid, PetPose } from '@antumi/protocol'
+import type { CodexPetGrid, PetPose } from '@tutulab/protocol'
 import { useBackgroundRest } from '../background-rest'
 import { codexAnimationFrame, resolveCodexAnimationPlan, type CodexAnimationState } from '../codex-pet-animation'
 

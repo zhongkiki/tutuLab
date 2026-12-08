@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Task, type ScheduledRun } from '@antumi/protocol'
+import { Task, type ScheduledRun } from '@tutulab/protocol'
 import { approvesPlan, fromLocalInput, nextNight, openRunsForConversation, runAction, scheduleNoticesBetween, scheduleState, scheduleTime, toLocalInput } from './schedules'
 
 const at = (year: number, month: number, day: number, hour: number, minute = 0) => new Date(year, month - 1, day, hour, minute).getTime()

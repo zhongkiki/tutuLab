@@ -3,7 +3,7 @@ import { markdownThemeCss } from './markdown-theme-css'
 import { MarkdownThemeLibrary, MarkdownThemePack, exportMarkdownTheme, importMarkdownTheme, markdownThemeStyle, resolveMarkdownTheme } from './markdown-theme-packs'
 
 const pack = MarkdownThemePack.parse({
-  format: 'antumi-markdown-theme', version: 1, id: '5dde10ce-045e-42d5-b2d7-3510edf38fc1',
+  format: 'tutulab-markdown-theme', version: 1, id: '5dde10ce-045e-42d5-b2d7-3510edf38fc1',
   name: 'Reading', base: 'quiet', author: 'Alice', license: 'MIT', source: 'https://example.com/theme',
   primary: { light: '#663399', dark: '#bb99ee' }, css: 'h2 { border-left: 3px solid var(--md-primary-color); }'
 })
@@ -119,7 +119,7 @@ describe('Markdown theme files', () => {
   })
 
   it.each([
-    () => importMarkdownTheme('{"format":"antumi-markdown-theme","version":2}', 'theme.json'),
+    () => importMarkdownTheme('{"format":"tutulab-markdown-theme","version":2}', 'theme.json'),
     () => importMarkdownTheme('h2 { background:url(x); }', 'theme.css'),
     () => importMarkdownTheme(' '.repeat(65_537), 'theme.css'),
     () => MarkdownThemePack.parse({ ...pack, source: 'javascript:alert(1)' }),

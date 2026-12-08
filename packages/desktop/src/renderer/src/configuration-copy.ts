@@ -1,4 +1,4 @@
-import { AgentProfileFields, DiscussionPresetFields, SquadMember, type AgentProfile, type DiscussionPreset, type Squad, type SquadFields } from '@antumi/protocol'
+import { AgentProfileFields, DiscussionPresetFields, SquadMember, type AgentProfile, type DiscussionPreset, type Squad, type SquadFields } from '@tutulab/protocol'
 import { t } from './i18n'
 
 const MemberFields = SquadMember.omit({ profile: true })

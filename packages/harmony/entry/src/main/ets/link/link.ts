@@ -98,7 +98,7 @@ export class MobileLink {
 // The code a pairing shows on both screens, from the handshake hash: the same on both sides only
 // when nobody sat between them.
 export function pairingConfirmationCode(handshakeHash: Uint8Array): string {
-  const digest = blake2s(handshakeHash, utf8Encode('antumi-pair-code'))
+  const digest = blake2s(handshakeHash, utf8Encode('tutulab-pair-code'))
   const value = new DataView(digest.buffer, digest.byteOffset, 4).getUint32(0)
   const code = String(value % 1000000)
   return '000000'.slice(code.length) + code

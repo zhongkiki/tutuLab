@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from 'vitest'
-import type { ResolvedFile } from '@antumi/protocol'
+import type { ResolvedFile } from '@tutulab/protocol'
 import { closedFile, EMPTY_FILE_TABS, expandedFolders, exportFileTabs, fileDraft, fileScopeKey, fileScopeParams, forgetFileTabs, importFileTabs, keepFileDraft, markedDirty, openedFile, registerFileDraft, revealedFile, revealedFolder, saveFileScroll, toggledFolder, updateFileTabs, useFileTabs } from './file-tabs'
 
 const file: ResolvedFile = { path: '/project/a.ts', root: '/project', relative: 'a.ts', kind: 'file' }

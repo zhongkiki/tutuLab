@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type RpcConnection } from '@tutulab/protocol'
 import { CLIPBOARD_TYPE, placeTargets, type MentionedText } from './chat-mentions'
 import { pathForFile } from './desktop-bridge'
 import { holdPaste, keepHeldPastes, lostPastes, pastedLines, useComposerFiles } from './composer-files'
@@ -66,7 +66,7 @@ describe("a draft's long paste", () => {
   })
 
   it('is caught as lost once the app reopened without it', () => {
-    const lost = { text: 'x', mentions: [{ start: 0, end: 1, target: { kind: 'file' as const, path: 'antumi-held-paste:gone', relative: null, pasted: { lines: 3 } } }] }
+    const lost = { text: 'x', mentions: [{ start: 0, end: 1, target: { kind: 'file' as const, path: 'tutulab-held-paste:gone', relative: null, pasted: { lines: 3 } } }] }
     expect(lostPastes(lost)).toBe(true)
   })
 })
@@ -131,7 +131,7 @@ describe('files pasted into the composer', () => {
     expect(input.value().mentions[0]?.target).toMatchObject({ path: '/repo/photo.png' })
   })
 
-  it('leaves ordinary text and Antumi reference copies to the editor', () => {
+  it('leaves ordinary text and tutuLab reference copies to the editor', () => {
     for (const event of [paste([], 'hello'), paste([new File(['one'], 'one.txt')], 'one.txt', [CLIPBOARD_TYPE])]) {
       const input = composer()
       input.handlers.onPasteCapture(event)

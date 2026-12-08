@@ -1,4 +1,4 @@
-import { MAX_DISCUSSION_ROUNDS, type DiscussionFormat } from '@antumi/protocol'
+import { MAX_DISCUSSION_ROUNDS, type DiscussionFormat } from '@tutulab/protocol'
 import { t, tr } from '../i18n'
 import { ChatPicker } from './ChatPicker'
 

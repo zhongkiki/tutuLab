@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { Task, Terminal } from '@antumi/protocol'
+import type { Task, Terminal } from '@tutulab/protocol'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
 })
 
 import { useCore } from '../core-store'

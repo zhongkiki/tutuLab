@@ -2,7 +2,7 @@ import { createServer, type Server } from 'node:http'
 import { connect, type Socket } from 'node:net'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ProxyAgent, getGlobalDispatcher, setGlobalDispatcher } from 'undici'
-import { AGENT_KINDS, AGENT_PROXY_POLICIES, GLOBAL_PROXY_MODES, AgentProxySettings, type GlobalProxyMode } from '@antumi/protocol'
+import { AGENT_KINDS, AGENT_PROXY_POLICIES, GLOBAL_PROXY_MODES, AgentProxySettings, type GlobalProxyMode } from '@tutulab/protocol'
 import { AgentProxyService, PROXY_UNSET_KEYS, applyActiveAgentProxy, blankProxyUnset, buildActiveAgentChildEnv, buildProxyEnvVars, proxyTestErrorCode, readExplicitEnvProxy, refreshActiveAgentProxy, resolveAgentProxy, setActiveAgentProxy } from './agent-proxy'
 import type { ProxyHost } from './system-proxy'
 

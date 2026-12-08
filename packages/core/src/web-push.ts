@@ -1,6 +1,6 @@
 import { createCipheriv, createECDH, createPrivateKey, generateKeyPairSync, hkdfSync, randomBytes, sign, type KeyObject } from 'node:crypto'
 import { z } from 'zod'
-import { base64Url } from '@antumi/protocol'
+import { base64Url } from '@tutulab/protocol'
 
 // Web Push as a UnifiedPush distributor takes it: the payload encrypted to the phone's keys
 // (RFC 8291, aes128gcm), and the request signed with this computer's VAPID key (RFC 8292), which
@@ -57,7 +57,7 @@ export function vapidKeyFromJwk(jwk: unknown): VapidKey | null {
 // The Authorization header for a push to this endpoint, valid for 12 hours.
 export function vapidAuthorization(endpoint: string, key: VapidKey, now: number): string {
   const encode = (value: object) => base64Url.encode(new TextEncoder().encode(JSON.stringify(value)))
-  const claims = { aud: new URL(endpoint).origin, exp: Math.floor(now / 1000) + 12 * 3600, sub: 'https://github.com/flyhero/antumi' }
+  const claims = { aud: new URL(endpoint).origin, exp: Math.floor(now / 1000) + 12 * 3600, sub: 'https://github.com/zhongkiki/tutuLab' }
   const unsigned = `${encode({ typ: 'JWT', alg: 'ES256' })}.${encode(claims)}`
   const signature = sign('sha256', Buffer.from(unsigned), { key: key.privateKey, dsaEncoding: 'ieee-p1363' })
   return `vapid t=${unsigned}.${base64Url.encode(signature)}, k=${key.publicKey}`

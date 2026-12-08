@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type RpcConnection } from '@tutulab/protocol'
 import { openUserBrowserTab, receiveAllBrowserTabs, useBrowserTabs, USER_TABS } from './browser-state'
 import { useCore } from './core-store'
 
@@ -17,7 +17,7 @@ describe('a new browser tab started by the user', () => {
     { label: 'an unavailable desktop bridge', homepage: async () => { throw new Error('no handler') }, params: {} },
     { label: 'an unsupported internal homepage', homepage: async () => 'chrome://newtab', params: {} }
   ])('opens and selects the tab with $label', async ({ homepage, params }) => {
-    vi.stubGlobal('window', { antumi: { browserHomepage: homepage } })
+    vi.stubGlobal('window', { tutulab: { browserHomepage: homepage } })
     const sent: Array<{ id: number; method: string; params: unknown }> = []
     const client = createRpcClient((frame) => sent.push(JSON.parse(frame)))
     const rpc: RpcConnection = { ...client, features: ['browser'], close() {}, closed: new Promise(() => {}) }

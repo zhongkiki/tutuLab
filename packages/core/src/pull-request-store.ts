@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
-import { PullRequestLink } from '@antumi/protocol'
+import { PullRequestLink } from '@tutulab/protocol'
 
 const LinkRow = z.object({ data: z.string() })
 const SuppressedRow = z.object({ suppressed: z.string() })

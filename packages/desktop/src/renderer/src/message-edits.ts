@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { chatReferencesIn, type ChatItem, type FileRewind } from '@antumi/protocol'
+import { chatReferencesIn, type ChatItem, type FileRewind } from '@tutulab/protocol'
 import { perform } from './core-store'
 import { readMentionedText } from './chat-mentions'
 import { identifyQuotes, parseQuotes } from './chat-quotes'

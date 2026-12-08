@@ -1,8 +1,8 @@
 import {
   AGENT_CALL_TOOLS, BROWSER_HOST_TOOL, CODEX_IMAGE_GENERATION, MANAGEMENT_TOOLS, PULL_REQUEST_TOOLS, SQUAD_TOOL_NAMES,
-  antumiToolName, browserToolKind, historyToolKind, isBrowserBookmarksTool, isPreviewTool, isTerminalRunTool, mcpToolParts, savedAgentName, terminalToolKind, todoToolKind,
+  tutulabToolName, browserToolKind, historyToolKind, isBrowserBookmarksTool, isPreviewTool, isTerminalRunTool, mcpToolParts, savedAgentName, terminalToolKind, todoToolKind,
   type AgentProfile, type ChatItem
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { fill, strings, t } from './i18n'
 
 // Tool calls named as the computer's chat names them (desktop chat-tools.ts), in this app's words.
@@ -22,18 +22,18 @@ const TOOL_NAMES: Record<string, ToolName> = {
 
 const capitalized = (word: string) => word.charAt(0).toUpperCase() + word.slice(1)
 
-// Antumi's own tools, by the key their words go under: the management tools by their own key, the
+// tutuLab's own tools, by the key their words go under: the management tools by their own key, the
 // others with their family in front (agentDispatch, squadRoster, pullRequestCreate).
-const ANTUMI_TOOLS = new Map<string, string>([
+const TUTULAB_TOOLS = new Map<string, string>([
   ...Object.entries(MANAGEMENT_TOOLS).map(([key, name]): [string, string] => [name, key]),
   ...Object.entries(AGENT_CALL_TOOLS).map(([key, name]): [string, string] => [name, `agent${capitalized(key)}`]),
   ...Object.entries(SQUAD_TOOL_NAMES).map(([key, name]): [string, string] => [name, `squad${capitalized(key)}`]),
   ...Object.entries(PULL_REQUEST_TOOLS).map(([key, name]): [string, string] => [name, `pullRequest${capitalized(key)}`])
 ])
 
-function antumiLabel(name: string): string | null {
-  const key = ANTUMI_TOOLS.get(antumiToolName(name) ?? '')
-  const words: Record<string, string> = strings.antumiTools
+function tutulabLabel(name: string): string | null {
+  const key = TUTULAB_TOOLS.get(tutulabToolName(name) ?? '')
+  const words: Record<string, string> = strings.tutulabTools
   return key ? words[key] ?? null : null
 }
 
@@ -41,13 +41,13 @@ function antumiLabel(name: string): string | null {
 // where its line has only the id; the rest as the driver put it.
 export function toolDetail(tool: Pick<Tool, 'name' | 'title' | 'description'>, agents: readonly Pick<AgentProfile, 'id' | 'name'>[] | null): string {
   const detail = tool.description ?? tool.title
-  const call = antumiToolName(tool.name)
+  const call = tutulabToolName(tool.name)
   return agents && call && Object.values<string>(AGENT_CALL_TOOLS).includes(call) ? savedAgentName(detail, agents) : detail
 }
 
 export function toolLabel(name: string, display?: Tool['display']): string {
-  const antumi = antumiLabel(name)
-  if (antumi) return antumi
+  const tutulab = tutulabLabel(name)
+  if (tutulab) return tutulab
   const names = strings.toolNames
   if (isPreviewTool(name)) return names.preview
   if (isBrowserBookmarksTool(name)) return names.findBookmarks

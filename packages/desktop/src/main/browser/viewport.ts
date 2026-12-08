@@ -1,5 +1,5 @@
 import type { Rectangle, WebContents } from 'electron'
-import type { BrowserViewport } from '@antumi/protocol'
+import type { BrowserViewport } from '@tutulab/protocol'
 import { mobileClientHints, mobileUserAgent } from './user-agent'
 
 export type DeviceClass = 'phone' | 'tablet' | 'desktop'

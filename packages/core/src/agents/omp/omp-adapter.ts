@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { RESERVED_MCP_SERVER_NAME } from '@antumi/protocol'
+import { RESERVED_MCP_SERVER_NAME } from '@tutulab/protocol'
 import { Rejection } from '../../rejection'
 import { launchDir, launchRoot, privateDir, writePrivateFile } from '../../stage-launch'
 import type { AgentAdapter } from '../agent-adapter'
@@ -39,14 +39,14 @@ export const omp: AgentAdapter = {
   session: { preassignedId: false, folderBound: true, nativeFork: 'latest' },
   // It loads its extensions and connects its MCP servers before it answers.
   startTimeoutMs: 60_000,
-  // omp asks nothing, Antumi's terminal tools included, so Antumi asks in the chat.
-  mcpApproval: 'antumi',
+  // omp asks nothing, tutuLab's terminal tools included, so tutuLab asks in the chat.
+  mcpApproval: 'tutulab',
   mcpToolName: (tool) => ompMcpToolName(RESERVED_MCP_SERVER_NAME, tool),
   catalog: ompCatalog,
   detect: detectOmp,
   installation: ompInstallation,
   installWithoutApplication: true,
-  // Antumi's extension, the settings it adds to the user's and the system note, written for this
+  // tutuLab's extension, the settings it adds to the user's and the system note, written for this
   // start: the extension says once loaded, as without it nothing would be refused.
   launch: {
     mcp: (server) => server,
@@ -68,7 +68,7 @@ export const omp: AgentAdapter = {
       }
     },
     ready: async (stage) => {
-      if (!await mcpReadyWithin(ompReadyFile(stage), EXTENSION_WAIT_MS)) throw new Rejection('omp-extension-unavailable', 'omp 未能加载 Antumi 的扩展，请检查 omp 版本（需要 18.12.6 以上）后重试')
+      if (!await mcpReadyWithin(ompReadyFile(stage), EXTENSION_WAIT_MS)) throw new Rejection('omp-extension-unavailable', 'omp 未能加载 tutuLab 的扩展，请检查 omp 版本（需要 18.12.6 以上）后重试')
     }
   },
   turns: { serialized: true, stopAfterCancel: { cancelGraceMs: 3000, termGraceMs: 2000 }, retryByRestart: true, denialAsMessage: true },

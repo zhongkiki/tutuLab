@@ -36,7 +36,7 @@ import {
   type DiscussionMember,
   type DiscussionMemberStatus,
   type DiscussionPostKind
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import type { AttachmentStore } from './attachment-store'
 import { FREED_ATTACHMENT_GRACE_MS, type AttachmentSweeper } from './attachment-sweep'
 import type { ConversationService } from './conversation-service'

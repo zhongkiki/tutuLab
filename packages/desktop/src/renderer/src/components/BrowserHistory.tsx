@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useEffect, useState } from 'react'
-import type { BrowserHistoryEntry } from '@antumi/protocol'
+import type { BrowserHistoryEntry } from '@tutulab/protocol'
 import { perform, useBrowserHistorySupported, useCore } from '../core-store'
 import { focusBrowserTab, useConversationNames } from '../browser-state'
 import { useOccludesBrowser } from '../browser-occlusion'

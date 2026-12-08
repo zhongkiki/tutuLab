@@ -10,7 +10,7 @@ export const geminiDialect: AcpDialect = {
   modeUpdate: (text) => /^\[MODE_UPDATE\] (default|autoEdit|plan|yolo)$/.exec(text.trim())?.[1] ?? null,
   toolName: (_input, _name, title, callId) => {
     const registered = callId?.split('__')[0]
-    if (registered?.startsWith('mcp_antumi_')) return `antumi.${registered.slice('mcp_antumi_'.length)}`
+    if (registered?.startsWith('mcp_tutulab_')) return `tutulab.${registered.slice('mcp_tutulab_'.length)}`
     if (registered?.startsWith('mcp_')) return registered
     if (registered === 'google_web_search') return 'webSearch'
     if (registered === 'web_fetch') return 'webFetch'

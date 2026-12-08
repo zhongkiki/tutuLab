@@ -1,7 +1,7 @@
 import {
   agentDescriptor, checkExecutorProfile, checkHubProfile, checkProposalProfile, executorProposal, routineProfileRun, sourceExecutors, sourceHubRun,
   type AgentKind, type AgentProfile, type AutoInvestigationConfig, type ChatPermissionMode, type SourceExecutorBlocker, type SourceHubBlocker, type SourceTaskProposal, type UnattendedMode
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { Rejection } from './rejection'
 
 export type HubProfiles = { saved(id: string): AgentProfile | null; heldMode(profile: AgentProfile): Promise<ChatPermissionMode | null> }

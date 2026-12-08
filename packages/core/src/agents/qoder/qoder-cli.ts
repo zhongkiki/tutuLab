@@ -4,8 +4,8 @@ import os from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
 import { z } from 'zod'
-import type { AgentCliInstallation, ChatCatalog } from '@antumi/protocol'
-import { launchFile, nodeLaunchHost } from '@antumi/protocol/node'
+import type { AgentCliInstallation, ChatCatalog } from '@tutulab/protocol'
+import { launchFile, nodeLaunchHost } from '@tutulab/protocol/node'
 import { buildActiveAgentChildEnv, refreshActiveAgentProxy } from '../../agent-proxy'
 import { probeChatCatalog } from '../../chat-catalog'
 import { Rejection } from '../../rejection'
@@ -122,7 +122,7 @@ async function collectCandidates(variant: QoderVariant, pathEnv: string, platfor
     if (!(await isRunnableFile(file, platform))) return
     // On Windows the official installer places a PowerShell dispatcher `.cmd` in `~/.qoder/entry`
     // alongside the native `.exe` in `~/.qoder/bin/qodercli`. Skip shims that require cmd.exe so
-    // Antumi launches the native binary (or a valid npm shim) directly via argv.
+    // tutuLab launches the native binary (or a valid npm shim) directly via argv.
     if (!canLaunchWithoutShell(file, platform, env)) return
     const real = await realpath(file).catch(() => file)
     const key = platform === 'win32' ? real.toLowerCase() : real
@@ -202,7 +202,7 @@ export async function qoderCatalog(variant: QoderVariant, cwd: string, account?:
   const command = await requireQoderCli(variant)
   const dialect = createQoderDialect(variant)
   const sourceHome = path.resolve(account?.home?.trim() || account?.env?.[variant.configEnvVar]?.trim() || qoderDefaultHome(variant))
-  const staging = await mkdtemp(path.join(os.tmpdir(), `antumi-${variant.kind}-catalog-`))
+  const staging = await mkdtemp(path.join(os.tmpdir(), `tutulab-${variant.kind}-catalog-`))
   const authLink = path.join(staging, '.auth')
   try {
     const authSource = path.join(sourceHome, '.auth')

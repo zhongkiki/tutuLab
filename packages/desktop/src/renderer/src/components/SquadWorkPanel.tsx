@@ -1,6 +1,6 @@
 import { localized, t, tr } from '../i18n'
 import { useState } from 'react'
-import { ChatPermissionMode, squadModes, type SquadRun, type SquadWork } from '@antumi/protocol'
+import { ChatPermissionMode, squadModes, type SquadRun, type SquadWork } from '@tutulab/protocol'
 import { perform, useCore } from '../core-store'
 import { rememberSquadMode, squadModeLabel } from '../squads'
 import { clockText, memberProgress, membersOffMode, orderedWorks, workHeadline, type MemberProgress, type MemberState } from '../squad-progress'

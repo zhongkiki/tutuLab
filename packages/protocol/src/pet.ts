@@ -46,7 +46,7 @@ export type PetRig = z.infer<typeof PetRig>
 const Localized = z.object({ zh: z.string().min(1).max(160), en: z.string().min(1).max(160) })
 export const PetMetadata = z.object({
   id: PetId, version: PetVersion, name: Localized, description: Localized,
-  format: z.enum(['antumi', 'codex']).optional(), source: z.enum(['builtin', 'official', 'local', 'codex', 'petdex']).optional(),
+  format: z.enum(['tutulab', 'codex']).optional(), source: z.enum(['builtin', 'official', 'local', 'codex', 'petdex']).optional(),
   spriteVersion: z.union([z.literal(1), z.literal(2)]).optional(), author: z.string().optional(), license: z.string().optional(),
   homepage: z.string().optional(), sourceSlug: z.string().optional(), kind: z.string().optional(), installedAt: z.number().optional()
 })
@@ -82,13 +82,13 @@ export const PetLibraryState = z.object({
 })
 export type PetLibraryState = z.infer<typeof PetLibraryState>
 export const PetAssetData = z.string().max(3 * 1024 * 1024).regex(/^[A-Za-z0-9+/]+=*$/)
-export const AntumiPetResourceData = z.object({ manifest: PetManifest, assets: z.object({ 'poses.webp': PetAssetData, 'walk.webp': PetAssetData, 'face.webp': PetAssetData, 'typing.webp': PetAssetData.optional(), 'typing-base.webp': PetAssetData.optional() }) }).superRefine((resource, ctx) => {
+export const TutuLabPetResourceData = z.object({ manifest: PetManifest, assets: z.object({ 'poses.webp': PetAssetData, 'walk.webp': PetAssetData, 'face.webp': PetAssetData, 'typing.webp': PetAssetData.optional(), 'typing-base.webp': PetAssetData.optional() }) }).superRefine((resource, ctx) => {
   const typing = Boolean(resource.manifest.rig.typing)
   if (Boolean(resource.assets['typing.webp']) !== typing || Boolean(resource.assets['typing-base.webp']) !== typing) {
     ctx.addIssue({ code: 'custom', message: 'Typing resource data requires both image assets' })
   }
 })
-export type AntumiPetResourceData = z.infer<typeof AntumiPetResourceData>
+export type TutuLabPetResourceData = z.infer<typeof TutuLabPetResourceData>
 export const CodexPetGrid = z.object({
   columns: z.number().int().min(1).max(32), rows: z.number().int().min(1).max(32),
   frameWidth: z.number().int().min(16).max(1024), frameHeight: z.number().int().min(16).max(1024),
@@ -102,7 +102,7 @@ export type CodexPetManifest = z.infer<typeof CodexPetManifest>
 export const CodexPetAssetData = z.string().max(12 * 1024 * 1024).regex(/^[A-Za-z0-9+/]+=*$/)
 export const CodexPetResourceData = z.object({ manifest: CodexPetManifest, assets: z.object({ 'spritesheet.webp': CodexPetAssetData }) })
 export type CodexPetResourceData = z.infer<typeof CodexPetResourceData>
-export const PetResourceData = z.union([AntumiPetResourceData, CodexPetResourceData])
+export const PetResourceData = z.union([TutuLabPetResourceData, CodexPetResourceData])
 export type PetResourceData = z.infer<typeof PetResourceData>
 export function isCodexPetManifest(manifest: PetManifest | CodexPetManifest): manifest is CodexPetManifest { return manifest.format === 'codex' }
 export function isCodexPetResource(resource: PetResourceData): resource is CodexPetResourceData { return isCodexPetManifest(resource.manifest) }
@@ -110,7 +110,7 @@ export function isCodexPetResource(resource: PetResourceData): resource is Codex
 export const PetConflictStrategy = z.enum(['reject', 'replace', 'rename'])
 export type PetConflictStrategy = z.infer<typeof PetConflictStrategy>
 export const PetLocalScanCandidate = z.object({
-  id: PetId, rawId: z.string(), name: z.string(), description: z.string(), format: z.enum(['antumi', 'codex']), source: z.enum(['codex', 'local']),
+  id: PetId, rawId: z.string(), name: z.string(), description: z.string(), format: z.enum(['tutulab', 'codex']), source: z.enum(['codex', 'local']),
   sourcePath: z.string(), sourceLocation: z.string(), spriteVersion: z.union([z.literal(1), z.literal(2)]).optional(),
   author: z.string().optional(), license: z.string().optional(), alreadyInstalled: z.boolean(), conflictId: PetId.optional()
 })

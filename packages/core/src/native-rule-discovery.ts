@@ -1,7 +1,7 @@
 import { readdir, realpath, stat } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import { AGENT_KINDS, normalizeRuleProjectKey, type AgentKind, type NativeRuleFile } from '@antumi/protocol'
+import { AGENT_KINDS, normalizeRuleProjectKey, type AgentKind, type NativeRuleFile } from '@tutulab/protocol'
 import { adapterOf } from './agents'
 
 // Standard project-level rule files and directories read natively by external coding CLIs.

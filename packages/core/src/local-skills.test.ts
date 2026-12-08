@@ -7,7 +7,7 @@ import { localSkillFolders } from './local-skills'
 
 describe('localSkillFolders', () => {
   let root: string
-  beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'antumi-local-skills-')) })
+  beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-local-skills-')) })
   afterEach(() => rmSync(root, { recursive: true, force: true }))
 
   const skill = (dir: string, name: string, text: string | null) => {

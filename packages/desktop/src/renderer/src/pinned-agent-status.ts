@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import type { AgentProfile, Conversation, Routine, Task, TaskCall } from '@antumi/protocol'
+import type { AgentProfile, Conversation, Routine, Task, TaskCall } from '@tutulab/protocol'
 import { agentHome, useAgentHomeSupported } from './agent-home'
 import { conversationGlyph, conversationState } from './conversation-state'
 import { useCore } from './core-store'

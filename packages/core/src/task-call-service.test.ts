@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'nod
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, onTestFinished } from 'vitest'
-import { handedOutItems, type AgentKind } from '@antumi/protocol'
+import { handedOutItems, type AgentKind } from '@tutulab/protocol'
 import { AgentProfileService } from './agent-profile-service'
 import { AgentProfileStore } from './agent-profile-store'
 import { AttachmentStore } from './attachment-store'
@@ -53,12 +53,12 @@ describe('a conversation handing a task out', () => {
     return taskSession(callId)
   }
   beforeEach(async () => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-task-call-')))
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-task-call-')))
     repo = path.join(root, 'app'); mkdirSync(repo)
     git(repo, 'init', '-q'); writeFileSync(path.join(repo, 'initial.txt'), 'initial'); commit(repo)
     git(repo, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
     git(repo, 'symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main')
-    const db = path.join(root, 'antumi.db')
+    const db = path.join(root, 'tutulab.db')
     tasks = new TaskStore(db); projects = new ProjectRegistry(db); conversationStore = new ConversationStore(db)
     daemon = fakeChatDaemon(); daemon.reply = () => {}
     const attachments = new AttachmentStore(path.join(root, 'attachments'))
@@ -111,7 +111,7 @@ describe('a conversation handing a task out', () => {
     expect(chats.get(task.conversationId!).chatOptions?.permissionMode).toBe('acceptEdits')
     expect(sent(session)[0]).toContain('这个任务由会话')
     expect(sent(session)[0]).toContain('修好登录页的报错')
-    expect(JSON.stringify(daemon.spawns.at(-1))).toContain('antumi_ask_caller')
+    expect(JSON.stringify(daemon.spawns.at(-1))).toContain('tutulab_ask_caller')
     writeFileSync(path.join(task.repos[0]!.worktreePath!, 'login.ts'), 'fixed'); commit(task.repos[0]!.worktreePath!)
     complete(session, '改好了，测试通过')
     await waitFor(() => store.get(call.id).state === 'review')
@@ -233,7 +233,7 @@ describe('a conversation handing a task out', () => {
   })
 
   it('tells its caller what the user wrote sending it back from its own chat, and that they accepted it', async () => {
-    const notes = new WorkNotes(path.join(root, 'antumi.db'), (id) => handedOutItems({ tasks: calls.list(id) }))
+    const notes = new WorkNotes(path.join(root, 'tutulab.db'), (id) => handedOutItems({ tasks: calls.list(id) }))
     onTestFinished(() => notes.close())
     chats.setWorkNotes(notes)
     const call = await dispatch()

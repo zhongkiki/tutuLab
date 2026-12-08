@@ -1,5 +1,5 @@
 import { useColorScheme } from 'react-native'
-import type { ProjectColor } from '@antumi/protocol'
+import type { ProjectColor } from '@tutulab/protocol'
 
 // The phone's own look: quiet neutrals, one warm accent for actions, color for state.
 

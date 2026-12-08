@@ -1,6 +1,6 @@
-import type { AgentProfileAvatar } from '@antumi/protocol'
+import type { AgentProfileAvatar } from '@tutulab/protocol'
 
-// Antumi's own agent faces: frameless soft-clay characters on a transparent ground, each a 64×64
+// tutuLab's own agent faces: frameless soft-clay characters on a transparent ground, each a 64×64
 // SVG whose palette colour is shaded by a radial gradient lit from the top left. Ids are stored in
 // profiles (AgentProfileFields.avatar): never rename one, only append.
 const INK = '#2b2433'

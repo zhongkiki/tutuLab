@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { communityThemeCatalog, communityThemeUpdate, CommunityThemeManifest, installCommunityTheme } from './community-theme-catalog'
 
 const root = '/community/markdown-themes/'
-const manifest = { format: 'antumi-markdown-theme', version: 1, themeVersion: '1.0.0', name: 'Aurora', author: 'Example author', description: 'Original accent colors', license: 'MIT', base: 'neon', css: 'h2 { border-bottom: 2px solid var(--md-primary-color); }' }
+const manifest = { format: 'tutulab-markdown-theme', version: 1, themeVersion: '1.0.0', name: 'Aurora', author: 'Example author', description: 'Original accent colors', license: 'MIT', base: 'neon', css: 'h2 { border-bottom: 2px solid var(--md-primary-color); }' }
 const images = { [`${root}aurora/preview-light.png`]: '/assets/light.png', [`${root}aurora/preview-dark.png`]: '/assets/dark.png' }
 const theme = () => {
   const [entry] = communityThemeCatalog({ [`${root}aurora/theme.json`]: manifest }, images)
@@ -15,7 +15,7 @@ const otherId = '6dde10ce-045e-42d5-b2d7-3510edf38fc1'
 describe('PR-managed community theme catalog', () => {
   it('supports an empty catalog and loads data packages without renderer registration', () => {
     expect(communityThemeCatalog({}, {})).toEqual([])
-    expect(theme()).toMatchObject({ id: 'aurora', lightPreview: '/assets/light.png', darkPreview: '/assets/dark.png', manifest: { themeVersion: '1.0.0', source: 'https://github.com/flyhero/antumi/tree/main/community/markdown-themes/aurora' } })
+    expect(theme()).toMatchObject({ id: 'aurora', lightPreview: '/assets/light.png', darkPreview: '/assets/dark.png', manifest: { themeVersion: '1.0.0', source: 'https://github.com/zhongkiki/tutuLab/tree/main/community/markdown-themes/aurora' } })
   })
 
   it.each([

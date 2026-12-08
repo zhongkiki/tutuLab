@@ -14,7 +14,7 @@ import {
   type AgentProxyTestResult,
   type GlobalProxyMode,
   type ManualProxyConfig
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { fetchAgentProxyStatus, setChatSettings, testAgentProxy, useCore } from '../core-store'
 import { filesHere } from '../desktop-bridge'
 import { t } from '../i18n'
@@ -313,7 +313,7 @@ export function AgentProxySettings() {
   if (!connected || !chatSettings) {
     return (
       <SettingsEmptyState icon={<ProxyIcon />} title={connected ? t('AgentProxy.loading') : t('AgentProxy.disconnected')}>
-        {connected ? t('AgentProxy.loadingHint') : t('ChatCommandSettings.connectToAntumiCoreToView')}
+        {connected ? t('AgentProxy.loadingHint') : t('ChatCommandSettings.connectToTutuLabCoreToView')}
       </SettingsEmptyState>
     )
   }

@@ -1,10 +1,10 @@
-import { CoreEndpoint, PROTOCOL_VERSION } from '@antumi/protocol'
+import { CoreEndpoint, PROTOCOL_VERSION } from '@tutulab/protocol'
 
 // Inside Electron the preload bridge reads core.json; in a plain browser
 // (UI preview, future web client) the endpoint comes from ?port=&token=.
 export async function resolveCoreEndpoint(): Promise<CoreEndpoint | null> {
-  if (window.antumi) {
-    const parsed = CoreEndpoint.nullable().safeParse(await window.antumi.getCoreEndpoint())
+  if (window.tutulab) {
+    const parsed = CoreEndpoint.nullable().safeParse(await window.tutulab.getCoreEndpoint())
     return parsed.success ? parsed.data : null
   }
   const query = new URLSearchParams(window.location.search)

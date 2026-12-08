@@ -4,7 +4,7 @@ import { realpath, stat } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { promisify } from 'node:util'
-import type { AgentCliInstallation, ChatCatalog } from '@antumi/protocol'
+import type { AgentCliInstallation, ChatCatalog } from '@tutulab/protocol'
 import { findOnPath, parseVersion } from '../../environment-check'
 import { probeChatCatalog } from '../../chat-catalog'
 import { Rejection } from '../../rejection'
@@ -49,7 +49,7 @@ export function codeartsEnv(env: NodeJS.ProcessEnv = process.env, home = os.home
 const isFile = (file: string) => stat(file).then((info) => info.isFile(), () => false)
 
 // Its launcher, found on PATH or where the installer puts it, and the executable the installer
-// puts in bin/ beside it. Antumi runs the executable itself: on Windows the launcher is a batch
+// puts in bin/ beside it. tutuLab runs the executable itself: on Windows the launcher is a batch
 // file, which only cmd.exe can start. A launcher elsewhere (a wrapper of the user's) leads to the
 // installer's own.
 export async function findCodearts(pathEnv: string, platform: NodeJS.Platform, home = os.homedir()): Promise<{ launcher: string; executable: string } | null> {

@@ -156,22 +156,22 @@ export class DesktopPetWindow {
 
   setAttention(unseen: string[]): void {
     this.unseen = unseen
-    this.liveWindow()?.webContents.send('antumi:desktop-pet-attention', unseen)
+    this.liveWindow()?.webContents.send('tutulab:desktop-pet-attention', unseen)
   }
   setViewing(viewing: string[]): void {
     this.viewing = viewing
-    this.liveWindow()?.webContents.send('antumi:desktop-pet-viewing', viewing)
+    this.liveWindow()?.webContents.send('tutulab:desktop-pet-viewing', viewing)
   }
   setMainWindowAlive(alive: boolean): void {
     this.mainAlive = alive
     if (!alive) this.setViewing([])
-    this.liveWindow()?.webContents.send('antumi:desktop-pet-main-state', { alive })
+    this.liveWindow()?.webContents.send('tutulab:desktop-pet-main-state', { alive })
   }
   notifyPositionSaved(position: PetSavedPosition): void {
-    this.liveWindow()?.webContents.send('antumi:desktop-pet-position-saved', position)
+    this.liveWindow()?.webContents.send('tutulab:desktop-pet-position-saved', position)
   }
   notifyMiniChanged(edge: PetEdge | null): void {
-    this.liveWindow()?.webContents.send('antumi:desktop-pet-mini-changed', edge)
+    this.liveWindow()?.webContents.send('tutulab:desktop-pet-mini-changed', edge)
   }
 
   owns(contents: WebContents): boolean { return this.window?.webContents === contents }
@@ -224,7 +224,7 @@ export class DesktopPetWindow {
       miniEdge: this.drag ? null : this.miniEdge, displays: this.screen.getAllDisplays(), primary: this.screen.getPrimaryDisplay() })
     this.geometry = layout.geometry
     window.setBounds(layout.bounds)
-    window.webContents.send('antumi:desktop-pet-geometry', layout.geometry)
+    window.webContents.send('tutulab:desktop-pet-geometry', layout.geometry)
   }
 
   private open(): void {
@@ -245,9 +245,9 @@ export class DesktopPetWindow {
     window.webContents.on('did-finish-load', () => {
       if (this.window !== window) return
       this.applyLayout()
-      window.webContents.send('antumi:desktop-pet-attention', this.unseen)
-      window.webContents.send('antumi:desktop-pet-viewing', this.viewing)
-      window.webContents.send('antumi:desktop-pet-main-state', { alive: this.mainAlive })
+      window.webContents.send('tutulab:desktop-pet-attention', this.unseen)
+      window.webContents.send('tutulab:desktop-pet-viewing', this.viewing)
+      window.webContents.send('tutulab:desktop-pet-main-state', { alive: this.mainAlive })
       this.desiredInteractive = false
       this.interactive = null
       this.applyInteractive()
@@ -261,7 +261,7 @@ export function desktopPetWindowOptions(preload: string): BrowserWindowConstruct
   return {
     width: 140, height: 140, show: false, frame: false, transparent: true, backgroundColor: TRANSPARENT_WINDOW_BG,
     hasShadow: false, resizable: false, minimizable: false, maximizable: false, fullscreenable: false,
-    skipTaskbar: true, title: 'Antumi', ...(process.platform === 'darwin' ? { type: 'panel', roundedCorners: false } : {}),
+    skipTaskbar: true, title: 'tutuLab', ...(process.platform === 'darwin' ? { type: 'panel', roundedCorners: false } : {}),
     webPreferences: { preload, sandbox: true, contextIsolation: true, nodeIntegration: false }
   }
 }

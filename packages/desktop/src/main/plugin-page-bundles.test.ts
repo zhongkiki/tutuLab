@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_PLUGIN_PAGE_BYTES, type PluginPageFiles } from '@antumi/protocol'
+import { MAX_PLUGIN_PAGE_BYTES, type PluginPageFiles } from '@tutulab/protocol'
 import { MAX_PLUGIN_PAGE_FILES, MAX_PLUGIN_PAGE_OWNER_BYTES, PluginPageBundles } from './plugin-page-bundles'
 
 const file = (path: string, text: string) => ({ path, base64: Buffer.from(text).toString('base64') })
@@ -11,7 +11,7 @@ describe('plugin page bundles', () => {
   it('serves each file of a bundle by its path with its type and the page policy', async () => {
     const bundles = new PluginPageBundles()
     const url = bundles.create(1, page([file('index.html', '<p>hi</p>'), file('app.js', 'go()'), file('styles/main.css', 'p{}'), file('img/Logo.PNG', 'png'), file('data.json', '{}')]))
-    expect(url).toMatch(/^antumi-plugin:\/\/[0-9a-f-]{36}\/index\.html$/)
+    expect(url).toMatch(/^tutulab-plugin:\/\/[0-9a-f-]{36}\/index\.html$/)
     const html = bundles.serve(new Request(url))
     expect(await html.text()).toBe('<p>hi</p>')
     expect(html.headers.get('content-type')).toBe('text/html; charset=utf-8')
@@ -19,7 +19,7 @@ describe('plugin page bundles', () => {
     expect(html.headers.get('x-content-type-options')).toBe('nosniff')
     expect(html.headers.get('referrer-policy')).toBe('no-referrer')
     const policy = html.headers.get('content-security-policy') ?? ''
-    expect(policy).toContain('script-src antumi-plugin:;')
+    expect(policy).toContain('script-src tutulab-plugin:;')
     expect(policy).toContain("connect-src 'none'")
     expect(policy).toContain("frame-src 'none'")
     expect(bundles.serve(new Request(at(url, 'app.js'))).headers.get('content-type')).toBe('text/javascript; charset=utf-8')
@@ -33,7 +33,7 @@ describe('plugin page bundles', () => {
     const url = bundles.create(1, page([file('index.html', '')]))
     const policy = bundles.serve(new Request(url)).headers.get('content-security-policy') ?? ''
     const script = policy.split('; ').find((directive) => directive.startsWith('script-src'))
-    expect(script).toBe('script-src antumi-plugin:')
+    expect(script).toBe('script-src tutulab-plugin:')
   })
 
   it('answers GET alone, and 404 for unknown files, types and bundles', () => {
@@ -46,7 +46,7 @@ describe('plugin page bundles', () => {
     expect(bundles.serve(new Request(at(url, 'README'))).status).toBe(404)
     expect(bundles.serve(new Request(at(url, 'a.constructor'))).status).toBe(404)
     expect(bundles.serve(new Request(at(url, '/'))).status).toBe(404)
-    expect(bundles.serve(new Request('antumi-plugin://00000000-0000-4000-8000-000000000000/index.html')).status).toBe(404)
+    expect(bundles.serve(new Request('tutulab-plugin://00000000-0000-4000-8000-000000000000/index.html')).status).toBe(404)
   })
 
   it('serves names that need escaping in a URL', async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import { OPEN_CHANNEL_QUESTION, READ_ONLY_DENIAL, READ_ONLY_PLAN_DENIAL, UNATTENDED_DENIAL, UNATTENDED_QUESTION, openChannelAnswer, unattendedAnswer } from './unattended-answer'
 
 const base = { stageId: 'stage', at: 1, revision: 1 }
@@ -45,9 +45,9 @@ describe('unattendedAnswer', () => {
     expect(unattendedAnswer(approval({ tool: 'commandExecution', title: 'npm test' }), 'acceptEdits', 'allow', 'npm test')).toEqual({ decision: 'deny', message: READ_ONLY_DENIAL })
     expect(unattendedAnswer(approval({ tool: 'WebFetch', title: 'https://docs.test' }), 'acceptEdits', 'only')).toEqual({ decision: 'allow' })
     expect(unattendedAnswer(approval({ tool: 'mcp__jira__get_issue', title: 'D-1' }), 'acceptEdits', 'only')).toEqual({ decision: 'allow' })
-    expect(unattendedAnswer(approval({ tool: 'mcp__antumi__browser_click', title: 'Submit' }), 'acceptEdits', 'only')).toEqual({ decision: 'deny', message: READ_ONLY_DENIAL })
+    expect(unattendedAnswer(approval({ tool: 'mcp__tutulab__browser_click', title: 'Submit' }), 'acceptEdits', 'only')).toEqual({ decision: 'deny', message: READ_ONLY_DENIAL })
     // An investigation the source lets open a task: core checks it, so a planning agent's ask passes.
-    expect(unattendedAnswer(approval({ tool: 'mcp__antumi__source_task_create', title: 'Fix login' }), 'acceptEdits', 'allow')).toEqual({ decision: 'allow' })
+    expect(unattendedAnswer(approval({ tool: 'mcp__tutulab__source_task_create', title: 'Fix login' }), 'acceptEdits', 'allow')).toEqual({ decision: 'allow' })
     expect(unattendedAnswer(approval({ tool: 'Edit', title: 'src/a.ts' }), 'acceptEdits', 'only')).toEqual({ decision: 'deny', message: READ_ONLY_DENIAL })
     expect(unattendedAnswer(approval({ title: 'npm test' }), 'acceptEdits', undefined, 'npm test')).toEqual({ decision: 'deny', message: UNATTENDED_DENIAL })
   })

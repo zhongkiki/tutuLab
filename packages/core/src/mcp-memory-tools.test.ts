@@ -4,8 +4,8 @@ import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { AgentProfile, canDelegate, createRpcClient, MAX_MEMORY_CHARS, MAX_PROJECT_MEMORY_CHARS, MEMORY_NOTE_TOOL, parseMemoryWrite, rpcSchemas, type RpcConnection } from '@antumi/protocol'
-import { antumiReadTools } from './agent-command'
+import { AgentProfile, canDelegate, createRpcClient, MAX_MEMORY_CHARS, MAX_PROJECT_MEMORY_CHARS, MEMORY_NOTE_TOOL, parseMemoryWrite, rpcSchemas, type RpcConnection } from '@tutulab/protocol'
+import { tutulabReadTools } from './agent-command'
 import { AgentMemoryService } from './agent-memory-service'
 import { AgentMemoryStore } from './agent-memory-store'
 import { AgentProfileService } from './agent-profile-service'
@@ -61,9 +61,9 @@ describe('memory MCP tools', () => {
 
   // A core that answers the memory methods from a service of its own, refusing as core does.
   beforeEach(() => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-mcp-memory-')))
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-mcp-memory-')))
     project = path.join(root, 'project'); mkdirSync(project)
-    const db = path.join(root, 'antumi.db')
+    const db = path.join(root, 'tutulab.db')
     tasks = new TaskStore(db); conversations = new ConversationStore(db); registry = new ProjectRegistry(db)
     chats = new ConversationService(conversations, fakeChatDaemon(), path.join(root, 'sessions'), () => {}, registry, new AttachmentStore(path.join(root, 'attachments')))
     profiles = new AgentProfileService(new AgentProfileStore(db), chats, { profile: () => {}, call: () => {} })
@@ -137,7 +137,7 @@ describe('memory MCP tools', () => {
     expect(await names(true, true)).not.toContain('terminal_run')
     expect((await names(false, false)).filter((name) => name.startsWith('memory_'))).toEqual([])
     // Whether the to-dos come along or not, no agent is asked before it writes to its memory.
-    for (const todos of [true, false]) expect(antumiReadTools(todos)).toEqual(expect.arrayContaining(['memory_save', 'memory_forget', MEMORY_NOTE_TOOL]))
+    for (const todos of [true, false]) expect(tutulabReadTools(todos)).toEqual(expect.arrayContaining(['memory_save', 'memory_forget', MEMORY_NOTE_TOOL]))
     const made = memoryToolsOverCore(withCore, id)
     expect(made.map((tool) => tool.spec.annotations)).toEqual([
       { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
@@ -249,8 +249,8 @@ describe('memory MCP tools', () => {
   it('let a caller leave an entry with an agent it may call, where it can delegate and core keeps memories', async () => {
     const caller = open()
     const names = (list: readonly string[]) => agentToolsOverCore(withCore, caller, list).map((tool) => tool.spec.name)
-    expect(names(['agent-memory'])).toEqual(expect.arrayContaining(['antumi_agent_dispatch', MEMORY_NOTE_TOOL]))
-    expect(names([])).toContain('antumi_agent_dispatch')
+    expect(names(['agent-memory'])).toEqual(expect.arrayContaining(['tutulab_agent_dispatch', MEMORY_NOTE_TOOL]))
+    expect(names([])).toContain('tutulab_agent_dispatch')
     expect(names([])).not.toContain(MEMORY_NOTE_TOOL)
     const remember = (conversationId: string, input: Record<string, unknown>) =>
       agentToolsOverCore(withCore, conversationId, features).find((tool) => tool.spec.name === MEMORY_NOTE_TOOL)!.run(input)

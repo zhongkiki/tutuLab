@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { ChevronDown, ChevronRight, Folder, Pin } from 'lucide-react-native'
-import { conversationAsking, conversationCrashed, conversationWaiting, conversationWorking, type Conversation, type ConversationSort, type ProjectColor } from '@antumi/protocol'
+import { conversationAsking, conversationCrashed, conversationWaiting, conversationWorking, type Conversation, type ConversationSort, type ProjectColor } from '@tutulab/protocol'
 import type { ConversationProject } from '../conversation-projects'
 import { ago, t } from '../i18n'
 import { where } from '../labels'

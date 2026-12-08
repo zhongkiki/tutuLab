@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { createRpcClient, MAX_CHAT_IMAGES, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, MAX_CHAT_IMAGES, type RpcConnection } from '@tutulab/protocol'
 import { composerDraft, queueEditsOf, saveComposerDraft } from './composer-drafts'
 import { editInComposer, takeComposerInsertions } from './composer-insertions'
 import { useCore } from './core-store'
@@ -71,7 +71,7 @@ it.each([false, true])('recovers an edit after the reply is lost, dispatched=%s'
     const frame = JSON.parse(raw)
     calls++
     expect(frame).toMatchObject({ method: 'conversations.cancelQueued', params: { id, ref, requireQueued: true } })
-    expect(JSON.parse(saved.get('antumi.composer-drafts') ?? '{}')[`conversation:${id}`].queueEdits).toEqual([entry])
+    expect(JSON.parse(saved.get('tutulab.composer-drafts') ?? '{}')[`conversation:${id}`].queueEdits).toEqual([entry])
     if (calls === 1) client.failAll(new Error('connection closed'))
     else if (dispatched) client.receive(JSON.stringify({ jsonrpc: '2.0', id: frame.id, error: { code: -32000, message: 'dispatched', data: { reason: 'chat-nothing-queued' } } }))
     else client.receive(JSON.stringify({ jsonrpc: '2.0', id: frame.id, result: { ok: true } }))

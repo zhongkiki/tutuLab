@@ -23,7 +23,7 @@ describe('VoiceService & microphone permission gate', () => {
   })
 
   it('requests macOS system microphone permission when not yet determined and blocks denied state', async () => {
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-vsvc-'))
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-vsvc-'))
     dirs.push(dir)
     const ask = vi.fn(async () => true)
     const service = new VoiceService({
@@ -45,7 +45,7 @@ describe('VoiceService & microphone permission gate', () => {
   })
 
   it('routes openai-compatible transcription through stored secrets and returns not-installed for missing local engine', async () => {
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-vsvc-'))
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-vsvc-'))
     dirs.push(dir)
     const fetchImpl = vi.fn(async (_url: string, init?: RequestInit) => {
       expect(new Headers(init?.headers).get('authorization')).toBe('Bearer sk-stored')
@@ -86,7 +86,7 @@ describe('VoiceService & microphone permission gate', () => {
   })
 
   it('uses directFetchImpl for domestic/local hosts in auto mode and honors explicit proxy overrides', async () => {
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-vsvc-'))
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-vsvc-'))
     dirs.push(dir)
     const proxyFetch = vi.fn(async () => new Response(JSON.stringify({ text: 'via-proxy' }), {
       status: 200,
@@ -142,7 +142,7 @@ describe('VoiceService & microphone permission gate', () => {
   })
 
   it('auto-switches to another configured free cloud provider when primary quota runs out and reports missing backup keys when none are ready', async () => {
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-vsvc-'))
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-vsvc-'))
     dirs.push(dir)
     const directFetch = vi.fn(async () => new Response(JSON.stringify({ error: { message: 'Insufficient balance' } }), { status: 402 }))
     const proxyFetch = vi.fn(async (url: string) => {
@@ -212,7 +212,7 @@ describe('VoiceService & microphone permission gate', () => {
   })
 
   it('pins built-in presets to their official base URL so stored keys are never sent to a modified host', async () => {
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'antumi-vsvc-'))
+    const dir = await mkdtemp(path.join(os.tmpdir(), 'tutulab-vsvc-'))
     dirs.push(dir)
     const seenUrls: string[] = []
     const fetchSpy = vi.fn(async (url: string) => {

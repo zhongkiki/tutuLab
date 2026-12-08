@@ -3,8 +3,8 @@ import { claudeCommand, claudeEditDenials, claudeReadRules } from './claude-comm
 
 describe('Claude permission rules', () => {
   it('lets Claude read exactly those files, and nothing about the folder', () => {
-    expect(claudeReadRules(['/home/me/.antumi/attachments/a.png', '/home/me/odd,name/b.png', 'relative.png'])).toEqual([
-      'Read(//home/me/.antumi/attachments/a.png)'
+    expect(claudeReadRules(['/home/me/.tutulab/attachments/a.png', '/home/me/odd,name/b.png', 'relative.png'])).toEqual([
+      'Read(//home/me/.tutulab/attachments/a.png)'
     ])
   })
 
@@ -13,8 +13,8 @@ describe('Claude permission rules', () => {
   })
 
   it('writes a Windows path the way Claude matches it, so a fence there is not dropped', () => {
-    expect(claudeEditDenials(['C:\\Users\\me\\.antumi\\worktrees\\t1\\web', 'D:/work/'])).toEqual([
-      'Edit(//c/Users/me/.antumi/worktrees/t1/web/**)',
+    expect(claudeEditDenials(['C:\\Users\\me\\.tutulab\\worktrees\\t1\\web', 'D:/work/'])).toEqual([
+      'Edit(//c/Users/me/.tutulab/worktrees/t1/web/**)',
       'Edit(//d/work/**)'
     ])
     expect(claudeReadRules(['C:\\Users\\me\\a.png', '\\\\server\\share\\b.png'])).toEqual(['Read(//c/Users/me/a.png)'])
@@ -22,7 +22,7 @@ describe('Claude permission rules', () => {
 })
 
 describe('a locked-down Claude', () => {
-  it('starts with Antumi\'s named tools and nothing of its own or the user\'s', () => {
+  it('starts with tutuLab\'s named tools and nothing of its own or the user\'s', () => {
     const { args } = claudeCommand({
       providerSessionId: 's1', resume: false, handoffPath: null, extraProjects: [], instructions: 'Answer briefly.',
       mcp: { command: 'node', args: ['mcp.mjs', '--tool-set', 'channel'] },
@@ -35,8 +35,8 @@ describe('a locked-down Claude', () => {
       '--restricted', '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--disable-slash-commands', '--no-chrome',
       '--session-id', 's1',
       '--system-prompt', 'Answer briefly.',
-      '--allowedTools', 'mcp__antumi__project_list,mcp__antumi__project_read',
-      '--mcp-config', '{"mcpServers":{"antumi":{"type":"stdio","command":"node","args":["mcp.mjs","--tool-set","channel"]}}}'
+      '--allowedTools', 'mcp__tutulab__project_list,mcp__tutulab__project_read',
+      '--mcp-config', '{"mcpServers":{"tutulab":{"type":"stdio","command":"node","args":["mcp.mjs","--tool-set","channel"]}}}'
     ])
   })
 

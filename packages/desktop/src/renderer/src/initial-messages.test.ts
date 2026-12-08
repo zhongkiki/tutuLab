@@ -1,6 +1,6 @@
 import { useProjectTrust } from './project-trust'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { createRpcClient, RpcRequest, type ChatImage, type ChatReference, type Conversation, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, RpcRequest, type ChatImage, type ChatReference, type Conversation, type RpcConnection } from '@tutulab/protocol'
 import { acknowledgeInitialMessage, keepInitialMessage, reconcileInitialSendAttempt, releaseInitialMessage, restoredInitialMessages, sendInitialMessage, useInitialMessages } from './initial-messages'
 
 const id = 'd964b86b-6a8c-4e23-9b79-dff4fdb4a3ad'

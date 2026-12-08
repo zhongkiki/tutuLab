@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, type CSSProperties } from 'react'
 import type { EyeTone, PetEye } from '../pet-face'
-import type { PetRig } from '@antumi/protocol'
+import type { PetRig } from '@tutulab/protocol'
 
 export function PetEyes({ rig, texture, eyes, tones, atlas, frame, lookX, lookY, reduced }: {
   rig: PetRig; texture: string; eyes: readonly PetEye[]; atlas: string; frame: number

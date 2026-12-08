@@ -11,7 +11,7 @@ console.debug = console.log
 const { backendControl } = await import('./backend-control')
 
 function fail(message: string): never {
-  process.stderr.write(`[antumi-backend-control] ${message.replace(/\s*\n\s*/g, ' ')}\n`)
+  process.stderr.write(`[tutulab-backend-control] ${message.replace(/\s*\n\s*/g, ' ')}\n`)
   process.exit(1)
 }
 

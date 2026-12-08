@@ -1,4 +1,4 @@
-import { defaultStartMode, needsCatalogForMode, resolveDefaultPermissionMode, type AgentKind, type ChatPermissionMode } from '@antumi/protocol'
+import { defaultStartMode, needsCatalogForMode, resolveDefaultPermissionMode, type AgentKind, type ChatPermissionMode } from '@tutulab/protocol'
 
 export type StartPermissionResolution = {
   mode: ChatPermissionMode

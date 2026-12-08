@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
-import { MOBILE_BRIDGE_DEFAULT_PORT } from '@antumi/protocol'
+import { MOBILE_BRIDGE_DEFAULT_PORT } from '@tutulab/protocol'
 
 // The script that installs the bridge on a Linux server (docs/MOBILE.md): the bundled bridge-server.mjs
 // rides inside it, so the server needs no download beyond Node.js from its own package manager.
@@ -15,8 +15,8 @@ export function bridgeBundlePath(): string {
 export function bridgeInstallScript(bundle: Uint8Array, port = MOBILE_BRIDGE_DEFAULT_PORT): string {
   const packed = gzipSync(bundle, { level: 9 }).toString('base64').replace(/.{1,76}/g, '$&\n').trimEnd()
   return [
-    `bash <<'ANTUMI_BRIDGE'`,
-    '# Antumi bridge: passes phones\' encrypted connections on to their computers. Safe to run again.',
+    `bash <<'TUTULAB_BRIDGE'`,
+    '# tutuLab bridge: passes phones\' encrypted connections on to their computers. Safe to run again.',
     'set -e',
     // A Node already there is used as it is, never replaced: something else on the server may need it.
     'if ! command -v node >/dev/null 2>&1; then',
@@ -27,34 +27,34 @@ export function bridgeInstallScript(bundle: Uint8Array, port = MOBILE_BRIDGE_DEF
     'fi',
     'if ! command -v node >/dev/null 2>&1; then echo "Could not install Node.js: install Node.js 14 or later, then run this again."; exit 1; fi',
     'if [ "$(node -p \'process.versions.node.split(".")[0]\')" -lt 14 ]; then',
-    '  echo "Found Node.js $(node -v) at $(command -v node); the Antumi bridge needs 14 or later. Upgrade it, then run this again."',
+    '  echo "Found Node.js $(node -v) at $(command -v node); the tutuLab bridge needs 14 or later. Upgrade it, then run this again."',
     '  exit 1',
     'fi',
-    'mkdir -p /opt/antumi-bridge',
-    `base64 -d <<'BUNDLE' | gunzip > /opt/antumi-bridge/bridge-server.mjs.partial`,
+    'mkdir -p /opt/tutulab-bridge',
+    `base64 -d <<'BUNDLE' | gunzip > /opt/tutulab-bridge/bridge-server.mjs.partial`,
     packed,
     'BUNDLE',
-    'mv /opt/antumi-bridge/bridge-server.mjs.partial /opt/antumi-bridge/bridge-server.mjs',
-    `cat > /etc/systemd/system/antumi-bridge.service <<EOF`,
+    'mv /opt/tutulab-bridge/bridge-server.mjs.partial /opt/tutulab-bridge/bridge-server.mjs',
+    `cat > /etc/systemd/system/tutulab-bridge.service <<EOF`,
     '[Unit]',
-    'Description=Antumi bridge',
+    'Description=tutuLab bridge',
     'After=network-online.target',
     'Wants=network-online.target',
     '',
     '[Service]',
-    `ExecStart=$(command -v node) /opt/antumi-bridge/bridge-server.mjs --port ${port} --data /var/lib/antumi-bridge`,
+    `ExecStart=$(command -v node) /opt/tutulab-bridge/bridge-server.mjs --port ${port} --data /var/lib/tutulab-bridge`,
     'Restart=always',
     'RestartSec=3',
     'DynamicUser=yes',
-    'StateDirectory=antumi-bridge',
+    'StateDirectory=tutulab-bridge',
     'NoNewPrivileges=yes',
     '',
     '[Install]',
     'WantedBy=multi-user.target',
     'EOF',
     'systemctl daemon-reload',
-    'systemctl enable antumi-bridge',
-    'systemctl restart antumi-bridge',
+    'systemctl enable tutulab-bridge',
+    'systemctl restart tutulab-bridge',
     'if systemctl is-active -q firewalld 2>/dev/null; then',
     `  firewall-cmd --permanent --add-port=${port}/tcp`,
     '  firewall-cmd --reload',
@@ -63,9 +63,9 @@ export function bridgeInstallScript(bundle: Uint8Array, port = MOBILE_BRIDGE_DEF
     `  ufw allow ${port}/tcp`,
     'fi',
     'sleep 1',
-    'systemctl is-active antumi-bridge',
+    'systemctl is-active tutulab-bridge',
     `echo "Done. Allow TCP ${port} in your cloud provider's firewall or security group too."`,
-    'ANTUMI_BRIDGE',
+    'TUTULAB_BRIDGE',
     ''
   ].join('\n')
 }

@@ -1,6 +1,6 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { AgentProfile, AgentProfileFields, DiscussionPreset, DiscussionPresetFields, Squad, SquadFields } from '@antumi/protocol'
+import { AgentProfile, AgentProfileFields, DiscussionPreset, DiscussionPresetFields, Squad, SquadFields } from '@tutulab/protocol'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { profileCopyDraftKey, readProfileDraft, saveProfileDraft, useAgentProfileDraft } from './agent-profile-drafts'
 import { agentProfileCopySeed, discussionPresetCopySeed, squadCopySeed } from './configuration-copy'

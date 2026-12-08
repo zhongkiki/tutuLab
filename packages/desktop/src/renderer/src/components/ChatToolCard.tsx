@@ -1,6 +1,6 @@
 import { localized, t, tr } from '../i18n'
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react'
-import { terminalToolKind, type ChatDiff, type ChatItem, type ChatToolStatus } from '@antumi/protocol'
+import { terminalToolKind, type ChatDiff, type ChatItem, type ChatToolStatus } from '@tutulab/protocol'
 import { ChatFindExpansion, useDisclosure } from '../chat-disclosure'
 import { itemKey } from '../chat-state'
 import { showTerminal, useCore } from '../core-store'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AutoInvestigationRun } from '@antumi/protocol'
+import type { AutoInvestigationRun } from '@tutulab/protocol'
 import { runNotice, runStopNotice, sourceRunStopText } from './source-run-stop'
 
 const run: AutoInvestigationRun = {

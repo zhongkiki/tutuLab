@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n'
 import { useState } from 'react'
-import type { Task } from '@antumi/protocol'
+import type { Task } from '@tutulab/protocol'
 import { perform } from '../core-store'
 import { dayAndTime } from '../labels'
 import { ChevronDownIcon, RefreshIcon } from './icons'

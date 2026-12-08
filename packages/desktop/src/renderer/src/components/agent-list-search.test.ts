@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StateCreator } from 'zustand'
-import { AgentProfile, DiscussionPreset, Squad, createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { AgentProfile, DiscussionPreset, Squad, createRpcClient, type RpcConnection } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { setLocale } from '../i18n'
 import { DEFAULT_PREFERENCES, usePreferences } from '../preferences'
@@ -11,7 +11,7 @@ import { SquadsView } from './Squads'
 
 vi.hoisted(() => {
   const matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} })
-  vi.stubGlobal('window', { antumi: undefined, matchMedia, addEventListener() {}, removeEventListener() {} })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia, addEventListener() {}, removeEventListener() {} })
   vi.stubGlobal('matchMedia', matchMedia)
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })

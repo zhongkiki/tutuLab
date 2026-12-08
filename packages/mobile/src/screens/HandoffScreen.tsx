@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ActivityIndicator, Alert, Pressable, StyleSheet, TextInput, View } from 'react-native'
 import { ArrowUp } from 'lucide-react-native'
-import type { Conversation } from '@antumi/protocol'
+import type { Conversation } from '@tutulab/protocol'
 import { AgentPicker, StartOptionsGroup, modelText, useReadyAgents, useStartOptions } from '../components/pickers'
 import { QuotaWarning, useNow } from '../components/quota'
 import { Muted, Screen, confirmTap } from '../components/ui'

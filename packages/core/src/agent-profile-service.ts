@@ -1,7 +1,7 @@
 import type { DelegationResultSource } from './delegation-delivery-service'
 import { randomUUID } from 'node:crypto'
 import { adapterOf } from './agents'
-import { AGENT_CALL_NOT_STARTED, MAX_OPEN_HANDED_OUT, CallerQuestion, answerToSend, callerAnswerMessage, checkAnswerQuestion, latestQuestion, checkAskCaller, openQuestion, type AnswerQuestionBlocker, type AskCallerBlocker, type CallerQuestionAnswerer, agentMode, callerFenced, callerMode, checkCallerMode, handedOutMode, type DelegationMode, homeFollows, isHome, savedPermissions, savedCoordinator, takesWork, AGENT_KINDS, ChatPermissionMode, agentCallOpen, agentDescriptor, agentSupportsReadOnly, forChannels, allowsChannels, checkChannelConnections, canDelegate, callerReadOnly, checkRedirectAgentCall, checkResumeAgentCall, type AgentCallRedirectBlocker, type AgentCallResumeCheck, agentReadiness, AgentCall, AgentProfile, quotaVerdict, type AgentCallWorkspace, type AgentCallWorktree, type AgentKind, type AgentProfileDeletionBlocker, type AgentProfileFields, type AgentUsage, type ChatItem, type Conversation, type DelegationQuota, type DelegationTarget, type DirectAgentCall, type Environment, type ModelProvider, agentGroupNameTaken, type AgentGroup } from '@antumi/protocol'
+import { AGENT_CALL_NOT_STARTED, MAX_OPEN_HANDED_OUT, CallerQuestion, answerToSend, callerAnswerMessage, checkAnswerQuestion, latestQuestion, checkAskCaller, openQuestion, type AnswerQuestionBlocker, type AskCallerBlocker, type CallerQuestionAnswerer, agentMode, callerFenced, callerMode, checkCallerMode, handedOutMode, type DelegationMode, homeFollows, isHome, savedPermissions, savedCoordinator, takesWork, AGENT_KINDS, ChatPermissionMode, agentCallOpen, agentDescriptor, agentSupportsReadOnly, forChannels, allowsChannels, checkChannelConnections, canDelegate, callerReadOnly, checkRedirectAgentCall, checkResumeAgentCall, type AgentCallRedirectBlocker, type AgentCallResumeCheck, agentReadiness, AgentCall, AgentProfile, quotaVerdict, type AgentCallWorkspace, type AgentCallWorktree, type AgentKind, type AgentProfileDeletionBlocker, type AgentProfileFields, type AgentUsage, type ChatItem, type Conversation, type DelegationQuota, type DelegationTarget, type DirectAgentCall, type Environment, type ModelProvider, agentGroupNameTaken, type AgentGroup } from '@tutulab/protocol'
 import type { ConversationService } from './conversation-service'
 import { AgentProfileStore } from './agent-profile-store'
 import { delegationScopeNote, overlapping, resolveDelegationScope, sameScope } from './delegation-scope'
@@ -64,7 +64,7 @@ const failure = (error: unknown) => error instanceof Error ? error.message : Str
 // A call with a member at work, or about to be.
 const underway = (call: Pick<AgentCall, 'state'>) => ['starting', 'running', 'awaiting'].includes(call.state)
 const conversationRoots = (conversation: Conversation) => conversation.projectPaths.length ? conversation.projectPaths : [conversation.workspacePath]
-// What laying a member's worktree out takes: where Antumi keeps worktrees, and the project's setup.
+// What laying a member's worktree out takes: where tutuLab keeps worktrees, and the project's setup.
 export type DelegationWorkspaces = { root: WorktreeRootsInput; setup: Pick<WorktreeSetup, 'requireTrusted' | 'setUp'> | null }
 // Holds the repository's lock for run, so no git operation of the user's runs in the source
 // meanwhile. The lock alone: `worktree add` touches refs and worktree records, not the source's
@@ -157,7 +157,7 @@ export class AgentProfileService {
       }
       if (!this.chats.agentIdle(id) || this.chats.awaitingMessage(id)) continue
       this.staleHomes.delete(id)
-      await this.chats.stop(id).catch((error: unknown) => console.error('[antumi-core] restarting an agent\'s home conversation failed', error))
+      await this.chats.stop(id).catch((error: unknown) => console.error('[tutulab-core] restarting an agent\'s home conversation failed', error))
     }
   }
   // The mode the user holds a developing agent to, as its agent has it: the next one down where it
@@ -459,7 +459,7 @@ export class AgentProfileService {
       }
       const profile = typeof target === 'string' ? this.available(id).find((each) => each.id === target) : this.direct(id, target)
       const named = typeof target === 'string' ? this.store.find(target) : null
-      if (!profile && named && !takesWork(named)) throw new Rejection('profile-coordinator', `「${named.name}」只协调，不接委派；代码活用 antumi_task_dispatch 派给别的智能体`)
+      if (!profile && named && !takesWork(named)) throw new Rejection('profile-coordinator', `「${named.name}」只协调，不接委派；代码活用 tutulab_task_dispatch 派给别的智能体`)
       if (!profile) throw new Rejection('agent-call-forbidden', `此会话不能调用这个智能体。${this.callable(id)}`)
       const quota = this.quota(profile.agent, profile.model, profile.modelProvider)
       if (quota.state === 'exhausted') {
@@ -582,7 +582,7 @@ export class AgentProfileService {
     if (call.parentId !== parentId) throw new Rejection('agent-call-forbidden')
     const parent = this.lookup(parentId)
     const since = call.endedAt ?? call.updatedAt
-    // The user's own turns since it stopped; a delivery of results is Antumi's, not theirs.
+    // The user's own turns since it stopped; a delivery of results is tutuLab's, not theirs.
     const turnsSince = parent ? this.chats.messages(parent.id).filter((message) => message.role === 'user' && message.createdAt > since && !message.eventKey.includes('agent-result:') && !message.eventKey.includes('agent-question:')).length : 0
     const redoneBy = this.store.calls(parentId).find((other) => other.id !== call.id && other.createdAt > since && other.state === 'completed'
       && other.profile.agent === call.profile.agent && other.profile.id === call.profile.id && other.instruction === call.instruction)?.id ?? null
@@ -731,7 +731,7 @@ export class AgentProfileService {
     this.scheduled = true
     setImmediate(() => {
       this.scheduled = false
-      void this.reconcile().catch((error: unknown) => console.error('[antumi-core] advancing agent calls failed', error))
+      void this.reconcile().catch((error: unknown) => console.error('[tutulab-core] advancing agent calls failed', error))
     })
   }
   reconcile(): Promise<void> {

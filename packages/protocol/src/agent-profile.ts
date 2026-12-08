@@ -13,7 +13,7 @@ export type DelegationMode = z.infer<typeof DelegationMode>
 
 // What the user lets an agent do, wherever it runs (feature agent-permissions; the rules read them
 // through agent-permissions.ts). Each one left out, the agent goes as it did before there were any.
-// Only the user sets them: Antumi's MCP tools don't.
+// Only the user sets them: tutuLab's MCP tools don't.
 export const AgentPermissions = z.object({
   // The mode it works in whoever calls it, and whether or not anyone watches. With nobody
   // watching, one other than bypass waits for the user instead of being answered for them.
@@ -42,7 +42,7 @@ export const AgentProfileFields = z.object({
   modelProvider: ModelProviderId.nullable().default(null),
   capability: z.enum(['readOnly', 'develop']).default('readOnly'),
   // What a developing profile works in when delegated to, whatever the caller's mode; null, the
-  // caller's (feature agent-profile-delegation-mode). Only the user sets it: Antumi's MCP tools don't.
+  // caller's (feature agent-profile-delegation-mode). Only the user sets it: tutuLab's MCP tools don't.
   delegationMode: DelegationMode.nullable().default(null),
   skills: z.array(SkillRef).max(100).nullable().default(null),
   mcpServers: z.array(z.string().min(1).max(200)).max(100).nullable().default(null),
@@ -62,7 +62,7 @@ export const AgentProfileFields = z.object({
   // writer that does not know the field keeps what the agent has.
   coordinator: z.boolean().optional(),
   // The face the user rerolled for it (feature agent-avatar), by mascot and colour id; left out,
-  // its face comes from its id. Only the desktop sets it, Antumi's MCP tools don't; a writer that
+  // its face comes from its id. Only the desktop sets it, tutuLab's MCP tools don't; a writer that
   // does not know the field keeps what the agent has.
   avatar: AgentProfileAvatar.optional(),
   // Whether conversations running as this saved agent inherit platform coding rules when enabled
@@ -240,8 +240,8 @@ export const AgentCallResumeCheck = z.object({
 export type AgentCallResumeCheck = z.infer<typeof AgentCallResumeCheck>
 
 export const AGENT_CALL_TOOLS = {
-  list: 'antumi_agent_list', dispatch: 'antumi_agent_dispatch', status: 'antumi_agent_status', cancel: 'antumi_agent_cancel', resume: 'antumi_agent_resume',
-  steer: 'antumi_agent_steer',
+  list: 'tutulab_agent_list', dispatch: 'tutulab_agent_dispatch', status: 'tutulab_agent_status', cancel: 'tutulab_agent_cancel', resume: 'tutulab_agent_resume',
+  steer: 'tutulab_agent_steer',
   // agent-call-questions: the caller answers a member's question; the member asks with askCaller.
-  reply: 'antumi_agent_reply', askCaller: 'antumi_ask_caller'
+  reply: 'tutulab_agent_reply', askCaller: 'tutulab_ask_caller'
 } as const

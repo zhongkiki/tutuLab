@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSy
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { teamCallsWaitingOnUser, type Squad, type SquadCall } from '@antumi/protocol'
+import { teamCallsWaitingOnUser, type Squad, type SquadCall } from '@tutulab/protocol'
 import { AgentMemoryService } from './agent-memory-service'
 import { AgentMemoryStore } from './agent-memory-store'
 import { AgentProfileService } from './agent-profile-service'
@@ -43,14 +43,14 @@ describe('a chat invoking a team', () => {
   const commit = (cwd: string) => { git(cwd, 'add', '.'); git(cwd, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'test') }
   const waitFor = async (check: () => boolean) => expect.poll(check, { timeout: 5000 }).toBe(true)
   beforeEach(async () => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-team-call-')))
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-team-call-')))
     repo = path.join(root, 'app'); mkdirSync(repo)
     git(repo, 'init', '-q'); writeFileSync(path.join(repo, 'initial.txt'), 'initial'); commit(repo)
     git(repo, 'update-ref', 'refs/remotes/origin/main', 'HEAD')
     git(repo, 'symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main')
     git(repo, 'switch', '-qc', 'current-feature')
     writeFileSync(path.join(repo, 'feature.txt'), 'current feature'); commit(repo)
-    db = path.join(root, 'antumi.db')
+    db = path.join(root, 'tutulab.db')
     tasks = new TaskStore(db); projects = new ProjectRegistry(db); conversationStore = new ConversationStore(db)
     daemon = fakeChatDaemon(); daemon.reply = () => {}
     const attachments = new AttachmentStore(path.join(root, 'attachments'))

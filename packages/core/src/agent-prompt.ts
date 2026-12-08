@@ -22,7 +22,7 @@ import {
   type Task,
   type TaskPlan,
   type TaskStatus
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import type { RefineWorkspace, Workspace } from './workspace'
 
 // Worktrees may be siblings, so include their relative path from the primary repo.
@@ -135,7 +135,7 @@ function imageSection(images: readonly PromptImage[]): string | null {
 function sourceSection(task: Pick<Task, 'source' | 'sourceSnapshot' | 'channelSource'>, images: PromptImages): string | null {
   if (task.channelSource) {
     const origin = task.channelSource
-    return untrustedSource({ provider: 'channel', instance: 'default', name: origin.platform, key: origin.requestId, url: `antumi://conversation/${origin.conversationId}` }, {
+    return untrustedSource({ provider: 'channel', instance: 'default', name: origin.platform, key: origin.requestId, url: `tutulab://conversation/${origin.conversationId}` }, {
       markdown: JSON.stringify({ asker: origin.asker, place: origin.place, messageId: origin.messageId, text: origin.text }),
       fetchedAt: origin.createdAt, images: []
     })
@@ -226,7 +226,7 @@ export const CONTINUE_TEXT = 'I hit my usage limit while you were working, but i
 export const SCHEDULED_GO_TEXT = '按上面定下的计划开始实现。'
 
 // What the agent is told once as it starts, through its system prompt where it has one, else
-// ahead of its first message: where the user's notes are, and, where Antumi's tools are at hand,
+// ahead of its first message: where the user's notes are, and, where tutuLab's tools are at hand,
 // when to note down what is left for the user. The tools' own descriptions say how; an agent that
 // defers them (Claude Code) reads those only once it goes looking, so this is what makes it look.
 export function startNote({
@@ -249,14 +249,14 @@ export function startNote({
   return notes.length ? notes.join('\n\n') : null
 }
 
-export const STEP_PROGRESS_NOTE = `处理需要 3 步及以上的多步骤任务时，开始时用 Antumi 的 ${STEP_PROGRESS_TOOL} 工具列出完整步骤清单（每步标明 pending、in_progress 或 completed），每推进或完成一步就再次传入完整列表原地更新状态，全部做完时将所有步骤标成 completed；一两步就能完成的简单任务不必调用。这个清单展示你自己当前工作的实时进度，与记给用户之后处理的待办分开。`
+export const STEP_PROGRESS_NOTE = `处理需要 3 步及以上的多步骤任务时，开始时用 tutuLab 的 ${STEP_PROGRESS_TOOL} 工具列出完整步骤清单（每步标明 pending、in_progress 或 completed），每推进或完成一步就再次传入完整列表原地更新状态，全部做完时将所有步骤标成 completed；一两步就能完成的简单任务不必调用。这个清单展示你自己当前工作的实时进度，与记给用户之后处理的待办分开。`
 
-const USER_TODO_NOTE = `回复里列出要用户之后去做的事时（上线前要做的、要用户去验证或配置的、要和别人对齐的、这一轮做不完留到以后的），用 Antumi 的 ${todoToolName('add')} 工具把它们记成这条会话的待办，用户会在 Antumi 里逐项勾掉；记之前用 ${todoToolName('list')} 看看是否已经记过，用户说某件事办完了就用 ${todoToolName('check')} 勾掉。你这一轮自己要做的步骤不要记。`
+const USER_TODO_NOTE = `回复里列出要用户之后去做的事时（上线前要做的、要用户去验证或配置的、要和别人对齐的、这一轮做不完留到以后的），用 tutuLab 的 ${todoToolName('add')} 工具把它们记成这条会话的待办，用户会在 tutuLab 里逐项勾掉；记之前用 ${todoToolName('list')} 看看是否已经记过，用户说某件事办完了就用 ${todoToolName('check')} 勾掉。你这一轮自己要做的步骤不要记。`
 
 // What a conversation that may call other agents is told of calling them. tool: each tool by the name its model sees it under (for
 // some agents no longer the tool's own). memoryTool: the tool that keeps a note for an agent, where there is one.
 export function agentCallsNote(tool: (name: string) => string, memoryTool: string | null): string {
-  return `用户用 @ 点名智能体时，先查找对应智能体并委派，不要自行代替它回答。需要其他专业智能体协助时，可用 Antumi 的 ${tool(AGENT_CALL_TOOLS.list)} 查找可调用的智能体（用户配置的，以及本机可直接调用的外部智能体），再用 ${tool(AGENT_CALL_TOOLS.dispatch)} 委派具体子任务（说明目标、必要背景、文件范围和交付要求）。这是独立子会话，不自动继承聊天历史。只读委派和 workspace: worktree 的开发委派派出即开始，在主会话目录里改文件的开发委派等这一轮结束才开始；派出只读审阅后，别再改派给它看的那些文件，等它的结果回来。结果都在这一轮结束后交回，Antumi 会自动继续当前会话，所以派完没有别的事就结束回合。用 ${tool(AGENT_CALL_TOOLS.status)} 查看进度；不要反复轮询。在主会话目录里改文件的开发活能按目录拆开、互不重叠时，派成几个开发委派，各自用 scope 写明能改的目录（包括它运行的命令会写到的目录），它们会同时进行；不传 scope 的开发委派占整个项目，只能一个一个来。${memoryTool ? `用户对某个智能体的工作提出今后也适用的要求或纠正时，用 ${tool(memoryTool)} 记进它的记忆：这些话是在这里说的，它自己听不到。` : ''}跨很多目录、彼此不重叠的机械性改动，可以拆成几个 workspace: worktree 的开发委派同时做：先把自己的改动提交，派出后可以继续做不相关的事，但别改派出去的那些文件；结果回来后合并各个分支（git merge），解决冲突，重新跑检查。`
+  return `用户用 @ 点名智能体时，先查找对应智能体并委派，不要自行代替它回答。需要其他专业智能体协助时，可用 tutuLab 的 ${tool(AGENT_CALL_TOOLS.list)} 查找可调用的智能体（用户配置的，以及本机可直接调用的外部智能体），再用 ${tool(AGENT_CALL_TOOLS.dispatch)} 委派具体子任务（说明目标、必要背景、文件范围和交付要求）。这是独立子会话，不自动继承聊天历史。只读委派和 workspace: worktree 的开发委派派出即开始，在主会话目录里改文件的开发委派等这一轮结束才开始；派出只读审阅后，别再改派给它看的那些文件，等它的结果回来。结果都在这一轮结束后交回，tutuLab 会自动继续当前会话，所以派完没有别的事就结束回合。用 ${tool(AGENT_CALL_TOOLS.status)} 查看进度；不要反复轮询。在主会话目录里改文件的开发活能按目录拆开、互不重叠时，派成几个开发委派，各自用 scope 写明能改的目录（包括它运行的命令会写到的目录），它们会同时进行；不传 scope 的开发委派占整个项目，只能一个一个来。${memoryTool ? `用户对某个智能体的工作提出今后也适用的要求或纠正时，用 ${tool(memoryTool)} 记进它的记忆：这些话是在这里说的，它自己听不到。` : ''}跨很多目录、彼此不重叠的机械性改动，可以拆成几个 workspace: worktree 的开发委派同时做：先把自己的改动提交，派出后可以继续做不相关的事，但别改派出去的那些文件；结果回来后合并各个分支（git merge），解决冲突，重新跑检查。`
 }
 
 // What a caller is told of its members' questions: what it may answer itself, and what goes to the user.
@@ -271,7 +271,7 @@ export function askCallerNote(tool: (name: string) => string): string {
 
 // Likewise for calling a team.
 export function teamCallsNote(tool: (name: string) => string): string {
-  return `用户 @团队（含 antumi://squad/<id> 引用）时，用 ${tool(SQUAD_CALL_TOOLS.list)} 查找准确团队，再用 ${tool(SQUAD_CALL_TOOLS.dispatch)} 交给该团队，不代替团队完成。指令须带必要背景、项目范围和验收标准。团队在独立任务工作区开发，按当前授权直接执行。派出后结束回合，结果会自动交回；收到有效提交后检查主工作区并在当前授权内合并、解决冲突和重新验证，不自动 push 或接受任务。`
+  return `用户 @团队（含 tutulab://squad/<id> 引用）时，用 ${tool(SQUAD_CALL_TOOLS.list)} 查找准确团队，再用 ${tool(SQUAD_CALL_TOOLS.dispatch)} 交给该团队，不代替团队完成。指令须带必要背景、项目范围和验收标准。团队在独立任务工作区开发，按当前授权直接执行。派出后结束回合，结果会自动交回；收到有效提交后检查主工作区并在当前授权内合并、解决冲突和重新验证，不自动 push 或接受任务。`
 }
 
 // What a caller is told of the work it hands out: code work as board tasks where it may, follow-ups
@@ -279,7 +279,7 @@ export function teamCallsNote(tool: (name: string) => string): string {
 export function handedOutNote(tool: (name: string) => string, tasks: boolean): string {
   return `${tasks ? `一件代码活要在独立分支上做、做完由用户验收的，用 ${tool(TASK_CALL_TOOLS.dispatch)} 派成看板任务，写清验收标准；互不相关的几件可以各派一个。` : ''}` +
     `用 ${tool(WORK_LIST_TOOL)} 查看派出去的活现在怎样。对还开着的活的后续要求，发给原来的那个：成员用 ${tool(AGENT_CALL_TOOLS.steer)} 或 ${tool(AGENT_CALL_TOOLS.resume)}${tasks ? `，任务用 ${tool(TASK_CALL_TOOLS.message)}` : ''}，不要另派一个新的。` +
-    '派出之后就结束这一轮，结果会作为新消息回来。消息前面有时附着 Antumi 写的「派出的活现在的情况」：在等用户处理的那些你答不了，可以提醒用户去处理。'
+    '派出之后就结束这一轮，结果会作为新消息回来。消息前面有时附着 tutuLab 写的「派出的活现在的情况」：在等用户处理的那些你答不了，可以提醒用户去处理。'
 }
 
 // What a conversation of an agent that only coordinates is told, beside the calls notes: that it
@@ -306,7 +306,7 @@ export const NOT_COORDINATING = '你不再只协调：之前「只协调」的�
 // no mode holds it to reading, so it holds itself, whatever the mode allows.
 export const READ_ONLY_NOTE = '你只读，不改文件：只阅读、分析和审查，可以运行不改动项目的命令（查看、检索、类型检查这类），不要修改、新建或删除文件，也不要提交、切换分支或运行会写入项目的命令，即使当前权限允许。需要改动时说明改什么、为什么，交给用户。'
 
-// What a message sent over ACP, which has no system prompt, carries ahead of the user's words: Antumi's start note (its paragraphs:
+// What a message sent over ACP, which has no system prompt, carries ahead of the user's words: tutuLab's start note (its paragraphs:
 // the role, the calls to agents and teams, the memory, the knowledge base, the to-dos) and the plan-mode note, each followed by a
 // blank line. A reader of the agent's own record (an imported session) takes them off, so the user's message is the user's. Only
 // whole paragraphs that are one of these notes come off, and only from the start: what the user wrote is never touched, even when it
@@ -315,7 +315,7 @@ export function withoutStartNote(text: string): string {
   const isNote = (paragraph: string) => isCallsNote(paragraph) || paragraph.startsWith(COORDINATOR_PREFIX) || paragraph === READ_ONLY_NOTE || paragraph === STEP_PROGRESS_NOTE || paragraph === USER_TODO_NOTE || paragraph === PLAN_NOTE || isMemoryNoteParagraph(paragraph) || KNOWLEDGE_BASE_NOTE.test(paragraph) || ROLE_NOTE.test(paragraph)
   let rest = text
   for (;;) {
-    // Platform coding rules span multiple paragraphs inside <antumi_rules>...</antumi_rules>.
+    // Platform coding rules span multiple paragraphs inside <tutulab_rules>...</tutulab_rules>.
     const stripped = stripLeadingCodingRulesNote(rest)
     if (stripped !== rest) {
       rest = stripped
@@ -356,7 +356,7 @@ export function knowledgeBaseNote(base: KnowledgeBase): string {
 }
 
 // What a scheduled run is told first now lives in protocol, where clients fold it away.
-export { LOOK_ONLY_NOTE, UNATTENDED_NOTE, UNATTENDED_WAITS_NOTE } from '@antumi/protocol'
+export { LOOK_ONLY_NOTE, UNATTENDED_NOTE, UNATTENDED_WAITS_NOTE } from '@tutulab/protocol'
 
 // The opening request follows the selected mode; a saved plan comes along to be checked against
 // the current code. Only scheduled runs get the unattended instruction.

@@ -13,7 +13,7 @@ describe('Qoder Global & Qoder CN account isolation', () => {
   let ownCn: string
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-qoder-acct-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-qoder-acct-'))
     bin = path.join(root, 'bin')
     ownGlobal = path.join(root, 'own-global')
     ownCn = path.join(root, 'own-cn')

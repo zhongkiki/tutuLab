@@ -1,8 +1,8 @@
 import { mkdir, mkdtemp, readFile, rm, rmdir, lstat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
-import { comparePetVersions, PetCatalog, PetManifest, CodexPetManifest, isCodexPetManifest, PetMetadata, petAssetFiles, type PetCatalogEntry, type PetLibraryState, type PetResourceData, type PetConflictStrategy, type PetImportResult, type PetCommunitySearchParams, type PetCommunitySearchResult, type PetCommunityPreviewResult, type PetLocalScanCandidate } from '@antumi/protocol'
-import { readJsonIfExists, writePrivateJson } from '@antumi/protocol/node'
+import { comparePetVersions, PetCatalog, PetManifest, CodexPetManifest, isCodexPetManifest, PetMetadata, petAssetFiles, type PetCatalogEntry, type PetLibraryState, type PetResourceData, type PetConflictStrategy, type PetImportResult, type PetCommunitySearchParams, type PetCommunitySearchResult, type PetCommunityPreviewResult, type PetLocalScanCandidate } from '@tutulab/protocol'
+import { readJsonIfExists, writePrivateJson } from '@tutulab/protocol/node'
 import fallback from '../../protocol/src/pet-catalog.json' with { type: 'json' }
 import { networkFailure } from './network-failure'
 import { renameWhenFree } from './patient-rename'
@@ -17,7 +17,7 @@ const CATALOG_URL = 'https://raw.githubusercontent.com/flyhero/antumi-pets/main/
 type Download = { abort: AbortController; received: number; total: number; done: Promise<PetLibraryState>; imported?: Promise<PetImportResult>; sourceSlug?: string }
 
 function metadata(manifest: PetManifest | CodexPetManifest): PetMetadata {
-  return PetMetadata.parse({ ...manifest, format: manifest.format === 1 ? 'antumi' : manifest.format })
+  return PetMetadata.parse({ ...manifest, format: manifest.format === 1 ? 'tutulab' : manifest.format })
 }
 
 function validateCatalog(value: unknown): PetCatalog {
@@ -306,7 +306,7 @@ export class PetLibrary {
     const failed = (error: unknown) => signal.aborted && !(signal.reason instanceof Error && signal.reason.name === 'TimeoutError') ? error : networkFailure(url, error)
     let response: Response
     try {
-      response = await (this.options.fetch ?? fetch)(url, { signal, headers: { 'User-Agent': 'Antumi' } })
+      response = await (this.options.fetch ?? fetch)(url, { signal, headers: { 'User-Agent': 'tutuLab' } })
     } catch (error) {
       throw failed(error)
     }

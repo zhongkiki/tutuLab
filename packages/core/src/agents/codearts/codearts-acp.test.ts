@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import type { ChatStageOptions } from '../../chat-driver'
 import { AcpDriver } from '../acp/acp-driver'
 import { codeartsDialect } from './codearts-dialect'
 
-// Recordings of Antumi's AcpDriver speaking to the bridge over CodeArts 26.11.11's own server
+// Recordings of tutuLab's AcpDriver speaking to the bridge over CodeArts 26.11.11's own server
 // (fixtures/codearts-recordings.md).
 const Frame = z.looseObject({ id: z.union([z.string(), z.number()]).optional(), method: z.string().optional(), params: z.unknown().optional(), result: z.unknown().optional(), error: z.unknown().optional() })
 const Record = z.object({ dir: z.enum(['in', 'out']), at: z.number(), frame: Frame })
@@ -20,21 +20,21 @@ const replayed = (name: string, extra: Partial<ChatStageOptions> = {}) => {
 }
 
 describe('CodeArts through its bridge', () => {
-  it('replays a session: a reply, a command run in its sandbox, and Antumi’s MCP tool under its own name', () => {
+  it('replays a session: a reply, a command run in its sandbox, and tutuLab’s MCP tool under its own name', () => {
     const driver = replayed('codearts-session.jsonl')
     expect(driver.failure()).toBeNull()
-    expect(items(driver, 'user').map((item) => item.text)).toEqual(['say hi', 'RUN-CMD printf antumi-codearts-smoke', 'RUN-MCP please'])
-    expect(items(driver, 'assistant').map((item) => item.text)).toEqual(['CodeArts ACP smoke OK', 'done: antumi-codearts-smoke', 'done: echo:hi'])
+    expect(items(driver, 'user').map((item) => item.text)).toEqual(['say hi', 'RUN-CMD printf tutulab-codearts-smoke', 'RUN-MCP please'])
+    expect(items(driver, 'assistant').map((item) => item.text)).toEqual(['CodeArts ACP smoke OK', 'done: tutulab-codearts-smoke', 'done: echo:hi'])
     expect(items(driver, 'tool')).toMatchObject([
-      { name: 'commandExecution', title: 'printf antumi-codearts-smoke', status: 'done', output: 'antumi-codearts-smoke' },
+      { name: 'commandExecution', title: 'printf tutulab-codearts-smoke', status: 'done', output: 'tutulab-codearts-smoke' },
       // Called through its tool_call, which the bridge leaves out.
-      { name: 'antumi.echo', status: 'done', output: 'echo:hi' }
+      { name: 'tutulab.echo', status: 'done', output: 'echo:hi' }
     ])
     expect(items(driver, 'turn').map((turn) => turn.state)).toEqual(['completed', 'completed', 'completed'])
     expect(items(driver, 'state').at(-1)).toMatchObject({ model: 'huaweicloud-maas/glm-5.3', context: { used: 120, window: 128000 } })
   })
 
-  it('offers Antumi’s agents as its modes; the automatic one leaves a reference project and risky commands alone without asking', () => {
+  it('offers tutuLab’s agents as its modes; the automatic one leaves a reference project and risky commands alone without asking', () => {
     const driver = replayed('codearts-modes.jsonl', { allowBypass: true })
     expect(driver.failure()).toBeNull()
     expect(items(driver, 'state').at(-1)).toMatchObject({ permissionMode: 'readOnly', permissionModes: ['ask', 'acceptEdits', 'bypass', 'plan', 'readOnly'] })
@@ -62,7 +62,7 @@ describe('CodeArts through its bridge', () => {
 
   it('goes on after a refused command without running it', () => {
     const driver = replayed('codearts-deny.jsonl')
-    // Antumi refuses by cancelling the request, which the bridge answers CodeArts as a rejection.
+    // tutuLab refuses by cancelling the request, which the bridge answers CodeArts as a rejection.
     expect(items(driver, 'approval')).toMatchObject([{ resolution: 'cancelled' }])
     expect(items(driver, 'tool')[0]?.output).toContain('用户拒绝')
     expect(items(driver, 'turn').map((turn) => turn.state)).toEqual(['completed', 'completed'])

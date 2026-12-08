@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
-import type { Conversation, Discussion, ProjectBranches } from '@antumi/protocol'
+import type { Conversation, Discussion, ProjectBranches } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { conversationState, timeAgo } from '../conversation-state'
 import { DISCUSSION_FORMATS } from '../discussion-formats'

@@ -1,5 +1,5 @@
 import { t } from '../i18n'
-import { AUTO_ARCHIVE_DAYS, DEFAULT_AUTO_ARCHIVE_DAYS } from '@antumi/protocol'
+import { AUTO_ARCHIVE_DAYS, DEFAULT_AUTO_ARCHIVE_DAYS } from '@tutulab/protocol'
 import { setChatSettings, useCore } from '../core-store'
 import { Segmented, SettingsRow, Toggle } from './SettingsControls'
 

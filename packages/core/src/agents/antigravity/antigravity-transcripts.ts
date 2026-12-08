@@ -2,7 +2,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { antumiHome } from '@antumi/protocol/node'
+import { tutulabHome } from '@tutulab/protocol/node'
 import { findFiles, titleOf, type TranscriptSource, type TranscriptSummary } from '../../agent-transcripts'
 import { TranscriptBuilder } from '../../transcript-builder'
 import { json, object, string } from '../../transcript-values'
@@ -21,7 +21,7 @@ export const antigravitySessionRoots = (env: NodeJS.ProcessEnv = process.env, ho
 export async function discoverAntigravitySessionRoots(env: NodeJS.ProcessEnv = process.env, home = os.homedir()): Promise<readonly string[]> {
   const directories = [...antigravitySessionRoots(env, home)]
   const archives = path.join(path.dirname(antigravityAgyCliSessionsRoot(env, home)), 'archived-conversations')
-  const accounts = path.join(antumiHome(), 'agent-accounts', 'antigravity')
+  const accounts = path.join(tutulabHome(), 'agent-accounts', 'antigravity')
   for (const [parent, archived] of [[archives, true], [accounts, false]] as const) {
     const entries = await readdir(parent, { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
       if (error.code === 'ENOENT') return []

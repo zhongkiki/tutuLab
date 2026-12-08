@@ -1,6 +1,6 @@
 import { realpath } from 'node:fs/promises'
 import path from 'node:path'
-import type { ChangedFile, Commit, FileDiff } from '@antumi/protocol'
+import type { ChangedFile, Commit, FileDiff } from '@tutulab/protocol'
 import { execFileAsync, execFileBufferAsync } from './hidden-exec'
 
 

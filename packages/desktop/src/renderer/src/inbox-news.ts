@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { create } from 'zustand'
-import type { SourceDescriptor, SourceInbox } from '@antumi/protocol'
+import type { SourceDescriptor, SourceInbox } from '@tutulab/protocol'
 import type { Notice } from './attention'
 import { useCore } from './core-store'
 import { t } from './i18n'
@@ -9,7 +9,7 @@ import { activeInboxes, inboxTab, type ActiveInbox } from './source-inboxes'
 // The issues each inbox listed while the user had it in front of them, so the sidebar can tell
 // what arrived since from what they already looked over. Kept locally: without storage, every
 // launch starts with nothing new.
-const SEEN_KEY = 'antumi.inbox-seen'
+const SEEN_KEY = 'tutulab.inbox-seen'
 const Seen = z.record(z.string(), z.array(z.string()))
 export type InboxSeen = Readonly<Record<string, readonly string[]>>
 

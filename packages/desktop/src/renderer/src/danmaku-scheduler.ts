@@ -8,7 +8,7 @@ import {
   type RpcParams,
   type RpcResult,
   type UiLocale
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { DanmakuAwaitingQueue, type AwaitingQueueUpdate } from './danmaku-awaiting'
 import { isSettledDanmakuKind, toDanmakuSnapshot, type DanmakuActivity, type DanmakuEvent, type DanmakuJumpTarget } from './danmaku-events'
 import { pickDanmakuSkin } from './danmaku-lanes'

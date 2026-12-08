@@ -1,5 +1,5 @@
 import { useEffect, useMemo, type JSX } from 'react'
-import type { ChatItem, Conversation } from '@antumi/protocol'
+import type { ChatItem, Conversation } from '@tutulab/protocol'
 import type { ActionableTarget } from '../attention'
 import { pathShortener } from '../chat-state'
 import { useWatchedChat } from '../chat-watch'
@@ -152,8 +152,8 @@ export function PetPermissionBubble({
         <button
           type="button"
           className="request-popup-open"
-          aria-label={t('Pet.permissionOpenInAntumi')}
-          title={t('Pet.permissionOpenInAntumi')}
+          aria-label={t('Pet.permissionOpenIntutuLab')}
+          title={t('Pet.permissionOpenIntutuLab')}
           onClick={() => onOpenTarget(entry.target)}
         >
           <PopInIcon />

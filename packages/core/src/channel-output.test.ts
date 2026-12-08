@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_CHANNEL_ANSWER_CHARS } from '@antumi/protocol'
+import { MAX_CHANNEL_ANSWER_CHARS } from '@tutulab/protocol'
 import { channelMessages, inPieces, redact, toDingtalk, toFeishu, toSlack, withoutMachinePaths } from './channel-output'
 
 describe('what is posted for an agent', () => {

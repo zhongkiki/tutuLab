@@ -2,7 +2,7 @@ import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises'
 import path from 'node:path'
 import os from 'node:os'
 import { afterEach, describe, expect, it } from 'vitest'
-import type { AgentAccounts, ConversationStage } from '@antumi/protocol'
+import type { AgentAccounts, ConversationStage } from '@tutulab/protocol'
 import { TaskStore } from './task-store'
 import { UsageAnalytics } from './usage-analytics'
 import { usageEvent } from './usage-events'
@@ -14,7 +14,7 @@ const stage: ConversationStage = { id: '00000000-0000-4000-8000-000000000001', c
 const cleanups: Array<() => Promise<void>> = []
 afterEach(async () => { for (const close of cleanups.splice(0)) await close() })
 async function setup(stages: ConversationStage[] = []) {
-  const root = await mkdtemp(path.join(os.tmpdir(), 'antumi-usage-ledger-')), file = path.join(root, 'antumi.db')
+  const root = await mkdtemp(path.join(os.tmpdir(), 'tutulab-usage-ledger-')), file = path.join(root, 'tutulab.db')
   const tasks = new TaskStore(file)
   const ledger = new UsageAnalytics(file, { roots: () => [{ agent: 'claude', home: root }], opencode: () => [], accounts: () => accounts,
     stages: () => stages, changed: () => {} }, () => now)
@@ -38,7 +38,7 @@ describe('usage ledger', () => {
     const { ledger } = await setup([stage])
     ledger.put('history', [event('outside', now - 20_000), event('inside')])
     expect(ledger.history({ ...filter, source: 'external' }).accounts).toMatchObject([{ account: null, input: 10 }])
-    expect(ledger.history({ ...filter, source: 'antumi' }).accounts).toMatchObject([{ account: 'work', input: 10 }])
+    expect(ledger.history({ ...filter, source: 'tutulab' }).accounts).toMatchObject([{ account: 'work', input: 10 }])
   })
   it('keeps the final streamed usage when an earlier fork copy sorts before the original', async () => {
     const { ledger } = await setup()

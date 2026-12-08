@@ -20,11 +20,11 @@ describe('environment check', () => {
   }
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-environment-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-environment-'))
     bin = path.join(root, 'bin')
     mkdirSync(bin)
-    // Antigravity's server is found in Antumi's own folder, not on the path.
-    vi.stubEnv('ANTUMI_HOME', root)
+    // Antigravity's server is found in tutuLab's own folder, not on the path.
+    vi.stubEnv('TUTULAB_HOME', root)
     // Its agy CLI is also looked for in the user's own ~/.local/bin, whatever the path says: a machine
     // that has it would add a runtime to the Antigravity check. The user's folder is an empty one here.
     vi.spyOn(os, 'homedir').mockReturnValue(root)
@@ -229,7 +229,7 @@ describe('environment check', () => {
         { tool: 'kiro', status: 'missing', version: null, path: null, signedIn: null }
       ],
       detectedAgents: [{ id: 'claude', name: 'Claude Code', locations: [{ source: 'cli', path: path.join(bin, 'claude') }] }],
-      // Antumi downloads Antigravity's server itself, so offers it with no application found.
+      // tutuLab downloads Antigravity's server itself, so offers it with no application found.
       cliInstallations: [expect.objectContaining({ agent: 'antigravity' }), expect.objectContaining({ agent: 'kimi' }), expect.objectContaining({ agent: 'gemini' }), expect.objectContaining({ agent: 'codebuddy' }), expect.objectContaining({ agent: 'codearts' }), expect.objectContaining({ agent: 'trae' }), expect.objectContaining({ agent: 'omp' }), expect.objectContaining({ agent: 'workbuddy' }), expect.objectContaining({ agent: 'mcode' }), expect.objectContaining({ agent: 'qoder' }), expect.objectContaining({ agent: 'qodercn' }), expect.objectContaining({ agent: 'kiro' })],
       searchPath: [bin],
       checkedAt: 1000

@@ -1,9 +1,9 @@
 import { refreshActiveAgentProxy, buildActiveAgentChildEnv } from './agent-proxy'
-import type { AgentKind } from '@antumi/protocol'
+import type { AgentKind } from '@tutulab/protocol'
 import { spawn } from 'node:child_process'
 import { z } from 'zod'
-import type { ChatCatalog, ChatCommand, ChatItem } from '@antumi/protocol'
-import { createLineDecoder, planLaunch, withoutEnv } from '@antumi/protocol/node'
+import type { ChatCatalog, ChatCommand, ChatItem } from '@tutulab/protocol'
+import { createLineDecoder, planLaunch, withoutEnv } from '@tutulab/protocol/node'
 import type { AgentCommand } from './agent-command'
 import type { ChatDriver } from './chat-driver'
 

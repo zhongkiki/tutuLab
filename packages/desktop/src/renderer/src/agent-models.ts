@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { AgentKind, ChatCatalog, ChatModel, ModelProvider } from '@antumi/protocol'
+import type { AgentKind, ChatCatalog, ChatModel, ModelProvider } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { catalogKey } from './model-provider-choice'
 

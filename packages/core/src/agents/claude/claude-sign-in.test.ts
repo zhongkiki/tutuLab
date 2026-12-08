@@ -19,7 +19,7 @@ const answers = (code: number, status: unknown) => fakeClaude(`process.stdout.wr
 const logged = () => existsSync(calls) ? readFileSync(calls, 'utf8').trim().split('\n').map((line) => JSON.parse(line)) : []
 
 beforeEach(() => {
-  root = mkdtempSync(path.join(os.tmpdir(), 'antumi-claude-sign-in-'))
+  root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-claude-sign-in-'))
   bin = path.join(root, 'bin')
   calls = path.join(root, 'calls.jsonl')
   mkdirSync(bin)

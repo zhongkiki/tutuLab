@@ -6,7 +6,7 @@ import { curves } from '@kit.ArkUI';
 // user asked the system to reduce animations (Settings → Accessibility): the state is still read
 // from colour and words. MOTION_KEY holds whether motion is on, for pages to read through
 // @StorageProp.
-export const MOTION_KEY = 'antumi.motion';
+export const MOTION_KEY = 'tutulab.motion';
 
 function setMotion(reduced: boolean): void {
   if (AppStorage.get<boolean>(MOTION_KEY) !== !reduced) AppStorage.setOrCreate<boolean>(MOTION_KEY, !reduced);
@@ -22,7 +22,7 @@ export function followMotion(): void {
     accessibility.onAnimationReduceStateChange((reduced: boolean) => setMotion(reduced));
     following = true;
   } catch (error) {
-    console.info(`[antumi] animation setting unread: ${JSON.stringify(error)}`);
+    console.info(`[tutulab] animation setting unread: ${JSON.stringify(error)}`);
     setMotion(false);
   }
 }

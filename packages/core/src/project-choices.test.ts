@@ -13,7 +13,7 @@ describe('project choices', () => {
   let source: string
   let copy: string
   beforeEach(() => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-project-choices-')))
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-project-choices-')))
     source = path.join(root, 'source', 'magi')
     copy = path.join(root, 'worktrees', 'magi')
     mkdirSync(source, { recursive: true })

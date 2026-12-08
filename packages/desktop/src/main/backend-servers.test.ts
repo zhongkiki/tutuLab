@@ -7,7 +7,7 @@ import { readSavedServers, writeSavedServers } from './backend-servers'
 const dirs: string[] = []
 
 async function file(): Promise<string> {
-  const dir = await mkdtemp(join(tmpdir(), 'antumi-servers-'))
+  const dir = await mkdtemp(join(tmpdir(), 'tutulab-servers-'))
   dirs.push(dir)
   return join(dir, 'backend-servers.json')
 }

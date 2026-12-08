@@ -1,5 +1,5 @@
 import { t } from '../i18n'
-import type { TaskSource } from '@antumi/protocol'
+import type { TaskSource } from '@tutulab/protocol'
 import { ExternalIcon } from './icons'
 
 // The issue an imported task, or a conversation looking into it, came from, one click away.

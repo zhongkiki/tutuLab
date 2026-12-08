@@ -11,11 +11,11 @@ export function checkTerminal(pty, cwd, env = process.env) {
       try {
         assert.equal(exitCode, 0)
         assert.ok(output.includes('32 96'), `PTY resize: ${output}`)
-        assert.ok(output.includes('PTY:ANTUMI_SMOKE'), `PTY input/output: ${output}`)
+        assert.ok(output.includes('PTY:TUTULAB_SMOKE'), `PTY input/output: ${output}`)
         resolve()
       } catch (error) { reject(error) }
     })
     terminal.resize(96, 32)
-    terminal.write('ANTUMI_SMOKE\r')
+    terminal.write('TUTULAB_SMOKE\r')
   })
 }

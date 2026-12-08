@@ -1,7 +1,7 @@
 import { spawn, type ChildProcess, type SpawnOptions } from 'node:child_process'
 import { statSync } from 'node:fs'
 import path from 'node:path'
-import { envValue } from '@antumi/protocol/node'
+import { envValue } from '@tutulab/protocol/node'
 import type { LinuxEnv, LinuxResult } from '../linux-backend/linux-target'
 import { planWslLaunch } from './wsl-launch'
 

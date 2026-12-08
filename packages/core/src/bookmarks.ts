@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
-import { Bookmark, MAX_BOOKMARKS, type BookmarkFields, type BookmarkImport } from '@antumi/protocol'
+import { Bookmark, MAX_BOOKMARKS, type BookmarkFields, type BookmarkImport } from '@tutulab/protocol'
 import { Rejection } from './rejection'
 
 const SELECT = 'SELECT id, title, url, folder, created_at AS createdAt FROM bookmarks ORDER BY created_at, rowid'

@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { openQuestion, type CallerQuestion, type QuestionedWork } from '@antumi/protocol'
+import { openQuestion, type CallerQuestion, type QuestionedWork } from '@tutulab/protocol'
 
 // What was handed out that may ask its caller: a delegation, or a task (feature task-calls), whose
 // questions the same answer goes to.

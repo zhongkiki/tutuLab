@@ -24,7 +24,7 @@ describe('what an agent is told of its memory changing', () => {
 
   it('says only what changed, ahead of the message, and comes off again', () => {
     const message = memoryUpdateMessage({ added: [entry('b', '用户的代号是「青鸟七号」')], removed: [entry('a')] }, '我的代号是什么？')
-    expect(message.startsWith('（Antumi 系统说明，不是用户说的话，不必提起：你的记忆有更新')).toBe(true)
+    expect(message.startsWith('（tutuLab 系统说明，不是用户说的话，不必提起：你的记忆有更新')).toBe(true)
     expect(message).toContain('新增：\n[b] (通用) 用户的代号是「青鸟七号」')
     expect(message).toContain('已删除：\n[a] (通用) entry a')
     expect(message.endsWith('\n\n我的代号是什么？')).toBe(true)
@@ -34,7 +34,7 @@ describe('what an agent is told of its memory changing', () => {
   })
 
   it('comes off as worded before too', () => {
-    expect(withoutMemoryUpdateNote('（Antumi：你的记忆有更新，由 Antumi 附上，不是用户说的话。\n新增：\n[a] (通用) x\n记忆更新到此为止。）\n\n看一圈')).toBe('看一圈')
+    expect(withoutMemoryUpdateNote('（tutuLab：你的记忆有更新，由 tutuLab 附上，不是用户说的话。\n新增：\n[a] (通用) x\n记忆更新到此为止。）\n\n看一圈')).toBe('看一圈')
   })
 
   it('leaves any other message whole, and comes off with the other notes core puts before a message', () => {

@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 import { ChatApprovalCard, ChatQuestionCard, ChatRequestLine } from './ChatRequestCards'
 
 const saved = vi.hoisted(() => ({ agentProfiles: {} as Record<string, { id: string; name: string }> }))
@@ -24,37 +24,37 @@ describe('approval card', () => {
     expect(html).toContain('子 Agent 的请求：Not in allowlist: rg')
     expect(html).toContain(`<pre>${command.replace('&&', '&amp;&amp;')}</pre>`)
   })
-  it('names a call to Antumi\'s tools as the timeline does, not by the agent\'s title for it', () => {
+  it('names a call to tutuLab\'s tools as the timeline does, not by the agent\'s title for it', () => {
     const input = JSON.stringify({ agent: 'claude', instruction: '计算 1+2', ref: 'calc-1-plus-2' })
-    const item: ApprovalItem = { ...approval, tool: 'antumi.antumi_agent_dispatch', title: 'antumi-antumi_agent_dispatch: antumi_agent_dispatch', detail: null, toolItemId: 'tool:call' }
-    const tool: ToolItem = { id: 'tool:call', stageId: 'stage', revision: 1, at: 0, kind: 'tool', name: 'antumi.antumi_agent_dispatch', title: 'antumi: antumi_agent_dispatch', input, status: 'running', output: null, diffs: [] }
+    const item: ApprovalItem = { ...approval, tool: 'tutulab.tutulab_agent_dispatch', title: 'tutulab-tutulab_agent_dispatch: tutulab_agent_dispatch', detail: null, toolItemId: 'tool:call' }
+    const tool: ToolItem = { id: 'tool:call', stageId: 'stage', revision: 1, at: 0, kind: 'tool', name: 'tutulab.tutulab_agent_dispatch', title: 'tutulab: tutulab_agent_dispatch', input, status: 'running', output: null, diffs: [] }
     for (const html of [renderToStaticMarkup(createElement(ChatApprovalCard, { conversationId: 'conversation', item, tool })), renderToStaticMarkup(createElement(ChatRequestLine, { item, tool }))]) {
       expect(html).toContain('calc-1-plus-2')
-      expect(html).not.toContain('antumi-antumi_agent_dispatch')
+      expect(html).not.toContain('tutulab-tutulab_agent_dispatch')
     }
   })
   it('names the saved agent a delegation asks to go to, not its id', () => {
     const id = 'fb17b355-1111-4111-8111-111111111111'
     saved.agentProfiles = { [id]: { id, name: '审阅员' } }
     try {
-      const item: ApprovalItem = { ...approval, tool: 'antumi.antumi_agent_dispatch', title: 'antumi: antumi_agent_dispatch', detail: null, toolItemId: 'tool:call' }
-      const tool: ToolItem = { id: 'tool:call', stageId: 'stage', revision: 1, at: 0, kind: 'tool', name: 'antumi.antumi_agent_dispatch', title: 'x', input: JSON.stringify({ profileId: id, instruction: '审阅' }), status: 'running', output: null, diffs: [] }
+      const item: ApprovalItem = { ...approval, tool: 'tutulab.tutulab_agent_dispatch', title: 'tutulab: tutulab_agent_dispatch', detail: null, toolItemId: 'tool:call' }
+      const tool: ToolItem = { id: 'tool:call', stageId: 'stage', revision: 1, at: 0, kind: 'tool', name: 'tutulab.tutulab_agent_dispatch', title: 'x', input: JSON.stringify({ profileId: id, instruction: '审阅' }), status: 'running', output: null, diffs: [] }
       expect(renderToStaticMarkup(createElement(ChatApprovalCard, { conversationId: 'conversation', item, tool }))).toContain('审阅员')
       const line = renderToStaticMarkup(createElement(ChatRequestLine, { item, tool }))
       expect(line).toContain('审阅员')
       expect(line).not.toContain(id)
     } finally { saved.agentProfiles = {} }
   })
-  it('knows a call to Antumi\'s tools by the call where the request names only an MCP call', () => {
+  it('knows a call to tutuLab\'s tools by the call where the request names only an MCP call', () => {
     const input = JSON.stringify({ agent: 'claude', instruction: '计算 1+2', ref: 'calc-1-plus-2' })
     // As Codex asks before any MCP call: the kind for its tool, the raw name for its title.
-    const item: ApprovalItem = { ...approval, tool: 'mcpToolCall', title: 'antumi.antumi_agent_dispatch', detail: 'agent: claude\ninstruction: 计算 1+2', toolItemId: 'tool:call' }
-    const tool: ToolItem = { id: 'tool:call', stageId: 'stage', revision: 1, at: 0, kind: 'tool', name: 'antumi.antumi_agent_dispatch', title: 'calc-1-plus-2', input, status: 'running', output: null, diffs: [] }
+    const item: ApprovalItem = { ...approval, tool: 'mcpToolCall', title: 'tutulab.tutulab_agent_dispatch', detail: 'agent: claude\ninstruction: 计算 1+2', toolItemId: 'tool:call' }
+    const tool: ToolItem = { id: 'tool:call', stageId: 'stage', revision: 1, at: 0, kind: 'tool', name: 'tutulab.tutulab_agent_dispatch', title: 'calc-1-plus-2', input, status: 'running', output: null, diffs: [] }
     const card = renderToStaticMarkup(createElement(ChatApprovalCard, { conversationId: 'conversation', item, tool }))
     const line = renderToStaticMarkup(createElement(ChatRequestLine, { item, tool }))
     for (const html of [card, line]) {
       expect(html).toContain('委派智能体')
-      expect(html).not.toContain('antumi.antumi_agent_dispatch')
+      expect(html).not.toContain('tutulab.tutulab_agent_dispatch')
       expect(html).not.toContain('MCP 工具')
     }
     expect(line).toContain('calc-1-plus-2')

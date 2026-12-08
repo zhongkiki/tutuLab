@@ -1,6 +1,6 @@
 import { conversationRecordFeed } from './conversation-record-feed'
 import { useMemo, useSyncExternalStore } from 'react'
-import { delegatesUnattended, type AgentCall, type ChatItem, type Conversation, type RpcConnection } from '@antumi/protocol'
+import { delegatesUnattended, type AgentCall, type ChatItem, type Conversation, type RpcConnection } from '@tutulab/protocol'
 import { perform, selectConversation, useCore } from './core-store'
 import { agentQuestionCallIds, agentResultCallIds } from './delegation-delivery'
 
@@ -41,7 +41,7 @@ export function isAgentCallResult(item: Pick<ChatItem, 'kind' | 'id'>): boolean 
 export function isAgentCallQuestion(item: Pick<ChatItem, 'kind' | 'id'>): boolean {
   return agentQuestionCallIds(item).length > 0
 }
-// What core handed the caller of its members (results, questions): Antumi's, not the user's words.
+// What core handed the caller of its members (results, questions): tutuLab's, not the user's words.
 export function isAgentCallDelivery(item: Pick<ChatItem, 'kind' | 'id'>): boolean {
   return isAgentCallResult(item) || isAgentCallQuestion(item)
 }

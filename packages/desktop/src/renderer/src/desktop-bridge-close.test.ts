@@ -5,8 +5,8 @@ afterEach(() => vi.unstubAllGlobals())
 
 describe('close behavior bridge', () => {
   it('degrades outside Electron and with an older preload', async () => {
-    for (const antumi of [undefined, {}]) {
-      vi.stubGlobal('window', { antumi })
+    for (const tutulab of [undefined, {}]) {
+      vi.stubGlobal('window', { tutulab })
       expect(await getCloseBehavior()).toEqual({ supported: false, behavior: 'ask' })
       expect(await setCloseBehavior('tray')).toEqual({ supported: false, behavior: 'ask' })
       await respondCloseConfirm({ action: 'cancel', remember: false })
@@ -17,7 +17,7 @@ describe('close behavior bridge', () => {
   it('validates state returned by main and handles unavailable IPC', async () => {
     const get = vi.fn<() => Promise<unknown>>()
     const set = vi.fn<(behavior: unknown) => Promise<unknown>>()
-    vi.stubGlobal('window', { antumi: { getCloseBehavior: get, setCloseBehavior: set } })
+    vi.stubGlobal('window', { tutulab: { getCloseBehavior: get, setCloseBehavior: set } })
     get.mockResolvedValue({ supported: true, behavior: 'ask' })
     expect(await getCloseBehavior()).toEqual({ supported: true, behavior: 'ask' })
     set.mockResolvedValue({ supported: true, behavior: 'quit' })
@@ -34,7 +34,7 @@ describe('close behavior bridge', () => {
   })
   it('forwards only valid confirmation responses and propagates IPC failure', async () => {
     const respond = vi.fn().mockResolvedValue(undefined)
-    vi.stubGlobal('window', { antumi: { respondCloseConfirm: respond } })
+    vi.stubGlobal('window', { tutulab: { respondCloseConfirm: respond } })
     await respondCloseConfirm({ action: 'tray', remember: true })
     expect(respond).toHaveBeenCalledWith({ action: 'tray', remember: true })
     // Reflect models an untyped caller without bypassing TypeScript with an assertion.
@@ -45,7 +45,7 @@ describe('close behavior bridge', () => {
   })
   it('rejects invalid behavior before invoking IPC', async () => {
     const set = vi.fn()
-    vi.stubGlobal('window', { antumi: { setCloseBehavior: set } })
+    vi.stubGlobal('window', { tutulab: { setCloseBehavior: set } })
     await expect(Reflect.apply(setCloseBehavior, undefined, ['invalid'])).rejects.toThrow()
     expect(set).not.toHaveBeenCalled()
   })
@@ -54,7 +54,7 @@ describe('close behavior bridge', () => {
     const unsubscribeRequest = vi.fn()
     let changed: ((behavior: unknown) => void) | undefined
     let requested: (() => void) | undefined
-    vi.stubGlobal('window', { antumi: {
+    vi.stubGlobal('window', { tutulab: {
       onCloseBehaviorChanged: (listener: (behavior: unknown) => void) => { changed = listener; return unsubscribeBehavior },
       onCloseConfirmRequest: (listener: () => void) => { requested = listener; return unsubscribeRequest }
     } })

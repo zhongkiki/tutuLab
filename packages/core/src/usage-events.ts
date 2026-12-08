@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
-import { agentDescriptor, modelPrice, tokenCost, type AgentKind, type ModelMetering, type ModelTokens, type UsageEvent } from '@antumi/protocol'
+import { agentDescriptor, modelPrice, tokenCost, type AgentKind, type ModelMetering, type ModelTokens, type UsageEvent } from '@tutulab/protocol'
 
 export const Counts = z.looseObject({ input_tokens: z.number().int().nonnegative().optional(), output_tokens: z.number().int().nonnegative().optional(),
   cached_input_tokens: z.number().int().nonnegative().optional(), cache_write_input_tokens: z.number().int().nonnegative().optional(),

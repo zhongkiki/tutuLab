@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'nod
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { AgentProfile, MAX_EVERYWHERE_MEMORY_CHARS, MAX_MEMORY_CHARS, MAX_PENDING_MEMORIES, MAX_PROJECT_MEMORY_CHARS, MAX_REVIEW_PENDING, type TaskSource } from '@antumi/protocol'
+import { AgentProfile, MAX_EVERYWHERE_MEMORY_CHARS, MAX_MEMORY_CHARS, MAX_PENDING_MEMORIES, MAX_PROJECT_MEMORY_CHARS, MAX_REVIEW_PENDING, type TaskSource } from '@tutulab/protocol'
 import { AgentMemoryService, type MemoryDeps } from './agent-memory-service'
 import { AgentMemoryStore } from './agent-memory-store'
 import { AgentProfileService } from './agent-profile-service'
@@ -57,9 +57,9 @@ describe('a saved agent\'s memory', () => {
   const filler = (letter: string, length = MAX_MEMORY_CHARS) => letter.repeat(length)
 
   beforeEach(() => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-memory-')))
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-memory-')))
     project = path.join(root, 'project'); mkdirSync(project)
-    const db = path.join(root, 'antumi.db')
+    const db = path.join(root, 'tutulab.db')
     tasks = new TaskStore(db); conversations = new ConversationStore(db); registry = new ProjectRegistry(db)
     chats = new ConversationService(conversations, fakeChatDaemon(), path.join(root, 'sessions'), () => {}, registry, new AttachmentStore(path.join(root, 'attachments')))
     profiles = new AgentProfileService(new AgentProfileStore(db), chats, { profile: () => {}, call: () => {} })
@@ -522,7 +522,7 @@ describe('a saved agent\'s memory', () => {
       expect(await status(id)).toBe('pending')
       expect(await status(other)).toBe('active')
       // Core restarted: its tabs are gone and its history may be, and the write waits all the same.
-      const restarted = new AgentMemoryStore(path.join(root, 'antumi.db'))
+      const restarted = new AgentMemoryStore(path.join(root, 'tutulab.db'))
       const again = new AgentMemoryService(restarted, deps)
       expect((await again.remember(id, { text: '重启后记的' })).memory.status).toBe('pending')
       expect((await again.remember(other, { text: '别的会话重启后记的' })).memory.status).toBe('active')

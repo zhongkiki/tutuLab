@@ -1,4 +1,4 @@
-import type { PullRequestLink, Task } from '@antumi/protocol'
+import type { PullRequestLink, Task } from '@tutulab/protocol'
 import type { Notice } from './attention'
 import { t } from './i18n'
 import { checksSummary } from './pull-requests'

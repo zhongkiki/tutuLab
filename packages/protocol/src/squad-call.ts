@@ -46,5 +46,5 @@ export function teamCallsStopped<C extends Pick<SquadCall, 'state' | 'waiting'>>
   return calls.filter((call) => (call.state === 'awaiting' || call.state === 'paused') && call.waiting !== undefined && call.waiting.length === 0)
 }
 export const SQUAD_CALL_TOOLS = {
-  list: 'antumi_team_list', dispatch: 'antumi_team_dispatch', status: 'antumi_team_status', cancel: 'antumi_team_cancel'
+  list: 'tutulab_team_list', dispatch: 'tutulab_team_dispatch', status: 'tutulab_team_status', cancel: 'tutulab_team_cancel'
 } as const

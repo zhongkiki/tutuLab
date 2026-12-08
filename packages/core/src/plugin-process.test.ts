@@ -7,7 +7,7 @@ import { pluginFixture } from './plugin-fixtures'
 
 describe('plugin process boundary', () => {
   let directory: string
-  beforeEach(async () => { directory = await mkdtemp(path.join(os.tmpdir(), 'antumi-plugin-process-')) })
+  beforeEach(async () => { directory = await mkdtemp(path.join(os.tmpdir(), 'tutulab-plugin-process-')) })
   afterEach(async () => { vi.restoreAllMocks(); await rm(directory, { recursive: true, force: true }) })
 
   it('keeps multiple login prompts in one process and starts the next operation separately', async () => {
@@ -73,7 +73,7 @@ describe('plugin process boundary', () => {
     const browser = vi.fn(async () => ({ connected: true }))
     await expect(runtime.call('page', { page: 'demo', method: 'status', params: null }, undefined, undefined, browser)).resolves.toEqual({ result: { connected: true } })
     expect(browser).toHaveBeenCalledWith({ action: 'status', site: 'forum' }, expect.any(AbortSignal))
-    await expect(runtime.call('page', { page: 'demo', method: 'status', params: null })).rejects.toThrow('升级 Antumi')
+    await expect(runtime.call('page', { page: 'demo', method: 'status', params: null })).rejects.toThrow('升级 tutuLab')
   })
 
   it('rejects incompatible handshakes', async () => {

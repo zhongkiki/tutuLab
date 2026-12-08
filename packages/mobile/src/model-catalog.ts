@@ -1,4 +1,4 @@
-import type { AgentKind, ChatCatalog, RpcParams } from '@antumi/protocol'
+import type { AgentKind, ChatCatalog, RpcParams } from '@tutulab/protocol'
 
 // A failed provider lookup must never discover native models as a substitute.
 export async function requestModelCatalog(

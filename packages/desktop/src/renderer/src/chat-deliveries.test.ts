@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { RpcError, type ChatImage, type ChatItem, type ChatReference } from '@antumi/protocol'
+import { RpcError, type ChatImage, type ChatItem, type ChatReference } from '@tutulab/protocol'
 import { acknowledgeChatDeliveries, deliverChatMessage, discardChatDelivery, forgetChatDelivery, keepChatDelivery, restoredChatDeliveries, useChatDeliveries, withChatDeliveries, withQueuedDeliveries } from './chat-deliveries'
 
 const id = 'conversation'

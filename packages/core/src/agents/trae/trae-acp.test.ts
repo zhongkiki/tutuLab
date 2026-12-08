@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { isPlanApproval, type ChatItem } from '@antumi/protocol'
+import { isPlanApproval, type ChatItem } from '@tutulab/protocol'
 import type { ChatStageOptions } from '../../chat-driver'
 import { AcpDriver } from '../acp/acp-driver'
 import { traeDialect } from './trae-dialect'
@@ -48,12 +48,12 @@ describe('TRAE CLI ACP', () => {
     expect(items(driver, 'user')).toHaveLength(2)
     // The command's card shows what it printed, not the approval's words, and how it exited.
     expect(items(driver, 'tool')).toMatchObject([
-      { name: 'commandExecution', status: 'done', input: 'printf antumi-trae-smoke > /outside/outside.txt', output: null, execution: { status: 'completed', exitCode: 0 } },
+      { name: 'commandExecution', status: 'done', input: 'printf tutulab-trae-smoke > /outside/outside.txt', output: null, execution: { status: 'completed', exitCode: 0 } },
       { name: 'commandExecution', status: 'failed', output: null }
     ])
     // The approval says the agent's reason, not its app-server's bookkeeping around the command.
     expect(items(driver, 'approval')).toMatchObject([
-      { title: 'printf antumi-trae-smoke > /outside/outside.txt', detail: 'antumi smoke command', resolution: 'allowed', choices: [{ id: 'approved', decision: 'allow' }, { id: 'approved-execpolicy-amendment', decision: 'allowForSession' }, { id: 'abort', decision: 'deny' }] },
+      { title: 'printf tutulab-trae-smoke > /outside/outside.txt', detail: 'tutulab smoke command', resolution: 'allowed', choices: [{ id: 'approved', decision: 'allow' }, { id: 'approved-execpolicy-amendment', decision: 'allowForSession' }, { id: 'abort', decision: 'deny' }] },
       { resolution: 'denied', chosen: 'abort' }
     ])
     expect(items(driver, 'turn').map((turn) => turn.state)).toEqual(['completed', 'interrupted'])

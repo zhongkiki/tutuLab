@@ -1,6 +1,6 @@
 import { useEffect, useMemo, type CSSProperties } from 'react'
 import { BUILTIN_PET, usePetResource } from '../pet-library'
-import type { AntumiPetResource, PetResource } from '../pet-resource-cache'
+import type { TutuLabPetResource, PetResource } from '../pet-resource-cache'
 import { PET_FRAME_SIZE, petWalkLayout } from '../pet-art-layout'
 import { petGait } from '../pet-gait'
 import { petFace } from '../pet-face'
@@ -16,7 +16,7 @@ const FRAME: Record<PetPose, number> = {
   jumping: 6, sit: 7, nap: 8, hang: 9, peek: 0, sprint: 11
 }
 
-export function PetSprite({ resource = BUILTIN_PET, pose, walking, lookX, lookY, reduced, size = 80 }: PetSkinProps & { resource?: AntumiPetResource; size?: number }) {
+export function PetSprite({ resource = BUILTIN_PET, pose, walking, lookX, lookY, reduced, size = 80 }: PetSkinProps & { resource?: TutuLabPetResource; size?: number }) {
   const { manifest, atlas, walk } = resource
   const { rig, id: style } = manifest
   useEffect(() => {

@@ -1,4 +1,4 @@
-import { MAX_STEP_PROGRESS_ITEMS, STEP_PROGRESS_TOOL, StepProgressInput, type StepProgressItem } from '@antumi/protocol'
+import { MAX_STEP_PROGRESS_ITEMS, STEP_PROGRESS_TOOL, StepProgressInput, type StepProgressItem } from '@tutulab/protocol'
 
 type ToolResult = { content: Array<{ type: 'text'; text: string }>; isError: boolean }
 const result = (text: string, isError = false): ToolResult => ({ content: [{ type: 'text', text }], isError })

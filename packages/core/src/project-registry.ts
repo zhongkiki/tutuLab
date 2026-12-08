@@ -1,7 +1,7 @@
 import { realpath } from 'node:fs/promises'
 import { DatabaseSync } from 'node:sqlite'
 import { z } from 'zod'
-import { ProjectChoice } from '@antumi/protocol'
+import { ProjectChoice } from '@tutulab/protocol'
 import { describeProjects } from './project-choices'
 import { normalizeRepoPath } from './workspace'
 

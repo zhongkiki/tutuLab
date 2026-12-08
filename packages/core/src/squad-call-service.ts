@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { canDelegate, callerReadOnly, handedOutMode, type DelegationMode, MAX_OPEN_HANDED_OUT, ChatPermissionMode, squadCallOpen, squadMemberOwnMode, squadTeamModes, type AgentKind, type Conversation, type DelegationQuota, type Squad, type SquadCall, type SquadCallTarget, type SquadRun } from '@antumi/protocol'
+import { canDelegate, callerReadOnly, handedOutMode, type DelegationMode, MAX_OPEN_HANDED_OUT, ChatPermissionMode, squadCallOpen, squadMemberOwnMode, squadTeamModes, type AgentKind, type Conversation, type DelegationQuota, type Squad, type SquadCall, type SquadCallTarget, type SquadRun } from '@tutulab/protocol'
 import type { AgentProfileService } from './agent-profile-service'
 import { requirePickedMode } from './agent-profile-service'
 import type { ConversationService } from './conversation-service'
@@ -207,7 +207,7 @@ export class SquadCallService {
     setImmediate(() => {
       this.scheduled = false
       if (this.closed) return
-      void this.serially(() => this.advance()).catch((error: unknown) => console.error('[antumi-core] team call failed', error))
+      void this.serially(() => this.advance()).catch((error: unknown) => console.error('[tutulab-core] team call failed', error))
     })
   }
   async reconcile(): Promise<void> {
@@ -288,7 +288,7 @@ export class SquadCallService {
     if (mode === call.permissionMode && allowBypass === call.allowBypass) return
     this.patch(call.id, { permissionMode: mode, allowBypass })
     // Not awaited: the run's chain may be busy starting a member, and calls must not wait on it.
-    void this.squads.setPermissionMode(run.id, mode, allowBypass).catch((error: unknown) => console.error('[antumi-core] following the calling conversation\'s mode failed', error))
+    void this.squads.setPermissionMode(run.id, mode, allowBypass).catch((error: unknown) => console.error('[tutulab-core] following the calling conversation\'s mode failed', error))
   }
   private patch(id: string, fields: Partial<SquadCall>): SquadCall {
     const call = this.described(this.store.patch(id, fields)); this.options.changed(call); return call

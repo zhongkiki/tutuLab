@@ -1,4 +1,4 @@
-import { sourceRunStop, type AutoInvestigationRun, type SourceRunQuestion, type SourceRunStop } from '@antumi/protocol'
+import { sourceRunStop, type AutoInvestigationRun, type SourceRunQuestion, type SourceRunStop } from '@tutulab/protocol'
 import type { Notice } from './attention'
 import { t } from './i18n'
 import { inboxKey } from './source-inboxes'

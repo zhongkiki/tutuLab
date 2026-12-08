@@ -1,5 +1,5 @@
 import { t } from './i18n'
-import { agentAdvice, quotaAdvicePressed, quotaVerdict, rankAgents, type AgentKind, type AgentRecommendation, type AgentUsage, type QuotaAdvice, type WindowPace } from '@antumi/protocol'
+import { agentAdvice, quotaAdvicePressed, quotaVerdict, rankAgents, type AgentKind, type AgentRecommendation, type AgentUsage, type QuotaAdvice, type WindowPace } from '@tutulab/protocol'
 import { agentLabel } from './labels'
 import { formatClock, formatDuration, windowLabel } from './usage-format'
 

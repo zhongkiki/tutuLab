@@ -4,7 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { Conversation } from '@antumi/protocol'
+import { Conversation } from '@tutulab/protocol'
 import { DelegationDeliveryService, type DelegationEntry, type DelegationResultSource } from './delegation-delivery-service'
 import type { ConversationService } from './conversation-service'
 import { TaskStore } from './task-store'
@@ -33,14 +33,14 @@ describe('durable delegation result delivery', () => {
     }, active: () => false, writing: () => false
   })
   function openDelivery() {
-    const service = new DelegationDeliveryService(path.join(root, 'antumi.db'), chats, undefined, () => now)
+    const service = new DelegationDeliveryService(path.join(root, 'tutulab.db'), chats, undefined, () => now)
     service.register(source('agent'))
     service.register(source('squad'))
     return service
   }
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-delegation-delivery-'))
-    tasks = new TaskStore(path.join(root, 'antumi.db'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-delegation-delivery-'))
+    tasks = new TaskStore(path.join(root, 'tutulab.db'))
     parent = Conversation.parse({ id: randomUUID(), title: 'Parent', titleLocked: false, agent: 'claude', workspacePath: root,
       projectPaths: [root], managedWorkspace: false, sessionId: 'session', createdAt: 1, updatedAt: 1, chat: { turn: 'idle' } })
     entries = []; accepted = new Map(); acknowledgeFails = false; now = Date.now()
@@ -97,7 +97,7 @@ describe('durable delegation result delivery', () => {
     delivery.tick()
     await expect.poll(() => error.mock.calls.length).toBe(1)
     expect([...accepted.keys()]).toEqual([`agent-question:${callId}#2`])
-    expect(accepted.get(`agent-question:${callId}#2`)).toContain('antumi_agent_reply')
+    expect(accepted.get(`agent-question:${callId}#2`)).toContain('tutulab_agent_reply')
     // Restarted after it went: acknowledged by its receipt, not sent again; the result follows.
     await delivery.close()
     acknowledgeFails = false
@@ -271,7 +271,7 @@ describe('durable delegation result delivery', () => {
     entries = [old, next]
     const id = randomUUID()
     const ref = `agent-result:${old.key}#${old.version}`
-    const db = new DatabaseSync(path.join(root, 'antumi.db'))
+    const db = new DatabaseSync(path.join(root, 'tutulab.db'))
     try {
       db.prepare('INSERT INTO delegation_deliveries(id, parent_id, data) VALUES (?, ?, ?)')
         .run(id, parent.id, JSON.stringify({ id, parentId: parent.id, entries: [old], text: 'old batch' }))

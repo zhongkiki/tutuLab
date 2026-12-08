@@ -2,7 +2,7 @@ import { DECLINED, withProjectTrust } from './core-store'
 import { t } from './i18n'
 import { create } from 'zustand'
 import { z } from 'zod'
-import { ChatReference, ChatImage, RPC_ERROR, RpcError, type ChatItem, type RpcConnection } from '@antumi/protocol'
+import { ChatReference, ChatImage, RPC_ERROR, RpcError, type ChatItem, type RpcConnection } from '@tutulab/protocol'
 import { reasonText } from './labels'
 import { hasStartReport } from './start-report'
 
@@ -22,7 +22,7 @@ const InitialMessage = z.object({
 })
 export type InitialMessage = z.infer<typeof InitialMessage>
 const Messages = z.record(z.string(), InitialMessage)
-const STORAGE_KEY = 'antumi.initial-messages'
+const STORAGE_KEY = 'tutulab.initial-messages'
 
 // A reload during the send leaves delivery uncertain until its ref can be checked.
 export function restoredInitialMessages(raw: string | null): Record<string, InitialMessage> {

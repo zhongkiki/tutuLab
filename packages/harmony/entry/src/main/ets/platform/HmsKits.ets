@@ -38,7 +38,7 @@ async function load(name: string): Promise<Object | null> {
     const module = await import(name) as Loaded;
     return module.default ?? null;
   } catch (error) {
-    console.info(`[antumi] ${name} unavailable: ${String(error)}`);
+    console.info(`[tutulab] ${name} unavailable: ${String(error)}`);
     return null;
   }
 }
@@ -59,7 +59,7 @@ export async function scanCode(context: common.Context): Promise<string | null> 
   } catch (error) {
     // 1000500002: the user backed out, which needs no word.
     const code = (error as BusinessError).code;
-    if (code !== 1000500002) console.info(`[antumi] scan ended: ${code} ${(error as BusinessError).message}`);
+    if (code !== 1000500002) console.info(`[tutulab] scan ended: ${code} ${(error as BusinessError).message}`);
     return null;
   }
 }
@@ -77,7 +77,7 @@ export async function pushToken(): Promise<string | null> {
     const token = await push.getToken();
     return typeof token === 'string' && token.length > 0 ? token : null;
   } catch (error) {
-    console.info(`[antumi] push token unavailable: ${(error as BusinessError).code} ${(error as BusinessError).message}`);
+    console.info(`[tutulab] push token unavailable: ${(error as BusinessError).code} ${(error as BusinessError).message}`);
     return null;
   }
 }

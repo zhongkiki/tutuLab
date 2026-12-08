@@ -1,4 +1,4 @@
-import type { WorktreeCleanResult } from '@antumi/protocol'
+import type { WorktreeCleanResult } from '@tutulab/protocol'
 
 const DAY_MS = 24 * 60 * 60_000
 const SWEEP_MS = 60 * 60_000
@@ -35,7 +35,7 @@ export class WorktreeAutoClean {
   // How many it removed; one sweep at a time.
   sweep(): Promise<number> {
     this.sweeping ??= this.run().catch((error: unknown) => {
-      console.error('[antumi-core] worktree cleaning failed', error)
+      console.error('[tutulab-core] worktree cleaning failed', error)
       return 0
     }).finally(() => { this.sweeping = null })
     return this.sweeping

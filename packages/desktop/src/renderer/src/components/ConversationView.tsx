@@ -26,7 +26,7 @@ import { TitleEditor } from './TitleEditor'
 import { useOpenTodoCount, useTodosShown } from '../conversation-todos'
 import { CONVERSATION_DRAG_TYPE, draggedConversation } from '../conversation-drag'
 import type { ConversationPane } from './conversation-pane'
-import { canReuseConversation, type AgentKind, type Conversation } from '@antumi/protocol'
+import { canReuseConversation, type AgentKind, type Conversation } from '@tutulab/protocol'
 
 // Where a fork came from: a way back while the source is still here.
 function ForkOrigin({ id }: { id: string }) {
@@ -55,7 +55,7 @@ export function useConversationPanel(conversation: Conversation | undefined) {
   const ruleSnapshots = useConversationRuleSnapshots(codingRulesEnabled && conversation ? id : null)
   const rulesVisible = codingRulesEnabled && summarizeConversationRules(ruleSnapshots, Boolean(conversation?.codingRulesDisabled)).visible
   const sourceUpdates = useSourceUpdateSummary(conversation?.source ? { kind: 'conversation', id } : null)
-  // A managed workspace is Antumi's own scratch folder: nothing of the user's to compare, but the
+  // A managed workspace is tutuLab's own scratch folder: nothing of the user's to compare, but the
   // inspector still shows the agent's plans.
   const inspectable = (conversation?.projectPaths.length ?? 0) > 0
   const hasPanel = Boolean(calls?.length || helper || inspectable || plans.length > 0 || wire || todosShown || sourceUpdates || rulesVisible)

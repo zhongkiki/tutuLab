@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AutoInvestigationRun, SourceFixInfo } from '@antumi/protocol'
+import type { AutoInvestigationRun, SourceFixInfo } from '@tutulab/protocol'
 import { AUTOMATION_GROUPS, automationGroup, automationGroups, fixStateText, fixTone, reworkFacts, reworkNotice, settledText, taskAlertKind, untoldReworkNotices } from './source-automation'
 import { runNotice } from './source-run-stop'
 

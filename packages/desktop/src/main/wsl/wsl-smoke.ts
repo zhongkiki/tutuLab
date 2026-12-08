@@ -15,8 +15,8 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import net from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { coreUrl, PROTOCOL_VERSION, type CoreEndpoint } from '@antumi/protocol'
-import { connectTunnelHelper } from '@antumi/protocol/node'
+import { coreUrl, PROTOCOL_VERSION, type CoreEndpoint } from '@tutulab/protocol'
+import { connectTunnelHelper } from '@tutulab/protocol/node'
 import { ensureWslBackend, replaceOldWslDaemon, wslCoreEndpoint, type WslBackendPlace } from './wsl-backend'
 import { decodeWslOutput, launchInDistro, runInDistro, runWsl, spawnInDistro, wslExecutable } from './wsl-command'
 import { isDistroRunning, listDistros, parseDistroList } from './wsl-distros'
@@ -38,7 +38,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 // A stand-in for daemon or core: says it started, then stays, writing to a log of its own.
 function launchProgram(seconds: number): string[] {
-  return ['/bin/sh', '-c', 'log="$HOME/.antumi-smoke/launch-$1.log"; mkdir -p "${log%/*}"; echo "started $HOME" >> "$log"; exec sleep "$1" >> "$log" 2>&1', 'sh', String(seconds)]
+  return ['/bin/sh', '-c', 'log="$HOME/.tutulab-smoke/launch-$1.log"; mkdir -p "${log%/*}"; echo "started $HOME" >> "$log"; exec sleep "$1" >> "$log" 2>&1', 'sh', String(seconds)]
 }
 
 // --launch starts that stand-in the way the app starts its backend and leaves at once; a later
@@ -84,16 +84,16 @@ async function main(): Promise<void> {
   report('arguments arrive unchanged', echoed.code === 0 && lines.every((line, index) => line === tricky[index]), JSON.stringify(lines.map((line, index) => (line === tricky[index] ? null : [tricky[index], line])).filter(Boolean)))
 
   const windowsLikePath = '/mnt/c/Program Files (x86)/Some Tool/bin:/usr/local/bin:/usr/bin:/bin'
-  const env = await runInDistro(distro, ['/usr/bin/printenv', 'PATH', 'ANTUMI_SMOKE'], { env: { PATH: windowsLikePath, ANTUMI_SMOKE: 'v a"l $x' } })
+  const env = await runInDistro(distro, ['/usr/bin/printenv', 'PATH', 'TUTULAB_SMOKE'], { env: { PATH: windowsLikePath, TUTULAB_SMOKE: 'v a"l $x' } })
   report('env with spaces and quotes arrives unchanged', env.stdout === `${windowsLikePath}\nv a"l $x\n`, JSON.stringify(env))
 
-  const folder = (await runInDistro(distro, ['/bin/mktemp', '-d', '/tmp/antumi-wsl-launch-XXXXXX'])).stdout.trim()
-  if (!folder.startsWith('/tmp/antumi-wsl-launch-')) throw new Error('could not create launch test folder')
+  const folder = (await runInDistro(distro, ['/bin/mktemp', '-d', '/tmp/tutulab-wsl-launch-XXXXXX'])).stdout.trim()
+  if (!folder.startsWith('/tmp/tutulab-wsl-launch-')) throw new Error('could not create launch test folder')
   try {
     const file = `${folder}/arguments`
     const argv = [...tricky, 'line one\nline two', 'slash before quote\\"', 'space and slash \\', 'slash before newline\\\n']
     const value = '中文 "\' $HOME %PATH% ; | &'
-    await launchInDistro(distro, ['/bin/sh', '-c', 'file=$1; shift; printf \'%s\\n\' "$@" > "$file"; printf \'%s\\n\' "$PATH" "$ANTUMI_SMOKE" >> "$file"', 'sh', file, ...argv], { env: { PATH: windowsLikePath, ANTUMI_SMOKE: value } })
+    await launchInDistro(distro, ['/bin/sh', '-c', 'file=$1; shift; printf \'%s\\n\' "$@" > "$file"; printf \'%s\\n\' "$PATH" "$TUTULAB_SMOKE" >> "$file"', 'sh', file, ...argv], { env: { PATH: windowsLikePath, TUTULAB_SMOKE: value } })
     let received = ''
     for (let retry = 0; retry < 20; retry++) {
       received = (await runInDistro(distro, ['/bin/cat', file])).stdout
@@ -108,7 +108,7 @@ async function main(): Promise<void> {
   const seven = await runInDistro(distro, ['/bin/sh', '-c', 'exit 7'])
   report('exit code passes through', seven.code === 7, String(seven.code))
   note('exit of a missing program', await runInDistro(distro, ['/no/such/program']))
-  note('exit for a missing distro', await runInDistro('antumi-no-such-distro', ['/bin/true']))
+  note('exit for a missing distro', await runInDistro('tutulab-no-such-distro', ['/bin/true']))
 
   const payload = randomBytes(256 * 1024).toString('base64')
   const fed = await runInDistro(distro, ['/usr/bin/sha256sum'], { input: payload })
@@ -121,11 +121,11 @@ async function main(): Promise<void> {
   note('sleep left behind after the kill', (await runInDistro(distro, ['/usr/bin/pgrep', '-f', 'sleep 31'])).stdout.trim() || 'none')
 
   report('finds sh', (await findLinuxExecutable(distro, 'sh', '/usr/local/bin:/usr/bin:/bin')).status === 'found')
-  report('a missing program is missing', (await findLinuxExecutable(distro, 'antumi-no-such-program', '/usr/bin:/bin')).status === 'missing')
-  report('a missing distro is unknown', (await findLinuxExecutable('antumi-no-such-distro', 'sh', '/usr/bin:/bin')).status === 'unknown')
+  report('a missing program is missing', (await findLinuxExecutable(distro, 'tutulab-no-such-program', '/usr/bin:/bin')).status === 'missing')
+  report('a missing distro is unknown', (await findLinuxExecutable('tutulab-no-such-distro', 'sh', '/usr/bin:/bin')).status === 'unknown')
 
   if (mutate) {
-    const setup = 'mkdir -p "$HOME/antumi-smoke-bin" && printf \'#!/bin/sh\\necho v99.0.0\\n\' > "$HOME/antumi-smoke-bin/node" && chmod +x "$HOME/antumi-smoke-bin/node" && printf \'%s\\n\' \'echo "banner on stdout"\' \'export PATH="$HOME/antumi-smoke-bin:$PATH"\' >> "$HOME/.bashrc"'
+    const setup = 'mkdir -p "$HOME/tutulab-smoke-bin" && printf \'#!/bin/sh\\necho v99.0.0\\n\' > "$HOME/tutulab-smoke-bin/node" && chmod +x "$HOME/tutulab-smoke-bin/node" && printf \'%s\\n\' \'echo "banner on stdout"\' \'export PATH="$HOME/tutulab-smoke-bin:$PATH"\' >> "$HOME/.bashrc"'
     report('prepared ~/.bashrc', (await runInDistro(distro, ['/bin/sh', '-c', setup])).code === 0)
   }
   const loginBegan = Date.now()
@@ -134,7 +134,7 @@ async function main(): Promise<void> {
   if (login) {
     const node = await findLinuxExecutable(distro, 'node', login.path)
     note('node on the login PATH', node)
-    if (mutate) report('login PATH carries what ~/.bashrc adds', node.status === 'found' && node.path.endsWith('/antumi-smoke-bin/node'), JSON.stringify(node))
+    if (mutate) report('login PATH carries what ~/.bashrc adds', node.status === 'found' && node.path.endsWith('/tutulab-smoke-bin/node'), JSON.stringify(node))
     note('windows entries on the login PATH', login.path.split(':').filter((dir) => dir.startsWith('/mnt/')).length)
   }
 
@@ -152,7 +152,7 @@ async function main(): Promise<void> {
   // The backend's hidden launch, with its output redirected inside the distro.
   await launchInDistro(distro, launchProgram(47))
   await sleep(2500)
-  const said = (await runInDistro(distro, ['/bin/sh', '-c', 'cat "$HOME/.antumi-smoke/launch-47.log"'])).stdout
+  const said = (await runInDistro(distro, ['/bin/sh', '-c', 'cat "$HOME/.tutulab-smoke/launch-47.log"'])).stdout
   report('hidden launch runs and logs in the distro', said.includes('started /') && (await runInDistro(distro, ['/usr/bin/pgrep', '-f', 'sleep 47'])).code === 0, JSON.stringify(said))
   await runInDistro(distro, ['/usr/bin/pkill', '-f', 'sleep 47'])
 
@@ -187,7 +187,7 @@ function rpc(endpoint: Pick<CoreEndpoint, 'port' | 'token'>, method: string, par
   })
 }
 
-const placeFile = join(tmpdir(), 'antumi-wsl-smoke-place.json')
+const placeFile = join(tmpdir(), 'tutulab-wsl-smoke-place.json')
 
 // The real backend, from the archive a release carries: installed, started, spoken to from
 // Windows, directly and through the tunnel helper it brought along.
@@ -198,14 +198,14 @@ async function backend(folder: string): Promise<void> {
   note('manifest', manifest)
 
   // Folders as other builds would have left them: one nothing runs from, one a process still does.
-  await runInDistro(distro, ['/bin/sh', '-c', 'root="$HOME/.antumi/backend"; mkdir -p "$root/0.0.1-idle" "$root/0.0.2-busy"; : > "$root/0.0.1-idle/core.mjs"; : > "$root/0.0.2-busy/daemon.mjs"'])
-  await launchInDistro(distro, ['/bin/sh', '-c', 'exec tail -f /dev/null "$HOME/.antumi/backend/0.0.2-busy/daemon.mjs"'])
+  await runInDistro(distro, ['/bin/sh', '-c', 'root="$HOME/.tutulab/backend"; mkdir -p "$root/0.0.1-idle" "$root/0.0.2-busy"; : > "$root/0.0.1-idle/core.mjs"; : > "$root/0.0.2-busy/daemon.mjs"'])
+  await launchInDistro(distro, ['/bin/sh', '-c', 'exec tail -f /dev/null "$HOME/.tutulab/backend/0.0.2-busy/daemon.mjs"'])
   await sleep(1500)
 
   const began = Date.now()
   const started = await ensureWslBackend(options)
   report('backend installed and started', started.ok, `${Date.now() - began}ms ${JSON.stringify(started.ok ? { place: { ...started.place, path: '…' }, endpoint: { ...started.endpoint, token: '…' } } : started.problem)}`)
-  const logs = async (name: string) => note(`${name}.log`, (await runInDistro(distro, ['/bin/sh', '-c', 'tail -n 15 "$HOME/.antumi/logs/$1.log"', 'sh', name])).stdout)
+  const logs = async (name: string) => note(`${name}.log`, (await runInDistro(distro, ['/bin/sh', '-c', 'tail -n 15 "$HOME/.tutulab/logs/$1.log"', 'sh', name])).stdout)
   if (!started.ok) {
     await logs('daemon')
     await logs('core')
@@ -213,7 +213,7 @@ async function backend(folder: string): Promise<void> {
   }
   const { place, endpoint } = started
   writeFileSync(placeFile, JSON.stringify({ place, pid: endpoint.pid }))
-  const folders = (await runInDistro(distro, ['/bin/sh', '-c', 'ls "$HOME/.antumi/backend"'])).stdout.trim().split('\n').sort()
+  const folders = (await runInDistro(distro, ['/bin/sh', '-c', 'ls "$HOME/.tutulab/backend"'])).stdout.trim().split('\n').sort()
   report('old folders are cleared, but for one still in use', folders.length === 2 && folders.includes('0.0.2-busy') && !folders.includes('0.0.1-idle'), JSON.stringify(folders))
 
   const hello = await rpc(endpoint, 'system.hello', { protocolVersion: PROTOCOL_VERSION }).catch((error: unknown) => String(error))
@@ -226,7 +226,7 @@ async function backend(folder: string): Promise<void> {
   report('a second start finds the same core', again.ok && again.endpoint.pid === endpoint.pid, `${Date.now() - againBegan}ms`)
   await replaceOldWslDaemon(place, options.version)
   report('the daemon of this build is left alone', (await wslCoreEndpoint(place))?.pid === endpoint.pid)
-  note('backend processes', (await runInDistro(distro, ['/bin/sh', '-c', 'ps -eo pid,ppid,etimes,args | grep -E "antumi|node" | grep -v grep'])).stdout)
+  note('backend processes', (await runInDistro(distro, ['/bin/sh', '-c', 'ps -eo pid,ppid,etimes,args | grep -E "tutulab|node" | grep -v grep'])).stdout)
 
   // The UI's way to core when 127.0.0.1 does not get through: the tunnel helper, as installed.
   const helper = spawnInDistro(distro, [place.node, `${place.dir}/backend-tunnel.mjs`])
@@ -259,7 +259,7 @@ async function tunnel(file: string): Promise<void> {
   const node = await findLinuxExecutable(distro, 'node', '/usr/local/bin:/usr/bin:/bin')
   if (node.status !== 'found') return report('tunnel: a real node in the distro', false, JSON.stringify(node))
   note('tunnel: node', (await runInDistro(distro, [node.path, '--version'])).stdout.trim())
-  const dir = '/tmp/antumi-smoke'
+  const dir = '/tmp/tutulab-smoke'
   const put = await runInDistro(distro, ['/bin/sh', '-c', `mkdir -p ${dir} && cat > ${dir}/backend-tunnel.mjs`], { input: readFileSync(file) })
   report('tunnel: helper copied in over stdin', put.code === 0, put.stderr)
 
@@ -298,9 +298,9 @@ async function tunnel(file: string): Promise<void> {
   report('tunnel: 3MB Windows to Linux and back', sha(Buffer.concat(got)) === sha(sent), `${Date.now() - sendBegan}ms, ${Buffer.concat(got).length} bytes`)
 
   // Linux to Windows: core's connection to the browser host.
-  const client = "const net = require('net'), crypto = require('crypto'); const s = net.connect(Number(process.argv[1]), '127.0.0.1'); const h = crypto.createHash('sha256'); let n = 0; s.on('data', (c) => { h.update(c); n += c.length }); s.on('close', () => console.log(n + ' ' + h.digest('hex'))); s.end(Buffer.alloc(1048576, 'antumi'))"
+  const client = "const net = require('net'), crypto = require('crypto'); const s = net.connect(Number(process.argv[1]), '127.0.0.1'); const h = crypto.createHash('sha256'); let n = 0; s.on('data', (c) => { h.update(c); n += c.length }); s.on('close', () => console.log(n + ' ' + h.digest('hex'))); s.end(Buffer.alloc(1048576, 'tutulab'))"
   const fromLinux = await runInDistro(distro, [node.path, '-e', client, String(link.remotePort)], { timeoutMs: 30_000 })
-  report('tunnel: 1MB Linux to Windows and back', fromLinux.stdout.trim() === `1048576 ${sha(Buffer.alloc(1048576, 'antumi'))}`, JSON.stringify(fromLinux))
+  report('tunnel: 1MB Linux to Windows and back', fromLinux.stdout.trim() === `1048576 ${sha(Buffer.alloc(1048576, 'tutulab'))}`, JSON.stringify(fromLinux))
 
   const endpoint = await runInDistro(distro, ['/bin/cat', endpointFile])
   const written = endpoint.stdout.replace(/\s/g, '')

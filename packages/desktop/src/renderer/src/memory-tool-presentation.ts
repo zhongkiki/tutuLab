@@ -1,10 +1,10 @@
-import { MEMORY_NOTE_TOOL, antumiToolName, memoryToolKind, parseForgottenMemory, parseMemoryWrite, type ChatItem, type ChatToolStatus, type MemoryToolKind, type MemoryWriteSummary } from '@antumi/protocol'
+import { MEMORY_NOTE_TOOL, tutulabToolName, memoryToolKind, parseForgottenMemory, parseMemoryWrite, type ChatItem, type ChatToolStatus, type MemoryToolKind, type MemoryWriteSummary } from '@tutulab/protocol'
 import { localized, t } from './i18n'
 
 type ToolItem = Extract<ChatItem, { kind: 'tool' }>
 
 // An agent writing to its own memory (memory_save, memory_forget), or leaving an entry with an
-// agent it may call (antumi_agent_remember), reads in the conversation as what came of it,
+// agent it may call (tutulab_agent_remember), reads in the conversation as what came of it,
 // 「记住了」 or 「忘掉了」 with the entry's words, not as a tool and its arguments. A call that has not
 // come back, or one core refused (the memory is full, the text looks like a secret), must not read
 // as kept; nor must one core holds for the user to accept, which no agent is given until then.
@@ -14,7 +14,7 @@ const DONE: Record<MemoryAct, string> = localized(() => ({ save: t('memoryTools.
 const REFUSED: Record<MemoryAct, string> = localized(() => ({ save: t('memoryTools.notSaved'), forget: t('memoryTools.notForgotten'), note: t('memoryTools.notNoted') }))
 
 function memoryAct(name: string): MemoryAct | null {
-  return memoryToolKind(name) ?? (antumiToolName(name) === MEMORY_NOTE_TOOL ? 'note' : null)
+  return memoryToolKind(name) ?? (tutulabToolName(name) === MEMORY_NOTE_TOOL ? 'note' : null)
 }
 
 export function isMemoryTool(name: string): boolean {

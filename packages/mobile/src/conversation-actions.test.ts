@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Conversation } from '@antumi/protocol'
+import type { Conversation } from '@tutulab/protocol'
 import { canArchiveConversation, canManageConversation, composerBusy, turnRunning } from './conversation-actions'
 
 const conversation: Conversation = {

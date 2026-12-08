@@ -15,7 +15,7 @@ describe('WorktreeRoots', () => {
   const roots = () => new WorktreeRoots(fallback, { picked: () => picked, file, home })
 
   beforeEach(() => {
-    dir = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-roots-')))
+    dir = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-roots-')))
     home = path.join(dir, 'home')
     fallback = path.join(home, 'worktrees')
     file = path.join(home, 'worktree-roots.json')
@@ -24,7 +24,7 @@ describe('WorktreeRoots', () => {
   })
   afterEach(() => rmSync(dir, { recursive: true, force: true }))
 
-  it('takes a folder outside Antumi\'s home and any git checkout, making it if missing', async () => {
+  it('takes a folder outside tutuLab\'s home and any git checkout, making it if missing', async () => {
     const made = path.join(dir, 'disk', 'worktrees')
     expect(await roots().check(`${made}${path.sep}`)).toBe(made)
     expect(existsSync(made)).toBe(true)
@@ -33,7 +33,7 @@ describe('WorktreeRoots', () => {
     expect(await roots().check(path.join(home, '.', 'worktrees'))).toBeNull()
   })
 
-  it('refuses a relative path, a file, Antumi\'s home and a folder in a git checkout, making nothing', async () => {
+  it('refuses a relative path, a file, tutuLab\'s home and a folder in a git checkout, making nothing', async () => {
     writeFileSync(path.join(dir, 'file'), '')
     const repo = path.join(dir, 'repo')
     execFileSync('git', ['init', '-q', repo])

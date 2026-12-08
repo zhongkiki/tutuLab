@@ -1,4 +1,4 @@
-import type { AgentKind, AgentProfileAvatar } from '@antumi/protocol'
+import type { AgentKind, AgentProfileAvatar } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { agentAvatarUri } from './agent-mascots'
 import { AgentIcon } from './icons'

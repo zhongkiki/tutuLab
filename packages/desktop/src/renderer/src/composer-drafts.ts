@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { useSyncExternalStore } from 'react'
-import { ChatImage, ChatQueued, ChatReference } from '@antumi/protocol'
+import { ChatImage, ChatQueued, ChatReference } from '@tutulab/protocol'
 import type { ChatQuote } from './chat-quotes'
 import type { MentionedText } from './chat-mentions'
 
@@ -22,7 +22,7 @@ const Draft = z.object({
 )
 const Drafts = z.record(z.string(), Draft)
 
-const STORAGE_KEY = 'antumi.composer-drafts'
+const STORAGE_KEY = 'tutulab.composer-drafts'
 const NEW_CONVERSATION = 'new-conversation'
 export type ComposerDraft = MentionedText & { images: readonly ChatImage[]; quotes?: readonly ChatQuote[] }
 type StoredDraft = ComposerDraft & { queueEdits?: readonly ChatQueued[] }

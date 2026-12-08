@@ -1,5 +1,5 @@
 import type { MenuItemConstructorOptions } from 'electron'
-import type { UiLocale } from '@antumi/protocol'
+import type { UiLocale } from '@tutulab/protocol'
 
 // Keep the stock desktop actions while making their authored labels follow the interface.
 export function applicationMenu(locale: UiLocale, platform: string): MenuItemConstructorOptions[] {
@@ -7,11 +7,11 @@ export function applicationMenu(locale: UiLocale, platform: string): MenuItemCon
   const role = (role: NonNullable<MenuItemConstructorOptions['role']>, en: string, zh: string): MenuItemConstructorOptions => ({ role, label: label(en, zh) })
   const separator: MenuItemConstructorOptions = { type: 'separator' }
   return [
-    ...(platform === 'darwin' ? [{ label: 'Antumi', submenu: [
-      role('about', 'About Antumi', '关于 Antumi'), separator,
+    ...(platform === 'darwin' ? [{ label: 'tutuLab', submenu: [
+      role('about', 'About tutuLab', '关于 tutuLab'), separator,
       role('services', 'Services', '服务'), separator,
-      role('hide', 'Hide Antumi', '隐藏 Antumi'), role('hideOthers', 'Hide Others', '隐藏其他'), role('unhide', 'Show All', '显示全部'), separator,
-      role('quit', 'Quit Antumi', '退出 Antumi')
+      role('hide', 'Hide tutuLab', '隐藏 tutuLab'), role('hideOthers', 'Hide Others', '隐藏其他'), role('unhide', 'Show All', '显示全部'), separator,
+      role('quit', 'Quit tutuLab', '退出 tutuLab')
     ] }] : []),
     { label: label('File', '文件'), submenu: [role('close', 'Close Window', '关闭窗口'), ...(platform === 'darwin' ? [] : [role('quit', 'Quit', '退出')])] },
     { label: label('Edit', '编辑'), submenu: [

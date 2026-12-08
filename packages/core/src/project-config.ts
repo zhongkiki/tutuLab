@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { z } from 'zod'
-import { PROJECT_CONFIG_FILE, ProjectConfig, projectRunsCommands, tidyProjectConfig, type ProjectConfigInfo } from '@antumi/protocol'
-import { readJsonIfExists, writePrivateJson } from '@antumi/protocol/node'
+import { PROJECT_CONFIG_FILE, ProjectConfig, projectRunsCommands, tidyProjectConfig, type ProjectConfigInfo } from '@tutulab/protocol'
+import { readJsonIfExists, writePrivateJson } from '@tutulab/protocol/node'
 import { Rejection } from './rejection'
 import { gitTopLevel } from './workspace'
 
@@ -20,12 +20,12 @@ export function projectConfigHash(config: ProjectConfig): string {
   return createHash('sha256').update(JSON.stringify({ setup: config.setup ?? null, check: config.check ?? null })).digest('hex')
 }
 
-// Reads `.antumi/project.json` from the project's checkout. A missing file is no config; a broken
+// Reads `.tutulab/project.json` from the project's checkout. A missing file is no config; a broken
 // one refuses, since running a start without the setup it asks for would go unnoticed.
 export async function readProjectConfig(repoPath: string): Promise<ProjectSetup | null> {
   const topLevel = await gitTopLevel(repoPath)
   if (!topLevel) return null
-  const file = path.join(topLevel, '.antumi', PROJECT_CONFIG_FILE)
+  const file = path.join(topLevel, '.tutulab', PROJECT_CONFIG_FILE)
   const info = await stat(file).catch(() => null)
   if (!info?.isFile()) return null
   if (info.size > MAX_CONFIG_BYTES) throw new Rejection('project-config-invalid', `${file} 超过 64KB`)
@@ -74,7 +74,7 @@ export class ProjectConfigStore {
   async write(repoPath: string, config: ProjectConfig): Promise<ProjectConfigInfo | null> {
     const topLevel = await gitTopLevel(repoPath)
     if (!topLevel) throw new Rejection('worktree-not-git', `${repoPath} 不是 Git 仓库，用不到项目配置`)
-    const file = path.join(topLevel, '.antumi', PROJECT_CONFIG_FILE)
+    const file = path.join(topLevel, '.tutulab', PROJECT_CONFIG_FILE)
     const tidy = tidyProjectConfig(config)
     if (Object.keys(tidy).length === 0) {
       await rm(file, { force: true })

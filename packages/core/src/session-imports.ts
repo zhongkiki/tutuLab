@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { stat } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
-import { AGENT_KINDS, type AgentKind, type Conversation, type ExternalSession, type ExternalSessionRef } from '@antumi/protocol'
+import { AGENT_KINDS, type AgentKind, type Conversation, type ExternalSession, type ExternalSessionRef } from '@tutulab/protocol'
 import type { Transcript, TranscriptSource, TranscriptSummary } from './agent-transcripts'
 import type { AttachmentStore } from './attachment-store'
 import { adapterOf } from './agents'
@@ -45,7 +45,7 @@ export class SessionImports {
   constructor(
     private readonly store: ConversationStore,
     private readonly conversations: Pick<ConversationService, 'create' | 'get' | 'importStage' | 'stageChatItems'>,
-    private readonly antumiHome: string,
+    private readonly tutulabHome: string,
     private readonly origins: readonly TranscriptOrigin[] = transcriptOrigins(),
     private readonly scratch: readonly string[] = [os.tmpdir(), '/tmp', '/private/tmp'],
     private readonly attachments?: AttachmentStore,
@@ -106,14 +106,14 @@ export class SessionImports {
       if (!summary || !origin) return
       const transcript = await origin.transcripts.read(summary.file, this.attachments)
       this.store.saveImportObservation(record, manifest(transcript, null))
-    }).catch((error: unknown) => { console.error('[antumi-core] observing session before resume failed:', error) })
+    }).catch((error: unknown) => { console.error('[tutulab-core] observing session before resume failed:', error) })
   }
 
   afterResume(id: string): Promise<void> {
     return this.serialize(async () => {
       const record = this.store.sessionImports().find((entry) => entry.conversationId === id)
       if (record) await this.observeEnded(record, await this.scan())
-    }).catch((error: unknown) => { console.error('[antumi-core] observing session after resume failed:', error) })
+    }).catch((error: unknown) => { console.error('[tutulab-core] observing session after resume failed:', error) })
   }
 
   private async observeEnded(record: SessionImport, found: Found[]): Promise<void> {
@@ -237,7 +237,7 @@ export class SessionImports {
     return scanned.flat().filter((summary) => {
       if (imported.has(`${summary.agent}:${summary.sessionId}`)) return true
       const provider = nativeId(summary)
-      return !(provider !== null && owned.has(`${summary.agent}:${provider}`)) && !inside(this.antumiHome, summary.cwd) && !this.scratch.some((dir) => inside(dir, summary.cwd))
+      return !(provider !== null && owned.has(`${summary.agent}:${provider}`)) && !inside(this.tutulabHome, summary.cwd) && !this.scratch.some((dir) => inside(dir, summary.cwd))
     }).sort((a, b) => b.modifiedAt - a.modifiedAt).filter((summary) => {
       const key = `${summary.agent}:${summary.sessionId}`
       if (seen.has(key)) return false

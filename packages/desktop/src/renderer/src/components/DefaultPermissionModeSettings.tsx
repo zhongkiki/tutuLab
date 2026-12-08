@@ -1,4 +1,4 @@
-import { CHAT_PERMISSION_MODES, ChatPermissionMode, resolveDefaultPermissionMode, startModes, type ChatModel } from '@antumi/protocol'
+import { CHAT_PERMISSION_MODES, ChatPermissionMode, resolveDefaultPermissionMode, startModes, type ChatModel } from '@tutulab/protocol'
 import { askConfirm } from '../confirm-dialog'
 import { setChatSettings, useCore } from '../core-store'
 import { getLocale, t } from '../i18n'

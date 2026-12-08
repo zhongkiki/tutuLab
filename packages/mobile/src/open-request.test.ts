@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ChatItem } from '@antumi/protocol'
+import { ChatItem } from '@tutulab/protocol'
 import { openRequest } from './open-request'
 
 const base = { stageId: 'stage', at: 1, revision: 0 }

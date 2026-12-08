@@ -4,13 +4,13 @@
 
 自制宠物见 [创作指南](creating-your-pet.md)（[English](creating-your-pet.en.md)）。设置 → Pet 中的「创作自己的宠物」随应用提供同一份指南，可离线查阅和复制。
 
-- **Antumi · 软陶**：橙色圆头、长圆触角、深棕眼睛、赤陶色腹部；拟人的双手双脚，哑光软陶质感。
+- **tutuLab · 软陶**：橙色圆头、长圆触角、深棕眼睛、赤陶色腹部；拟人的双手双脚，哑光软陶质感。
 - **MOSS · 毛毡**：奶油白头部、鼠尾草绿身体与分节腹部、淡紫色脚和触角尖，缝线眼嘴；手作羊毛毡质感。
 - **ZIP · 漫画**：深蓝色身体、珊瑚橙腹部、黄色手脚和触角尖，粗细变化的描线；平面漫画风格。
 
 ## 素材与提示词
 
-默认软陶图集在 `packages/desktop/src/renderer/src/assets/pets/clay.webp`；MOSS 和 ZIP 的完整图集及头眼参数移至独立的 `flyhero/antumi-pets` 资源仓库，按需安装到 `ANTUMI_HOME/pets/`。分发与开发约定见 [资源包](resource-packs.md)。三套素材使用内置 imagegen，从这条会话中已展示的对应角色设定图分别生成。每套保留独立造型和材质，不是同一形象换色。
+默认软陶图集在 `packages/desktop/src/renderer/src/assets/pets/clay.webp`；MOSS 和 ZIP 的完整图集及头眼参数移至独立的 `zhongkiki/tutuLab-pets` 资源仓库，按需安装到 `TUTULAB_HOME/pets/`。分发与开发约定见 [资源包](resource-packs.md)。三套素材使用内置 imagegen，从这条会话中已展示的对应角色设定图分别生成。每套保留独立造型和材质，不是同一形象换色。
 
 共用生成提示词：
 

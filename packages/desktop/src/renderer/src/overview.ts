@@ -1,6 +1,6 @@
 import { localized, t } from './i18n'
-import { isHelper } from '@antumi/protocol'
-import type { AgentKind, Conversation, Routine, ScheduledRun, SquadRun, Task } from '@antumi/protocol'
+import { isHelper } from '@tutulab/protocol'
+import type { AgentKind, Conversation, Routine, ScheduledRun, SquadRun, Task } from '@tutulab/protocol'
 import { actionableItems, type ActionableItem, type ActionableReason, type Snapshot } from './attention'
 import { runOutcomeText } from './routines'
 import { openQueueRuns, scheduleState, scheduleTime, TARGET_LABEL } from './schedules'

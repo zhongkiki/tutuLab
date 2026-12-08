@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSy
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AgentProfile, agentDescriptor, conversationAlert, type Conversation, type Squad, type SquadRun, type SquadWork, type WorkFailureNotice } from '@antumi/protocol'
+import { AgentProfile, agentDescriptor, conversationAlert, type Conversation, type Squad, type SquadRun, type SquadWork, type WorkFailureNotice } from '@tutulab/protocol'
 import { CredentialStore } from './credential-store'
 import { ModelProviderStore } from './model-providers'
 import { AttachmentStore } from './attachment-store'
@@ -55,7 +55,7 @@ describe('squad execution', () => {
     service = new TaskService(tasks, projects, path.join(root, 'worktrees'), (event) => {
       if (event.type === 'changed' && event.reviewNotice) deliveries.push(event.reviewNotice)
     }, attachments, chats)
-    store = new SquadStore(path.join(root, 'antumi.db'))
+    store = new SquadStore(path.join(root, 'tutulab.db'))
     const events = { squad: () => {}, run: (run: SquadRun) => changed.push(run), workFailed: (notice: typeof failures[number]) => failures.push(notice) }
     squads = new SquadService(store, service, chats, events)
     service.setSquads(squads); chats.setSquadGuard((conversation) => squads.guardMember(conversation))
@@ -68,8 +68,8 @@ describe('squad execution', () => {
     }
   }
   beforeEach(async () => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-squad-')))
-    const db = path.join(root, 'antumi.db')
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-squad-')))
+    const db = path.join(root, 'tutulab.db')
     tasks = new TaskStore(db); chatsStore = new ConversationStore(db); projects = new ProjectRegistry(db)
     daemon = fakeChatDaemon()
     daemon.reply = () => {}
@@ -101,7 +101,7 @@ describe('squad execution', () => {
 
   async function restartSquads() {
     await squads.close()
-    store = new SquadStore(path.join(root, 'antumi.db'))
+    store = new SquadStore(path.join(root, 'tutulab.db'))
     squads = new SquadService(store, service, chats, { squad: () => {}, run: () => {} })
     service.setSquads(squads)
   }
@@ -113,13 +113,13 @@ describe('squad execution', () => {
       execFileSync('git', ['-C', dir, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'init'])
     }
     init(repo)
-    mkdirSync(path.join(repo, '.antumi'))
-    writeFileSync(path.join(repo, '.antumi', 'project.json'), JSON.stringify({ setup: 'pnpm install' }))
+    mkdirSync(path.join(repo, '.tutulab'))
+    writeFileSync(path.join(repo, '.tutulab', 'project.json'), JSON.stringify({ setup: 'pnpm install' }))
     const primaryPath = service.get(taskId).repos[0]!.path
     if (sameWorkspace) {
       init(primaryPath)
-      mkdirSync(path.join(primaryPath, '.antumi'))
-      writeFileSync(path.join(primaryPath, '.antumi', 'project.json'), JSON.stringify({ setup: 'pnpm install --offline' }))
+      mkdirSync(path.join(primaryPath, '.tutulab'))
+      writeFileSync(path.join(primaryPath, '.tutulab', 'project.json'), JSON.stringify({ setup: 'pnpm install --offline' }))
     }
     const { repos } = service.update({ id: taskId, repos: sameWorkspace ? [primaryPath, repo] : [repo] })
     if (sameWorkspace) {
@@ -787,9 +787,9 @@ describe('squad execution', () => {
 
   async function openCodex(sessionId: string) {
     await waitFor(() => Boolean(frameSent(sessionId, 'initialize')))
-    daemon.emit(sessionId, { id: 'antumi-init', result: {} })
+    daemon.emit(sessionId, { id: 'tutulab-init', result: {} })
     await waitFor(() => Boolean(frameSent(sessionId, 'thread/start')))
-    daemon.emit(sessionId, { id: 'antumi-thread', result: { thread: { id: 'thread-1' } } })
+    daemon.emit(sessionId, { id: 'tutulab-thread', result: { thread: { id: 'thread-1' } } })
   }
 
   function codexTurn(sessionId: string, id: string, error: { message: string; codexErrorInfo: unknown } = providerError) {
@@ -1214,9 +1214,9 @@ describe('squad execution', () => {
     const asked = (method: string) => daemon.written(sessionId).some((frame) => JSON.stringify(frame).includes(`"method":"${method}"`))
     complete(chats.get(leaderId()).sessionId!, 'delegated to Codex')
     await waitFor(() => asked('initialize'))
-    daemon.emit(sessionId, { id: 'antumi-init', result: {} })
+    daemon.emit(sessionId, { id: 'tutulab-init', result: {} })
     await waitFor(() => asked('thread/start'))
-    daemon.emit(sessionId, { id: 'antumi-thread', result: { thread: { id: 'codex-thread' } } })
+    daemon.emit(sessionId, { id: 'tutulab-thread', result: { thread: { id: 'codex-thread' } } })
     await waitFor(() => current().works[0]?.state === 'running')
     await waitFor(() => asked('turn/start'))
     const frame = daemon.written(sessionId).find((entry) => typeof entry === 'object' && entry !== null && Reflect.get(entry, 'method') === 'turn/start')
@@ -1292,7 +1292,7 @@ describe('squad execution', () => {
     const sessionId = workSession(current().works[0]!)
     const before = daemon.spawns.length
     await squads.close()
-    squads = new SquadService(new SquadStore(path.join(root, 'antumi.db')), service, chats, { squad: () => {}, run: () => {} })
+    squads = new SquadService(new SquadStore(path.join(root, 'tutulab.db')), service, chats, { squad: () => {}, run: () => {} })
     service.setSquads(squads)
     await squads.reconcile()
     expect(workSession(current().works[0]!)).toBe(sessionId)
@@ -1307,11 +1307,11 @@ describe('squad execution', () => {
     await waitFor(() => current().works[0]?.delivered === true)
     const message = chats.messages(leaderId()).findLast((entry) => entry.role === 'user' && entry.eventKey.startsWith('chat:squad-results:'))!
     const ref = message.eventKey.slice('chat:'.length, -':user'.length)
-    const persisted = new SquadStore(path.join(root, 'antumi.db'))
+    const persisted = new SquadStore(path.join(root, 'tutulab.db'))
     persisted.patchRun(current().id, { delivery: { id: ref, workIds: [current().works[0]!.id], text: message.text }, works: current().works.map((work) => ({ ...work, delivered: false })) })
     persisted.close()
     await squads.close()
-    squads = new SquadService(new SquadStore(path.join(root, 'antumi.db')), service, chats, { squad: () => {}, run: () => {} })
+    squads = new SquadService(new SquadStore(path.join(root, 'tutulab.db')), service, chats, { squad: () => {}, run: () => {} })
     service.setSquads(squads)
     complete(chats.get(leaderId()).sessionId!, 'considering next step')
     await squads.reconcile()

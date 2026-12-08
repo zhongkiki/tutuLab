@@ -1,5 +1,5 @@
 import { getLocale, t } from './i18n'
-import { CONTEXT_COMPACTED, cursorProviderError } from '@antumi/protocol'
+import { CONTEXT_COMPACTED, cursorProviderError } from '@tutulab/protocol'
 
 export function isCompaction(text: string): boolean {
   return text === CONTEXT_COMPACTED

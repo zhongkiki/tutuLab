@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StateCreator } from 'zustand'
-import { createRpcClient, Task, ChatItem, type Conversation, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, Task, ChatItem, type Conversation, type RpcConnection } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { useChat } from '../chat-state'
 import { usePreferences } from '../preferences'
@@ -15,7 +15,7 @@ import { HelperPanel } from './HelperPanel'
 import { helperMode, helperModes } from './HelperModelPicker'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { createRpcClient, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, type RpcConnection } from '@tutulab/protocol'
 import { agentToolsOverCore, askCallerToolOverCore } from './mcp-agent-tools'
 import { createMcpHandler } from './mcp-server'
 
@@ -17,9 +17,9 @@ describe('agent delegation MCP', () => {
     const callId = '00000003-0000-4000-8000-000000000000'
     const connected = (features: string[]): RpcConnection => ({ ...client, features, close: () => {}, closed: new Promise(() => {}) })
     const names = (features: string[]) => agentToolsOverCore(async (action) => action(connected(features)), id, features).map((tool) => tool.spec.name)
-    expect(names(['agent-profiles'])).not.toContain('antumi_agent_reply')
+    expect(names(['agent-profiles'])).not.toContain('tutulab_agent_reply')
     const agents = agentToolsOverCore(async (action) => action(connected(['agent-profiles', 'agent-call-questions'])), id, ['agent-call-questions'])
-    await agents.find((tool) => tool.spec.name === 'antumi_agent_reply')!.run({ callId, answer: 'main' })
+    await agents.find((tool) => tool.spec.name === 'tutulab_agent_reply')!.run({ callId, answer: 'main' })
     expect(sent.at(-1)).toMatchObject({ method: 'agentCalls.reply', params: { id, callId, answer: 'main', by: 'caller' } })
     const [ask] = askCallerToolOverCore(async (action) => action(connected(['agent-call-questions'])), id)
     expect((await ask!.run({ question: '' })).isError).toBe(true)
@@ -34,10 +34,10 @@ describe('agent delegation MCP', () => {
     const agents = agentToolsOverCore(withCore, '00000001-0000-4000-8000-000000000000')
     const handler = createMcpHandler({ planOnly: true, preview: async () => {}, agents })
     const listed = await handler(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' }))
-    expect(JSON.stringify(listed)).toContain('antumi_agent_dispatch')
-    expect((await agents.find((tool) => tool.spec.name === 'antumi_agent_dispatch')!.run({ profileId: 'invalid' })).isError).toBe(true)
+    expect(JSON.stringify(listed)).toContain('tutulab_agent_dispatch')
+    expect((await agents.find((tool) => tool.spec.name === 'tutulab_agent_dispatch')!.run({ profileId: 'invalid' })).isError).toBe(true)
     const withoutDelegation = createMcpHandler({ planOnly: true, preview: async () => {} })
-    expect(JSON.stringify(await withoutDelegation(JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' })))).not.toContain('antumi_agent_dispatch')
+    expect(JSON.stringify(await withoutDelegation(JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' })))).not.toContain('tutulab_agent_dispatch')
   })
   it('lists profiles and ready agents with their quota and dispatches to one by agent', async () => {
     const Frame = z.object({ id: z.number(), method: z.string(), params: z.unknown() })
@@ -66,14 +66,14 @@ describe('agent delegation MCP', () => {
     const rpc: RpcConnection = { ...client, features: ['agent-profiles', 'direct-agent-calls'], close: () => {}, closed: new Promise(() => {}) }
     const agents = agentToolsOverCore(async (action) => action(rpc), '00000001-0000-4000-8000-000000000000')
     const run = (name: string, input: Record<string, unknown>) => agents.find((tool) => tool.spec.name === name)!.run(input)
-    expect(JSON.parse((await run('antumi_agent_list', {})).content[0]!.text)).toEqual([
+    expect(JSON.parse((await run('tutulab_agent_list', {})).content[0]!.text)).toEqual([
       { id: profile.id, name: 'Reviewer', description: 'Reviews', agent: 'claude', capability: 'readOnly',
         quota: { state: 'exhausted', window: 'session', usedPercent: 100, resetsAt: new Date(resetsAt).toLocaleString('zh-CN', { hour12: false }) } },
       { name: 'Codex', agent: 'codex', readOnly: true, quota: { state: 'provider' }, models: [{ id: 'gpt-5', label: 'GPT-5', default: true, efforts: ['low', 'medium', 'high'] }, { id: 'gpt-5-mini', label: 'GPT-5 mini' }] }
     ])
     // The catalog is asked for the provider the agent would run on.
     expect(sent.find((frame) => frame.method === 'conversations.chatCatalog')).toMatchObject({ params: { agent: 'codex', modelProvider: 'openrouter' } })
-    expect((await run('antumi_agent_dispatch', { agent: 'codex', capability: 'develop', instruction: 'Fix the test', ref: 'fix-1' })).isError).toBe(false)
+    expect((await run('tutulab_agent_dispatch', { agent: 'codex', capability: 'develop', instruction: 'Fix the test', ref: 'fix-1' })).isError).toBe(false)
     expect(sent.at(-1)).toMatchObject({ method: 'agentCalls.dispatch', params: { agent: 'codex', capability: 'develop', instruction: 'Fix the test', ref: 'fix-1' } })
   })
   it('offers a member a worktree of its own only on a core that lays them out, never silently sharing instead', async () => {
@@ -85,7 +85,7 @@ describe('agent delegation MCP', () => {
     })
     const rpc: RpcConnection = { ...client, features: ['agent-profiles', 'direct-agent-calls', 'delegation-worktree'], close: () => {}, closed: new Promise(() => {}) }
     const id = '00000001-0000-4000-8000-000000000000'
-    const dispatch = (tools: ReturnType<typeof agentToolsOverCore>) => tools.find((tool) => tool.spec.name === 'antumi_agent_dispatch')!
+    const dispatch = (tools: ReturnType<typeof agentToolsOverCore>) => tools.find((tool) => tool.spec.name === 'tutulab_agent_dispatch')!
     const able = dispatch(agentToolsOverCore(async (action) => action(rpc), id, rpc.features))
     expect(JSON.stringify(able.spec.inputSchema)).toContain('"workspace"')
     expect(able.spec.description).toContain('workspace 默认 shared')
@@ -108,7 +108,7 @@ describe('agent delegation MCP', () => {
     const features = ['agent-profiles', 'direct-agent-calls', 'delegation-worktree', 'delegation-scope']
     const rpc: RpcConnection = { ...client, features, close: () => {}, closed: new Promise(() => {}) }
     const id = '00000001-0000-4000-8000-000000000000'
-    const dispatch = (tools: ReturnType<typeof agentToolsOverCore>) => tools.find((tool) => tool.spec.name === 'antumi_agent_dispatch')!
+    const dispatch = (tools: ReturnType<typeof agentToolsOverCore>) => tools.find((tool) => tool.spec.name === 'tutulab_agent_dispatch')!
     const able = dispatch(agentToolsOverCore(async (action) => action(rpc), id, features))
     expect(JSON.stringify(able.spec.inputSchema)).toContain('"scope"')
     expect(able.spec.description).toContain('scope 互不重叠的开发委派同时开始')
@@ -129,7 +129,7 @@ describe('agent delegation MCP', () => {
     const features = ['agent-profiles', 'direct-agent-calls', 'delegation-worktree', 'delegation-scope', 'caller-permission-mode']
     const rpc: RpcConnection = { ...client, features, close: () => {}, closed: new Promise(() => {}) }
     const id = '00000001-0000-4000-8000-000000000000'
-    const dispatch = (tools: ReturnType<typeof agentToolsOverCore>) => tools.find((tool) => tool.spec.name === 'antumi_agent_dispatch')!
+    const dispatch = (tools: ReturnType<typeof agentToolsOverCore>) => tools.find((tool) => tool.spec.name === 'tutulab_agent_dispatch')!
     const able = dispatch(agentToolsOverCore(async (action) => action(rpc), id, features))
     expect(JSON.stringify(able.spec.inputSchema)).toContain('"permissionMode"')
     expect(able.spec.description).toContain('不能比你当前的模式宽')
@@ -158,7 +158,7 @@ describe('agent delegation MCP', () => {
     })
     const features = ['agent-profiles', 'managed-steer', 'agent-call-redirect']
     const rpc: RpcConnection = { ...client, features, close: () => {}, closed: new Promise(() => {}) }
-    const steer = (tools: ReturnType<typeof agentToolsOverCore>) => tools.find((tool) => tool.spec.name === 'antumi_agent_steer')
+    const steer = (tools: ReturnType<typeof agentToolsOverCore>) => tools.find((tool) => tool.spec.name === 'tutulab_agent_steer')
     const able = steer(agentToolsOverCore(async (action) => action(rpc), id, features))!
     expect(JSON.stringify(able.spec.inputSchema)).toContain('"interrupt"')
     expect(able.spec.annotations).toMatchObject({ readOnlyHint: false, idempotentHint: false })

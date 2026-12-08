@@ -33,7 +33,7 @@ export class RequestPopup {
       this.open()
       return
     }
-    this.window?.webContents.send('antumi:request-popup-wanted', wanted)
+    this.window?.webContents.send('tutulab:request-popup-wanted', wanted)
   }
 
   // Only macOS has the island, over the menu bar: elsewhere always means when asked.
@@ -85,7 +85,7 @@ export class RequestPopup {
 
   setAttention(unseen: string[]): void {
     this.unseen = unseen
-    this.window?.webContents.send('antumi:request-popup-attention', unseen)
+    this.window?.webContents.send('tutulab:request-popup-attention', unseen)
   }
 
   owns(contents: WebContents): boolean {
@@ -121,7 +121,7 @@ export class RequestPopup {
   private tellGeometry(): void {
     if (!this.window || !this.placement) return
     const { island, notch } = this.placement
-    this.window.webContents.send('antumi:request-popup-geometry', { island, notch })
+    this.window.webContents.send('tutulab:request-popup-geometry', { island, notch })
     // Clear until pointed at; a page that never asks (one too old to) keeps the whole window.
     this.setInteractive(false)
   }
@@ -155,8 +155,8 @@ export class RequestPopup {
     window.webContents.on('did-start-loading', () => this.setComposing(false))
     window.webContents.on('render-process-gone', () => this.setComposing(false))
     window.webContents.on('did-finish-load', () => {
-      window.webContents.send('antumi:request-popup-wanted', this.wanted)
-      window.webContents.send('antumi:request-popup-attention', this.unseen)
+      window.webContents.send('tutulab:request-popup-wanted', this.wanted)
+      window.webContents.send('tutulab:request-popup-attention', this.unseen)
       this.placement = null
       this.place()
     })
@@ -192,8 +192,8 @@ export function popupWindowOptions(preload: string): BrowserWindowConstructorOpt
     maximizable: false,
     fullscreenable: false,
     skipTaskbar: true,
-    title: 'Antumi',
-    // An NSPanel: floats over full-screen apps without bringing Antumi's other windows forward.
+    title: 'tutuLab',
+    // An NSPanel: floats over full-screen apps without bringing tutuLab's other windows forward.
     // macOS keeps a window out of the menu bar unless told it may be larger than the screen, and
     // Electron rounds a frameless window's corners by itself, which would clip the island's top
     // corners where it is flush with the screen's edge.

@@ -9,7 +9,7 @@ describe('live session ports', () => {
     const foreign = createServer()
     foreign.listen(0, '127.0.0.1')
     await once(foreign, 'listening')
-    const server = "const http=require('node:http');const s=http.createServer((q,r)=>r.end('antumi-port-test'));s.listen(0,'127.0.0.1',()=>console.log(JSON.stringify({pid:process.pid,port:s.address().port})))"
+    const server = "const http=require('node:http');const s=http.createServer((q,r)=>r.end('tutulab-port-test'));s.listen(0,'127.0.0.1',()=>console.log(JSON.stringify({pid:process.pid,port:s.address().port})))"
     const root = spawn(process.execPath, ['-e', `const c=require('node:child_process').spawn(process.execPath,['-e',${JSON.stringify(server)}],{stdio:['ignore','pipe','inherit']});c.stdout.pipe(process.stdout);process.on('SIGTERM',()=>{c.kill();process.exit()});setInterval(()=>{},1000)`], { stdio: ['ignore', 'pipe', 'pipe'] })
     let childPid: number | null = null
     try {
@@ -34,9 +34,9 @@ describe('live session ports', () => {
       const ports = await service.list()
       const port = ports.find((each) => each.port === announced.port && each.pid === announced.pid)
       expect(port).toMatchObject({ sessionId: 'test-session', canStop: true, cwd: process.cwd() })
-      // Strays only show by an owner set where Antumi started them, as it may have this test run.
+      // Strays only show by an owner set where tutuLab started them, as it may have this test run.
       expect(ports.filter((each) => !each.owner).every((each) => each.sessionId === 'test-session' && each.pid !== process.pid)).toBe(true)
-      expect(await (await fetch(`http://127.0.0.1:${announced.port}`)).text()).toBe('antumi-port-test')
+      expect(await (await fetch(`http://127.0.0.1:${announced.port}`)).text()).toBe('tutulab-port-test')
       if (!port) throw new Error('port was not discovered')
       await service.stop(port)
       await expect.poll(async () => (await service.list()).some((each) => each.pid === announced.pid), { timeout: 5000 }).toBe(false)
@@ -52,7 +52,7 @@ describe('live session ports', () => {
   it.skipIf(process.platform !== 'darwin' && process.platform !== 'linux')('finds a server outside every session by the owner in its environment', async () => {
     const owner = 'conversation:11111111-1111-4111-8111-111111111111'
     const server = "const s=require('node:net').createServer();s.listen(0,'127.0.0.1',()=>console.log(s.address().port))"
-    const child = spawn(process.execPath, ['-e', server], { stdio: ['ignore', 'pipe', 'inherit'], env: { ...process.env, ANTUMI_OWNER: owner } })
+    const child = spawn(process.execPath, ['-e', server], { stdio: ['ignore', 'pipe', 'inherit'], env: { ...process.env, TUTULAB_OWNER: owner } })
     try {
       const port = await new Promise<number>((resolve, reject) => {
         const timeout = setTimeout(() => reject(new Error('server never started')), 5000)

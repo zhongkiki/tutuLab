@@ -12,8 +12,8 @@ describe('ProjectRegistry', () => {
   let projects: ProjectRegistry
 
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-projects-'))
-    const file = path.join(dir, 'antumi.db')
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-projects-'))
+    const file = path.join(dir, 'tutulab.db')
     // Creates the table the registry reads.
     tasks = new TaskStore(file)
     let now = 1
@@ -43,7 +43,7 @@ describe('ProjectRegistry', () => {
     ]
     projects.rememberChoices(choices)
     projects.close()
-    projects = new ProjectRegistry(path.join(dir, 'antumi.db'))
+    projects = new ProjectRegistry(path.join(dir, 'tutulab.db'))
     expect(projects.suggestions()).toEqual({ paths: [source, copy, unknown], choices })
     projects.forget(copy)
     expect(projects.suggestions()).toEqual({ paths: [source, unknown], choices: [choices[0]] })

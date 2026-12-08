@@ -8,7 +8,7 @@ describe('the directories a delegated member may edit', () => {
   let root: string
   let repo: string
   beforeEach(() => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-scope-')))
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-scope-')))
     repo = path.join(root, 'project')
     mkdirSync(path.join(repo, 'sim', 'tb'), { recursive: true })
     mkdirSync(path.join(repo, 'host'))

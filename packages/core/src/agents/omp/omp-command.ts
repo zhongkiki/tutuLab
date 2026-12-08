@@ -1,5 +1,5 @@
-import { RESERVED_MCP_SERVER_NAME } from '@antumi/protocol'
-import { antumiReadTools, type AgentCommand } from '../../agent-command'
+import { RESERVED_MCP_SERVER_NAME } from '@tutulab/protocol'
+import { tutulabReadTools, type AgentCommand } from '../../agent-command'
 import { startNote } from '../../agent-prompt'
 import type { AgentLaunch } from '../agent-adapter'
 import { commandStartMode } from '../acp/acp-dialect'
@@ -12,7 +12,7 @@ import { OMP_MODES, type OmpMode } from './omp-modes'
 export const OMP_ENV = { PI_NO_PTY: '1' }
 
 // What a start's settings add to the user's own (--config): MCP tools as tools the model calls,
-// rather than commands inside its bash, where Antumi could neither see nor fence them.
+// rather than commands inside its bash, where tutuLab could neither see nor fence them.
 export const OMP_CONFIG_OVERLAY = 'tools:\n  commands: false\n'
 
 export function ompStartMode(launch: AgentLaunch): OmpMode {
@@ -28,12 +28,12 @@ export function ompExtensionConfig(launch: AgentLaunch, readyFile: string): OmpE
     mode: ompStartMode(launch),
     noEdit: [...(fenced?.dirs ?? []), ...(launch.references ?? []), ...(knowledgeBase && !knowledgeBase.write ? [knowledgeBase.path] : [])],
     workDirs: [...launch.extraProjects, ...(knowledgeBase?.write ? [knowledgeBase.path] : [])],
-    readTools: mcp ? antumiReadTools(todos).map((tool) => ompMcpToolName(RESERVED_MCP_SERVER_NAME, tool)) : [],
+    readTools: mcp ? tutulabReadTools(todos).map((tool) => ompMcpToolName(RESERVED_MCP_SERVER_NAME, tool)) : [],
     readyFile
   }
 }
 
-// What omp is told once, in its system prompt: Antumi's start note, and the folders it may work in
+// What omp is told once, in its system prompt: tutuLab's start note, and the folders it may work in
 // besides its own, which it reaches by their paths (its ACP takes no additional directories).
 export function ompSystemNote(launch: AgentLaunch): string | null {
   const { extraProjects, knowledgeBase, instructions, mcp, todos = true } = launch
@@ -47,7 +47,7 @@ export function ompSystemNote(launch: AgentLaunch): string | null {
   return text || null
 }
 
-// omp's ACP, asking nothing itself: Antumi's extension holds the modes. The session, its MCP
+// omp's ACP, asking nothing itself: tutuLab's extension holds the modes. The session, its MCP
 // servers and the mode come over ACP; the extension, its settings and the system note from
 // launch.prepare, which writes them.
 export function ompCommand(launch: AgentLaunch): AgentCommand {
@@ -55,7 +55,7 @@ export function ompCommand(launch: AgentLaunch): AgentCommand {
     command: 'omp',
     args: [
       'acp', '--approval-mode', 'yolo',
-      // Antumi's skills bundle, laid out as a Claude Code plugin.
+      // tutuLab's skills bundle, laid out as a Claude Code plugin.
       ...(launch.skills ? ['--plugin-dir', launch.skills.dir] : [])
     ],
     env: OMP_ENV

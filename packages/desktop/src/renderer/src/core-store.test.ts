@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AgentProfile, Discussion, DiscussionPreset, Squad, SquadRun, Task, createRpcClient, type Conversation, type RpcConnection } from '@antumi/protocol'
+import { AgentProfile, Discussion, DiscussionPreset, Squad, SquadRun, Task, createRpcClient, type Conversation, type RpcConnection } from '@tutulab/protocol'
 import { actionableItems } from './attention'
 import {
   conversationDraftKey, reusableAgentAccount, reusableAgentProfile, openAttentionItem, openConversationDraft, selectConversation, selectTask, openOverview, openGit, setGitLocation, setGitMaximized, toggleGitPanel, toggleFilesPanel, setFilesMaximized, toggleBrowserPanel, filesContext, setOverviewFilter, setOverviewScroll, setOverviewView, setRoutinesOpen,
@@ -7,7 +7,7 @@ import {
   clearInspectorFile, closeConversationDraft, closeSaveDiscussionPreset, installAgentCli, openConversationTarget, openDiscussionDraft, openDiscussionDraftPreset, openDiscussionPresets, openSaveDiscussionPreset, switchDraftMode, showConversationChanges, showInspectorFile, showTaskChanges, selectSquad, selectDiscussion
 } from './core-store'
 import { conversationSurface } from './components/chat-surface'
-import { PluginInfo } from '@antumi/protocol'
+import { PluginInfo } from '@tutulab/protocol'
 import { PanelContext } from '../../shared/panel-window'
 import { panelContext } from './panel-window-context'
 
@@ -70,7 +70,7 @@ describe('Git panel', () => {
     const focus = vi.fn().mockResolvedValue(undefined)
     const send = vi.fn()
     const close = vi.fn().mockResolvedValue(undefined)
-    vi.stubGlobal('window', { antumi: { focusPanelWindow: focus, sendPanelCommand: send, closePanelWindow: close } })
+    vi.stubGlobal('window', { tutulab: { focusPanelWindow: focus, sendPanelCommand: send, closePanelWindow: close } })
     useCore.setState({ panelWindows: ['git'] })
     openGit('/repo/other')
     expect(focus).toHaveBeenCalledWith('git')
@@ -497,10 +497,10 @@ describe('new conversation page', () => {
   })
 
   it('starts with the projects it was opened for, anew each time, and with none otherwise', () => {
-    openConversationDraft(['/code/antumi'])
+    openConversationDraft(['/code/tutulab'])
     const first = useCore.getState().conversationDraftProjects
-    expect(useCore.getState()).toMatchObject({ conversationDraft: true, conversationDraftProjects: { paths: ['/code/antumi'] } })
-    openConversationDraft(['/code/antumi'])
+    expect(useCore.getState()).toMatchObject({ conversationDraft: true, conversationDraftProjects: { paths: ['/code/tutulab'] } })
+    openConversationDraft(['/code/tutulab'])
     expect(useCore.getState().conversationDraftProjects).not.toBe(first)
     openConversationDraft()
     expect(useCore.getState().conversationDraftProjects).toBeNull()
@@ -554,7 +554,7 @@ describe('opening a task\'s chat while it starts', () => {
 
 describe('plugin pages', () => {
   const forum = PluginInfo.parse({
-    id: 'dev.antumi.forum', version: '1.0.0', enabled: true, sources: [], versions: ['1.0.0'], origin: { kind: 'bundled' }, problem: null,
+    id: 'dev.tutulab.forum', version: '1.0.0', enabled: true, sources: [], versions: ['1.0.0'], origin: { kind: 'bundled' }, problem: null,
     pages: [{ id: 'forum', label: '论坛', translations: { en: { label: 'Forum' } }, entry: 'page/index.html' }]
   })
 

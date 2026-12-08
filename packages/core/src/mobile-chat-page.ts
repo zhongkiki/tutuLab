@@ -1,5 +1,5 @@
-import type { ChatItem } from '@antumi/protocol'
-import { MAX_FRAME_BYTES } from '@antumi/protocol/mobile'
+import type { ChatItem } from '@tutulab/protocol'
+import { MAX_FRAME_BYTES } from '@tutulab/protocol/mobile'
 
 // Leave room for the JSON-RPC envelope, cursor and notification metadata.
 const ITEMS_BYTES = MAX_FRAME_BYTES - 1024

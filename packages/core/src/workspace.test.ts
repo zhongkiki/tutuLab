@@ -31,7 +31,7 @@ describe('projectHead', () => {
   const dirs: string[] = []
   afterEach(() => dirs.splice(0).forEach((dir) => rmSync(dir, { recursive: true, force: true })))
   const tempDir = () => {
-    const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-head-'))
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-head-'))
     dirs.push(dir)
     return dir
   }
@@ -74,7 +74,7 @@ describe('prepareWorkspace', () => {
   const dirs: string[] = []
   afterEach(() => dirs.splice(0).forEach((dir) => rmSync(dir, { recursive: true, force: true })))
   const tempDir = () => {
-    const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-workspace-'))
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-workspace-'))
     dirs.push(dir)
     return dir
   }
@@ -112,7 +112,7 @@ describe('prepareWorkspace', () => {
     expect(workspace.referenceDirs).toEqual([extra, docs, path.join(primary, 'spec')])
     expect(workspace.repos[1]).toEqual({ path: extra, worktreePath: null, branch: null, startRef: null, start: null, reference: true })
     expect(workspace.repos[0]?.reference).toBeUndefined()
-    expect(registered(extra)).not.toMatch(/refs\/heads\/antumi\//)
+    expect(registered(extra)).not.toMatch(/refs\/heads\/tutulab\//)
 
     const planning = await prepareRefineWorkspace(all, [], tempDir())
     expect(planning.dirs.slice(1)).toEqual([extra, docs, path.join(primary, 'spec')])
@@ -157,17 +157,17 @@ describe('prepareWorkspace', () => {
 
   it('starts where the task picked over a dependency\'s branch, and stacks on that when nothing is picked', async () => {
     const source = repo()
-    git(source, 'branch', 'antumi/aaaaaaaa-dep')
+    git(source, 'branch', 'tutulab/aaaaaaaa-dep')
     git(source, 'branch', 'release')
-    const dependency = { repos: [{ path: source, worktreePath: null, branch: 'antumi/aaaaaaaa-dep', startRef: null, start: null }] }
+    const dependency = { repos: [{ path: source, worktreePath: null, branch: 'tutulab/aaaaaaaa-dep', startRef: null, start: null }] }
     const [only] = task(source).repos
 
     const picked = await prepareWorkspace({ ...task(source), repos: [{ ...only!, startRef: 'refs/heads/release' }] }, [dependency], tempDir())
     expect(picked.entries[0]?.base).toBeNull()
     expect(picked.repos[0]?.start).toMatchObject({ ref: 'release', note: null })
     const stacked = await prepareWorkspace({ ...task(source), id: '5e1a0000-0000-4000-8000-000000000000' }, [dependency], tempDir())
-    expect(stacked.entries[0]?.base).toBe('antumi/aaaaaaaa-dep')
-    expect(stacked.repos[0]?.start).toMatchObject({ ref: 'antumi/aaaaaaaa-dep', note: null })
+    expect(stacked.entries[0]?.base).toBe('tutulab/aaaaaaaa-dep')
+    expect(stacked.repos[0]?.start).toMatchObject({ ref: 'tutulab/aaaaaaaa-dep', note: null })
   })
 
   it('leaves a worktree the user locked as it is', async () => {

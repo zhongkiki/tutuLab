@@ -117,7 +117,7 @@ export function connectRpc(url: string, client?: RpcParams<'system.hello'>['clie
     let opened = false
     let ended = false
     const deadline = setTimeout(() => {
-      const error = new Error(opened ? 'system.hello timed out' : 'Antumi core connection timed out')
+      const error = new Error(opened ? 'system.hello timed out' : 'tutuLab core connection timed out')
       ended = true
       reject(error)
       rpc.failAll(error)
@@ -134,7 +134,7 @@ export function connectRpc(url: string, client?: RpcParams<'system.hello'>['clie
       rpc.failAll(new Error('connection closed'))
       markClosed()
       if (!opened) {
-        reject(new Error(`cannot connect to Antumi core`))
+        reject(new Error(`cannot connect to tutuLab core`))
       }
     }
     socket.onopen = async () => {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { SourceFixInfo, Task } from '@antumi/protocol'
+import type { SourceFixInfo, Task } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { t } from '../i18n'
 import { taskAlertKind } from '../source-automation'

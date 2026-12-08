@@ -17,7 +17,7 @@ describe('MobileRelay', () => {
   const settle = () => new Promise((resolve) => setImmediate(resolve))
 
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-relay-'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-relay-'))
     launched = []
     handshake = null
     changes = 0

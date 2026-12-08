@@ -6,7 +6,7 @@ import { EMPTY_FILE_TABS, fileScopeKey, openedFile, useFileTabs } from '../file-
 import { FileEditor } from './FileEditor'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), addEventListener() {}, removeEventListener() {} })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }), addEventListener() {}, removeEventListener() {} })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 // Rendered on the server a store reads its initial state; these read what the test set.
@@ -33,7 +33,7 @@ describe('file editor', () => {
       useFileTabs.setState({ [KEY]: openedFile(EMPTY_FILE_TABS, { path: `/work/app/My images/#${name}`, root: '/work/app', relative: `My images/#${name}`, kind: 'file' }, null) })
       const html = renderToStaticMarkup(createElement(FileEditor, { scope: SCOPE, updatedAt: 0, editor: true }))
       expect(html).toContain('aria-label="图片预览"')
-      expect(html).toContain(`src="antumi-preview://file/work/app/My%20images/%23${name}?v=`)
+      expect(html).toContain(`src="tutulab-preview://file/work/app/My%20images/%23${name}?v=`)
       expect(html).not.toContain('搜索文件内容')
       expect(html).not.toContain('Markdown 显示方式')
       expect(html).not.toContain('正在读取文件')

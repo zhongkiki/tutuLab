@@ -1,7 +1,7 @@
 import { useTeamCalls } from '../team-calls'
 import { useTaskCalls } from '../task-calls'
 import { Fragment, useEffect, useId, useRef, useState } from 'react'
-import type { ChatItem, Conversation, DelegationTarget } from '@antumi/protocol'
+import type { ChatItem, Conversation, DelegationTarget } from '@tutulab/protocol'
 import { showAgentCalls, useAgentCalls } from '../agent-calls'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { useDisclosure } from '../chat-disclosure'

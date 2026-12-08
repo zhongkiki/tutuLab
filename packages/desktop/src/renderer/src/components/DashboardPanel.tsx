@@ -1,6 +1,6 @@
 import { getLocale, localized, t, tr } from '../i18n'
 import { useCallback, useMemo, useState } from 'react'
-import { AGENT_KINDS, TASK_STATUSES, type AgentKind } from '@antumi/protocol'
+import { AGENT_KINDS, TASK_STATUSES, type AgentKind } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { DASHBOARD_RANGES, type DashboardRange } from '../dashboard-model'
 import { STATUS_LABEL } from '../labels'
@@ -20,7 +20,7 @@ import { Segmented } from './SettingsControls'
 import { StatusIcon } from './StatusIcon'
 
 const SOURCE_OPTIONS = localized(() => [
-  { value: 'all', label: t('UsageAnalytics.all') }, { value: 'antumi', label: 'Antumi' }, { value: 'external', label: t('UsageAnalytics.external') }
+  { value: 'all', label: t('UsageAnalytics.all') }, { value: 'tutulab', label: 'tutuLab' }, { value: 'external', label: t('UsageAnalytics.external') }
 ] as const)
 const RANGE_OPTIONS = localized(() => DASHBOARD_RANGES.map((range) => ({ value: String(range), label: t('DashboardPanel.days', { range }) })))
 const reportTime = (at: number) => new Intl.DateTimeFormat(getLocale(), { hour: '2-digit', minute: '2-digit', hour12: false }).format(at)

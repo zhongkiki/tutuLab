@@ -19,8 +19,8 @@ import {
   type BrowserViewport,
   type ChatDecision,
   type browserActions
-} from '@antumi/protocol'
-import { BROWSER_HOST_PROTOCOL_VERSION, type BrowserHostEvent, type BrowserHostParams, type HostTab, type AntumiPaths } from '@antumi/protocol/node'
+} from '@tutulab/protocol'
+import { BROWSER_HOST_PROTOCOL_VERSION, type BrowserHostEvent, type BrowserHostParams, type HostTab, type TutuLabPaths } from '@tutulab/protocol/node'
 import type { AttachmentStore } from './attachment-store'
 import { connectBrowserHost, type HostConnect, type HostLink } from './browser-host-client'
 import { readBrowserHostEndpoint } from './browser-host-file'
@@ -51,7 +51,7 @@ export type HostAsk = (conversationId: string, host: string, url: string) => Pro
 export type SiteAllowance = Pick<BrowserSiteStore, 'allows' | 'allow'>
 
 type ActionParams<K extends keyof typeof browserActions> = z.output<(typeof browserActions)[K]>
-type BrowserPaths = Pick<AntumiPaths, 'browserHostFile'>
+type BrowserPaths = Pick<TutuLabPaths, 'browserHostFile'>
 
 // A host that does not answer a status request this fast is hung.
 const STATUS_TIMEOUT_MS = 5_000
@@ -60,7 +60,7 @@ const DRIVING_MS = 5_000
 const MAX_SNAPSHOT_CHARS = 60_000
 
 const APP_CLOSED: BrowserStatus = { state: 'app-closed', running: false }
-const APP_CLOSED_TEXT = '浏览器在 Antumi 应用里运行，请打开 Antumi 应用后再试'
+const APP_CLOSED_TEXT = '浏览器在 tutuLab 应用里运行，请打开 tutuLab 应用后再试'
 
 function withTimeout<T>(promise: Promise<T>, ms: number, error: () => Error): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -70,7 +70,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number, error: () => Error): Pr
   })
 }
 
-// Antumi's browser, as core sees it: the host the desktop app runs for it, the tabs it has, which
+// tutuLab's browser, as core sees it: the host the desktop app runs for it, the tabs it has, which
 // conversation each belongs to, and what the user has allowed each conversation to open. Every
 // agent call names its conversation and reaches only that conversation's tabs. The app says
 // where its host listens through the host file; with no app up there is no browser.
@@ -113,7 +113,7 @@ export class BrowserService {
   async pluginSession(params: BrowserHostParams<'plugin.session'>) {
     try { return await (await this.ensureLink()).request('plugin.session', params) }
     catch (error) {
-      if (error instanceof Rejection && error.reason === 'unknown-method') throw new Rejection('browser-app-outdated', '当前 Antumi 应用不支持插件登录，请升级应用')
+      if (error instanceof Rejection && error.reason === 'unknown-method') throw new Rejection('browser-app-outdated', '当前 tutuLab 应用不支持插件登录，请升级应用')
       throw error
     }
   }
@@ -143,7 +143,7 @@ export class BrowserService {
       throw new Rejection('browser-app-closed', APP_CLOSED_TEXT)
     }
     if (endpoint.protocolVersion !== BROWSER_HOST_PROTOCOL_VERSION) {
-      throw new Rejection('browser-app-outdated', `Antumi 应用的浏览器是版本 ${endpoint.protocolVersion}，core 需要 ${BROWSER_HOST_PROTOCOL_VERSION}：请把应用和 core 一起升级`)
+      throw new Rejection('browser-app-outdated', `tutuLab 应用的浏览器是版本 ${endpoint.protocolVersion}，core 需要 ${BROWSER_HOST_PROTOCOL_VERSION}：请把应用和 core 一起升级`)
     }
     this.setStatus({ state: 'starting', running: false })
     let link: HostLink

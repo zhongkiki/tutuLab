@@ -1,11 +1,11 @@
 (() => {
-  const config = JSON.parse(document.getElementById('antumi-visualization-config').textContent);
+  const config = JSON.parse(document.getElementById('tutulab-visualization-config').textContent);
   const bridge = config.bridgeId;
   const pending = new Map();
   const panels = new Map();
   let sequence = 0;
   let heightFrame = 0;
-  const emit = (kind, data = {}) => parent.postMessage({ antumiVisualization: bridge, kind, ...data }, '*');
+  const emit = (kind, data = {}) => parent.postMessage({ tutulabVisualization: bridge, kind, ...data }, '*');
   const request = (kind, data) => new Promise((resolve, reject) => {
     const id = ++sequence;
     const timeout = setTimeout(() => { pending.delete(id); reject(new Error('Visualization request timed out')); }, 60_000);
@@ -57,7 +57,7 @@
   };
   window.addEventListener('message', event => {
     const data = event.data;
-    if (event.source !== parent || !data || data.antumiVisualization !== bridge) return;
+    if (event.source !== parent || !data || data.tutulabVisualization !== bridge) return;
     if (data.kind === 'response') {
       const wait = pending.get(data.id);
       if (wait) { clearTimeout(wait.timeout); pending.delete(data.id); data.error ? wait.reject(new Error(data.error)) : wait.resolve(data.result); }

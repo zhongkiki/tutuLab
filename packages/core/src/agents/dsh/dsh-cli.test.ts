@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mkdtemp, writeFile, mkdir, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import type { Launch, LaunchHost } from '@antumi/protocol/node'
+import type { Launch, LaunchHost } from '@tutulab/protocol/node'
 import { detectDsh, dshOverlay, prepareDshProfile } from './dsh-cli'
 
 const desktopBin = 'D:\\DeepSeek Harness\\resources\\runtime\\cli\\bin'
@@ -106,7 +106,7 @@ afterEach(async () => { await Promise.all(roots.splice(0).map((root) => rm(root,
 
 describe.skipIf(process.platform === 'win32')('DSH version probe', () => {
   it('closes stdin on a launcher that waits for the end of redirected input', async () => {
-    const root = await mkdtemp(path.join(tmpdir(), 'antumi-dsh-probe-'))
+    const root = await mkdtemp(path.join(tmpdir(), 'tutulab-dsh-probe-'))
     roots.push(root)
     const command = path.join(root, 'dsh')
     await writeFile(command, `#!${process.execPath}\nprocess.stdin.on('end', () => console.log('0.2.2-rc.5')); process.stdin.resume()\n`, { mode: 0o700 })
@@ -115,7 +115,7 @@ describe.skipIf(process.platform === 'win32')('DSH version probe', () => {
 })
 
 async function fixture(failOnce = false, failRemove = false) {
-  const root = await mkdtemp(path.join(tmpdir(), 'antumi-dsh-install-'))
+  const root = await mkdtemp(path.join(tmpdir(), 'tutulab-dsh-install-'))
   roots.push(root)
   const command = path.join(root, 'dsh')
   const home = path.join(root, 'home')
@@ -125,15 +125,15 @@ async function fixture(failOnce = false, failRemove = false) {
   await writeFile(command, `#!/usr/bin/env node
 const fs = require('node:fs')
 const path = require('node:path')
-const profile = path.join(process.env.DSH_HOME, 'profiles', 'antumi')
+const profile = path.join(process.env.DSH_HOME, 'profiles', 'tutulab')
 fs.mkdirSync(profile, {recursive:true})
 const argv = process.argv.slice(2)
 const verb = argv[3]
 fs.appendFileSync(path.join(profile, 'calls'), verb + '\\n')
-const install = path.join(profile, 'node_modules', '@antumi', 'dsh-runtime')
+const install = path.join(profile, 'node_modules', '@tutulab', 'dsh-runtime')
 const head = argv.slice(0, 3).join('|')
-if (head !== 'plugin|--profile|antumi') process.exit(2)
-if (verb === 'remove' && argv.slice(4).join('|') === '@antumi/dsh-runtime') {
+if (head !== 'plugin|--profile|tutulab') process.exit(2)
+if (verb === 'remove' && argv.slice(4).join('|') === '@tutulab/dsh-runtime') {
   if (${failRemove}) process.exit(1)
   fs.rmSync(install, {recursive:true, force:true})
   process.exit(0)
@@ -143,15 +143,15 @@ const adds = fs.readFileSync(path.join(profile, 'calls'), 'utf8').split('\\n').f
 if (${failOnce} && adds === 1) process.exit(1)
 if (fs.existsSync(install)) process.exit(0)
 fs.mkdirSync(install, {recursive:true})
-fs.writeFileSync(path.join(install, 'package.json'), JSON.stringify({name:'@antumi/dsh-runtime'}))
+fs.writeFileSync(path.join(install, 'package.json'), JSON.stringify({name:'@tutulab/dsh-runtime'}))
 fs.writeFileSync(path.join(install, 'bundle'), fs.readFileSync(${JSON.stringify(bundle)}))
 `, { mode: 0o700 })
-  return { root, home, command, bundle, profile: path.join(home, 'profiles', 'antumi') }
+  return { root, home, command, bundle, profile: path.join(home, 'profiles', 'tutulab') }
 }
 
 const callsTo = async (profile: string, verb: string) =>
   (await readFile(path.join(profile, 'calls'), 'utf8')).split('\n').filter((line) => line === verb).length
-const installedBundle = (profile: string) => readFile(path.join(profile, 'node_modules', '@antumi', 'dsh-runtime', 'bundle'), 'utf8')
+const installedBundle = (profile: string) => readFile(path.join(profile, 'node_modules', '@tutulab', 'dsh-runtime', 'bundle'), 'utf8')
 
 describe.skipIf(process.platform === 'win32')('DSH managed profile', () => {
   it('coalesces concurrent preparation, skips the installed digest, and reinstalls a changed bundle', async () => {
@@ -188,7 +188,7 @@ describe.skipIf(process.platform === 'win32')('DSH managed profile', () => {
 })
 
 describe('DSH stage overlay', () => {
-  it('patches the provider plugin only for a session on an Antumi provider', () => {
+  it('patches the provider plugin only for a session on an tutuLab provider', () => {
     expect(dshOverlay(false)).toContain('- id: skill-filesystem')
     expect(dshOverlay(false)).not.toContain('llm-pi-ai')
     expect(dshOverlay(true)).toContain('- id: skill-filesystem')

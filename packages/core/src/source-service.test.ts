@@ -5,7 +5,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { agentDescriptor, AutoInvestigationConfig, Conversation, DEFAULT_INVESTIGATION_PROMPT, type SourceDescriptor, type SourceInbox, type SourceIssue } from '@antumi/protocol'
+import { agentDescriptor, AutoInvestigationConfig, Conversation, DEFAULT_INVESTIGATION_PROMPT, type SourceDescriptor, type SourceInbox, type SourceIssue } from '@tutulab/protocol'
 import { AttachmentStore } from './attachment-store'
 import { CredentialStore } from './credential-store'
 import { fakeConnection, until, type FakeConnection } from './fake-connection'
@@ -117,10 +117,10 @@ describe('SourceService', () => {
 
   beforeEach(async () => {
     automatic = null
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-sources-'))
-    store = new TaskStore(path.join(dir, 'antumi.db'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-sources-'))
+    store = new TaskStore(path.join(dir, 'tutulab.db'))
     attachments = new AttachmentStore(dir)
-    projects = new ProjectRegistry(path.join(dir, 'antumi.db'))
+    projects = new ProjectRegistry(path.join(dir, 'tutulab.db'))
     tasks = new TaskService(store, projects, dir, () => {}, attachments)
     demo = demoProvider()
     config = new SourceConfigStore(path.join(dir, 'sources.json'))
@@ -809,7 +809,7 @@ describe('SourceService', () => {
   async function automaticSetup() {
     await setUp()
     const fixture = lookInto()
-    automatic = new SourceInvestigationService(new SourceInvestigationStore(path.join(dir, 'antumi.db')), {
+    automatic = new SourceInvestigationService(new SourceInvestigationStore(path.join(dir, 'tutulab.db')), {
       snapshot: (provider, instance) => service.automaticSnapshot(provider, instance),
       validate: async () => {}, available: () => null, capacity: () => true,
       getConversation: (id) => fixture.rows.get(id) ?? null,
@@ -837,7 +837,7 @@ describe('SourceService', () => {
       expect(fixture.opened[index]?.start).toMatchObject({ worktree: false })
       expect(fixture.opened[index]?.start).not.toHaveProperty('readOnly')
       const source = fixture.rows.get(id)!.source!
-      const chats = new ConversationStore(path.join(dir, 'antumi.db'))
+      const chats = new ConversationStore(path.join(dir, 'tutulab.db'))
       chats.create('cursor', '/code/app', ['/code/app'], id, {}, null, null, null, null, { source, title: source.key, automaticId: id })
       chats.close()
       automatic!.takeover(id)
@@ -892,7 +892,7 @@ describe('SourceService', () => {
     const record = automatic!.store.runs()[0]!
     expect(fixture.opened).toHaveLength(1)
     expect(fixture.begun[0]).toMatchObject({ id: record.id, ref: `auto-investigate:${record.id}` })
-    expect(fixture.begun[0]?.note).toMatch(/^先找相关测试\n\n## 和 Antumi 的配合/)
+    expect(fixture.begun[0]?.note).toMatch(/^先找相关测试\n\n## 和 tutuLab 的配合/)
     expect(fixture.begun[0]?.note).toContain('这个来源由用户在会话里确认后才开始执行')
     expect(service.inbox('demo', 'default').items.find((item) => item.key === 'D-4')).toMatchObject({ conversationId: record.id, autoInvestigation: { id: record.id } })
     expect(service.list()[0]?.instances[0]?.autoInvestigation?.config.enabled).toBe(true)

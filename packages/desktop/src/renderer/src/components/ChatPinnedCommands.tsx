@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { Conversation, SavedChatCommand } from '@antumi/protocol'
+import type { Conversation, SavedChatCommand } from '@tutulab/protocol'
 import { pinnedCommands, takesArguments } from '../chat-commands'
 import { runInComposer } from '../composer-command-runs'
 import { useCore } from '../core-store'

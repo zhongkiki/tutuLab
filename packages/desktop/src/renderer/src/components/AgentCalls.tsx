@@ -1,7 +1,7 @@
 import { TeamCalls } from './TeamCalls'
 import { TaskCalls } from './TaskCalls'
 import { useEffect, useRef, useState } from 'react'
-import { agentCallOpen, type AgentCall, type Conversation } from '@antumi/protocol'
+import { agentCallOpen, type AgentCall, type Conversation } from '@tutulab/protocol'
 import { openGit, perform, showError, useCore } from '../core-store'
 import { callModelText, worktreeStatusText } from '../delegation-worktree'
 import { scopeDirs } from '../delegation-scope'

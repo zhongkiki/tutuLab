@@ -157,10 +157,10 @@ const UsageParams = z.object({ windowKinds: z.array(z.string()).optional() })
 //   browsing a project no conversation is on.
 // project-icons: core finds the icon a project keeps where projects usually do (projects.icon).
 // project-config: core copies files and runs setup in new worktrees and check before review, from a
-// project's .antumi/project.json, once the user trusts its commands (projects.config, projects.trustConfig).
+// project's .tutulab/project.json, once the user trusts its commands (projects.config, projects.trustConfig).
 // project-config-edit: core writes that file as the user filled it in (projects.writeConfig), and
 // suggests what to fill it with (projects.suggestConfig).
-// conversation-references: history_read resolves explicit antumi://conversation/<id> references.
+// conversation-references: history_read resolves explicit tutulab://conversation/<id> references.
 // chat-references: user messages and queues retain the composer's explicit reference targets.
 // pasted-text: a long paste is uploaded as an attachment and kept as a text file the conversation's
 //   agent reads without asking (attachments.commitText).
@@ -171,7 +171,7 @@ const UsageParams = z.object({ windowKinds: z.array(z.string()).optional() })
 // deferred-workspace: open before model and workspace preparation; continue may skip worktree setup.
 // chat-queue-order: queued messages may move up or down (conversations.moveQueued).
 // plugin-pages: a plugin may ship pages the desktop frames (PluginInfo.pages, plugins.pageFiles, plugins.pageCall; docs/PLUGINS.md).
-// agent-process-check: Antumi's MCP server acts for its conversation only from under that conversation's
+// agent-process-check: tutuLab's MCP server acts for its conversation only from under that conversation's
 //   running agent process (conversations.ownsProcess).
 export const CORE_FEATURES = ['provider-selection-v2', 'deferred-workspace', 'chat-queue-order', 'agent-proxy', 'squad-calls', 'mobile', 'wechat-remote', 'source-auto-investigation', 'chat-references', 'conversation-references', 'agent-profiles', 'pets', 'pets-ecosystem', 'pets-community-thumbnails', 'plugins', 'plugin-recommendations', 'plugin-packages', 'chat-options', 'chat-images', 'task-start', 'worktrees', 'conversation-branches', 'conversation-commit-push', 'find-file', 'conversation-projects', 'conversation-add-project', 'browser', 'browser-collaboration', 'browser-file-transfers', 'keep-awake', 'terminal-commands', 'bookmarks', 'browser-history', 'usage-limit', 'agent-stats', 'conversation-stats', 'prompt-suggestions', 'environment', 'conversation-pin', 'schedules', 'chat-commands', 'file-mentions', 'plan-modes', 'agent-terminals', 'schedule-images', 'dashboard', 'task-conversation-summaries', 'routines', 'ports', 'conversation-fork', 'conversation-configuration', 'conversation-commit-steps', 'conversation-worktrees', 'conversation-start-branch', 'wire-log', 'file-preview', 'deferred-conversation-start', 'agent-cli-installation', 'agent-cli-maintenance', 'task-launch-options', 'git-management', 'git-commit-branches', 'task-handoff', 'handoff-model', 'handoff-mode', 'task-launch', 'discussions', 'discussion-members', 'discussion-projects', 'discussion-topics', 'discussion-requirements', 'discussion-model-providers', 'discussion-presets', 'task-cancel', 'task-redo-in-place', 'conversation-archive', 'discussion-archive', 'translate', 'commit-message', 'squads', 'squad-leader-planning', 'conversation-todos', 'knowledge-base', 'knowledge-base-kind', 'skills-library', 'skills-search', 'skills-activation', 'mcp-servers', 'source-investigate', 'source-investigate-images', 'source-issue-preview', 'todo-overview', 'conversation-helper', 'small-model-stats', 'terminal-color-prompt', 'git-commit-actions', 'file-editor', 'project-config', 'project-config-edit', 'model-providers', 'git-update', 'git-push-target', 'git-cherry-pick', 'git-amend', 'git-force-push', 'task-auto-run', 'session-import', 'agent-accounts', 'usage-analytics', 'task-references', 'release-idle-chats', 'project-star', 'git-favorites', 'project-files', 'git-projects', 'git-branch-browser', 'git-rebase', 'direct-agent-calls', 'discussion-formats', 'discussion-format-suggest', 'discussion-attachments', 'agent-call-resume', 'delegation-worktree', 'pasted-text', 'task-conversation-rows', 'inline-visualizations', 'archived-worktrees', 'model-provider-models', 'skills-local', 'model-provider-headers', 'provider-model-images', 'source-comments-v1', 'pull-requests', 'pull-request-base-branches', 'pull-requests-gitlab', 'browser-sites', 'chat-command-pins', 'agent-profile-delegation-mode', 'attachment-sweep', 'mobile-handoff', 'channels', 'chat-catalog-problem', 'chat-catalog-refresh', 'channel-readiness', 'channel-tasks', 'plugin-pages', 'plugin-browser-sessions', 'account-keys', 'conversation-accounts', 'handoff-images', 'handoff-provider', 'source-writeback', 'cc-switch-import', 'plugin-update-check', 'source-writeback-lanes', 'source-writeback-per-type', 'source-auto-fix', 'source-agent-task-proposals', 'project-choices', 'project-suggestions', 'source-hub-tasks', 'source-task-drafts', 'source-start-repair', 'source-repair-permission', 'source-investigation-tasks', 'source-investigation-configured-permissions', 'draft-mention-targets', 'channel-task-reports', 'channel-task-cards', 'channel-platform-tools', 'channel-follow-ups', 'managed-steer', 'managed-steer-images', 'agent-call-redirect', 'delegation-chat', 'mobile-push', 'delegation-scope', 'mobile-push-harmony', 'mobile-translate', 'mobile-conversation-actions', 'agent-memory', 'agent-memory-review', 'mobile-todos', 'mobile-agent-calls', 'mobile-background', 'chat-interrupt-settle', 'conversation-rewind', 'mobile-push-failure-v2', 'mobile-push-task-review', 'mobile-offline-alerts', 'quota-alerts', 'new-api-quota', 'mobile-task-chat-resume', 'chat-queue-edit', 'chat-queue-edit-receipt', 'chat-turn-retry-receipt', 'task-turn-retry', 'chat-send-attempt', 'scoped-agent-previews', 'worktree-root', 'chat-command-discovery', 'agent-process-check', 'squad-permission-mode', 'mobile-mentions', 'mobile-draft-completions', 'mobile-project-folders', 'account-notices', 'account-sign-in-link', 'source-run-reconcile', 'source-tracker-questions', 'source-rework', 'danmaku', 'chat-interrupt-recovery', 'account-credits', 'account-browser-sign-in', 'workbuddy-images', 'workbuddy-video', 'workbuddy-plugins', 'model-provider-gemini', 'default-permission-mode', 'routine-conversation-mode', 'routine-cron', 'mobile-routines', 'project-colors', 'discussion-member-modes', 'project-icons', 'unattended-allowed', 'agent-permissions', 'routine-profiles', 'agent-home', 'task-profiles', 'channel-task-profile', 'agent-work', 'channel-open', 'source-profiles', 'agent-call-questions', 'agent-work-tools', 'task-calls', 'agent-coordinator', 'routine-todos', 'agent-patrol', 'agent-mobile', 'channel-connection-open', 'read-only-by-instruction', 'caller-permission-mode', 'agent-avatar', 'agent-groups', 'discussion-profiles', 'team-call-waiting', 'wechat-agents', 'agent-profile-deletion', 'coding-rules', 'squad-member-modes', 'squad-member-mode-switch', 'chat-start-report', 'mobile-file-attachments', 'mobile-disabled-agents'] as const
 // coding-rules: opt-in cross-agent coding rules (codingRules.*, ChatSettings.codingRulesEnabled, AgentProfileFields.inheritCodingRules, Conversation.codingRulesDisabled, Conversation.codingRuleIds).
@@ -191,7 +191,7 @@ export const CORE_FEATURES = ['provider-selection-v2', 'deferred-workspace', 'ch
 // unattended-allowed: every run nobody watches is allowed everything; the careful mode is gone, ChatSettings.unattendedMode always reads bypass, and unattendedWidened tells a home that had it.
 // agent-groups: saved agents filed under named groups (agentGroups.*, agentProfiles.setGroup).
 // model-provider-gemini: core supports Gemini API endpoints on model providers (for Antigravity via local agy).
-// session-import: core lists the sessions agents ran outside Antumi and imports them as conversations (sessionImports.*).
+// session-import: core lists the sessions agents ran outside tutuLab and imports them as conversations (sessionImports.*).
 // agent-accounts: Claude and Codex sign in to several accounts, one active each, and a usage limit
 // moves the agent to the next with quota (accounts.*); usage readings name their account.
 // model-providers: core keeps the user's model providers (modelProviders.*) and starts a conversation or task's agent on one.
@@ -223,8 +223,8 @@ export const CORE_FEATURES = ['provider-selection-v2', 'deferred-workspace', 'ch
 //   squads.start's permissionMode is optional and only for developers without one, and a team is no longer refused for developers that share no mode.
 // squad-member-mode-switch: conversations.setOption takes permissionMode for a member of a running team, for the rest of its run (SquadRun.memberModes); its model stays the team's.
 // mobile-agent-calls: phones may list agent calls without consuming delivery and receive agentCalls.changed.
-// agent-call-resume: agentCalls.resume and agentCalls.resumeCheck, AgentCall.attempt and resumedFrom, the antumi_agent_resume tool.
-// managed-steer: conversations.send with steer alone goes into the running turn of a delegation's or a squad's member, and never starts one (AgentDescriptor.capabilities.managedSteer); agentCalls.steer does the same for the caller's agent, through the antumi_agent_steer tool.
+// agent-call-resume: agentCalls.resume and agentCalls.resumeCheck, AgentCall.attempt and resumedFrom, the tutulab_agent_resume tool.
+// managed-steer: conversations.send with steer alone goes into the running turn of a delegation's or a squad's member, and never starts one (AgentDescriptor.capabilities.managedSteer); agentCalls.steer does the same for the caller's agent, through the tutulab_agent_steer tool.
 // managed-steer-images: an image sent into a member’s turn waits for the agent to take it.
 // delegation-chat: conversations.send, conversations.continue and tasks.resumeChat go through while a delegated member edits directories the conversation shares, the message carrying a note for its agent (delegationWritingMessage); what core sends by itself is still refused with agent-call-writing.
 // read-only-by-instruction: a saved agent that only reads is held to reading by its instructions (READ_ONLY note, Conversation.readOnlyByInstruction), never fenced in its agent's read-only mode: its conversations run in the mode picked (the read-only one by default where its agent has one), it may run on an agent with no read-only mode, and a routine's 这次只读 is a line in the run's message. A team's leader and read-only members, held so since, take any agent kind too. Only a member of a caller that reads in a read-only mode, plans or is fenced is still fenced.
@@ -232,9 +232,9 @@ export const CORE_FEATURES = ['provider-selection-v2', 'deferred-workspace', 'ch
 // agent-patrol: a routine may be marked as an agent's patrol (Routine.patrol), which the agent's page turns on and off; the management tools leave the mark alone.
 // agent-mobile: phones may list saved agents and their work, open an agent's home conversation where it has one (agentProfiles.openHome refuses to make one for a phone), see the tasks a conversation handed out, answer a member's or a handed-out task's question as the user, and send a handed-out task back at review (MOBILE_METHODS).
 // routine-todos: a routine's run reads the to-dos its routine's other runs left undone (todos.routineOpen), so user_todo_list shows them and it does not write them down again.
-// agent-work-tools: a conversation that may delegate has antumi_work_list: what it handed out, by whom each waits on, and, running as a saved agent, that agent's own work.
-// task-calls: a conversation that may delegate hands code work out as ordinary board tasks (taskCalls.*, the antumi_task_* tools), given to an agent it may delegate to that takes tasks. Each comes back to it when it reaches review, fails or is cancelled, as a result does, and its questions (conversations.askCaller from the task's conversation) as a member's do, answered by agentCalls.reply with the task call's id.
-// agent-call-questions: a delegated member asks its caller (conversations.askCaller, the antumi_ask_caller tool), the call waits with the question in AgentCall.questions, the caller is handed it after its turn as a message of its own (u:agent-question:<callId>#<n>), and the caller (antumi_agent_reply) or the user (agentCalls.reply) answers, which has the member go on.
+// agent-work-tools: a conversation that may delegate has tutulab_work_list: what it handed out, by whom each waits on, and, running as a saved agent, that agent's own work.
+// task-calls: a conversation that may delegate hands code work out as ordinary board tasks (taskCalls.*, the tutulab_task_* tools), given to an agent it may delegate to that takes tasks. Each comes back to it when it reaches review, fails or is cancelled, as a result does, and its questions (conversations.askCaller from the task's conversation) as a member's do, answered by agentCalls.reply with the task call's id.
+// agent-call-questions: a delegated member asks its caller (conversations.askCaller, the tutulab_ask_caller tool), the call waits with the question in AgentCall.questions, the caller is handed it after its turn as a message of its own (u:agent-question:<callId>#<n>), and the caller (tutulab_agent_reply) or the user (agentCalls.reply) answers, which has the member go on.
 // agent-call-redirect: agentCalls.redirect interrupts a member at work and has it go on in its own conversation with the user's note, never ending the call (AgentCall.redirects, resumedFrom.redirected).
 // delegation-worktree: agentCalls.dispatch takes workspace; a developing member may work in a worktree of its own (AgentCall.workspace, AgentCall.worktree, ManagedWorktree.agentCall).
 // delegation-scope: agentCalls.dispatch takes scope, the directories a shared developing member may edit; members whose scopes do not overlap work at once, and a result comes back while only scoped members still edit, with the note (AgentCall.scope).
@@ -360,7 +360,7 @@ export const rpcMethods = {
   'agentMemories.accept': { params: z.object({ id: MemoryId }), result: AgentMemory },
   'agentMemories.clear': { params: z.object({ profileId: z.string().uuid() }), result: Ok },
   'agentMemories.configure': { params: z.object({ profileId: z.string().uuid(), enabled: z.boolean().optional(), review: z.boolean().optional() }), result: Ok },
-  // The same memory as an agent writes it, through Antumi's MCP server acting for a conversation:
+  // The same memory as an agent writes it, through tutuLab's MCP server acting for a conversation:
   // core works out whose memory that is, where the entry applies and whether it waits for the user.
   // scope: absent, the conversation's project when it has exactly one, else everywhere. replaces:
   // an entry this one takes the place of. Nothing here says how fresh the memory the agent read
@@ -457,7 +457,7 @@ export const rpcMethods = {
       protocolVersion: z.number().int(),
       // Core's phone gateway, for the paired phone this connection carries: core then holds it to
       // what MOBILE_METHODS lets that device do. Needs mobile.
-      // channel-tools: Antumi's MCP server for a conversation opened for a chat platform's asker,
+      // channel-tools: tutuLab's MCP server for a conversation opened for a chat platform's asker,
       // which then may call channelTools.call for that conversation and nothing else. Needs channels.
       client: z.discriminatedUnion('kind', [
         z.object({ kind: z.literal('mobile'), deviceId: z.string().min(1).max(100) }),
@@ -531,7 +531,7 @@ export const rpcMethods = {
   // The servers Claude, Codex and Cursor have in their own configuration, and taking some in.
   'mcpServers.importable': { params: z.object({}), result: z.array(McpImportCandidate) },
   'mcpServers.import': { params: z.object({ items: z.array(McpImportItem).min(1).max(64), agents: z.array(AgentKind) }), result: z.array(McpServer) },
-  // Native and desktop histories outside Antumi; importing again merges new and completed records.
+  // Native and desktop histories outside tutuLab; importing again merges new and completed records.
   'sessionImports.list': { params: z.object({}), result: z.object({ sessions: z.array(ExternalSession), warnings: z.array(z.object({ agent: AgentKind, message: z.string() })).optional() }) },
   'sessionImports.import': { params: z.object({ sessions: z.array(ExternalSessionRef).min(1).max(100) }), result: z.object({ conversations: z.array(Conversation) }) },
   'modelProviders.previewCcSwitch': { params: z.object({ directory: z.string().trim().max(4096).optional() }), result: ProviderImportPreview },
@@ -667,8 +667,8 @@ export const rpcMethods = {
   // unless that start failed while launching its agent (kept in memory only, so none after a restart).
   'conversations.startReport': { params: ConversationRef, result: z.object({ text: z.string() }).nullable() },
   'conversations.configuration': { params: ConversationRef, result: ConversationConfiguration },
-  // Whether a process runs under an agent process Antumi started for the conversation and that still
-  // runs, which Antumi's MCP server asks of itself before acting for it; null: core cannot tell (an
+  // Whether a process runs under an agent process tutuLab started for the conversation and that still
+  // runs, which tutuLab's MCP server asks of itself before acting for it; null: core cannot tell (an
   // older daemon). A channel-tools connection may ask it for its own conversation. Needs agent-process-check.
   'conversations.ownsProcess': { params: ConversationRef.extend({ pid: z.number().int().positive() }), result: z.object({ owns: z.boolean().nullable() }) },
   // A parent's helper, reached here because list and search exclude it. Needs conversation-helper.
@@ -1044,7 +1044,7 @@ export const rpcMethods = {
   // colorPrompt: a zsh whose prompt the user never set gets one in colour, with the git branch.
   'terminals.open': { params: z.object({ cwd: z.string().optional(), colorPrompt: z.boolean().optional() }), result: Terminal },
   'terminals.close': { params: z.object({ id: z.string().uuid() }), result: Ok },
-  // An agent's own terminals, called by Antumi's MCP server for the conversation it serves: run a
+  // An agent's own terminals, called by tutuLab's MCP server for the conversation it serves: run a
   // command in a new tab the user sees, read the end of what it printed, stop it. A conversation
   // reaches only the terminals it opened.
   'terminals.run': {
@@ -1196,7 +1196,7 @@ export const rpcMethods = {
   'projects.suggestions': { params: z.object({}), result: z.object({ paths: z.array(z.string()), choices: z.array(ProjectChoice) }) },
   // Checkout identity for project pickers; additive, needs project-choices.
   'projects.describe': { params: z.object({ paths: z.array(z.string().min(1)).max(100) }), result: z.array(ProjectChoice) },
-  // Every worktree Antumi laid out, with what git says of each; sizes come as they are counted.
+  // Every worktree tutuLab laid out, with what git says of each; sizes come as they are counted.
   // With conversationIds, only those conversations'; older cores ignore it and list every one.
   'worktrees.list': { params: z.object({ conversationIds: z.array(z.string().min(1)).max(500).optional() }), result: z.array(ManagedWorktree) },
   // Removes each worktree checkCleanWorktree allows, as it stands now; branches stay.
@@ -1205,11 +1205,11 @@ export const rpcMethods = {
   // The project's own icon (a favicon, an app icon) as a data URL, or null when it keeps none
   // where projects usually do. Needs project-icons.
   'projects.icon': { params: z.object({ path: z.string().min(1) }), result: z.string().nullable() },
-  // The project's .antumi/project.json as its checkout has it, or null when it has none.
+  // The project's .tutulab/project.json as its checkout has it, or null when it has none.
   'projects.config': { params: z.object({ path: z.string().min(1) }), result: ProjectConfigInfo.nullable() },
   // Trusts the commands the user was shown, by their hash; ones changed since are refused again.
   'projects.trustConfig': { params: z.object({ path: z.string().min(1), hash: z.string().min(1).max(200) }), result: Ok },
-  // Writes the project's .antumi/project.json as the user filled it in, its commands allowed as
+  // Writes the project's .tutulab/project.json as the user filled it in, its commands allowed as
   // written; with nothing in it, the file goes. Answers with what it now holds. Needs project-config-edit.
   'projects.writeConfig': { params: z.object({ path: z.string().min(1), config: ProjectConfig }), result: ProjectConfigInfo.nullable() },
   // A config to start the form from, read off the project's files (its lockfiles, a setup written
@@ -1472,7 +1472,7 @@ export const rpcMethods = {
   // Merges on the host, only while its head is still the commit the client saw; the remote branch
   // stays, as the worktree holds it.
   'pullRequests.merge': { params: PullRequestRepoParams.extend({ method: PullRequestMergeMethod, expectedHeadSha: z.string().regex(/^[0-9a-f]{40}$/) }), result: PullRequestLink },
-  // An agent opening a pull request for its task, called by Antumi's MCP server for the
+  // An agent opening a pull request for its task, called by tutuLab's MCP server for the
   // conversation it serves; the user confirms in the chat where the agent asks nothing itself.
   'pullRequests.agentCreate': {
     params: z.object({ conversationId: z.string().uuid(), repoPath: z.string().min(1).optional(), base: PullRequestBase.optional(), title: z.string().trim().min(1).max(256), body: z.string().max(65_536), draft: z.boolean() }),

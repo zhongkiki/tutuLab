@@ -1,7 +1,7 @@
 import { t } from './i18n'
 import { z } from 'zod'
 import { create } from 'zustand'
-import { RpcError } from '@antumi/protocol'
+import { RpcError } from '@tutulab/protocol'
 import { useCore } from './core-store'
 import { reasonText } from './labels'
 
@@ -15,7 +15,7 @@ const Edit = z.object({ taskId: z.string(), field: Field, value: z.string() })
 type Edit = z.infer<typeof Edit>
 export type SaveState = 'saving' | 'saved' | 'failed'
 
-const STORAGE_KEY = 'antumi.unsaved-edits'
+const STORAGE_KEY = 'tutulab.unsaved-edits'
 const RETRY_MS = 5000
 const SAVED_SHOWN_MS = 2000
 

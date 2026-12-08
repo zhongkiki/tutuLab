@@ -12,7 +12,7 @@ import {
   type CodingRuleScope,
   type CodingRuleWorkMode,
   type NativeRuleFile
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import {
   deleteCodingRule,
   perform,
@@ -930,7 +930,7 @@ export function CodingRulesSettings() {
     setDraft(draftFromImported(parsed.rules[0]!, file.scope === 'project' ? selectedProject : null))
   }
 
-  if (!connected) return <p className="settings-empty">{t('ChatCommandSettings.connectToAntumiCoreToView')}</p>
+  if (!connected) return <p className="settings-empty">{t('ChatCommandSettings.connectToTutuLabCoreToView')}</p>
 
   if (draft) {
     return (

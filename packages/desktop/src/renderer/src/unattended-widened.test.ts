@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createRpcClient, RpcRequest, type ChatSettings, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, RpcRequest, type ChatSettings, type RpcConnection } from '@tutulab/protocol'
 import { useConfirmDialog } from './confirm-dialog'
 import { useCore } from './core-store'
 import { startUnattendedWidenedNotice } from './unattended-widened'

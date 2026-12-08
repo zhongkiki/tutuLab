@@ -4,9 +4,9 @@ export const DSH_RUNTIME_VERSION = 1
 export const DSH_MODES = ['ask', 'acceptEdits', 'plan', 'readOnly', 'bypass'] as const
 export const DshMode = z.enum(DSH_MODES)
 export type DshMode = z.infer<typeof DshMode>
-export const DSH_CONFIG_ENV = 'ANTUMI_DSH'
-export const DSH_PROVIDER_KEY_ENV = 'ANTUMI_MODEL_PROVIDER_KEY'
-export const DSH_MODE_ENV = 'ANTUMI_DSH_MODE'
+export const DSH_CONFIG_ENV = 'TUTULAB_DSH'
+export const DSH_PROVIDER_KEY_ENV = 'TUTULAB_MODEL_PROVIDER_KEY'
+export const DSH_MODE_ENV = 'TUTULAB_DSH_MODE'
 
 export const DshRuntimeConfig = z.object({
   mode: DshMode.default('ask'),

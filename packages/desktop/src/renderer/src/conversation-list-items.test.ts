@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { Conversation, Discussion, Task } from '@antumi/protocol'
+import { Conversation, Discussion, Task } from '@tutulab/protocol'
 import { arrangeItems, conversationItem, discussionItem, GROUP_LIMIT, groupActivity, groupOf, itemArchived, itemConversation, itemMatches, itemOrigin, itemRunning, itemShown, shownFamilies, shownRows, taskItem, type ListItem } from './conversation-list-items'
 import { familySummary, foldedChildren, listCandidate, originSource, relationLabel, visibleItems } from './conversation-list-lineage'
-import type { LineageNode } from '@antumi/protocol'
+import type { LineageNode } from '@tutulab/protocol'
 
 const id = (n: number) => `${String(n).padStart(8, '0')}-0000-4000-8000-000000000000`
 const chat = (n: number, patch: Partial<Conversation> = {}) => conversationItem(Conversation.parse({
@@ -64,8 +64,8 @@ describe('conversation list items', () => {
   })
 
   it('puts a conversation or group chat under its primary project, whatever else it reaches, and one without last', () => {
-    expect(groupOf(chat(1, { projectPaths: ['/code/antumi', '/code/lobehub'] }), 'project')).toEqual({ label: 'antumi', rank: 0 })
-    expect(groupOf(group(2, { projectPaths: ['/code/antumi'] }), 'project')).toEqual({ label: 'antumi', rank: 0 })
+    expect(groupOf(chat(1, { projectPaths: ['/code/tutulab', '/code/lobehub'] }), 'project')).toEqual({ label: 'tutulab', rank: 0 })
+    expect(groupOf(group(2, { projectPaths: ['/code/tutulab'] }), 'project')).toEqual({ label: 'tutulab', rank: 0 })
     expect(groupOf(chat(3), 'project')).toEqual({ label: '无项目', rank: 1 })
   })
 
@@ -106,14 +106,14 @@ describe('conversation list items', () => {
   })
 
   it('finds a group chat by title or project', () => {
-    expect(itemMatches(group(1, { projectPaths: ['/code/antumi'] }), 'ANTU')).toBe(true)
+    expect(itemMatches(group(1, { projectPaths: ['/code/tutulab'] }), 'TUTU')).toBe(true)
     expect(itemMatches(group(1), '群聊')).toBe(true)
     expect(itemMatches(group(1), '会话')).toBe(false)
   })
 
   it('lists a started task by its own title and projects, with its chat for the activity', () => {
-    const item = task(1, { repos: [repo('/code/antumi'), repo('/code/lobehub')] }, { sessionId: 's', chat: { turn: 'awaiting' } })
-    expect(groupOf(item, 'project')).toEqual({ label: 'antumi', rank: 0 })
+    const item = task(1, { repos: [repo('/code/tutulab'), repo('/code/lobehub')] }, { sessionId: 's', chat: { turn: 'awaiting' } })
+    expect(groupOf(item, 'project')).toEqual({ label: 'tutulab', rank: 0 })
     expect(groupOf(item, 'agent')).toEqual({ label: 'Codex', rank: 1 })
     expect(itemRunning(item)).toBe(true)
     expect(itemMatches(item, '任务 1')).toBe(true)

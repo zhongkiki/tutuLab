@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createRpcClient, Task, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, Task, type RpcConnection } from '@tutulab/protocol'
 import { ChatMarkdown } from './ChatMarkdown'
 import { TaskPlanCard } from './TaskPlanCard'
 import { FileMarkdown } from './FileMarkdown'
@@ -11,7 +11,7 @@ import { MARKDOWN_THEMES } from '../markdown-themes'
 import { MarkdownThemePack } from '../markdown-theme-packs'
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 
@@ -113,7 +113,7 @@ describe('Markdown themes in conversations and plans', () => {
   })
 
   it('shares reading settings across replies, plans and files instead of using legacy theme typography', () => {
-    const pack = MarkdownThemePack.parse({ format: 'antumi-markdown-theme', version: 1, id: '5dde10ce-045e-42d5-b2d7-3510edf38fc1', name: 'Shared', base: 'neon', fontSize: 16, css: 'h2 { border-left: 3px solid var(--md-primary-color); }' })
+    const pack = MarkdownThemePack.parse({ format: 'tutulab-markdown-theme', version: 1, id: '5dde10ce-045e-42d5-b2d7-3510edf38fc1', name: 'Shared', base: 'neon', fontSize: 16, css: 'h2 { border-left: 3px solid var(--md-primary-color); }' })
     usePreferences.setState({ markdownTheme: `user:${pack.id}`, markdownThemePacks: [pack], chatFontSize: 18, chatLineHeight: 2, chatParagraphSpacing: 0.8, chatWidth: 'medium' })
     const task = Task.parse({ id: 'saved-plan', title: 'Saved plan', details: '', status: 'pending', repos: [], dependsOn: [], agent: 'claude', createdAt: 1, updatedAt: 1, plan: { markdown: '## Plan\n\n- [ ] Implement', agent: 'claude', approved: false, stageId: null, requestId: null, createdAt: 1 } })
     const plan = () => renderToStaticMarkup(createElement(TaskPlanCard, { task }))
@@ -145,16 +145,16 @@ describe('chat link presentation', () => {
       features: ['file-preview'], closed: Promise.resolve(), close: () => {}
     }
     useCore.setState({ rpc })
-    const desktop = window.antumi
-    Object.assign(window, { antumi: { platform: windows ? 'darwin' : 'win32', revealFile: vi.fn() } })
+    const desktop = window.tutulab
+    Object.assign(window, { tutulab: { platform: windows ? 'darwin' : 'win32', revealFile: vi.fn() } })
     try {
-      const path = 'D:/MyCode/github/antumi/dist/android/Antumi-0.1.6-arm64-v8a.apk'
+      const path = 'D:/MyCode/github/tutulab/dist/android/tutuLab-0.1.6-arm64-v8a.apk'
       const html = render(`[APK](/${path}) · [源文件](/D:/My%20Code/文件.ts#L12)`)
       const prefix = windows ? '' : '/'
       expect(html).toContain(`data-file-path="${prefix}${path}"`)
       expect(html).toContain(`data-file-path="${prefix}D:/My Code/文件.ts" data-file-line="12"`)
     } finally {
-      Object.assign(window, { antumi: desktop })
+      Object.assign(window, { tutulab: desktop })
       useCore.setState({ rpc: null })
     }
   })

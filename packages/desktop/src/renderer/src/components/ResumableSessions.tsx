@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { AgentKind, ExternalSession } from '@antumi/protocol'
+import type { AgentKind, ExternalSession } from '@tutulab/protocol'
 import { getLocale, t } from '../i18n'
 import { agentLabel, agoText } from '../labels'
 import { resumeSession } from '../external-sessions'

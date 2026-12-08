@@ -58,7 +58,7 @@ function ready(overrides: (script: string) => Reply | undefined = () => undefine
     if (own) return own
     if (script.includes('uname -s')) return { code: 0, stdout: PROBE_OK }
     if (script.includes('getent passwd')) {
-      const mark = /'(__ANTUMI_[0-9a-f]{16}_)'/.exec(script)?.[1] ?? ''
+      const mark = /'(__TUTULAB_[0-9a-f]{16}_)'/.exec(script)?.[1] ?? ''
       return { code: 0, stdout: `${mark}/bin/bash\n${mark}path\n/usr/local/bin:/usr/bin\n${mark}home\n/home/dev\n${mark}end\n` }
     }
     if (script.includes('command -v "$1"')) return { code: 0, stdout: '/usr/local/bin/node\n' }
@@ -76,7 +76,7 @@ describe('findSshBackendPlace', () => {
     expect(await find(host)).toEqual({
       ok: true,
       archive: ARCHIVE,
-      place: { destination: 'dev@box', node: '/usr/local/bin/node', home: '/home/dev', path: '/usr/local/bin:/usr/bin', dir: `/home/dev/.antumi/backend/0.22.0-${'a'.repeat(12)}` }
+      place: { destination: 'dev@box', node: '/usr/local/bin/node', home: '/home/dev', path: '/usr/local/bin:/usr/bin', dir: `/home/dev/.tutulab/backend/0.22.0-${'a'.repeat(12)}` }
     })
   })
 
@@ -91,7 +91,7 @@ describe('findSshBackendPlace', () => {
     ['dataFs=lustre', 'lustre'],
     ['dataFs=ext4\ndatabaseFs=nfs4', 'nfs4'],
     ['dataFs=fuse.parastor', 'fuse.parastor']
-  ])('refuses shared Antumi storage before looking for Node (%s)', async (mount, filesystem) => {
+  ])('refuses shared tutuLab storage before looking for Node (%s)', async (mount, filesystem) => {
     const { host, scripts } = ready((script) => script.includes('uname -s') ? { code: 0, stdout: `${PROBE_OK}${mount}\n` } : undefined)
     expect(await find(host)).toEqual({ ok: false, problem: { kind: 'ssh-shared-storage', filesystem } })
     expect(scripts).toHaveLength(1)
@@ -119,7 +119,7 @@ describe('findSshBackendPlace', () => {
     expect(await problem((s) => (s.includes('uname -s') ? { code: 0, stdout: 'os=Linux\narch=riscv64\n' } : undefined))).toEqual({ kind: 'arch', arch: 'riscv64' })
     expect(await problem(() => undefined, () => null)).toEqual({ kind: 'arch', arch: 'x86_64' })
     expect(await problem((s) => (s.includes('uname -s') ? { code: 0, stdout: 'os=Linux\narch=x86_64\nkill=b true\nlinger=no\nuid=1000\n' } : undefined))).toEqual({ kind: 'linger' })
-    // Without a Node new enough, the one Antumi installs; here neither the server nor this app could get it.
+    // Without a Node new enough, the one tutuLab installs; here neither the server nor this app could get it.
     const unreachable = (s: string) => (s.includes('.archive.') ? { code: 11 } : undefined)
     expect(await problem((s) => (s.includes('command -v "$1"') ? { code: 127 } : unreachable(s)))).toMatchObject({ kind: 'node-download', detail: expect.stringContaining('could not download') })
     expect(await problem((s) => (s.includes('--version') ? { code: 0, stdout: 'v22.1.0\n' } : unreachable(s)))).toMatchObject({ kind: 'node-download' })
@@ -132,12 +132,12 @@ describe('findSshBackendPlace', () => {
       if (script.includes('command -v "$1"')) return { code: 127 }
       if (script.includes('.archive.')) {
         asked.push(script)
-        return { code: 0, stdout: '/home/dev/.antumi/node/v24/node\n' }
+        return { code: 0, stdout: '/home/dev/.tutulab/node/v24/node\n' }
       }
       return undefined
     })
     const found = await find(host)
-    expect(found.ok && found.place.node).toBe('/home/dev/.antumi/node/v24/node')
+    expect(found.ok && found.place.node).toBe('/home/dev/.tutulab/node/v24/node')
     expect(asked[0]).toContain('linux-arm64.tar.gz')
     expect(asked[0]).toContain('https://npmmirror.com/mirrors/node/')
   })

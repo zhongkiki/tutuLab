@@ -4,7 +4,7 @@ import { CloseBehavior, CloseBehaviorState, CloseConfirmResponse, DEFAULT_CLOSE_
 import { t } from './i18n'
 import { MAX_WALLPAPER_BYTES, WallpaperAsset, WallpaperResult } from '../../shared/wallpaper'
 import { z } from 'zod'
-import { AgentKind, BookmarkFields, type AgentPreviewRef, type PluginPageFiles } from '@antumi/protocol'
+import { AgentKind, BookmarkFields, type AgentPreviewRef, type PluginPageFiles } from '@tutulab/protocol'
 import type { ActionableTarget, Notice } from './attention'
 import { ShortcutAction, type ShortcutSettings } from '../../shared/keyboard-shortcuts'
 import { BackendAccess, BackendLocationState, SavedSshServer, SshStartupProgress, type BackendLocation, type SaveBackendServer } from '../../shared/backend-location'
@@ -15,7 +15,7 @@ import { NativeRuleTrashResult, type NativeRuleTrashRequest } from '../../shared
 // What the Electron preload exposes; absent when the UI runs in a plain browser.
 declare global {
   interface Window {
-    antumi?: {
+    tutulab?: {
       desktopPetSupported?: boolean
       onDesktopPetMainState?(listener: (alive: boolean) => void): () => void
       desktopPetSync?(config: unknown): Promise<unknown>
@@ -55,7 +55,7 @@ declare global {
       visualizationRemove?(url: string): Promise<unknown>
       agentPreviewCreate?(reference: AgentPreviewRef): Promise<unknown>
       agentPreviewRemove?(host: string): Promise<unknown>
-      // A plugin page's files, served to its frame as antumi-plugin://<id>/<entry>; absent from an older main.
+      // A plugin page's files, served to its frame as tutulab-plugin://<id>/<entry>; absent from an older main.
       pluginPageCreate?(files: PluginPageFiles): Promise<unknown>
       pluginPageRemove?(url: string): Promise<unknown>
       pickPlugin?(kind: 'directory' | 'zip'): Promise<unknown>
@@ -153,12 +153,12 @@ declare global {
 
 // Mirrors main's titleBarStyle: macOS hides the title bar, so the page draws its own drag area.
 export function applyTitleBar(): void {
-  if (window.antumi?.platform !== 'darwin') {
+  if (window.tutulab?.platform !== 'darwin') {
     return
   }
   const root = document.documentElement
   root.dataset.titlebar = 'inset'
-  window.antumi.onFullScreenChange((fullScreen) => {
+  window.tutulab.onFullScreenChange((fullScreen) => {
     if (fullScreen) {
       root.dataset.fullscreen = ''
     } else {
@@ -169,13 +169,13 @@ export function applyTitleBar(): void {
 
 // The version of the app that runs; null outside Electron or from an older main.
 export async function appVersion(): Promise<string | null> {
-  const version = await window.antumi?.appVersion?.().catch(() => null)
+  const version = await window.tutulab?.appVersion?.().catch(() => null)
   return typeof version === 'string' && version ? version : null
 }
 
 // Where the backend runs and could run; null outside Electron or from an older main.
 export async function backendLocation(): Promise<BackendLocationState | null> {
-  const found = await window.antumi?.backendLocation?.().catch(() => null)
+  const found = await window.tutulab?.backendLocation?.().catch(() => null)
   const parsed = BackendLocationState.safeParse(found)
   return parsed.success ? parsed.data : null
 }
@@ -187,12 +187,12 @@ export function watchSshStartup(listener: (progress: SshStartupProgress) => void
     const parsed = SshStartupProgress.safeParse(value)
     if (parsed.success) listener(parsed.data)
   }
-  const stop = window.antumi?.onSshStartup?.((progress) => {
+  const stop = window.tutulab?.onSshStartup?.((progress) => {
     received = true
     accept(progress)
   })
   // A pushed update can arrive while the initial snapshot is in flight.
-  void window.antumi?.sshStartup?.().then((progress) => {
+  void window.tutulab?.sshStartup?.().then((progress) => {
     if (live && !received) accept(progress)
   }).catch(() => {})
   return () => {
@@ -206,7 +206,7 @@ const HERE: BackendAccess = { where: null, filesHere: true }
 
 // Where the backend runs, and whether this machine reaches its files by a path.
 export async function backendAccess(): Promise<BackendAccess> {
-  const found = await window.antumi?.backendAccess?.().catch(() => null)
+  const found = await window.tutulab?.backendAccess?.().catch(() => null)
   const parsed = BackendAccess.safeParse(found)
   knownAccess = parsed.success ? parsed.data : HERE
   return knownAccess
@@ -215,7 +215,7 @@ export async function backendAccess(): Promise<BackendAccess> {
 // The same, for what must be known at once (whether to offer a file manager): asked as the window
 // opens, and the backend's place does not change while the app runs.
 let knownAccess: BackendAccess = HERE
-if (typeof window !== 'undefined' && window.antumi?.backendAccess) void backendAccess()
+if (typeof window !== 'undefined' && window.tutulab?.backendAccess) void backendAccess()
 
 // Whether this machine reaches the backend's files by a path (here, or WSL's): false where they are
 // only reached through the backend (a server), which the folder dialog, Finder and drops follow.
@@ -229,8 +229,8 @@ const Dropped = z.union([z.object({ path: z.string() }), z.object({ error: z.str
 // to its files: its path there, or why not. Null where it is read where it is (this machine, or
 // WSL through /mnt).
 export function putDropped(file: File): Promise<z.infer<typeof Dropped>> | null {
-  const local = filesHere() ? undefined : window.antumi?.localPathForFile?.(file)
-  const put = window.antumi?.putDropped
+  const local = filesHere() ? undefined : window.tutulab?.localPathForFile?.(file)
+  const put = window.tutulab?.putDropped
   if (!local || !put) return null
   return put(local).then((answer) => {
     const parsed = Dropped.safeParse(answer)
@@ -240,46 +240,46 @@ export function putDropped(file: File): Promise<z.infer<typeof Dropped>> | null 
 
 // Saves the choice and restarts the app, so a true answer is seldom seen.
 export async function setBackendLocation(location: BackendLocation): Promise<boolean> {
-  const done = await window.antumi?.setBackendLocation?.(location).catch(() => false)
+  const done = await window.tutulab?.setBackendLocation?.(location).catch(() => false)
   return done === true
 }
 
 // Keeps or forgets a server for the picker; null where main would not take it. Restarts nothing.
 export async function saveBackendServer(request: SaveBackendServer): Promise<SavedSshServer[] | null> {
-  const found = await window.antumi?.setBackendServerSaved?.(request).catch(() => null)
+  const found = await window.tutulab?.setBackendServerSaved?.(request).catch(() => null)
   const parsed = SavedSshServer.array().safeParse(found)
   return parsed.success ? parsed.data : null
 }
 
 export function canPickFolder(): boolean {
-  return window.antumi !== undefined
+  return window.tutulab !== undefined
 }
 
 // The system's folder dialog where core reads this machine's files (or WSL's, which Windows
 // reaches), the server's folders listed through core where it runs on one. Paths are core's.
 export async function pickFolder(defaultPath?: string, title?: string): Promise<string | null> {
   if (!(await backendAccess()).filesHere) return askServerFolder({ ...(title ? { title } : {}), ...(defaultPath ? { start: defaultPath } : {}) })
-  const picked = await window.antumi?.pickFolder(defaultPath, title)
+  const picked = await window.tutulab?.pickFolder(defaultPath, title)
   return typeof picked === 'string' && picked !== '' ? picked : null
 }
 
 // Files this machine has no path to are in no file manager here.
 export function canRevealFile(): boolean {
-  return window.antumi?.revealFile !== undefined && filesHere()
+  return window.tutulab?.revealFile !== undefined && filesHere()
 }
 
 export function canOpenFile(): boolean {
-  return window.antumi?.openFile !== undefined
+  return window.tutulab?.openFile !== undefined
 }
 
 // Trashing a native rule file uses the local OS Recycle Bin / Trash, so it is offered only when
 // core runs on this machine rather than over WSL or SSH.
 export function canTrashNativeRuleFile(): boolean {
-  return window.antumi?.trashNativeRuleFile !== undefined && knownAccess.where === null
+  return window.tutulab?.trashNativeRuleFile !== undefined && knownAccess.where === null
 }
 
 export async function trashNativeRuleFile(request: NativeRuleTrashRequest): Promise<NativeRuleTrashResult> {
-  const trash = window.antumi?.trashNativeRuleFile
+  const trash = window.tutulab?.trashNativeRuleFile
   if (!trash) return { ok: false, reason: 'trash-failed' }
   const answer = await trash(request).catch(() => null)
   const parsed = NativeRuleTrashResult.safeParse(answer)
@@ -287,17 +287,17 @@ export async function trashNativeRuleFile(request: NativeRuleTrashRequest): Prom
 }
 
 export function canPathFiles(): boolean {
-  return window.antumi?.pathForFile !== undefined
+  return window.tutulab?.pathForFile !== undefined
 }
 
 // A dropped file's path on disk, or null in a plain browser, from a main older than the renderer,
 // or for something dragged from no file.
 export function pathForFile(file: File): string | null {
-  return window.antumi?.pathForFile?.(file) || null
+  return window.tutulab?.pathForFile?.(file) || null
 }
 
 export async function openFile(path: string): Promise<string | null> {
-  const error = await window.antumi?.openFile?.(path)
+  const error = await window.tutulab?.openFile?.(path)
   return typeof error === 'string' ? error || null : t('desktopBridge.thisClientCannotOpenFilesWithTheSystem')
 }
 
@@ -305,38 +305,38 @@ const OpenWithApp = z.object({ id: z.string(), name: z.string(), kind: z.enum(['
 export type OpenWithApp = z.infer<typeof OpenWithApp>
 
 export function canOpenWith(): boolean {
-  return window.antumi?.openWithApps !== undefined
+  return window.tutulab?.openWithApps !== undefined
 }
 
 // The editors and terminals installed here, asked of main once.
 let openWithApps: Promise<OpenWithApp[]> | null = null
 export function installedOpenWithApps(): Promise<OpenWithApp[]> {
-  openWithApps ??= (window.antumi?.openWithApps?.() ?? Promise.resolve([])).then((found) => z.array(OpenWithApp).catch([]).parse(found), () => [])
+  openWithApps ??= (window.tutulab?.openWithApps?.() ?? Promise.resolve([])).then((found) => z.array(OpenWithApp).catch([]).parse(found), () => [])
   return openWithApps
 }
 
 export async function openWith(path: string, app: string): Promise<string | null> {
-  const error = await window.antumi?.openWith?.(path, app)
+  const error = await window.tutulab?.openWith?.(path, app)
   return typeof error === 'string' ? error || null : t('desktopBridge.thisClientCannotOpenFilesWithOtherApps')
 }
 
 // Shows the first of the paths that exists in the system's file manager; which one, or null.
 export async function revealFile(candidates: readonly string[]): Promise<string | null> {
-  const shown = await window.antumi?.revealFile?.([...candidates])
+  const shown = await window.tutulab?.revealFile?.([...candidates])
   return typeof shown === 'string' ? shown : null
 }
 
 // Whether main can show notifications and count on the dock icon: in Electron, and one new enough.
 export function canNotify(): boolean {
-  return window.antumi?.notify !== undefined && window.antumi.setBadge !== undefined && window.antumi.onNotificationClick !== undefined
+  return window.tutulab?.notify !== undefined && window.tutulab.setBadge !== undefined && window.tutulab.onNotificationClick !== undefined
 }
 
 export function notify(notice: Notice): void {
-  void window.antumi?.notify?.(notice).catch(() => {})
+  void window.tutulab?.notify?.(notice).catch(() => {})
 }
 
 export function setBadge(count: number): void {
-  void window.antumi?.setBadge?.(count).catch(() => {})
+  void window.tutulab?.setBadge?.(count).catch(() => {})
 }
 
 const Target = z.union([
@@ -351,7 +351,7 @@ const Target = z.union([
 // Main hands back the target the renderer gave it; only a well-formed one is acted on.
 export function onNotificationClick(listener: (target: Notice['target']) => void): () => void {
   return (
-    window.antumi?.onNotificationClick?.((target) => {
+    window.tutulab?.onNotificationClick?.((target) => {
       const parsed = Target.safeParse(target)
       if (parsed.success) listener(parsed.data)
     }) ?? (() => {})
@@ -361,39 +361,39 @@ export function onNotificationClick(listener: (target: Notice['target']) => void
 // Whether main can put up the card of waiting requests (request-popup.ts): in Electron, and one
 // new enough.
 export function canShowRequestPopup(): boolean {
-  return window.antumi?.requestPopup !== undefined
+  return window.tutulab?.requestPopup !== undefined
 }
 
 // Asked for when a request comes in while the user is away; put away when it should go.
 export function wantRequestPopup(wanted: boolean): void {
-  void window.antumi?.requestPopup?.(wanted).catch(() => {})
+  void window.tutulab?.requestPopup?.(wanted).catch(() => {})
 }
 
 // Whether the card can stay up as an island at the notch: on macOS, with a main new enough.
 export function canShowIsland(): boolean {
-  return window.antumi?.platform === 'darwin' && window.antumi.requestPopupMode !== undefined
+  return window.tutulab?.platform === 'darwin' && window.tutulab.requestPopupMode !== undefined
 }
 
 // Up only when asked for, or kept up always, as an island that the card expands.
 export function setRequestPopupMode(mode: 'requests' | 'always'): void {
-  void window.antumi?.requestPopupMode?.(mode).catch(() => {})
+  void window.tutulab?.requestPopupMode?.(mode).catch(() => {})
 }
 
 // From the main window: the chats with a reply the user has not looked at, for the island to
 // show. Only the main window knows, since it is where they are looked at.
 export function tellRequestPopupAttention(unseen: string[]): void {
-  window.antumi?.requestPopupAttention?.(unseen)
+  window.tutulab?.requestPopupAttention?.(unseen)
 }
 
 export function onRequestPopupAttention(listener: (unseen: string[]) => void): () => void {
-  return window.antumi?.onRequestPopupAttention?.((unseen) => {
+  return window.tutulab?.onRequestPopupAttention?.((unseen) => {
     const parsed = z.array(z.string()).safeParse(unseen)
     if (parsed.success) listener(parsed.data)
   }) ?? (() => {})
 }
 
 export function onRequestPopupWanted(listener: (wanted: boolean) => void): () => void {
-  return window.antumi?.onRequestPopupWanted?.(listener) ?? (() => {})
+  return window.tutulab?.onRequestPopupWanted?.(listener) ?? (() => {})
 }
 
 // From main: how the card is drawn where it came up. On macOS an island over the menu bar, grown
@@ -401,7 +401,7 @@ export function onRequestPopupWanted(listener: (wanted: boolean) => void): () =>
 export type PopupGeometry = { island: boolean; notch: { width: number; height: number } | null }
 const PopupGeometry = z.object({ island: z.boolean(), notch: z.object({ width: z.number(), height: z.number() }).nullable() })
 export function onRequestPopupGeometry(listener: (geometry: PopupGeometry) => void): () => void {
-  return window.antumi?.onRequestPopupGeometry?.((geometry) => {
+  return window.tutulab?.onRequestPopupGeometry?.((geometry) => {
     const parsed = PopupGeometry.safeParse(geometry)
     if (parsed.success) listener(parsed.data)
   }) ?? (() => {})
@@ -409,33 +409,33 @@ export function onRequestPopupGeometry(listener: (geometry: PopupGeometry) => vo
 
 // From the card: whether it has anything to show, and how tall it is in CSS pixels.
 export function layoutRequestPopup(visible: boolean, height: number): void {
-  window.antumi?.requestPopupLayout?.({ visible, height })
+  window.tutulab?.requestPopupLayout?.({ visible, height })
 }
 
 // From the card: whether the pointer is on it, for an island's window to take clicks or let them
 // through to the menu bar and whatever is under the card.
 export function setRequestPopupInteractive(interactive: boolean): void {
-  window.antumi?.requestPopupInteractive?.(interactive)
+  window.tutulab?.requestPopupInteractive?.(interactive)
 }
 
 // From the card: an answer is being composed with an input method, so the island steps below the
 // candidate panel instead of drawing over it.
 export function setRequestPopupComposing(composing: boolean): void {
-  window.antumi?.requestPopupComposing?.(composing)
+  window.tutulab?.requestPopupComposing?.(composing)
 }
 
 // Without a target, keep the main window on its current page.
 export function openFromRequestPopup(target?: ActionableTarget): void {
-  void window.antumi?.openFromRequestPopup?.(target).catch(() => {})
+  void window.tutulab?.openFromRequestPopup?.(target).catch(() => {})
 }
 
 // Whether main shows browser tabs natively: in Electron, and one new enough.
 export function canShowNativeBrowser(): boolean {
-  return window.antumi?.browserShow !== undefined
+  return window.tutulab?.browserShow !== undefined
 }
 
 export async function browserHomepage(): Promise<string | null> {
-  const result = await window.antumi?.browserHomepage?.().catch(() => null)
+  const result = await window.tutulab?.browserHomepage?.().catch(() => null)
   if (result === 'about:blank') return result
   const url = z.url().max(4096).safeParse(result)
   if (!url.success) return null
@@ -445,21 +445,21 @@ export async function browserHomepage(): Promise<string | null> {
 
 // Which tab main puts over the panel; null takes it down.
 export function showNativeBrowserTab(tabId: string | null): void {
-  void window.antumi?.browserShow?.(tabId).catch(() => {})
+  void window.tutulab?.browserShow?.(tabId).catch(() => {})
 }
 
 // Where the panel's stage is, in CSS pixels, for main to place the view.
 export function reportBrowserBounds(rect: { x: number; y: number; width: number; height: number }): void {
-  window.antumi?.browserBounds?.({ x: rect.x, y: rect.y, width: rect.width, height: rect.height })
+  window.tutulab?.browserBounds?.({ x: rect.x, y: rect.y, width: rect.width, height: rect.height })
 }
 
 export function setBrowserOccluded(occluded: boolean): void {
-  void window.antumi?.browserOccluded?.(occluded).catch(() => {})
+  void window.tutulab?.browserOccluded?.(occluded).catch(() => {})
 }
 
 // Whether main can read other browsers' bookmarks for import.
 export function canImportBookmarks(): boolean {
-  return window.antumi?.bookmarkSources !== undefined
+  return window.tutulab?.bookmarkSources !== undefined
 }
 
 const BookmarkSource = z.object({ id: z.string(), browser: z.string(), profile: z.string(), count: z.number() })
@@ -467,18 +467,18 @@ export type BookmarkSource = z.infer<typeof BookmarkSource>
 
 // The browser profiles on this machine that have bookmarks.
 export async function bookmarkSources(): Promise<BookmarkSource[]> {
-  const found = await window.antumi?.bookmarkSources?.().catch(() => [])
+  const found = await window.tutulab?.bookmarkSources?.().catch(() => [])
   return z.array(BookmarkSource).catch([]).parse(found ?? [])
 }
 
 // The bookmarks of one of those profiles; throws when it cannot be read.
 export async function readBookmarks(id: string): Promise<BookmarkFields[]> {
-  return z.array(BookmarkFields).parse(await window.antumi?.readBookmarks?.(id))
+  return z.array(BookmarkFields).parse(await window.tutulab?.readBookmarks?.(id))
 }
 
 // The bookmarks in an exported page the user picks; null when they pick none.
 export async function pickBookmarksFile(): Promise<BookmarkFields[] | null> {
-  const picked = await window.antumi?.pickBookmarksFile?.()
+  const picked = await window.tutulab?.pickBookmarksFile?.()
   return picked === null || picked === undefined ? null : z.array(BookmarkFields).parse(picked)
 }
 
@@ -487,7 +487,7 @@ const Focused = z.object({ tabId: z.string(), focused: z.boolean() })
 // The native view taking or losing the keyboard, so the panel can say where keys go.
 export function onBrowserFocused(listener: (tabId: string, focused: boolean) => void): () => void {
   return (
-    window.antumi?.onBrowserFocused?.((event) => {
+    window.tutulab?.onBrowserFocused?.((event) => {
       const parsed = Focused.safeParse(event)
       if (parsed.success) listener(parsed.data.tabId, parsed.data.focused)
     }) ?? (() => {})
@@ -497,17 +497,17 @@ export function onBrowserFocused(listener: (tabId: string, focused: boolean) => 
 const Shortcut = z.object({ kind: z.union([ShortcutAction, z.literal('settings')]) })
 
 export function syncPanelShortcuts(settings: ShortcutSettings): void {
-  window.antumi?.syncPanelShortcuts?.(settings)
+  window.tutulab?.syncPanelShortcuts?.(settings)
 }
 
 export function compactTitleBar(compact: boolean): void {
-  window.antumi?.compactTitleBar?.(compact)
+  window.tutulab?.compactTitleBar?.(compact)
 }
 
 // An app shortcut pressed while a page had the keyboard; main caught it and passes it on.
 export function onBrowserShortcut(listener: (kind: ShortcutAction | 'settings') => void): () => void {
   return (
-    window.antumi?.onBrowserShortcut?.((event) => {
+    window.tutulab?.onBrowserShortcut?.((event) => {
       const parsed = Shortcut.safeParse(event)
       if (parsed.success) listener(parsed.data.kind)
     }) ?? (() => {})
@@ -516,100 +516,100 @@ export function onBrowserShortcut(listener: (kind: ShortcutAction | 'settings') 
 
 // Without the bridge (plain browser) the page still themes itself via data-theme.
 export function setNativeTheme(theme: 'system' | 'light' | 'dark'): void {
-  void window.antumi?.setTheme(theme).catch(() => {})
+  void window.tutulab?.setTheme(theme).catch(() => {})
 }
 
 export async function pickPlugin(kind: 'directory' | 'zip'): Promise<string | null> {
   if (!(await backendAccess()).filesHere) return askServerFolder(kind === 'zip' ? { files: ['zip'] } : {})
-  const picked = await window.antumi?.pickPlugin?.(kind)
+  const picked = await window.tutulab?.pickPlugin?.(kind)
   return typeof picked === 'string' && picked ? picked : null
 }
 
 export function canPickPet(): boolean {
-  return window.antumi?.pickPet !== undefined || window.antumi?.pickPlugin !== undefined
+  return window.tutulab?.pickPet !== undefined || window.tutulab?.pickPlugin !== undefined
 }
 
 export async function pickPet(kind: 'directory' | 'zip'): Promise<string | null> {
   if (!(await backendAccess()).filesHere) return askServerFolder(kind === 'zip' ? { files: ['zip'] } : {})
-  const picked = await (window.antumi?.pickPet ?? window.antumi?.pickPlugin)?.(kind)
+  const picked = await (window.tutulab?.pickPet ?? window.tutulab?.pickPlugin)?.(kind)
   return typeof picked === 'string' && picked ? picked : null
 }
 
 export function canOpenPanelWindow(): boolean {
-  return window.antumi?.openPanelWindow !== undefined
+  return window.tutulab?.openPanelWindow !== undefined
 }
 
 export async function openPanelWindow(kind: PanelKind, commands: readonly PanelCommand[]): Promise<boolean> {
-  return await window.antumi?.openPanelWindow?.(kind, commands) === true
+  return await window.tutulab?.openPanelWindow?.(kind, commands) === true
 }
 
 export function focusPanelWindow(kind: PanelKind): void {
-  void window.antumi?.focusPanelWindow?.(kind).catch(() => {})
+  void window.tutulab?.focusPanelWindow?.(kind).catch(() => {})
 }
 
 export function closePanelWindow(kind: PanelKind): void {
-  void window.antumi?.closePanelWindow?.(kind).catch(() => {})
+  void window.tutulab?.closePanelWindow?.(kind).catch(() => {})
 }
 
 export function sendPanelCommand(kind: PanelKind, command: PanelCommand): void {
-  window.antumi?.sendPanelCommand?.(kind, command)
+  window.tutulab?.sendPanelCommand?.(kind, command)
 }
 
 export function onPanelWindows(listener: (message: unknown) => void): () => void {
-  return window.antumi?.onPanelWindows?.(listener) ?? (() => {})
+  return window.tutulab?.onPanelWindows?.(listener) ?? (() => {})
 }
 
 export function onPanelCommand(listener: (command: unknown) => void): () => void {
-  return window.antumi?.onPanelCommand?.(listener) ?? (() => {})
+  return window.tutulab?.onPanelCommand?.(listener) ?? (() => {})
 }
 
 export function dockPanelWindow(payload: PanelDockPayload): void {
-  window.antumi?.dockPanelWindow?.(payload)
+  window.tutulab?.dockPanelWindow?.(payload)
 }
 
 export function hidePanelWindow(payload: PanelHandoff): void {
-  window.antumi?.hidePanelWindow?.(payload)
+  window.tutulab?.hidePanelWindow?.(payload)
 }
 
 export function onPanelRequestClose(listener: () => void): () => void {
-  return window.antumi?.onPanelRequestClose?.(listener) ?? (() => {})
+  return window.tutulab?.onPanelRequestClose?.(listener) ?? (() => {})
 }
 
 export function panelHostReady(): void {
-  window.antumi?.panelHostReady?.()
+  window.tutulab?.panelHostReady?.()
 }
 
 export function panelReceipt(id: number, accepted: boolean): void {
-  window.antumi?.panelReceipt?.({ id, accepted })
+  window.tutulab?.panelReceipt?.({ id, accepted })
 }
 
 export async function sendPanelQuote(quote: { conversationId: string; text: string; note?: string }): Promise<boolean> {
-  return await window.antumi?.sendPanelQuote?.(quote) === true
+  return await window.tutulab?.sendPanelQuote?.(quote) === true
 }
 
 export async function sendPanelBrowserContext(payload: PanelBrowserContext): Promise<boolean> {
-  return await window.antumi?.sendPanelBrowserContext?.(payload) === true
+  return await window.tutulab?.sendPanelBrowserContext?.(payload) === true
 }
 
 export function forwardPanelShortcut(shortcut: { action: ShortcutAction; addressFocused: boolean }): void {
-  window.antumi?.forwardPanelShortcut?.(shortcut)
+  window.tutulab?.forwardPanelShortcut?.(shortcut)
 }
 
 export function onPanelShortcut(listener: (shortcut: unknown) => void): () => void {
-  return window.antumi?.onPanelShortcut?.(listener) ?? (() => {})
+  return window.tutulab?.onPanelShortcut?.(listener) ?? (() => {})
 }
 
 const UNSUPPORTED_CLOSE_BEHAVIOR: CloseBehaviorState = { supported: false, behavior: DEFAULT_CLOSE_BEHAVIOR }
 
 export async function getCloseBehavior(): Promise<CloseBehaviorState> {
-  const found = await window.antumi?.getCloseBehavior?.().catch(() => null)
+  const found = await window.tutulab?.getCloseBehavior?.().catch(() => null)
   const parsed = CloseBehaviorState.safeParse(found)
   return parsed.success ? parsed.data : UNSUPPORTED_CLOSE_BEHAVIOR
 }
 
 export async function setCloseBehavior(behavior: CloseBehavior): Promise<CloseBehaviorState> {
   const input = CloseBehavior.parse(behavior)
-  const found = await window.antumi?.setCloseBehavior?.(input).catch(() => null)
+  const found = await window.tutulab?.setCloseBehavior?.(input).catch(() => null)
   const parsed = CloseBehaviorState.safeParse(found)
   return parsed.success ? parsed.data : UNSUPPORTED_CLOSE_BEHAVIOR
 }
@@ -619,51 +619,51 @@ const UNSUPPORTED_LOGIN_ITEM: LoginItemState = { supported: false, enabled: fals
 // Whether this build has a login item to offer: the desktop app on macOS or Windows. Main still
 // reports `supported: false` when running from source.
 export function canManageLoginItem(): boolean {
-  const platform = window.antumi?.platform
-  return (platform === 'darwin' || platform === 'win32') && window.antumi?.getLoginItem !== undefined && window.antumi.setLoginItem !== undefined
+  const platform = window.tutulab?.platform
+  return (platform === 'darwin' || platform === 'win32') && window.tutulab?.getLoginItem !== undefined && window.tutulab.setLoginItem !== undefined
 }
 
 export async function getLoginItem(): Promise<LoginItemState> {
-  const found = await window.antumi?.getLoginItem?.().catch(() => null)
+  const found = await window.tutulab?.getLoginItem?.().catch(() => null)
   const parsed = LoginItemState.safeParse(found)
   return parsed.success ? parsed.data : UNSUPPORTED_LOGIN_ITEM
 }
 
 export async function setLoginItem(enabled: boolean): Promise<LoginItemState> {
-  const found = await window.antumi?.setLoginItem?.(enabled).catch(() => null)
+  const found = await window.tutulab?.setLoginItem?.(enabled).catch(() => null)
   const parsed = LoginItemState.safeParse(found)
   return parsed.success ? parsed.data : UNSUPPORTED_LOGIN_ITEM
 }
 
 export async function respondCloseConfirm(response: CloseConfirmResponse): Promise<void> {
-  await window.antumi?.respondCloseConfirm?.(CloseConfirmResponse.parse(response))
+  await window.tutulab?.respondCloseConfirm?.(CloseConfirmResponse.parse(response))
 }
 
 export function onCloseBehaviorChanged(listener: (behavior: CloseBehavior) => void): () => void {
-  return window.antumi?.onCloseBehaviorChanged?.((behavior) => {
+  return window.tutulab?.onCloseBehaviorChanged?.((behavior) => {
     const parsed = CloseBehavior.safeParse(behavior)
     if (parsed.success) listener(parsed.data)
   }) ?? (() => {})
 }
 
 export function onCloseConfirmRequest(listener: () => void): () => void {
-  return window.antumi?.onCloseConfirmRequest?.(listener) ?? (() => {})
+  return window.tutulab?.onCloseConfirmRequest?.(listener) ?? (() => {})
 }
 
 export function canManageWallpaper(): boolean {
-  return window.antumi?.wallpaperPick !== undefined && window.antumi?.wallpaperGet !== undefined
+  return window.tutulab?.wallpaperPick !== undefined && window.tutulab?.wallpaperGet !== undefined
 }
 
 export async function getWallpaper(): Promise<WallpaperAsset | null> {
   try {
-    const parsed = WallpaperAsset.nullable().safeParse(await window.antumi?.wallpaperGet?.())
+    const parsed = WallpaperAsset.nullable().safeParse(await window.tutulab?.wallpaperGet?.())
     return parsed.success ? parsed.data : null
   } catch { return null }
 }
 
 export async function pickWallpaper(): Promise<WallpaperResult> {
   try {
-    const parsed = WallpaperResult.safeParse(await window.antumi?.wallpaperPick?.())
+    const parsed = WallpaperResult.safeParse(await window.tutulab?.wallpaperPick?.())
     return parsed.success ? parsed.data : { ok: false, reason: 'read-failed' }
   } catch { return { ok: false, reason: 'read-failed' } }
 }
@@ -672,10 +672,10 @@ export async function setWallpaperFromDrop(file: File): Promise<WallpaperResult>
   if (file.size <= 0) return { ok: false, reason: 'invalid-file' }
   if (file.size > MAX_WALLPAPER_BYTES) return { ok: false, reason: 'too-large' }
   try {
-    const local = window.antumi?.localPathForFile?.(file)
+    const local = window.tutulab?.localPathForFile?.(file)
     let result: unknown
-    if (local && window.antumi?.wallpaperSetFile) result = await window.antumi.wallpaperSetFile(local)
-    else if (window.antumi?.wallpaperSetBytes) result = await window.antumi.wallpaperSetBytes(new Uint8Array(await file.arrayBuffer()))
+    if (local && window.tutulab?.wallpaperSetFile) result = await window.tutulab.wallpaperSetFile(local)
+    else if (window.tutulab?.wallpaperSetBytes) result = await window.tutulab.wallpaperSetBytes(new Uint8Array(await file.arrayBuffer()))
     else return { ok: false, reason: 'read-failed' }
     const parsed = WallpaperResult.safeParse(result)
     return parsed.success ? parsed.data : { ok: false, reason: 'read-failed' }
@@ -683,91 +683,91 @@ export async function setWallpaperFromDrop(file: File): Promise<WallpaperResult>
 }
 
 export async function clearWallpaper(): Promise<boolean> {
-  try { return await window.antumi?.wallpaperClear?.() === true } catch { return false }
+  try { return await window.tutulab?.wallpaperClear?.() === true } catch { return false }
 }
 
 export function canShowDesktopPet(): boolean {
-  return typeof window !== 'undefined' && window.antumi?.desktopPetSync !== undefined && window.antumi.desktopPetSupported !== false
+  return typeof window !== 'undefined' && window.tutulab?.desktopPetSync !== undefined && window.tutulab.desktopPetSupported !== false
 }
 
 export function syncDesktopPet(config: PetWindowConfig): void {
-  void window.antumi?.desktopPetSync?.(PetWindowConfig.parse(config)).catch(() => {})
+  void window.tutulab?.desktopPetSync?.(PetWindowConfig.parse(config)).catch(() => {})
 }
 
 export function tellDesktopPetAttention(unseen: string[]): void {
-  window.antumi?.desktopPetAttention?.(z.array(z.string()).max(10_000).parse(unseen))
+  window.tutulab?.desktopPetAttention?.(z.array(z.string()).max(10_000).parse(unseen))
 }
 
 export function tellDesktopPetViewing(viewing: string[]): void {
-  window.antumi?.desktopPetViewing?.(z.array(z.string()).max(10_000).parse(viewing))
+  window.tutulab?.desktopPetViewing?.(z.array(z.string()).max(10_000).parse(viewing))
 }
 
 export function layoutDesktopPetOverlay(overlay: PetOverlayRequest): void {
-  window.antumi?.desktopPetOverlay?.(PetOverlayRequest.parse(overlay))
+  window.tutulab?.desktopPetOverlay?.(PetOverlayRequest.parse(overlay))
 }
 
 export function setDesktopPetInteractive(interactive: boolean): void {
-  window.antumi?.desktopPetInteractive?.(z.boolean().parse(interactive))
+  window.tutulab?.desktopPetInteractive?.(z.boolean().parse(interactive))
 }
 
 export function dragDesktopPet(event: PetDragEvent): void {
-  window.antumi?.desktopPetDrag?.(PetDragEvent.parse(event))
+  window.tutulab?.desktopPetDrag?.(PetDragEvent.parse(event))
 }
 
 export function setDesktopPetMini(edge: PetEdge | null): void {
-  void window.antumi?.desktopPetSetMini?.(PetEdge.nullable().parse(edge)).catch(() => {})
+  void window.tutulab?.desktopPetSetMini?.(PetEdge.nullable().parse(edge)).catch(() => {})
 }
 
 export function sendDesktopPetAction(action: DesktopPetAction): void {
-  void window.antumi?.desktopPetAction?.(DesktopPetAction.parse(action)).catch(() => {})
+  void window.tutulab?.desktopPetAction?.(DesktopPetAction.parse(action)).catch(() => {})
 }
 
 export function resetDesktopPetPosition(): void {
-  void window.antumi?.desktopPetResetPosition?.().catch(() => {})
+  void window.tutulab?.desktopPetResetPosition?.().catch(() => {})
 }
 
 export function onDesktopPetGeometry(listener: (value: DesktopPetGeometry) => void): () => void {
-  return window.antumi?.onDesktopPetGeometry?.((value) => {
+  return window.tutulab?.onDesktopPetGeometry?.((value) => {
     const parsed = DesktopPetGeometry.safeParse(value)
     if (parsed.success) listener(parsed.data)
   }) ?? (() => {})
 }
 
 export function onDesktopPetAttention(listener: (value: string[]) => void): () => void {
-  return window.antumi?.onDesktopPetAttention?.((value) => {
+  return window.tutulab?.onDesktopPetAttention?.((value) => {
     const parsed = z.array(z.string()).max(10_000).safeParse(value)
     if (parsed.success) listener(parsed.data)
   }) ?? (() => {})
 }
 
 export function onDesktopPetViewing(listener: (value: string[]) => void): () => void {
-  return window.antumi?.onDesktopPetViewing?.((value) => {
+  return window.tutulab?.onDesktopPetViewing?.((value) => {
     const parsed = z.array(z.string()).max(10_000).safeParse(value)
     if (parsed.success) listener(parsed.data)
   }) ?? (() => {})
 }
 
 export function onDesktopPetPositionSaved(listener: (value: PetSavedPosition) => void): () => void {
-  return window.antumi?.onDesktopPetPositionSaved?.((value) => {
+  return window.tutulab?.onDesktopPetPositionSaved?.((value) => {
     const parsed = PetSavedPosition.safeParse(value)
     if (parsed.success) listener(parsed.data)
   }) ?? (() => {})
 }
 
 export function onDesktopPetMiniChanged(listener: (value: PetEdge | null) => void): () => void {
-  return window.antumi?.onDesktopPetMiniChanged?.((value) => {
+  return window.tutulab?.onDesktopPetMiniChanged?.((value) => {
     const parsed = PetEdge.nullable().safeParse(value)
     if (parsed.success) listener(parsed.data)
   }) ?? (() => {})
 }
 
 export function onDesktopPetAction(listener: (value: DesktopPetAction) => void): () => void {
-  return window.antumi?.onDesktopPetAction?.((value) => {
+  return window.tutulab?.onDesktopPetAction?.((value) => {
     const parsed = DesktopPetAction.safeParse(value)
     if (parsed.success) listener(parsed.data)
   }) ?? (() => {})
 }
 
 export function onDesktopPetMainState(listener: (alive: boolean) => void): () => void {
-  return window.antumi?.onDesktopPetMainState?.(listener) ?? (() => {})
+  return window.tutulab?.onDesktopPetMainState?.(listener) ?? (() => {})
 }

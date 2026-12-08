@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { ModelMetering, ModelTokens } from '@antumi/protocol'
+import type { ModelMetering, ModelTokens } from '@tutulab/protocol'
 
 const count = z.number().int().nonnegative()
 const cost = z.number().nonnegative()

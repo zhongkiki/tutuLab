@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { AgentUsage, UsageWindow } from '@antumi/protocol'
+import type { AgentUsage, UsageWindow } from '@tutulab/protocol'
 import { quotaNoticesBetween } from './quota-notices'
 
 const NOW = 1_790_000_000_000

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { getLocale, localized, t } from '../i18n'
-import { agentDescriptor, agentModeText, hasReadOnlyFence, helperAllowsMode, isHelper, readOnlyManaged, squadTeamModes, startModes, type AgentKind, type ChatItem, type ChatModel, type ChatOption, type ChatPermissionMode, type Conversation } from '@antumi/protocol'
+import { agentDescriptor, agentModeText, hasReadOnlyFence, helperAllowsMode, isHelper, readOnlyManaged, squadTeamModes, startModes, type AgentKind, type ChatItem, type ChatModel, type ChatOption, type ChatPermissionMode, type Conversation } from '@tutulab/protocol'
 import { perform, setConversationAccount, useCore } from '../core-store'
 import { useAgentCatalog } from '../agent-models'
 import { providerFor } from '../model-provider-choice'
@@ -61,7 +61,7 @@ export function modeTone(mode: string | null): string | undefined {
 }
 
 // Shared with core, which starts runs nobody watches in them (unattendedPermission), and the phone.
-export { defaultStartMode, startModes } from '@antumi/protocol'
+export { defaultStartMode, startModes } from '@tutulab/protocol'
 
 export function useAgentBackend(agent: AgentKind | null, onProvider = false): string | null {
   const runtime = useCore((s) => (agent ? s.environment?.checks.find((check) => check.tool === agent)?.runtime?.active ?? null : null))
@@ -98,7 +98,7 @@ export function effortLabel(effort: string): string {
   return EFFORT_LABEL[effort] ?? effort
 }
 
-// A choice the stage reports but does not list (a mode Antumi has no name for) still shows.
+// A choice the stage reports but does not list (a mode tutuLab has no name for) still shows.
 function withCurrent(values: readonly string[], current: string | null): string[] {
   return current && !values.includes(current) ? [current, ...values] : [...values]
 }

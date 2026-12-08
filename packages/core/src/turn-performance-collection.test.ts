@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { turnPerformance, type ChatItem } from '@antumi/protocol'
+import { turnPerformance, type ChatItem } from '@tutulab/protocol'
 import { AttachmentStore } from './attachment-store'
 import type { ChatDriver, ChatRecord, ChatStageOptions } from './chat-driver'
 import { ChatHost, type ChatStage } from './chat-host'
@@ -36,7 +36,7 @@ function runAndReplay<D extends ChatDriver>(
   records: readonly ChatRecord[],
   options: { statelessLogged?: boolean } = {}
 ): { live: D; replayed: D } {
-  const dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-perf-'))
+  const dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-perf-'))
   tempDirs.push(dir)
   const log = ChatLog.of(dir, 'conv-1', 'stage-1')
   const live = make()
@@ -57,7 +57,7 @@ function runAndReplay<D extends ChatDriver>(
     }
   }
   const persisted = log.read().records
-  expect(JSON.stringify(persisted.filter((r) => r.dir === 'in'))).not.toContain('antumiRequests')
+  expect(JSON.stringify(persisted.filter((r) => r.dir === 'in'))).not.toContain('tutulabRequests')
   const replayed = make()
   for (const record of persisted) replayed.apply(record)
   return { live, replayed }
@@ -544,7 +544,7 @@ describe('request-level TTFB and TPS collection and ChatLog replay', () => {
   })
 
   it('ChatHost: writes standalone requests records to ChatLog for normal turns and process exits without mutating wire frames', async () => {
-    const root = mkdtempSync(path.join(os.tmpdir(), 'antumi-perf-host-'))
+    const root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-perf-host-'))
     tempDirs.push(root)
     mkdirSync(path.join(root, 'attachments'))
     const attachments = new AttachmentStore(path.join(root, 'attachments'))
@@ -600,7 +600,7 @@ describe('request-level TTFB and TPS collection and ChatLog replay', () => {
     const logRecords = ChatLog.of(root, stage.conversationId, stage.stageId).read().records
     const requestRecords = logRecords.filter((r): r is Extract<ChatRecord, { dir: 'requests' }> => r.dir === 'requests')
     expect(requestRecords).toHaveLength(2)
-    expect(JSON.stringify(logRecords.filter((r) => r.dir === 'in' || r.dir === 'exit'))).not.toContain('antumiRequests')
+    expect(JSON.stringify(logRecords.filter((r) => r.dir === 'in' || r.dir === 'exit'))).not.toContain('tutulabRequests')
 
     // Fresh ChatHost reading the ended stage from disk reconstructs identical turn.requests
     const restarted = new ChatHost(

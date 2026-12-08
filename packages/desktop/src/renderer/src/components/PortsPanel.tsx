@@ -1,7 +1,7 @@
 import { t, tr } from '../i18n'
 import { agentLabel } from '../labels'
 import { useCallback, useEffect, useState } from 'react'
-import type { ListeningPort } from '@antumi/protocol'
+import type { ListeningPort } from '@tutulab/protocol'
 import { setPortsMaximized, showTerminal, togglePortsPanel, useCore } from '../core-store'
 import { openPort, portGroups, portKey, stopPort, usePorts } from '../port-state'
 import { ChatPicker } from './ChatPicker'

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { createRpcClient, RpcFrame, type RpcConnection } from '@antumi/protocol'
+import { createRpcClient, RpcFrame, type RpcConnection } from '@tutulab/protocol'
 import { sourceToolsOverCore } from './mcp-source-tools'
-import { antumiReadTools } from './agent-command'
+import { tutulabReadTools } from './agent-command'
 
 describe('source_report', () => {
   const calls: unknown[] = []
@@ -64,7 +64,7 @@ it('discovers registered projects and usable workers, then queries the selected 
   expect(calls.at(-1)).toEqual({ method: 'conversations.chatCatalog', params: { agent: 'claude' } })
   for (const tool of [options, query]) {
     expect(tool.spec.annotations.readOnlyHint).toBe(true)
-    expect(antumiReadTools(false)).toContain(tool.spec.name)
+    expect(tutulabReadTools(false)).toContain(tool.spec.name)
   }
 })
 
@@ -130,6 +130,6 @@ describe('source_task_create', () => {
   })
 
   it('asks the user nothing, as the source allowed it', () => {
-    expect(antumiReadTools(false)).toContain('source_task_create')
+    expect(tutulabReadTools(false)).toContain('source_task_create')
   })
 })

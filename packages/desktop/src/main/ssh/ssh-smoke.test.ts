@@ -2,24 +2,24 @@
 // assume (the login shell, detaching from the session, the tunnel over ssh's stdio). Skipped
 // unless pointed at a server it may install a backend on:
 //
-//   ANTUMI_SSH_SMOKE=<destination> ANTUMI_SSH_SMOKE_BACKEND=<pack-linux-backend's output folder> \
-//   [ANTUMI_SSH_SMOKE_CONFIG=<ssh config file>] pnpm vitest run packages/desktop/src/main/ssh/ssh-smoke.test.ts
+//   TUTULAB_SSH_SMOKE=<destination> TUTULAB_SSH_SMOKE_BACKEND=<pack-linux-backend's output folder> \
+//   [TUTULAB_SSH_SMOKE_CONFIG=<ssh config file>] pnpm vitest run packages/desktop/src/main/ssh/ssh-smoke.test.ts
 //
 // The config file stands in for ~/.ssh/config, to reach a throwaway server (docs/REMOTE.md 验证).
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { coreUrl, PROTOCOL_VERSION, type CoreEndpoint } from '@antumi/protocol'
+import { coreUrl, PROTOCOL_VERSION, type CoreEndpoint } from '@tutulab/protocol'
 import { bundledLinuxBackend, type LinuxArch } from '../linux-backend/bundled-archive'
 import { fetchNodeInto } from '../linux-backend/managed-node'
 import { ensureSshBackend, sshCoreEndpoint, sshTarget, type SshBackendPlace } from './ssh-backend'
 import { nodeSshHost, runOverSsh, type SshHost } from './ssh-command'
 import { SshSession } from './ssh-session'
 
-const destination = process.env.ANTUMI_SSH_SMOKE ?? ''
-const folder = process.env.ANTUMI_SSH_SMOKE_BACKEND ?? ''
-const config = process.env.ANTUMI_SSH_SMOKE_CONFIG
+const destination = process.env.TUTULAB_SSH_SMOKE ?? ''
+const folder = process.env.TUTULAB_SSH_SMOKE_BACKEND ?? ''
+const config = process.env.TUTULAB_SSH_SMOKE_CONFIG
 
 // Unix control sockets need short paths; Windows' OpenSSH does not share connections.
 const temporaryRoot = process.platform === 'win32' ? tmpdir() : '/tmp'
@@ -59,11 +59,11 @@ describe.skipIf(!destination || !folder)('a backend on a real SSH host', () => {
   let pid = 0
 
   beforeAll(() => {
-    controlDir = mkdtempSync(join(temporaryRoot, 'antumi-ssh-'))
+    controlDir = mkdtempSync(join(temporaryRoot, 'tutulab-ssh-'))
     const real = nodeSshHost(controlDir)
     host = config ? { ...real, spawn: (file, args, options) => real.spawn(file, ['-F', config, ...args], options) } : real
     version = String(JSON.parse(readFileSync(join(folder, `backend-linux-${process.arch === 'x64' ? 'x64' : 'arm64'}.json`), 'utf8')).version)
-    nodeCache = mkdtempSync(join(temporaryRoot, 'antumi-node-'))
+    nodeCache = mkdtempSync(join(temporaryRoot, 'tutulab-node-'))
     options = { destination, version, archive, host, fetchNode: fetchNodeInto(nodeCache) }
   })
 
@@ -71,7 +71,7 @@ describe.skipIf(!destination || !folder)('a backend on a real SSH host', () => {
     if (controlDir) await dropSharedConnection()
     for (const dir of [controlDir, nodeCache]) {
       if (!dir) continue
-      if (!dir.startsWith(join(temporaryRoot, 'antumi-'))) throw new Error('unexpected SSH test directory')
+      if (!dir.startsWith(join(temporaryRoot, 'tutulab-'))) throw new Error('unexpected SSH test directory')
       rmSync(dir, { recursive: true, force: true })
     }
   })
@@ -79,14 +79,14 @@ describe.skipIf(!destination || !folder)('a backend on a real SSH host', () => {
   it('installs and starts the backend, which answers', async () => {
     const started = await ensureSshBackend(options)
     if (!started.ok) {
-      const logs = await run('tail -n 20 "$HOME/.antumi/logs/core.log" "$HOME/.antumi/logs/daemon.log" 2>&1')
+      const logs = await run('tail -n 20 "$HOME/.tutulab/logs/core.log" "$HOME/.tutulab/logs/daemon.log" 2>&1')
       throw new Error(`${JSON.stringify(started.problem)}\n${logs.stdout}`)
     }
     place = started.place
     pid = started.endpoint.pid
     // The server's own Node when it has one new enough, else the one installed for it.
-    expect(place.node).toMatch(/^\/usr\/(local\/)?bin\/node$|\/\.antumi\/node\/v24\.[0-9.]+\/node$/)
-    expect(place.dir).toContain(`/.antumi/backend/${version}-`)
+    expect(place.node).toMatch(/^\/usr\/(local\/)?bin\/node$|\/\.tutulab\/node\/v24\.[0-9.]+\/node$/)
+    expect(place.dir).toContain(`/.tutulab/backend/${version}-`)
   }, 120_000)
 
   it('runs core and daemon in sessions of their own, apart from ssh', async () => {
@@ -127,7 +127,7 @@ describe.skipIf(!destination || !folder)('a backend on a real SSH host', () => {
   }, 120_000)
 
   it('hands the browser to the app before when the last one leaves', async () => {
-    const hostFile = async () => (await run('cat "$HOME/.antumi/browser/host.json" 2> /dev/null')).stdout
+    const hostFile = async () => (await run('cat "$HOME/.tutulab/browser/host.json" 2> /dev/null')).stdout
     const office = new SshSession(options)
     const home = new SshSession(options)
     expect(await office.start()).toBeNull()

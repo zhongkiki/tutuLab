@@ -13,7 +13,7 @@ import { TaskStatus } from './task'
 //   not archived. awaiting: an approval or question waits on the user; working: a turn runs.
 //   Older cores leave it out.
 // - handedOut: what its conversations not archived handed out (delegations, teams, tasks) and has
-//   not ended, by whom it waits on (handedOutItems), as its antumi_work_list reads it. taskId: the
+//   not ended, by whom it waits on (handedOutItems), as its tutulab_work_list reads it. taskId: the
 //   board task of a task or a team; conversationId: a delegation's member. Older cores leave it out.
 export const AgentWork = z.object({
   tasks: z.array(z.object({

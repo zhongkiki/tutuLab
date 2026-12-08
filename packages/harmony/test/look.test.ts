@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { TRANSLATE_LANGUAGES as DESKTOP_LANGUAGES, LANGUAGE_NAMES } from '@antumi/protocol'
+import { TRANSLATE_LANGUAGES as DESKTOP_LANGUAGES, LANGUAGE_NAMES } from '@tutulab/protocol'
 import { TRANSLATE_LANGUAGES, languageName, needsTranslation, translateLanguageOf } from '../entry/src/main/ets/model/translation'
 import { PALETTES, THEME_MODES, paletteColors, paletteOf, themeModeOf } from '../entry/src/main/ets/model/palettes'
 import { BACKDROPS, DEFAULT_BACKDROP, backdropPainting, backdropSettingsJson, backdropSettingsOf, surfaceShares, withAlpha } from '../entry/src/main/ets/model/backdrops'

@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { StateCreator } from 'zustand'
-import { AgentCall, AgentMemory, ChatItem, createRpcClient, Task, type Conversation, type RpcConnection } from '@antumi/protocol'
+import { AgentCall, AgentMemory, ChatItem, createRpcClient, Task, type Conversation, type RpcConnection } from '@tutulab/protocol'
 import { isAgentCallResult, showAgentCalls, useAgentCalls } from '../agent-calls'
 import { useCore } from '../core-store'
 import { useChat } from '../chat-state'
@@ -23,7 +23,7 @@ vi.mock('../agent-calls', async (importOriginal) => ({
 }))
 
 vi.hoisted(() => {
-  vi.stubGlobal('window', { antumi: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
+  vi.stubGlobal('window', { tutulab: undefined, matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) })
   vi.stubGlobal('navigator', { userAgent: 'Mac', platform: 'MacIntel' })
 })
 vi.mock('zustand', async (importOriginal) => {

@@ -1,12 +1,12 @@
 import { ChildProcess, spawn } from 'node:child_process'
-import { backendToStart, daemonToStart, runningCore, stopBackendForInstall as stopBackendForInstallAt } from '@antumi/protocol/node'
+import { backendToStart, daemonToStart, runningCore, stopBackendForInstall as stopBackendForInstallAt } from '@tutulab/protocol/node'
 import { afterEach, expect, it, vi } from 'vitest'
 
 vi.mock('node:child_process', async (original) => ({ ...await original<typeof import('node:child_process')>(), spawn: vi.fn() }))
 vi.mock('node:fs', () => ({ mkdirSync: vi.fn(), openSync: () => 1 }))
 vi.mock('electron', () => ({ app: { isPackaged: true, getVersion: () => '0.23.0' } }))
-vi.mock('@antumi/protocol/node', () => ({
-  antumiPaths: () => ({ home: 'fixture' }),
+vi.mock('@tutulab/protocol/node', () => ({
+  tutulabPaths: () => ({ home: 'fixture' }),
   backendToStart: vi.fn(),
   coreGone: vi.fn(),
   daemonToStart: vi.fn(),

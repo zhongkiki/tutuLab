@@ -1,4 +1,4 @@
-import { ModelProviderId, AgentKind, ChatPermissionMode, LanguagePreference, PROJECT_COLORS, TranslateLanguage } from '@antumi/protocol'
+import { ModelProviderId, AgentKind, ChatPermissionMode, LanguagePreference, PROJECT_COLORS, TranslateLanguage } from '@tutulab/protocol'
 import { z } from 'zod'
 import { create } from 'zustand'
 import { BACKDROPS, BACKDROP_MODES, BACKDROP_SCOPES, BACKDROP_FITS } from './backdrops'
@@ -141,7 +141,7 @@ const Preferences = z.object({
   openBrowserOnTab: z.boolean().catch(false),
   // On, the browser's history lists and suggests the pages agents opened too, not only the user's.
   browserHistoryAgents: z.boolean().catch(false),
-  // Set once Antumi has decided whether to show the guide at first launch, so it never comes up
+  // Set once tutuLab has decided whether to show the guide at first launch, so it never comes up
   // unasked again.
   guideSeen: z.boolean().catch(false),
   setup: SetupProgress,
@@ -184,7 +184,7 @@ const Preferences = z.object({
   pinnedAgentIds: z.array(z.string().uuid()).catch([]),
   // Pinned agents whose conversations are folded under their row there; the rest show theirs.
   foldedPinnedAgents: z.array(z.string()).catch([]),
-  // Conversation groups folded in the sidebar, by grouping and group ("project:group:antumi").
+  // Conversation groups folded in the sidebar, by grouping and group ("project:group:tutulab").
   foldedConversationGroups: z.array(z.string()).catch([]),
   // Families in the list (a row with what was delegated, forked or drafted from it) opened by the
   // user, by their root row's id; the rest stay folded.
@@ -208,7 +208,7 @@ const Preferences = z.object({
 })
 export type Preferences = z.infer<typeof Preferences>
 
-const STORAGE_KEY = 'antumi.preferences'
+const STORAGE_KEY = 'tutulab.preferences'
 let islandChosen = false
 
 export function migratePreferencesRecord(saved: unknown): unknown {
@@ -291,7 +291,7 @@ let syncingFromStorage = false
 // theme and settings); storage events come only from other windows.
 export function followPreferences(): void {
   // The display is known only to main. A saved or newly picked mode wins over this late default.
-  void window.antumi?.requestPopupDefaultMode?.().then((mode) => {
+  void window.tutulab?.requestPopupDefaultMode?.().then((mode) => {
     if (mode !== 'requests' && mode !== 'always') return
     defaultIsland = mode
     DEFAULT_PREFERENCES.island = mode

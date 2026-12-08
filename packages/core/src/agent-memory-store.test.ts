@@ -17,8 +17,8 @@ describe('AgentMemoryStore', () => {
   const entry = (text: string, profileId = PROFILE) => store.add({ profileId, project: null, text, origin: 'agent', status: 'active', source: null })
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-memory-store-'))
-    const database = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-memory-store-'))
+    const database = path.join(root, 'tutulab.db')
     tasks = new TaskStore(database)
     clock = 1000
     store = new AgentMemoryStore(database, () => clock)
@@ -135,7 +135,7 @@ describe('AgentMemoryStore', () => {
     expect(store.outside(CONVERSATION)).toBe(true)
     expect(store.outside(OTHER)).toBe(false)
     // As core finds it after a restart.
-    const reopened = new AgentMemoryStore(path.join(root, 'antumi.db'))
+    const reopened = new AgentMemoryStore(path.join(root, 'tutulab.db'))
     expect(reopened.outside(CONVERSATION)).toBe(true)
     reopened.close()
     store.dropOutside(CONVERSATION)

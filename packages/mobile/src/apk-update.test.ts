@@ -12,7 +12,7 @@ vi.mock('expo-file-system', () => ({
   Paths: { cache: 'file:///cache' },
   File: class {
     static downloadFileAsync = download
-    contentUri = 'content://app.antumi.mobile.FileSystemFileProvider/cached_expo_files/antumi-update.apk'
+    contentUri = 'content://app.tutulab.mobile.FileSystemFileProvider/cached_expo_files/tutulab-update.apk'
     get exists() { return exists() }
     delete = remove
   }
@@ -21,7 +21,7 @@ vi.mock('./android-connection', () => ({ installApk: install }))
 vi.mock('./i18n', () => ({ t: (key: string) => key }))
 
 const update = {
-  version: '1.2.3', url: 'https://github.com/flyhero/antumi/releases/download/mobile-v1.2.3/Antumi-1.2.3-android-arm64-v8a.apk'
+  version: '1.2.3', url: 'https://github.com/zhongkiki/tutuLab/releases/download/mobile-v1.2.3/tutuLab-1.2.3-android-arm64-v8a.apk'
 }
 
 function pendingDownload() {
@@ -58,7 +58,7 @@ describe('Android in-app updates', () => {
     app.currentState = 'active'
     await installDownloadedApk()
     await installDownloadedApk()
-    expect(install).toHaveBeenCalledExactlyOnceWith('content://app.antumi.mobile.FileSystemFileProvider/cached_expo_files/antumi-update.apk')
+    expect(install).toHaveBeenCalledExactlyOnceWith('content://app.tutulab.mobile.FileSystemFileProvider/cached_expo_files/tutulab-update.apk')
   })
 
   it('discards a download that completes just as the user cancels, then starts over', async () => {

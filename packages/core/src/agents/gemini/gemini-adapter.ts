@@ -32,7 +32,7 @@ export const gemini: AgentAdapter = {
   permissionModes: Object.keys(geminiDialect.modes), fallbackMode: 'ask',
   // Gemini 0.66.0 streams history after acknowledging load, with no end marker (#29707).
   session: { preassignedId: false, folderBound: true, nativeFork: 'none', nativeResume: false },
-  startTimeoutMs: 60_000, mcpApproval: 'antumi',
+  startTimeoutMs: 60_000, mcpApproval: 'tutulab',
   catalog: geminiCatalog, detect: detectGemini, signedIn: geminiSignedIn, usage: readGeminiUsage,
   installation: geminiInstallation, installWithoutApplication: true,
   launch: {
@@ -50,7 +50,7 @@ export const gemini: AgentAdapter = {
       return { command, env }
     },
     ready: async (stage) => {
-      if (!await mcpReadyWithin(readyFile(stage), 15_000)) throw new Rejection('gemini-mcp-unavailable', 'Gemini CLI 未能加载 Antumi MCP，请检查 Node.js 和 Gemini 配置后重试')
+      if (!await mcpReadyWithin(readyFile(stage), 15_000)) throw new Rejection('gemini-mcp-unavailable', 'Gemini CLI 未能加载 tutuLab MCP，请检查 Node.js 和 Gemini 配置后重试')
     }
   },
   turns: { serialized: true, stopAfterCancel: { cancelGraceMs: 3000, termGraceMs: 2000 }, retryByRestart: true, denialAsMessage: true },

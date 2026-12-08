@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { CallbackResponse, WebRequestFilter } from 'electron'
-import { BROWSER_HOST_DECISION_WAIT_MS, isLocalHost, type BrowserNavigationOutcome } from '@antumi/protocol'
+import { BROWSER_HOST_DECISION_WAIT_MS, isLocalHost, type BrowserNavigationOutcome } from '@tutulab/protocol'
 import type { Tab } from './tabs'
 
 export type HostCheck = { checkId: string; tabId: string; conversationId: string | null; host: string; url: string }

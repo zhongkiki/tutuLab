@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EMPTY_WRITEBACK, NO_WRITEBACK_OPTIONS } from '@antumi/protocol'
+import { EMPTY_WRITEBACK, NO_WRITEBACK_OPTIONS } from '@tutulab/protocol'
 import { rebaseWritebackDraft, type WritebackDraft } from './source-writeback-draft'
 
 const lead = { id: 'lead', name: 'Lead' }

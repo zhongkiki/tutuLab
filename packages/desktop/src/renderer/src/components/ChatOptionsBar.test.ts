@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { ChatItem, Conversation } from '@antumi/protocol'
+import type { ChatItem, Conversation } from '@tutulab/protocol'
 import { useAgentCatalog } from '../agent-models'
 import { useCore } from '../core-store'
 import { ChatOptionsBar, switchesProvider } from './ChatOptionsBar'

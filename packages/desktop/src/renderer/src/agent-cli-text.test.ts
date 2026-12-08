@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { initialAgentCliStatus } from '@antumi/protocol'
+import { initialAgentCliStatus } from '@tutulab/protocol'
 import { cliChannelText, cliErrorText, cliStatusText } from './agent-cli-text'
 import { setLocale } from './i18n'
 

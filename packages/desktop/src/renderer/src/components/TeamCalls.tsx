@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { squadCallOpen, type SquadCall } from '@antumi/protocol'
+import { squadCallOpen, type SquadCall } from '@tutulab/protocol'
 import { perform, selectTask, useCore } from '../core-store'
 import { useTeamCalls } from '../team-calls'
 import { t } from '../i18n'

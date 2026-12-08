@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { DirectoryEntry } from '@antumi/protocol'
+import type { DirectoryEntry } from '@tutulab/protocol'
 import { treeRows, type Listing } from './file-tree-rows'
 
 const dir = (path: string): DirectoryEntry => ({ name: path.split('/').at(-1) ?? path, path, kind: 'directory', symlink: false })

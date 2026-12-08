@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
-import { agentDescriptor, DSH_CONFIG_ENV, type AgentCliInstallation, type ChatCatalog } from '@antumi/protocol'
-import { launchFile, nodeLaunchHost, parseWindowsShim, resolveCommand, type Launch, type LaunchHost } from '@antumi/protocol/node'
+import { agentDescriptor, DSH_CONFIG_ENV, type AgentCliInstallation, type ChatCatalog } from '@tutulab/protocol'
+import { launchFile, nodeLaunchHost, parseWindowsShim, resolveCommand, type Launch, type LaunchHost } from '@tutulab/protocol/node'
 import { findOnPath } from '../../environment-check'
 import { Rejection } from '../../rejection'
 import { AcpDriver } from '../acp/acp-driver'
@@ -122,28 +122,28 @@ export function bundledDsh(): string {
 }
 
 export async function prepareDshProfile(command: string, bundle = bundledDsh(), home = process.env.DSH_HOME || path.join(homedir(), '.dsh')): Promise<void> {
-  const hash = createHash('sha256').update(await readFile(bundle).catch(() => { throw new Rejection('dsh-runtime-missing', 'DeepSeek Harness 运行时插件缺失，请重新构建或安装 Antumi') })).digest('hex')
+  const hash = createHash('sha256').update(await readFile(bundle).catch(() => { throw new Rejection('dsh-runtime-missing', 'DeepSeek Harness 运行时插件缺失，请重新构建或安装 tutuLab') })).digest('hex')
   const key = `${home}:${hash}`
   const pending = prepares.get(key)
   if (pending) return pending
   const preparation = (async () => {
-    const profile = path.join(home, 'profiles', 'antumi')
-    const marker = path.join(profile, '.antumi-runtime')
-    const installed = path.join(profile, 'node_modules', '@antumi', 'dsh-runtime', 'package.json')
+    const profile = path.join(home, 'profiles', 'tutulab')
+    const marker = path.join(profile, '.tutulab-runtime')
+    const installed = path.join(profile, 'node_modules', '@tutulab', 'dsh-runtime', 'package.json')
     if ((await readFile(marker, 'utf8').catch(() => '')) === hash && existsSync(installed)) return
     const run = async (...args: string[]) => {
       await refreshActiveAgentProxy()
-      return launchOutput(launchFile(command, ['plugin', '--profile', 'antumi', ...args], buildActiveAgentChildEnv('dsh', { DSH_HOME: home })), 180_000)
+      return launchOutput(launchFile(command, ['plugin', '--profile', 'tutulab', ...args], buildActiveAgentChildEnv('dsh', { DSH_HOME: home })), 180_000)
     }
     // Some pnpm releases keep the tarball they already resolved at this path, so drop the old plugin first.
-    if (existsSync(installed)) await run('remove', '@antumi/dsh-runtime').catch(() => {})
+    if (existsSync(installed)) await run('remove', '@tutulab/dsh-runtime').catch(() => {})
     try {
       await run('add', bundle)
     } catch {
       throw new Rejection('dsh-runtime-install-failed', 'DeepSeek Harness 运行时准备失败，请检查网络和 pnpm 后重试；已有配置已保留')
     }
-    const manifest = z.looseObject({ name: z.literal('@antumi/dsh-runtime') }).safeParse(JSON.parse(await readFile(installed, 'utf8')))
-    if (!manifest.success) throw new Rejection('dsh-runtime-install-failed', 'DeepSeek Harness 未能安装 Antumi 运行时插件，请重试')
+    const manifest = z.looseObject({ name: z.literal('@tutulab/dsh-runtime') }).safeParse(JSON.parse(await readFile(installed, 'utf8')))
+    if (!manifest.success) throw new Rejection('dsh-runtime-install-failed', 'DeepSeek Harness 未能安装 tutuLab 运行时插件，请重试')
     await writeFile(marker, hash, { mode: 0o600 })
   })()
   prepares.set(key, preparation)
@@ -156,21 +156,21 @@ const DSH_SKILLS_OVERLAY = `- id: skill-filesystem
 `
 const DSH_PROVIDER_OVERLAY = `- id: llm-pi-ai
   config:
-    providers: !!js "(() => { const providers = JSON.parse(process.env.${DSH_PROVIDER_ENV} || '{}'); for (const provider of Object.values(providers)) { if (provider.headers?.authorization) provider.headers.authorization = 'Bearer ' + (process.env.ANTUMI_MODEL_PROVIDER_KEY || ''); } return providers; })()"
+    providers: !!js "(() => { const providers = JSON.parse(process.env.${DSH_PROVIDER_ENV} || '{}'); for (const provider of Object.values(providers)) { if (provider.headers?.authorization) provider.headers.authorization = 'Bearer ' + (process.env.TUTULAB_MODEL_PROVIDER_KEY || ''); } return providers; })()"
 `
 
-export function dshOverlay(useAntumiProvider: boolean): string {
+export function dshOverlay(useTutuLabProvider: boolean): string {
   // A DSH patch replaces the whole config, so native sessions must not patch llm-pi-ai.
-  return useAntumiProvider ? DSH_SKILLS_OVERLAY + DSH_PROVIDER_OVERLAY : DSH_SKILLS_OVERLAY
+  return useTutuLabProvider ? DSH_SKILLS_OVERLAY + DSH_PROVIDER_OVERLAY : DSH_SKILLS_OVERLAY
 }
 
-export async function prepareDsh(stage: AgentStage, useAntumiProvider: boolean): Promise<{ command: string; args: string[] }> {
+export async function prepareDsh(stage: AgentStage, useTutuLabProvider: boolean): Promise<{ command: string; args: string[] }> {
   const command = await requireDsh()
   await prepareDshProfile(command)
   const directory = path.join(stage.sessionsRoot, stage.conversationId, 'dsh')
   await mkdir(directory, { recursive: true, mode: 0o700 })
   const overlay = path.join(directory, `overlay-${stage.stageId}.yml`)
-  await writeFile(overlay, dshOverlay(useAntumiProvider), { mode: 0o600 })
+  await writeFile(overlay, dshOverlay(useTutuLabProvider), { mode: 0o600 })
   return { command, args: ['--patch', overlay] }
 }
 

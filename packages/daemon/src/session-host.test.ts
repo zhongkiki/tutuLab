@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
-import { DaemonEvent, daemonSchemas } from '@antumi/protocol/node'
+import { DaemonEvent, daemonSchemas } from '@tutulab/protocol/node'
 
 const callbacks = vi.hoisted(() => ({
   env: new Map<string, string | undefined>(),
@@ -109,16 +109,16 @@ function pipeHost(lifecycle?: { version: string; leave(): void }) {
 describe('pipe sessions', () => {
   it('starts a clean pipe with none of its own environment but what a process needs', async () => {
     const { host, until, stdout } = pipeHost()
-    process.env.ANTUMI_TEST_SECRET = 'leaked'
+    process.env.TUTULAB_TEST_SECRET = 'leaked'
     try {
       const sessionId = host.handlers.spawnPipeClean({
-        command: process.execPath, args: ['-e', `process.stdout.write(JSON.stringify({ secret: process.env.ANTUMI_TEST_SECRET ?? null, given: process.env.GIVEN, path: Boolean(process.env.PATH ?? process.env.Path) }))`],
+        command: process.execPath, args: ['-e', `process.stdout.write(JSON.stringify({ secret: process.env.TUTULAB_TEST_SECRET ?? null, given: process.env.GIVEN, path: Boolean(process.env.PATH ?? process.env.Path) }))`],
         cwd: process.cwd(), env: { GIVEN: 'yes' }
       }).sessionId
       await until(() => stdout(sessionId).length > 0)
       expect(JSON.parse(stdout(sessionId).map((event) => event.data).join(''))).toEqual({ secret: null, given: 'yes', path: true })
     } finally {
-      delete process.env.ANTUMI_TEST_SECRET
+      delete process.env.TUTULAB_TEST_SECRET
     }
   })
 
@@ -191,7 +191,7 @@ describe('pipe sessions', () => {
 
   it.runIf(process.platform === 'win32')('stops the main process when the Windows tree killer is unavailable', async () => {
     const { host, until, spawn, stdout, exited } = pipeHost()
-    const root = mkdtempSync(path.join(tmpdir(), 'antumi-no-taskkill-'))
+    const root = mkdtempSync(path.join(tmpdir(), 'tutulab-no-taskkill-'))
     const sessionId = spawn("process.stdout.write('ready'); setTimeout(() => {}, 10_000)")
     try {
       await until(() => stdout(sessionId).length > 0)
@@ -345,7 +345,7 @@ describe('processes under a conversation\'s agent', () => {
       "starter.on('exit', () => process.stdout.write(JSON.stringify({ server: server.pid, service: Number(service) })))",
       "setTimeout(() => {}, 15000)"
     ].join('\n')
-    const agent = host.handlers.spawnPipe({ command: process.execPath, args: ['-e', script], cwd: process.cwd(), env: { ANTUMI_OWNER: owner } }).sessionId
+    const agent = host.handlers.spawnPipe({ command: process.execPath, args: ['-e', script], cwd: process.cwd(), env: { TUTULAB_OWNER: owner } }).sessionId
     let started: { server: number; service: number } | null = null
     try {
       await until(() => stdout(agent).length > 0, 10_000)
@@ -382,7 +382,7 @@ describe('retiring for an update', () => {
     expect(host.handlers.info({})).toEqual({ version: '9.9.9', pid: process.pid, features: ['agent-cli-maintenance', 'clean-pipe', 'unset-env'] })
     const keep = `process.stdout.write('ready'); setTimeout(() => {}, 20_000)`
     const owner = 'conversation:11111111-1111-4111-8111-111111111111'
-    const agent = host.handlers.spawnPipe({ command: process.execPath, args: ['-e', keep], cwd: process.cwd(), env: { ANTUMI_OWNER: owner } }).sessionId
+    const agent = host.handlers.spawnPipe({ command: process.execPath, args: ['-e', keep], cwd: process.cwd(), env: { TUTULAB_OWNER: owner } }).sessionId
     try {
       await until(() => stdout(agent).length > 0)
       // Whose it is, for a core that lost track of it.

@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { RESERVED_MCP_SERVER_NAME } from '@antumi/protocol'
+import { RESERVED_MCP_SERVER_NAME } from '@tutulab/protocol'
 import { launchDir, privateDir, writePrivateFile } from '../../stage-launch'
 import type { AgentAdapter, AgentLaunch, AgentStage } from '../agent-adapter'
 import { AcpDriver } from '../acp/acp-driver'
@@ -61,8 +61,8 @@ export function createQoderAdapter(variant: QoderVariant): AgentAdapter {
     // Native session/resume is verified; native fork keeps handoff isolation until MCP scope on fork is verified.
     session: { preassignedId: false, folderBound: true, nativeFork: 'none' },
     startTimeoutMs: 60_000,
-    // Auto and Bypass approve MCP calls themselves; Antumi keeps its terminal approval policy.
-    mcpApproval: 'antumi',
+    // Auto and Bypass approve MCP calls themselves; tutuLab keeps its terminal approval policy.
+    mcpApproval: 'tutulab',
     catalog: (cwd, account) => qoderCatalog(variant, cwd, account),
     detect: (pathEnv, platform) => detectQoderCli(variant, pathEnv, platform),
     signedIn: (home) => qoderSignedIn(variant, home),

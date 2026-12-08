@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { AgentCall, AgentProfile, CallerQuestion, Conversation, TaskCall, type ChatItem } from '@antumi/protocol'
+import { AgentCall, AgentProfile, CallerQuestion, Conversation, TaskCall, type ChatItem } from '@tutulab/protocol'
 import { askedIn, homeOf, listedAgents, openCallerQuestions, waitersOf } from './handed-out'
 
 const CALLER = '11111111-1111-4111-8111-111111111111'

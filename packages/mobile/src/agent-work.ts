@@ -1,4 +1,4 @@
-import type { AgentWork, Conversation } from '@antumi/protocol'
+import type { AgentWork, Conversation } from '@tutulab/protocol'
 import { strings } from './i18n'
 
 type WorkRun = AgentWork['runs'][number]

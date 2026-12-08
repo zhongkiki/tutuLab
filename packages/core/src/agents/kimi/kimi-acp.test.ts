@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { isPlanApproval, type ChatItem } from '@antumi/protocol'
+import { isPlanApproval, type ChatItem } from '@tutulab/protocol'
 import type { ChatStageOptions } from '../../chat-driver'
 import { AcpDriver } from '../acp/acp-driver'
 import { AcpConfig } from '../acp/acp-schema'
@@ -56,7 +56,7 @@ describe('Kimi Code ACP', () => {
     expect(items(resumed, 'user')).toHaveLength(1)
     expect([...items(driver, 'assistant'), ...items(resumed, 'assistant')].map((item) => item.text)).toEqual(['Kimi ACP smoke OK', 'Kimi resumed OK'])
     expect(items(resumed, 'tool')).toEqual([])
-    expect(items(driver, 'tool')).toMatchObject([{ name: 'commandExecution', input: 'printf antumi-kimi-smoke', output: 'antumi-kimi-smoke', status: 'done' }])
+    expect(items(driver, 'tool')).toMatchObject([{ name: 'commandExecution', input: 'printf tutulab-kimi-smoke', output: 'tutulab-kimi-smoke', status: 'done' }])
     expect(items(driver, 'approval')).toMatchObject([{ resolution: 'allowed' }])
     expect(items(driver, 'turn')).toHaveLength(1)
     expect(items(resumed, 'turn')).toHaveLength(1)
@@ -68,7 +68,7 @@ describe('Kimi Code ACP', () => {
     const driver = new AcpDriver(kimiDialect, 'stage', { ...options, resume: 'provider-session', extraDirs: ['/other'], mcp: { command: 'node', args: ['mcp.js'], env: { SCOPE: 'chat' } }, userMcp: [{ type: 'http', name: 'docs', url: 'https://example.com/mcp' }] })
     due(driver)
     receive(driver, { id: 'kimi-init', result: init })
-    expect(due(driver)).toMatchObject([{ method: 'session/load', params: { sessionId: 'provider-session', cwd: '/work', additionalDirectories: ['/other'], mcpServers: [{ name: 'antumi', command: 'node', env: [{ name: 'SCOPE', value: 'chat' }] }, { type: 'http', name: 'docs' }] } }])
+    expect(due(driver)).toMatchObject([{ method: 'session/load', params: { sessionId: 'provider-session', cwd: '/work', additionalDirectories: ['/other'], mcpServers: [{ name: 'tutulab', command: 'node', env: [{ name: 'SCOPE', value: 'chat' }] }, { type: 'http', name: 'docs' }] } }])
     receive(driver, { id: 'kimi-session', result: { configOptions: CONFIG } })
     expect(driver.ready()).toBe(true)
     expect(driver.send('look').wire).toMatchObject({ params: { prompt: [{ text: expect.stringContaining('/other') }] } })

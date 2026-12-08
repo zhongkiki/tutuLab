@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { BrowserTab, ChatImage, ResolvedFile } from '@antumi/protocol'
+import { BrowserTab, ChatImage, ResolvedFile } from '@tutulab/protocol'
 
 // Browser, files, Git and terminal can leave the main window's dock and fill a window of their own.
 export const PanelKind = z.enum(['browser', 'files', 'terminal', 'git'])

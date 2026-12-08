@@ -1,4 +1,4 @@
-import type { ProjectChoice } from '@antumi/protocol'
+import type { ProjectChoice } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { t } from '../i18n'
 import { projectName } from '../project-names'

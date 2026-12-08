@@ -1,7 +1,7 @@
 import * as SecureStore from 'expo-secure-store'
 import { File, Paths } from 'expo-file-system'
-import { base64Url, ConversationSort, MobileAccess, type ChatItem, type Conversation } from '@antumi/protocol'
-import { generateKeyPair, keyPairFromPrivate, type NoiseKeyPair } from '@antumi/protocol/mobile'
+import { base64Url, ConversationSort, MobileAccess, type ChatItem, type Conversation } from '@tutulab/protocol'
+import { generateKeyPair, keyPairFromPrivate, type NoiseKeyPair } from '@tutulab/protocol/mobile'
 import { z } from 'zod'
 
 // What the phone keeps. Its key and the computers it paired with go in the Keystore / Keychain,

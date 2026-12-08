@@ -11,8 +11,8 @@ describe('Git favorites', () => {
   let favorites: GitFavoriteStore
   let file: string
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-git-favorites-'))
-    file = path.join(dir, 'antumi.db')
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-git-favorites-'))
+    file = path.join(dir, 'tutulab.db')
     tasks = new TaskStore(file)
     favorites = new GitFavoriteStore(file)
   })

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
-import { AgentCall, AgentGroup, AgentProfile, AgentProfileFields, sortAgentGroups } from '@antumi/protocol'
+import { AgentCall, AgentGroup, AgentProfile, AgentProfileFields, sortAgentGroups } from '@tutulab/protocol'
 import { Rejection } from './rejection'
 
 export class AgentProfileStore {

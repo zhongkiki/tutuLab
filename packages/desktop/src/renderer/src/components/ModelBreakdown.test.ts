@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import type { DashboardModel } from '@antumi/protocol'
+import type { DashboardModel } from '@tutulab/protocol'
 import { ModelBreakdown, modelDetails } from './ModelBreakdown'
 
 const row = (fields: Partial<DashboardModel>): DashboardModel => ({

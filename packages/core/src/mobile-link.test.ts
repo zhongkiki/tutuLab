@@ -3,8 +3,8 @@ import { connect, createServer } from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { AgentCall, PROTOCOL_VERSION, RpcError, base64Url, coreUrl, decodePairingCode, rpcSchemas, type MobilePairingCode, type MobileStatus, type RpcMethod } from '@antumi/protocol'
-import { connectMobile, generateKeyPair, keyPairFromPrivate, MAX_FRAME_BYTES, MobileConnectError, type MobileConnection, type NoiseKeyPair } from '@antumi/protocol/mobile'
+import { AgentCall, PROTOCOL_VERSION, RpcError, base64Url, coreUrl, decodePairingCode, rpcSchemas, type MobilePairingCode, type MobileStatus, type RpcMethod } from '@tutulab/protocol'
+import { connectMobile, generateKeyPair, keyPairFromPrivate, MAX_FRAME_BYTES, MobileConnectError, type MobileConnection, type NoiseKeyPair } from '@tutulab/protocol/mobile'
 import { BridgeServer } from './bridge-server'
 import { Gateway, isPrivateAddress } from './gateway'
 import type { GatewayLauncher } from './mobile-service'
@@ -110,9 +110,9 @@ describe('the phone link', () => {
   const open: MobileConnection[] = []
 
   beforeEach(async () => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-mobile-'))
-    tasks = new TaskStore(path.join(dir, 'antumi.db'))
-    store = new MobileStore(path.join(dir, 'antumi.db'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-mobile-'))
+    tasks = new TaskStore(path.join(dir, 'tutulab.db'))
+    store = new MobileStore(path.join(dir, 'tutulab.db'))
     statuses = []
     calls = []
     const token = 'test-token'

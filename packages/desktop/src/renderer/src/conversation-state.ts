@@ -1,6 +1,6 @@
 import { t } from './i18n'
 import { reasonText } from './labels'
-import { conversationWaiting, type Conversation } from '@antumi/protocol'
+import { conversationWaiting, type Conversation } from '@tutulab/protocol'
 
 export type ConversationState = { label: string; running: boolean; failed: boolean; detail: string | null }
 

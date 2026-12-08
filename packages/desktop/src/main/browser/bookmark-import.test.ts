@@ -63,7 +63,7 @@ describe('bookmark sources', () => {
   let places: BookmarkPlaces
 
   beforeEach(() => {
-    home = mkdtempSync(path.join(os.tmpdir(), 'antumi-bookmark-import-'))
+    home = mkdtempSync(path.join(os.tmpdir(), 'tutulab-bookmark-import-'))
     places = { platform: 'darwin', home, env: {} }
   })
 

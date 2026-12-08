@@ -1,4 +1,4 @@
-import type { CoreEndpoint } from '@antumi/protocol'
+import type { CoreEndpoint } from '@tutulab/protocol'
 import type { BackendLinkEnds } from './backend-link'
 import type { LinuxBackendPlace } from './linux-backend'
 

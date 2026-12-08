@@ -1,5 +1,5 @@
 import type { Rectangle } from 'electron'
-import type { BrowserViewport } from '@antumi/protocol'
+import type { BrowserViewport } from '@tutulab/protocol'
 import { fitViewport } from './viewport'
 import type { ShortcutSettings } from '../../shared/keyboard-shortcuts'
 
@@ -138,7 +138,7 @@ export class WindowSlot {
   // The page's focus stays with the window that shows it. Shortcuts that drive the app go to the
   // main window, which still has the chat.
   sendToRenderer(channel: string, payload: unknown): void {
-    const target = channel === 'antumi:browser-focused' ? (this.host ?? this.main) : (this.main ?? this.host)
+    const target = channel === 'tutulab:browser-focused' ? (this.host ?? this.main) : (this.main ?? this.host)
     target?.webContents.send(channel, payload)
   }
 

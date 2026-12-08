@@ -7,7 +7,7 @@ import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
 import { z } from 'zod'
 import { afterEach, describe, expect, it } from 'vitest'
-import { cleanEnv } from '@antumi/protocol/node'
+import { cleanEnv } from '@tutulab/protocol/node'
 import { CHANNEL_TOOL_NAMES } from '../../channel-tools'
 import type { ChatStageOptions } from '../../chat-driver'
 import type { AgentLaunch, AgentStage } from '../agent-adapter'
@@ -15,8 +15,8 @@ import { adapterOf } from '../index'
 import { PiRpc } from './pi-rpc'
 
 // Real Pi and project tools, with a scripted local model. Uses no real account or paid API.
-// ANTUMI_LIVE_PI_LOCKDOWN=1 pnpm exec vitest run packages/core/src/agents/pi/pi-lockdown-live.test.ts
-const live = process.env.ANTUMI_LIVE_PI_LOCKDOWN === '1'
+// TUTULAB_LIVE_PI_LOCKDOWN=1 pnpm exec vitest run packages/core/src/agents/pi/pi-lockdown-live.test.ts
+const live = process.env.TUTULAB_LIVE_PI_LOCKDOWN === '1'
 const pi = adapterOf('pi')
 const Request = z.looseObject({ tools: z.array(z.object({ function: z.object({ name: z.string() }) })), messages: z.array(z.unknown()) })
 
@@ -37,7 +37,7 @@ describe.skipIf(!live)('Pi channel isolation with the real CLI', () => {
   })
 
   it('keeps only project tools, refuses native calls and escapes, and resumes with image input', async () => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-pi-live-'))
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-pi-live-'))
     const repo = path.join(root, 'project'), workspace = path.join(root, 'workspace')
     mkdirSync(repo); mkdirSync(workspace)
     execFileSync('git', ['init', '-q', repo])
@@ -68,8 +68,8 @@ describe.skipIf(!live)('Pi channel isolation with the real CLI', () => {
     const calls = [
       { name: 'bash', arguments: JSON.stringify({ command: `cat ${path.join(root, 'AGENTS.md')}` }) },
       { name: 'read', arguments: JSON.stringify({ path: path.join(root, 'AGENTS.md') }) },
-      { name: 'mcp__antumi__project_read', arguments: JSON.stringify({ path: 'project/answer.ts' }) },
-      { name: 'mcp__antumi__project_read', arguments: JSON.stringify({ path: '/etc/passwd' }) }
+      { name: 'mcp__tutulab__project_read', arguments: JSON.stringify({ path: 'project/answer.ts' }) },
+      { name: 'mcp__tutulab__project_read', arguments: JSON.stringify({ path: '/etc/passwd' }) }
     ]
     const requests: z.infer<typeof Request>[] = []
     const server = createServer(async (req, res) => {
@@ -97,13 +97,13 @@ describe.skipIf(!live)('Pi channel isolation with the real CLI', () => {
       provider: { providerId: 'local', endpoint: { wire: 'openai-chat', baseUrl: `http://127.0.0.1:${address.port}/v1`, anthropic: null },
         models: [{ id: 'channel-test', label: 'Channel', contextWindow: 128000, maxOutput: 1024, efforts: [], images: true }], defaultModel: 'channel-test', smallModel: 'channel-test', headers: {}, apiKey: 'local-test' }
     }
-    async function ask(stageId: string, resume: string | null, text = '/antumi-mode bypass') {
+    async function ask(stageId: string, resume: string | null, text = '/tutulab-mode bypass') {
       const stage: AgentStage = { sessionsRoot: path.join(root, 'sessions'), conversationId: 'channel', stageId, planOnly: true }
       const mcp = pi.launch!.mcp({ command: process.execPath, args: ['--import', loader, mcpScript] }, stage)
       const request = { ...launch, mcp, resume: Boolean(resume), providerSessionId: resume }
       const command = pi.command(request)
       const prepared = await pi.launch!.prepare(stage, mcp, request)
-      const options: ChatStageOptions = { cwd: workspace, extraDirs: [], resume, lockdown: true, preferred: { model: 'antumi-local/channel-test' } }
+      const options: ChatStageOptions = { cwd: workspace, extraDirs: [], resume, lockdown: true, preferred: { model: 'tutulab-local/channel-test' } }
       const driver = new PiRpc(stageId, options)
       const child = spawn(prepared.command ?? command.command, [...command.args, ...prepared.args ?? []], { cwd: workspace, env: { ...cleanEnv(process.env), ...command.env, ...prepared.env }, stdio: 'pipe' })
       children.push(child)
@@ -152,7 +152,7 @@ describe.skipIf(!live)('Pi channel isolation with the real CLI', () => {
     expect(snapshot.includes('export const answer = 42')).toBe(true)
     expect(snapshot.includes('路径要写成「项目名/相对路径」')).toBe(true)
     expect(snapshot.includes('image_url')).toBe(true)
-    expect(requests[0]!.tools.map((tool) => tool.function.name).sort()).toEqual(CHANNEL_TOOL_NAMES.map((tool) => `mcp__antumi__${tool}`).sort())
+    expect(requests[0]!.tools.map((tool) => tool.function.name).sort()).toEqual(CHANNEL_TOOL_NAMES.map((tool) => `mcp__tutulab__${tool}`).sort())
     const outputs = requests.flatMap((request) => request.messages).flatMap((message) => {
       const parsed = z.object({ role: z.literal('tool'), content: z.string() }).safeParse(message)
       return parsed.success ? [parsed.data.content] : []

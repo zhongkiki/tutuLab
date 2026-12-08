@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n'
 import { coverage, dollars, headlineDollars } from '../model-cost-format'
-import type { DashboardDay, DashboardStats, UsageHistory } from '@antumi/protocol'
+import type { DashboardDay, DashboardStats, UsageHistory } from '@tutulab/protocol'
 import { acceptance, change, dayTokens, rateChange, type Change } from '../dashboard-model'
 import { compact, durationText, finePercent, percent } from '../stat-format'
 import { cacheHit, usageTokens } from '../usage-report'
@@ -41,7 +41,7 @@ function KpiCard({ kpi, range }: { kpi: Kpi; range: number }) {
   )
 }
 
-// The headline numbers of the range: what the agents spent from their own logs, then Antumi's own work
+// The headline numbers of the range: what the agents spent from their own logs, then tutuLab's own work
 // against the range before it.
 export function DashboardKpis({ stats, days, range, usage, usageSupported = usage !== null }: { stats: DashboardStats; days: readonly DashboardDay[]; range: number; usage: UsageHistory | null; usageSupported?: boolean }) {
   const { current, previous } = stats

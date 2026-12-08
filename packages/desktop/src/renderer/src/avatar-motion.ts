@@ -1,4 +1,4 @@
-import type { AgentCall } from '@antumi/protocol'
+import type { AgentCall } from '@tutulab/protocol'
 import type { PinnedAgentState } from './pinned-agent-status'
 
 // How a large agent face moves (data-avatar-motion, keyframes in styles.css): swaying at work,

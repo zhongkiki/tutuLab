@@ -14,7 +14,7 @@ import { dshTranscripts } from './agents/dsh/dsh-transcripts'
 import { opencodeTranscripts } from './agents/opencode/opencode-transcripts'
 import { workbuddyTranscripts } from './agents/workbuddy/workbuddy-transcripts'
 import { agentCallsNote, startNote, teamCallsNote } from './agent-prompt'
-import { MEMORY_NOTE_TOOL } from '@antumi/protocol'
+import { MEMORY_NOTE_TOOL } from '@tutulab/protocol'
 import { PLAN_NOTE } from './plan-replies'
 import { cursorCliTranscripts } from './agents/cursor/cursor-cli-transcripts'
 import { cursorDesktopTranscripts, cursorDesktopUserDir } from './agents/cursor/cursor-desktop-transcripts'
@@ -38,7 +38,7 @@ function pb(...fields: Array<[number, string | number | Uint8Array]>): Buffer {
     return Buffer.concat([Buffer.from([...vi(field * 8 + 2), ...vi(bytes.length)]), bytes])
   })()))
 }
-beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'antumi-external-')); cwd = path.join(root, 'project'); mkdirSync(cwd); const dir = path.join(root, 'attachments'); mkdirSync(dir); attachments = new AttachmentStore(dir) })
+beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-external-')); cwd = path.join(root, 'project'); mkdirSync(cwd); const dir = path.join(root, 'attachments'); mkdirSync(dir); attachments = new AttachmentStore(dir) })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 describe('external transcript sources', () => {
@@ -192,8 +192,8 @@ describe('external transcript sources', () => {
     expect(read.messages.filter((message) => message.role === 'user').map((message) => message.text)).toEqual(['hello', '测试导入对话'])
     expect(JSON.stringify(read)).not.toContain('system-reminder')
     expect(JSON.stringify(read)).not.toContain('user_query')
-    // A session Antumi continued has Antumi's own start note ahead of the first message it sent (ACP has no system prompt): the note
-    // is Antumi's, not the user's, and only the words after it are theirs.
+    // A session tutuLab continued has tutuLab's own start note ahead of the first message it sent (ACP has no system prompt): the note
+    // is tutuLab's, not the user's, and only the words after it are theirs.
     const continued = 'feedf00d-0000-4000-8000-000000000004'
     const note = startNote({ instructions: `${agentCallsNote((name) => name, MEMORY_NOTE_TOOL)}\n\n${teamCallsNote((name) => name)}`, todos: true })!
     jsonl(path.join(china, 'projects', 'project', `${continued}.jsonl`), [
@@ -202,8 +202,8 @@ describe('external transcript sources', () => {
       // A message of the user's that only mentions the same words is theirs, whole.
       { type: 'message', role: 'user', id: 'n3', timestamp: 6_003, sessionId: continued, cwd, content: [{ type: 'input_text', text: '<user_query>回复里列出要用户之后去做的事时怎么办？</user_query>' }] }
     ])
-    const fromAntumi = await source.read((await source.scan()).find((summary) => summary.sessionId === continued)!.file, attachments)
-    expect(fromAntumi.messages.filter((message) => message.role === 'user').map((message) => message.text)).toEqual(['你在什么agent里面工作', '回复里列出要用户之后去做的事时怎么办？'])
+    const fromtutuLab = await source.read((await source.scan()).find((summary) => summary.sessionId === continued)!.file, attachments)
+    expect(fromtutuLab.messages.filter((message) => message.role === 'user').map((message) => message.text)).toEqual(['你在什么agent里面工作', '回复里列出要用户之后去做的事时怎么办？'])
     // A plan-mode note likewise.
     const planned = 'feedf00d-0000-4000-8000-000000000005'
     jsonl(path.join(china, 'projects', 'project', `${planned}.jsonl`), [

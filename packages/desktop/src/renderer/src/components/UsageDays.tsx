@@ -1,4 +1,4 @@
-import type { UsageHistory } from '@antumi/protocol'
+import type { UsageHistory } from '@tutulab/protocol'
 import { t } from '../i18n'
 import { dayLabel, labelledDay, shortDay } from '../dashboard-model'
 import { dollars, tickDollars } from '../model-cost-format'

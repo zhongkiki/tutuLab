@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { AgentProfile, AutoInvestigationConfig, Conversation, NO_WRITEBACK_OPTIONS, type SourceDelivery, type SourceIssue, type SourceOutcome, type SourceReport, type SourceTaskProposal, type SourceTransitions, type SourceWrite, type WritebackOptions } from '@antumi/protocol'
+import { AgentProfile, AutoInvestigationConfig, Conversation, NO_WRITEBACK_OPTIONS, type SourceDelivery, type SourceIssue, type SourceOutcome, type SourceReport, type SourceTaskProposal, type SourceTransitions, type SourceWrite, type WritebackOptions } from '@tutulab/protocol'
 import { TaskStore } from './task-store'
 import { ConversationStore } from './conversation-store'
 import { SourceInvestigationStore, type InvestigationRun } from './source-investigation-store'
@@ -158,7 +158,7 @@ describe('automatic source investigations', () => {
     return tasks.create('Bug D-2', { source }, { id: 'reserved-task', investigationId: id, investigationOnly: true, write() {} })
   }
   beforeEach(() => {
-    dir = mkdtempSync(path.join(os.tmpdir(), 'antumi-auto-investigation-'))
+    dir = mkdtempSync(path.join(os.tmpdir(), 'tutulab-auto-investigation-'))
     tasks = new TaskStore(path.join(dir, 'core.db'))
     store = new SourceInvestigationStore(path.join(dir, 'core.db'))
     clock = new Date(2026, 10, 11, 12).getTime()

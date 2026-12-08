@@ -1,5 +1,5 @@
 /* Shared companion UI overlays (status badge, Session HUD, permission bubble, context menu, event toast).
-   All colors read Antumi semantic tokens from styles.css so light/dark themes and palettes apply automatically. */
+   All colors read tutuLab semantic tokens from styles.css so light/dark themes and palettes apply automatically. */
 
 .pet-status-badge {
   position: absolute;

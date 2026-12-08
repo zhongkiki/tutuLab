@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
 import { z } from 'zod'
-import { CONTEXT_COMPACTED, RESERVED_MCP_SERVER_NAME, type ApprovalChoice, type ChatDecision, type ChatImage, type ChatModel, type ChatModelRequest, type ChatOption, type ChatTodo, type ChatTurnActivity, type ChatTurnState } from '@antumi/protocol'
-import { antumiReadTools } from '../../agent-command'
+import { CONTEXT_COMPACTED, RESERVED_MCP_SERVER_NAME, type ApprovalChoice, type ChatDecision, type ChatImage, type ChatModel, type ChatModelRequest, type ChatOption, type ChatTodo, type ChatTurnActivity, type ChatTurnState } from '@tutulab/protocol'
+import { tutulabReadTools } from '../../agent-command'
 import { offeredCommand } from '../../agent-commands'
 import { startNote } from '../../agent-prompt'
-import { AntumiRequests } from '../../antumi-requests'
+import { TutuLabRequests } from '../../tutulab-requests'
 import { claudeGrants } from '../../approval-choices'
 import { messageText, NO_FILES_TO_REWIND, type ChatAnswer, type ChatDriver, type ChatImageFile, type ChatOutgoing, type ChatRecord, type ChatStageOptions, type StageMessage } from '../../chat-driver'
 import { ChatItems, clip } from '../../chat-items'
@@ -15,13 +15,13 @@ import { referencePathIn } from '../../reference-paths'
 import { Rejection } from '../../rejection'
 import { createRequestDraft, finalizeRequestDraft, recordVisibleText, visibleOutputTokens, type RequestDraft } from '../../turn-requests'
 import { describeClaudeTool, inputDiffs, inputText } from '../claude/claude-stream'
-import { antumiMode, isZCodeMode, ZCODE_MODES, type ZCodePermissionMode } from './zcode-modes'
+import { tutulabMode, isZCodeMode, ZCODE_MODES, type ZCodePermissionMode } from './zcode-modes'
 import { CommandAck, DeltaOp, Frame, PermissionRequest, ResumedSession, Row, RowChange, RowDelta, SessionState, Snapshot, StateUpdated, StorageState, SubagentRow, TextRow, ToolRow, TopicFrame, TurnHeaderRow, UserInputRequest, UserInputRow, WireFrame, type SessionConfig, type SessionSettings } from './zcode-schema'
 import { WireAssembler } from './zcode-wire'
 
-// Antumi's id among ZCode's clients, and the connection its subscriptions belong to.
-const CLIENT_ID = 'antumi'
-const CONNECTION_ID = 'antumi'
+// tutuLab's id among ZCode's clients, and the connection its subscriptions belong to.
+const CLIENT_ID = 'tutulab'
+const CONNECTION_ID = 'tutulab'
 const ID = {
   create: 'zcode-create',
   resume: 'zcode-resume',
@@ -33,7 +33,7 @@ const HIDDEN_TOOLS: ReadonlySet<string> = new Set(['AskUserQuestion', 'ExitPlanM
 const PLAN_SAVED = '计划已保存到任务里，等它依赖的任务完成后再执行。现在不要实现，也不要再修改计划，回复一句确认即可。'
 const REVISE_PLAN = '继续规划：请完善这个计划后再给我。'
 const DECLINED = '用户拒绝了这次调用。'
-const READ_ONLY_DENIAL = '此阶段只读，Antumi 已拒绝这次修改'
+const READ_ONLY_DENIAL = '此阶段只读，tutuLab 已拒绝这次修改'
 // The tools that change files: what a read-only stage refuses without asking. Commands still ask,
 // as ZCode decides which are risky.
 const EDIT_TOOLS: ReadonlySet<string> = new Set(['Write', 'Edit', 'MultiEdit', 'NotebookEdit'])
@@ -79,7 +79,7 @@ const RowTarget = z.object({ rowId: z.number(), entityId: z.string() })
 export class ZCodeAppServer implements ChatDriver {
   readonly items: ChatItems
   private readonly state: StageState
-  private readonly antumi: AntumiRequests
+  private readonly tutulab: TutuLabRequests
   private readonly queue = new ChatQueue()
   private readonly assembler = new WireAssembler()
   // Our requests by id, until answered: the method, and for a command its type.
@@ -141,7 +141,7 @@ export class ZCodeAppServer implements ChatDriver {
   constructor(stageId: string, private readonly options: ChatStageOptions, private readonly catalogOnly = false) {
     this.items = new ChatItems(stageId)
     this.state = new StageState(this.items)
-    this.antumi = new AntumiRequests(this.items)
+    this.tutulab = new TutuLabRequests(this.items)
     this.sessionId = options.resume
     this.persisted = Boolean(options.resume)
     this.readOnlyChosen = Boolean(options.readOnly) || options.preferred?.permissionMode === 'readOnly'
@@ -171,8 +171,8 @@ export class ZCodeAppServer implements ChatDriver {
           const req = this.ensureTurnRequest()
           if (req) req.hadToolCall = true
         }
-        this.antumi.apply(entry)
-        if (entry.dir === 'answer' && this.turn && !this.antumi.pending && this.pending.size === 0 && this.turn.activeTools.size === 0) {
+        this.tutulab.apply(entry)
+        if (entry.dir === 'answer' && this.turn && !this.tutulab.pending && this.pending.size === 0 && this.turn.activeTools.size === 0) {
           this.closeTurnRequest()
         }
         break
@@ -211,7 +211,7 @@ export class ZCodeAppServer implements ChatDriver {
   failure(): string | null { return this.startError ?? (this.exited && !this.snapshotRead ? 'ZCode 进程已退出' : null) }
   sessionLost(): boolean { return this.lost }
   activeTurnRef(): string | null { return this.turn?.ref ?? null }
-  activity(): ChatTurnActivity { return this.pending.size || this.antumi.pending ? 'awaiting' : this.turn || this.changing() ? 'running' : 'idle' }
+  activity(): ChatTurnActivity { return this.pending.size || this.tutulab.pending ? 'awaiting' : this.turn || this.changing() ? 'running' : 'idle' }
   providerSessionId(): string | null { return this.persisted ? this.sessionId : null }
   canSteer(): boolean { return Boolean(this.turn && this.turn.rowId !== null && !this.stopping) }
   queuedToSend() { return this.ready() && !this.turn && !this.changing() ? this.queue.next() : null }
@@ -461,7 +461,7 @@ export class ZCodeAppServer implements ChatDriver {
     const config = this.session.config ?? {}
     const mode = this.startMode()
     const resumed = Boolean(this.options.resume)
-    if (resumed && !this.initialTried.has('mode') && antumiMode(config, this.readOnlyChosen) !== mode) return { step: 'mode', frame: this.change('permissionMode', mode, 'zcode-initial-mode') }
+    if (resumed && !this.initialTried.has('mode') && tutulabMode(config, this.readOnlyChosen) !== mode) return { step: 'mode', frame: this.change('permissionMode', mode, 'zcode-initial-mode') }
     if (this.initialTried.has('model')) return null
     // One ZCode did not take is for settle() to refuse.
     const current = this.currentModelId()
@@ -513,7 +513,7 @@ export class ZCodeAppServer implements ChatDriver {
     this.initialSettled = true
     if (this.catalogOnly) return
     const config = this.session.config ?? {}
-    const mode = antumiMode(config, this.readOnlyChosen)
+    const mode = tutulabMode(config, this.readOnlyChosen)
     if (mode !== this.startMode()) {
       this.startError = `ZCode 没能切到所选的权限模式（现在是 ${mode ?? config.mode ?? '未知'}）`
       return
@@ -548,7 +548,7 @@ export class ZCodeAppServer implements ChatDriver {
     this.requests.set(id, { method: frame.method, command: command.type })
     if (command.type === 'stop') { this.stopping = true; return }
     if (command.type === 'switchCollaborationMode' && [...this.pending.values()].some((pending) => pending.kind === 'plan')) {
-      this.planMode = antumiMode({ mode: str(record(command.payload).mode) ?? undefined }, false)
+      this.planMode = tutulabMode({ mode: str(record(command.payload).mode) ?? undefined }, false)
     }
     if (command.type === 'editUserQuery') this.edits.set(id, 'pending')
     if (command.type !== 'sendText' && command.type !== 'editUserQuery') return
@@ -615,7 +615,7 @@ export class ZCodeAppServer implements ChatDriver {
   }
 
   private finishPending(): void {
-    if (this.turn && this.pending.size === 0 && !this.antumi.pending && this.turn.activeTools.size === 0) {
+    if (this.turn && this.pending.size === 0 && !this.tutulab.pending && this.turn.activeTools.size === 0) {
       this.closeTurnRequest()
     }
   }
@@ -646,7 +646,7 @@ export class ZCodeAppServer implements ChatDriver {
       const approved = answer?.action === 'accept' && answer.content?.answer === 'approve'
       const cancelled = answer?.action === 'cancel'
       // Carried out in the mode switched to with it, else the one the session already had.
-      const mode = approved ? this.planMode ?? antumiMode({ mode: this.session.config?.mode }, this.readOnlyChosen) : null
+      const mode = approved ? this.planMode ?? tutulabMode({ mode: this.session.config?.mode }, this.readOnlyChosen) : null
       this.planMode = null
       this.items.put({ ...item, resolution: approved ? (mode && mode !== 'ask' ? 'allowedForSession' : 'allowed') : cancelled ? 'cancelled' : 'denied', ...(mode ? { mode } : {}) }, at)
       this.finishPending()
@@ -768,8 +768,8 @@ export class ZCodeAppServer implements ChatDriver {
         this.owed.set(id, { id: rawId, result: { additionalDirectories: this.directories(), nativeSearchEnhancementsEnabled: false, toolSearchMode: 'off', memoryEnabled: this.options.nativeMemory !== 'off', askUserQuestionAutoResolutionEnabled: false } })
         return
       default:
-        // Its desktop's own services (account headers, the browser it drives): not Antumi's to give.
-        this.owed.set(id, { id: rawId, error: { code: -32601, message: `Antumi does not handle ${method}` } })
+        // Its desktop's own services (account headers, the browser it drives): not tutuLab's to give.
+        this.owed.set(id, { id: rawId, error: { code: -32601, message: `tutuLab does not handle ${method}` } })
     }
   }
 
@@ -782,8 +782,8 @@ export class ZCodeAppServer implements ChatDriver {
     const toolItemId = `tool:${request.toolCallId}`
     const itemId = `a:${request.requestId}`
     const allow = request.options.find((option) => option.kind === 'allow_once')
-    // Antumi's own tools that ask nothing of the user go through as they would for any agent.
-    const readTool = request.toolName.startsWith(`mcp__${RESERVED_MCP_SERVER_NAME}__`) && antumiReadTools(this.options.todos !== false).includes(request.toolName.slice(`mcp__${RESERVED_MCP_SERVER_NAME}__`.length))
+    // tutuLab's own tools that ask nothing of the user go through as they would for any agent.
+    const readTool = request.toolName.startsWith(`mcp__${RESERVED_MCP_SERVER_NAME}__`) && tutulabReadTools(this.options.todos !== false).includes(request.toolName.slice(`mcp__${RESERVED_MCP_SERVER_NAME}__`.length))
     const isEdit = EDIT_TOOLS.has(request.toolName)
     const fenced = isEdit
       ? referencePathIn(
@@ -796,7 +796,7 @@ export class ZCodeAppServer implements ChatDriver {
     const title = describeClaudeTool(request.toolName, input) || request.toolName
     if (readTool && allow?.response) { this.owed.set(String(rawId), { id: rawId, result: allow.response }); return }
     if (fenced || readOnly) {
-      const reason = fenced ? `参考项目只读，Antumi 已拒绝修改 ${fenced}` : READ_ONLY_DENIAL
+      const reason = fenced ? `参考项目只读，tutuLab 已拒绝修改 ${fenced}` : READ_ONLY_DENIAL
       this.items.put({ id: itemId, kind: 'approval', requestId: request.requestId, tool: request.toolName, title, detail: reason, toolItemId, decisions: ['allow', 'deny'], resolution: 'denied' }, at)
       this.denied.add(toolItemId)
       this.owed.set(String(rawId), { id: rawId, result: refusal(reason) })
@@ -980,7 +980,7 @@ export class ZCodeAppServer implements ChatDriver {
           this.turn.activeTools.delete(subId)
           const req = this.ensureTurnRequest()
           if (req) req.hadToolCall = true
-          if (this.turn.activeTools.size === 0 && this.pending.size === 0 && !this.antumi.pending) {
+          if (this.turn.activeTools.size === 0 && this.pending.size === 0 && !this.tutulab.pending) {
             this.closeTurnRequest()
           }
         }
@@ -1079,7 +1079,7 @@ export class ZCodeAppServer implements ChatDriver {
         this.turn.activeTools.delete(row.toolCallId)
         const req = this.ensureTurnRequest()
         if (req) req.hadToolCall = true
-        if (this.turn.activeTools.size === 0 && this.pending.size === 0 && !this.antumi.pending) {
+        if (this.turn.activeTools.size === 0 && this.pending.size === 0 && !this.tutulab.pending) {
           this.closeTurnRequest()
         }
       }
@@ -1164,7 +1164,7 @@ export class ZCodeAppServer implements ChatDriver {
 
   private ended(stderr: string, at: number): void {
     this.exited = true
-    this.antumi.cancelAll(at)
+    this.tutulab.cancelAll(at)
     for (const [requestId, pending] of this.pending) {
       const item = this.items.get(pending.itemId)
       if (item?.kind === 'approval') this.items.put({ ...item, resolution: 'cancelled' }, at)
@@ -1221,7 +1221,7 @@ export class ZCodeAppServer implements ChatDriver {
     if (this.catalogOnly) return
     const config = this.session.config ?? {}
     this.state.set({
-      permissionMode: this.snapshotRead ? antumiMode(config, this.readOnlyChosen) : null,
+      permissionMode: this.snapshotRead ? tutulabMode(config, this.readOnlyChosen) : null,
       permissionModes: this.permissionModes(),
       model: this.currentModelId(),
       models: this.offered(),

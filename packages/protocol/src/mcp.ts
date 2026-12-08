@@ -1,15 +1,15 @@
 import { z } from 'zod'
 import { AgentKind } from './agent'
 
-// MCP servers the user keeps in Antumi and core hands to the agents they pick at each start, beside
-// Antumi's own. Nothing goes into an agent's own configuration. `antumi` is Antumi's own server's
-// name in every agent, which tool names are read by (antumiToolName), so no user server takes it.
-export const RESERVED_MCP_SERVER_NAME = 'antumi'
-// The second server of Antumi's an open chat platform conversation is given, beside its own: the
+// MCP servers the user keeps in tutuLab and core hands to the agents they pick at each start, beside
+// tutuLab's own. Nothing goes into an agent's own configuration. `tutulab` is tutuLab's own server's
+// name in every agent, which tool names are read by (tutulabToolName), so no user server takes it.
+export const RESERVED_MCP_SERVER_NAME = 'tutulab'
+// The second server of tutuLab's an open chat platform conversation is given, beside its own: the
 // platform's tools its connection gives. Outside McpServerName's pattern (it has a capital), so no
 // user server can be named so; reserving a name the pattern allows would make a saved list already
 // holding it unreadable.
-export const CHANNEL_MCP_SERVER_NAME = 'antumiChannel'
+export const CHANNEL_MCP_SERVER_NAME = 'tutulabChannel'
 export const McpServerName = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,31}$/).refine((name) => name !== RESERVED_MCP_SERVER_NAME)
 export type McpServerName = z.infer<typeof McpServerName>
 
@@ -67,8 +67,8 @@ export const McpProbe = z.object({
 })
 export type McpProbe = z.infer<typeof McpProbe>
 
-// A server one of the agents is set up with in its own configuration, as Antumi could take it in:
-// the name Antumi would give it, and, where it cannot, why not. Its secret values stay where they
+// A server one of the agents is set up with in its own configuration, as tutuLab could take it in:
+// the name tutuLab would give it, and, where it cannot, why not. Its secret values stay where they
 // are until it is imported, which core reads again.
 export const McpImportSource = AgentKind
 export const McpImportCandidate = z.object({

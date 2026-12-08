@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { WSClient, type SendMarkdownMsgBody } from '@wecom/aibot-node-sdk'
-import { ATTACHMENT_CHUNK_BYTES, MAX_CHANNEL_IMAGES, type ChannelState } from '@antumi/protocol'
+import { ATTACHMENT_CHUNK_BYTES, MAX_CHANNEL_IMAGES, type ChannelState } from '@tutulab/protocol'
 import { z } from 'zod'
 import { deliveryFailed as failure, type ChannelConnector, type ConnectorEmit, type Delivered } from './channel-connector'
 import type { ChannelDelivery, ChannelEventImage, GatewayChannel } from './channel-gateway-ipc'

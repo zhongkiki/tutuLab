@@ -6,14 +6,14 @@
 
 ## 做法：和 WSL 同一个形状，把 `wsl.exe` 换成 `ssh`
 
-core 和 daemon 在服务器上以那台机器的用户运行，桌面端是它们的客户端。git、PTY、Agent、Antumi 的 MCP 服务、登录状态、用量和历史会话都在服务器上，和在本机时一样。
+core 和 daemon 在服务器上以那台机器的用户运行，桌面端是它们的客户端。git、PTY、Agent、tutuLab 的 MCP 服务、登录状态、用量和历史会话都在服务器上，和在本机时一样。
 
 ```
 本机                                       服务器（Linux）
 ┌────────────────────┐   ssh（标准输入输出）  ┌──────────────────────────────┐
 │ desktop（界面）     │── RPC（WebSocket）──▶│ core ── daemon ── Agent / PTY │
 │ 内置浏览器的标签页   │◀─ 浏览器 host ───────│   └─ mcp.mjs（Agent 启动）     │
-└────────────────────┘                      │ ~/.antumi（任务、会话、设置）   │
+└────────────────────┘                      │ ~/.tutulab（任务、会话、设置）   │
                                             └──────────────────────────────┘
 ```
 
@@ -40,7 +40,7 @@ WSL 已经把这条路走通了（[WSL.md](WSL.md)）：后端包、安装、替
 - **保存服务器**：连接过的服务器可以勾选「保存这台服务器」，重启应用后仍会出现在「运行位置」的下拉栏里，直接切换。保存的目标连同是否接受共享存储一起记在应用的 `backend-servers.json` 里；保存不改变当前后端。
 - 第一版只支持**不用输入密码的登录**（密钥在 ssh-agent 里，或密钥没有口令）：用 `BatchMode=yes`，有提示就直接失败并说明。没见过的主机密钥也会失败，提示用户先在终端里 `ssh` 一次。在应用内输入密码（askpass）放到以后。
 - 每条命令都加 `-T`、`RemoteCommand=none`、`ClearAllForwardings=yes`：用户 config 里给交互登录配的远程命令和端口转发不能混进来。保活用 `ServerAliveInterval=15`。
-- 除 Windows 外用 `ControlMaster`：一次握手，后面每条命令复用，套接字放在 `~/.antumi/ssh/`。问 core 在哪这类小命令因此很便宜。
+- 除 Windows 外用 `ControlMaster`：一次握手，后面每条命令复用，套接字放在 `~/.tutulab/ssh/`。问 core 在哪这类小命令因此很便宜。
 - **远程命令一定经过对方的登录 shell**，这一点躲不开，而对方的 shell 可能是 bash、zsh 或 fish。所以 argv 先按 POSIX sh 的规矩转义，整段 base64 编码，再交给 `/bin/sh -c 'eval "$(echo … | base64 -d)"'`：对方 shell 看到的只有 base64 字符，任何 shell 都不会改动它。令牌和大块数据仍走标准输入，不进命令行。
 
 ## 安装和启动
@@ -48,7 +48,7 @@ WSL 已经把这条路走通了（[WSL.md](WSL.md)）：后端包、安装、替
 和 WSL 相同（`linux-backend.ts`），只有三处不同：
 
 1. **预检**多看两项：系统是 Linux（`uname -s`），架构是 x86_64 或 aarch64，分别用对应的后端包。
-2. **启动**：WSL 靠一直开着的 `wsl.exe` 保住发行版；SSH 断开后后端要继续跑，所以在服务器上用 `setsid nohup … &` 脱离这次会话，输出接到 `~/.antumi/logs/`。
+2. **启动**：WSL 靠一直开着的 `wsl.exe` 保住发行版；SSH 断开后后端要继续跑，所以在服务器上用 `setsid nohup … &` 脱离这次会话，输出接到 `~/.tutulab/logs/`。
 3. **logind**：主机设了 `KillUserProcesses=yes` 而用户没开 linger 时，SSH 一断 systemd 就会杀掉这个用户的所有进程，包括后端和正在跑的 Agent。预检发现这种情况就报出来，让用户执行 `loginctl enable-linger`。
 
 后端包和 WSL 用的是同一种，多打一个 arm64 的，并随所有桌面端安装包一起带上（`resources/linux-backend/`，每个约 3MB）。版本目录、替换旧 daemon 的规矩、清理旧版本目录都沿用 WSL 的。
@@ -58,7 +58,7 @@ WSL 已经把这条路走通了（[WSL.md](WSL.md)）：后端包、安装、替
 后端要 Node 24 以上（WSL.md 说了为什么）。服务器上有就用它；没有，或版本太旧，就装一份固定版本的官方 Node（`linux-backend/managed-node.ts`），WSL 也一样。官方 Node 24 的 Linux 包要 glibc 2.28 以上，CentOS 7 这类更老的系统得用它自己提供、能在上面跑的 Node 24；终端组件本身已按 glibc 2.17 编译，不受这条限制。做法照 VS Code 的远程服务器：
 
 - 版本和每个架构的 sha256 写在代码里（`MANAGED_NODE`，取自 nodejs.org 的 `SHASUMS256.txt`），跟着 Electron 里的 Node 升。用 `.tar.gz` 不用 `.tar.xz`：精简的系统未必有 xz。
-- 先让服务器自己下载：依次试 nodejs.org 和 npmmirror（国内访问 nodejs.org 常常很慢），curl 或 wget 都行，按 sha256 校验，所以镜像和原站一样可信。只解出 `bin/node`，放在 `~/.antumi/node/<版本>/`，权限 700。
+- 先让服务器自己下载：依次试 nodejs.org 和 npmmirror（国内访问 nodejs.org 常常很慢），curl 或 wget 都行，按 sha256 校验，所以镜像和原站一样可信。只解出 `bin/node`，放在 `~/.tutulab/node/<版本>/`，权限 700。
 - 服务器上不了网（或没有 curl、wget）时，由应用在本机下载、校验，存进应用目录的 `linux-node/`，再经标准输入送过去，脚本同样校验。
 - 清理旧版本目录时一并清掉别的 Node 版本，仍有进程从里面运行的留着。
 - 两边都没拿到时报「没能装好 Node 24」并给出原因，同时仍给出自己装 Node 的命令。
@@ -73,7 +73,7 @@ core 只认服务器上的路径，本机的文件对它没有意义。WSL 能�
 | --- | --- |
 | 选项目目录、选插件目录 | 在服务器上浏览目录，不开本机的对话框（`ServerFolderDialog`，经 core 已有的 `files.list` / `files.resolve`，`roots` 给 `/`：不用新 RPC，旧 core 也能用） |
 | 文件预览 | 主进程经 ssh 读（`ssh/ssh-files.ts`：`realpath`、`stat` 限 32MB、`cat`），和 WSL 经 `\\wsl.localhost` 读同一个位置；不改协议 |
-| 拖进输入框的本地文件、文件夹 | 主进程经 ssh 放到服务器的 `~/.antumi/drops/<id>/` 下（文件原样，文件夹打成 tar），插入服务器上的路径；单次最多 100MB。和 orca 的做法相同 |
+| 拖进输入框的本地文件、文件夹 | 主进程经 ssh 放到服务器的 `~/.tutulab/drops/<id>/` 下（文件原样，文件夹打成 tar），插入服务器上的路径；单次最多 100MB。和 orca 的做法相同 |
 | 用默认应用打开 | 下载到本机临时目录再打开，和 VS Code 远程窗口一样；最多 100MB，文件夹不行 |
 | 用…打开 | 只列 VS Code、Cursor、Zed，打开它们自己的远程链接（`vscode://vscode-remote/ssh-remote+<host>/…`、`zed://ssh/<host>/…`），参照 t3code |
 | 在访达中显示 | 不显示 |
@@ -84,9 +84,9 @@ core 只认服务器上的路径，本机的文件对它没有意义。WSL 能�
 
 - **本机**：`linux-backend/socks-entry.ts` 在 `127.0.0.1` 上收 SOCKS5（只有 CONNECT、不认证，Chromium 只用这些），握手完把连接交给转发通道，打开一条 `connect:<端口>:<主机>` 的流。端口在转发程序重启之间不变。
 - **服务器**：转发程序带上 `connect: true` 后，替这种流去连那个主机和端口；服务器上不多开任何监听端口。
-- **浏览器**：标签页的 session（`persist:antumi-browser`）设上这个代理，加 `<-loopback>`，否则 Chromium 对 localhost 不走代理。Chromium 的 socks5 把主机名原样交出，所以 `localhost` 和内网域名由服务器解析。插件页面的 session 不动，仍从本机上网，那里是用户自己登录的社区网站。
+- **浏览器**：标签页的 session（`persist:tutulab-browser`）设上这个代理，加 `<-loopback>`，否则 Chromium 对 localhost 不走代理。Chromium 的 socks5 把主机名原样交出，所以 `localhost` 和内网域名由服务器解析。插件页面的 session 不动，仍从本机上网，那里是用户自己登录的社区网站。
 - 连接按两个地址族都试（`localhost` 可能先解析成 `::1`，开发服务器却只监听 `127.0.0.1`）。Node 在这种回退时会丢掉连上之前的 `end()`，所以连上之前收到的数据和结束先存着，连上再交出去。
-- **下载**：文件仍先存到本机的下载目录，下完后放到服务器的 `~/.antumi/downloads/<id>/` 下，交给 core 的记录写服务器上的路径，Agent 照常去读；放到服务器上之后才算下载完成，放不上就算中断。「打开」「在访达中显示」用本机那份。
+- **下载**：文件仍先存到本机的下载目录，下完后放到服务器的 `~/.tutulab/downloads/<id>/` 下，交给 core 的记录写服务器上的路径，Agent 照常去读；放到服务器上之后才算下载完成，放不上就算中断。「打开」「在访达中显示」用本机那份。
 - 本机的这个 SOCKS 入口和 `ssh -D` 一样，本机别的程序也能用它经服务器上网；Chromium 的 SOCKS5 不支持认证，无从加锁。
 
 ## 断线
@@ -100,7 +100,7 @@ core 只认服务器上的路径，本机的文件对它没有意义。WSL 能�
 
 这是常见用法：公司和家里的电脑都把后端位置设成同一台服务器，看到的是同一份任务、会话和 Agent。core 本来就接受多个客户端（手机也是这样连的），要处理的是两处只能有一个的东西：
 
-- **内置浏览器**：core 经服务器上的 `~/.antumi/browser/host.json` 找浏览器，一次只用一个。每个转发程序把自己的入口记在旁边的 `hosts/<pid>.json`，`host.json` 写最新连上的那个；它退出时，`host.json` 改写成剩下的里最新的、仍在运行的那个，没有了才删。core 盯着这个文件，换了就重连。所以 Agent 用的是最后连上的那台电脑的浏览器，那台关了就回到另一台。
+- **内置浏览器**：core 经服务器上的 `~/.tutulab/browser/host.json` 找浏览器，一次只用一个。每个转发程序把自己的入口记在旁边的 `hosts/<pid>.json`，`host.json` 写最新连上的那个；它退出时，`host.json` 改写成剩下的里最新的、仍在运行的那个，没有了才删。core 盯着这个文件，换了就重连。所以 Agent 用的是最后连上的那台电脑的浏览器，那台关了就回到另一台。
 - **后端版本**：见下面「版本」。
 
 ### 版本
@@ -130,22 +130,22 @@ core 只认服务器上的路径，本机的文件对它没有意义。WSL 能�
 1. 在 Linux 容器里编后端包：`bundle-backend.mjs --platform linux --linux-backend`，再 `pack-linux-backend.mjs`。Apple 芯片上的容器是 arm64，正好覆盖 arm64 的包。
 2. 起一个装了 `openssh-server` 和 Node 24 的容器，放进一把临时密钥的公钥，端口映射到 `127.0.0.1:2222`。
 3. 写一个临时的 ssh config（`HostName 127.0.0.1`、`Port 2222`、`IdentityFile` 指向临时密钥、`UserKnownHostsFile` 指向一个临时文件），不碰 `~/.ssh`。
-4. `ANTUMI_SSH_SMOKE=<别名> ANTUMI_SSH_SMOKE_BACKEND=<包所在目录> ANTUMI_SSH_SMOKE_CONFIG=<config> pnpm vitest run packages/desktop/src/main/ssh/ssh-smoke.test.ts`
+4. `TUTULAB_SSH_SMOKE=<别名> TUTULAB_SSH_SMOKE_BACKEND=<包所在目录> TUTULAB_SSH_SMOKE_CONFIG=<config> pnpm vitest run packages/desktop/src/main/ssh/ssh-smoke.test.ts`
 
-界面：从源码运行时，`ANTUMI_LINUX_BACKEND=<包所在目录>` 让开发版带上后端包，`ANTUMI_SSH_CONFIG=<config>` 代替 `~/.ssh/config`（打包的应用不认这两个）。再加 `--user-data-dir=<临时目录>`，在那里的 `backend.json` 写 `{"kind":"ssh","host":"<别名>"}`，免得改到装好的应用的选择。
+界面：从源码运行时，`TUTULAB_LINUX_BACKEND=<包所在目录>` 让开发版带上后端包，`TUTULAB_SSH_CONFIG=<config>` 代替 `~/.ssh/config`（打包的应用不认这两个）。再加 `--user-data-dir=<临时目录>`，在那里的 `backend.json` 写 `{"kind":"ssh","host":"<别名>"}`，免得改到装好的应用的选择。
 
 已验证（2026-11-23，macOS arm64 → Debian 12 arm64 容器，Node 24）：
 
-- 主机密钥没见过时报「还没有确认过主机密钥」；config 里给交互登录配的 `RemoteCommand` 和 `LocalForward` 不影响 Antumi 的连接。
+- 主机密钥没见过时报「还没有确认过主机密钥」；config 里给交互登录配的 `RemoteCommand` 和 `LocalForward` 不影响 tutuLab 的连接。
 - 后端包（3.4MB）装上、daemon 和 core 启动、经转发程序调 `system.hello` 和 `system.environment`，共约 2 秒。
 - core 和 daemon 各自是一个会话的首进程，父进程是 1；断开共享的连接后同一个 core 仍在，再走一遍启动找到的是它。
 - 共享连接上一条命令不到 1.5 秒。
 - 没有 Node 的服务器（Debian 12 slim，只有 curl）：自己从 nodejs.org 下载 Node v24.22.3，后端在它上面启动，冒烟测试全过，约 7 秒。连 curl、wget 都没有的：应用在本机下载 arm64 的包再送过去，同样全过。
 - 两台电脑共用服务器：版本更旧的应用连上时，用的是服务器上已有的那个更新的 core（pid 不变），它装的旧版本目录随后被清掉；两个应用先后连上、再先后退出，`host.json` 依次指向后连上的、先连上的，最后没有。
-- 开发版的界面连上服务器上的 core：环境里是服务器的路径，「运行位置」页显示「服务器 antumi-e2e」。
+- 开发版的界面连上服务器上的 core：环境里是服务器的路径，「运行位置」页显示「服务器 tutulab-e2e」。
 - 选目录对话框列出服务器的主目录，逐层进入后选中 `/home/dev/projects/demo`；起点不存在时回到主目录。
 - 内置浏览器打开 `http://localhost:3000` 得到的是服务器上只监听 `127.0.0.1:3000` 的页面（本机同一端口上另有一个应用）；`https://example.com` 照常打开，服务器上能看到去 443 的连接。在标签页里下载服务器上的一个 4KB 文件，下载记录写的是服务器上的路径，那份文件的 sha256 和原文件一致，目录是 700。
-- 服务器上的图片经 `antumi-preview://` 显示，不存在的文件得到 404；拖入的文件和文件夹出现在服务器的 `~/.antumi/drops/` 下（目录 700）；「用…打开」只剩 VS Code 和 Cursor；用默认应用打开服务器上的文件夹时说明不行；「在访达中显示」不出现。
+- 服务器上的图片经 `tutulab-preview://` 显示，不存在的文件得到 404；拖入的文件和文件夹出现在服务器的 `~/.tutulab/drops/` 下（目录 700）；「用…打开」只剩 VS Code 和 Cursor；用默认应用打开服务器上的文件夹时说明不行；「在访达中显示」不出现。
 
 ## 待验证
 
@@ -157,8 +157,8 @@ core 只认服务器上的路径，本机的文件对它没有意义。WSL 能�
 
 ## 已知的限制
 
-- SSH 后端只使用一台固定服务器上的 Antumi 数据目录。项目可以留在共享盘上，但数据库与运行状态需要放在同一台服务器的本地持久磁盘上。启动时识别到数据目录或数据库位于 NFS、Lustre 等共享文件系统会提示更换位置。共享 home 上可以让 `~/.antumi` 指向该服务器的本地目录，或者在该服务器的非交互 SSH 环境里设置绝对路径 `ANTUMI_HOME`。迁移已有数据前先停止使用旧目录的全部后端，备份完整目录，保留原有会话和工作树路径。数据必须留在共享 home 时，见下面「共享 home 与固定后端主机」。
-- **数据是两份**：本机和服务器的 `~/.antumi` 各有各的任务、会话和设置，切到哪边看到哪边。
+- SSH 后端只使用一台固定服务器上的 tutuLab 数据目录。项目可以留在共享盘上，但数据库与运行状态需要放在同一台服务器的本地持久磁盘上。启动时识别到数据目录或数据库位于 NFS、Lustre 等共享文件系统会提示更换位置。共享 home 上可以让 `~/.tutulab` 指向该服务器的本地目录，或者在该服务器的非交互 SSH 环境里设置绝对路径 `TUTULAB_HOME`。迁移已有数据前先停止使用旧目录的全部后端，备份完整目录，保留原有会话和工作树路径。数据必须留在共享 home 时，见下面「共享 home 与固定后端主机」。
+- **数据是两份**：本机和服务器的 `~/.tutulab` 各有各的任务、会话和设置，切到哪边看到哪边。
 - 一个界面一次只连一个后端。
 - 服务器只支持 Linux。
 
@@ -167,7 +167,7 @@ core 只认服务器上的路径，本机的文件对它没有意义。WSL 能�
 如果数据必须留在共享 home（例如 HPC 登录节点共享同一份 home），可以把 SSH 后端固定在一台服务器上，并在应用里允许共享数据目录。服务器别名可以用 `~/.ssh/config` 的 `ProxyJump` 经跳板机连到固定节点，这样桌面端不必落在同一台节点：
 
 ```sshconfig
-Host antumi-server
+Host tutulab-server
   HostName login01
   User <user>
   ProxyJump <gateway>
@@ -179,7 +179,7 @@ Host antumi-server
 也可以在服务器上接受，对连它的每台电脑都生效（0.22.5-beta.1 起支持，之后仍然认）：
 
 ```bash
-: > ~/.antumi/allow-shared-storage
+: > ~/.tutulab/allow-shared-storage
 ```
 
 只应有一台服务器运行后端；数据库仍在共享文件系统上，可靠性不如本地磁盘。接受前请确认只固定连接这一台服务器。

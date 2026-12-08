@@ -1,13 +1,13 @@
 import { stripAnsi } from '../../ansi-text'
-import type { ChatModelRequest, ModelTokens, WorkFailureReason } from '@antumi/protocol'
+import type { ChatModelRequest, ModelTokens, WorkFailureReason } from '@tutulab/protocol'
 import { createRequestDraft, finalizeRequestDraft, recordVisibleText, visibleOutputTokens, type RequestDraft } from '../../turn-requests'
 import { z } from 'zod'
-import { browserToolKind, ChatPermissionMode, CODEX_IMAGE_GENERATION, CODEX_IMAGE_VIEW, CONTEXT_COMPACTED, hasLeadingChatReference, takeImageMarkers, type ChatDecision, type ChatDiff, type ChatImage, type ChatItem, type ChatModel, type ChatOption, type ChatQuestion, type ChatReference, type ChatTodo, type ChatToolStatus, type ChatTurnActivity, type ChatTurnState } from '@antumi/protocol'
+import { browserToolKind, ChatPermissionMode, CODEX_IMAGE_GENERATION, CODEX_IMAGE_VIEW, CONTEXT_COMPACTED, hasLeadingChatReference, takeImageMarkers, type ChatDecision, type ChatDiff, type ChatImage, type ChatItem, type ChatModel, type ChatOption, type ChatQuestion, type ChatReference, type ChatTodo, type ChatToolStatus, type ChatTurnActivity, type ChatTurnState } from '@tutulab/protocol'
 import { choiceDecisions, codexAnswerAllows, codexChoiceOf, codexChoices, type CodexChoice } from '../../approval-choices'
 import { wrappedShellScript } from '../../command-rules'
 import { describeBrowserTool, showBrowserInput } from '../../browser-tools'
 import { keepImageBlocks, markKeptImages, stripImageBytes } from '../../image-frames'
-import { AntumiRequests } from '../../antumi-requests'
+import { TutuLabRequests } from '../../tutulab-requests'
 import { messageText, steerRefusedText, type ChatAnswer, type ChatDriver, type ChatImageFile, type ChatOutgoing, type ChatPreferences, type ChatRecord, type ChatStageOptions, type StageMessage } from '../../chat-driver'
 import { ChatItems, clip, type UsageLimitHit } from '../../chat-items'
 import { ChatQueue } from '../../chat-queue'
@@ -21,11 +21,11 @@ import { referencePathIn } from '../../reference-paths'
 
 // Codex's app-server protocol (`codex app-server`): JSON-RPC over stdio without the jsonrpc field,
 // as codex-cli 0.156.1 speaks it. `codex app-server generate-ts` prints the full schema; this reads
-// only the part Antumi uses, loosely, since the server is marked experimental.
+// only the part tutuLab uses, loosely, since the server is marked experimental.
 
 const MAX_PATCH = 50_000
-// How Antumi names itself to Codex, which keeps it as the originator of each thread it starts.
-export const CODEX_CLIENT_NAME = 'antumi'
+// How tutuLab names itself to Codex, which keeps it as the originator of each thread it starts.
+export const CODEX_CLIENT_NAME = 'tutulab'
 
 const Id = z.union([z.string(), z.number()])
 const Frame = z.looseObject({
@@ -183,7 +183,7 @@ const SkillEntry = z.looseObject({
   path: z.string(),
   enabled: z.boolean().optional()
 })
-// The requests that start a turn: a message, and the commands Antumi offers.
+// The requests that start a turn: a message, and the commands tutuLab offers.
 const TURN_METHODS: ReadonlySet<string> = new Set(['turn/start', 'thread/compact/start', 'review/start'])
 // The text of a turn/start or turn/steer's input, its text parts joined.
 function inputText(params: unknown): string {
@@ -262,7 +262,7 @@ const McpToolApproval = z.looseObject({
   })
 })
 const Decision = z.looseObject({ decision: z.unknown().optional(), answers: z.record(z.string(), z.unknown()).optional() })
-// userMcp: Antumi's mark, in the log, that the server was one of the user's it handed Codex.
+// userMcp: tutuLab's mark, in the log, that the server was one of the user's it handed Codex.
 const McpStartup = z.looseObject({ name: z.string(), status: z.string(), userMcp: z.boolean().optional() })
 const Answers = z.looseObject({ answers: z.array(z.string()).catch([]) })
 
@@ -282,7 +282,7 @@ type Pending = {
 
 type Sandbox = 'workspace-write' | 'read-only' | 'danger-full-access'
 
-// Antumi's permission modes as Codex's approval policy and sandbox. acceptEdits is what the Codex
+// tutuLab's permission modes as Codex's approval policy and sandbox. acceptEdits is what the Codex
 // TUI starts with: the sandbox lets it write the workspace, and it asks when it wants out. It may
 // also reach the network, as Claude Code in the same mode does: closed, every install or fetch
 // failed first and then asked to leave the sandbox anyway, and config.toml, where the TUI turns it
@@ -318,7 +318,7 @@ function sandboxName(type: string | undefined): Sandbox | null {
   }
 }
 
-// Antumi's name for a policy and sandbox, or Codex's own words for a pairing it has no name for.
+// tutuLab's name for a policy and sandbox, or Codex's own words for a pairing it has no name for.
 export function codexMode(approvalPolicy: unknown, sandbox: Sandbox | null): string | null {
   if (typeof approvalPolicy !== 'string' || !sandbox) return null
   const found = Object.entries(CODEX_MODES).find(([, mode]) => mode.approvalPolicy === approvalPolicy && mode.sandbox === sandbox)
@@ -484,8 +484,8 @@ const WRITER_CONFLICT_TEXT = '这条会话的 Codex 线程正被别处占用：C
 
 export class CodexAppServer implements ChatDriver {
   readonly items: ChatItems
-  private readonly antumi: AntumiRequests
-  // Antumi's own requests by id, to know what each response answers.
+  private readonly tutulab: TutuLabRequests
+  // tutuLab's own requests by id, to know what each response answers.
   private readonly requests = new Map<string, string>()
   private initSent = false
   private initialized = false
@@ -569,7 +569,7 @@ export class CodexAppServer implements ChatDriver {
 
   constructor(stageId: string, private readonly options: ChatStageOptions) {
     this.items = new ChatItems(stageId)
-    this.antumi = new AntumiRequests(this.items)
+    this.tutulab = new TutuLabRequests(this.items)
     this.state = new StageState(this.items)
     // A stage that only plans runs every turn in plan mode, whatever was remembered.
     this.chosen = { ...options.preferred, ...(options.lockdown ? { permissionMode: 'readOnly' } : options.planOnly ? { permissionMode: PLAN_MODE } : options.readOnly ? { permissionMode: 'readOnly' } : {}) }
@@ -614,13 +614,13 @@ export class CodexAppServer implements ChatDriver {
         break
       case 'ask':
         if (this.turn) this.contaminateRequestWithTool()
-        this.antumi.apply(record)
+        this.tutulab.apply(record)
         break
       case 'answer':
-        // A plan put aside (see waitingPlans); any other answer is to Antumi's own question.
+        // A plan put aside (see waitingPlans); any other answer is to tutuLab's own question.
         if (this.pending.get(record.requestId)?.kind === 'plan') this.resolve(record.requestId, record.resolution, null, record.at)
         else {
-          this.antumi.apply(record)
+          this.tutulab.apply(record)
           if (this.turn) this.settleRequestInteractions()
         }
         break
@@ -639,25 +639,25 @@ export class CodexAppServer implements ChatDriver {
   due(): unknown[] {
     if (this.exited) return []
     const frames: unknown[] = [
-      ...[...this.unanswered.values()].map((id) => ({ id, error: { code: -32601, message: 'Antumi does not handle this request' } })),
+      ...[...this.unanswered.values()].map((id) => ({ id, error: { code: -32601, message: 'tutuLab does not handle this request' } })),
       ...[...this.refused.values()].map((id) => ({ id, result: { decision: 'decline' } }))
     ]
     if (!this.initSent) {
       frames.push({
-        id: 'antumi-init',
+        id: 'tutulab-init',
         method: 'initialize',
-        params: { clientInfo: { name: CODEX_CLIENT_NAME, title: 'Antumi', version: '0.1.0' }, capabilities: { experimentalApi: true, requestAttestation: false } }
+        params: { clientInfo: { name: CODEX_CLIENT_NAME, title: 'tutuLab', version: '0.1.0' }, capabilities: { experimentalApi: true, requestAttestation: false } }
       })
       return frames
     }
     if (!this.initialized || this.startError) return frames
     if (!this.initializedSent) frames.push({ method: 'initialized' })
     if (!this.threadRequested) frames.push(this.openThread())
-    if (!this.modelsRequested) frames.push({ id: 'antumi-models', method: 'model/list', params: {} })
-    if (!this.configRequested) frames.push({ id: 'antumi-config', method: 'config/read', params: { cwd: this.options.cwd } })
-    if (!this.options.lockdown && !this.skillsRequested) frames.push({ id: 'antumi-skills', method: 'skills/list', params: { cwds: [this.options.cwd] } })
+    if (!this.modelsRequested) frames.push({ id: 'tutulab-models', method: 'model/list', params: {} })
+    if (!this.configRequested) frames.push({ id: 'tutulab-config', method: 'config/read', params: { cwd: this.options.cwd } })
+    if (!this.options.lockdown && !this.skillsRequested) frames.push({ id: 'tutulab-skills', method: 'skills/list', params: { cwds: [this.options.cwd] } })
     if (this.threadId && !this.listingTerminals && this.unlistedBackground().length > 0) {
-      frames.push({ id: `antumi-terminals-${this.terminalLists + 1}`, method: 'thread/backgroundTerminals/list', params: { threadId: this.threadId } })
+      frames.push({ id: `tutulab-terminals-${this.terminalLists + 1}`, method: 'thread/backgroundTerminals/list', params: { threadId: this.threadId } })
     }
     return frames
   }
@@ -690,7 +690,7 @@ export class CodexAppServer implements ChatDriver {
   // Between turns, a command left running in its session keeps the stage busy, so it is neither
   // stopped as idle nor out of sight.
   activity(): ChatTurnActivity {
-    if (this.antumi.pending > 0) return 'awaiting'
+    if (this.tutulab.pending > 0) return 'awaiting'
     if (!this.turn) return [...this.pending.values()].some((pending) => pending.kind === 'plan') ? 'awaiting' : this.backgroundCommands() > 0 ? 'running' : 'idle'
     return this.pending.size > 0 ? 'awaiting' : 'running'
   }
@@ -721,7 +721,7 @@ export class CodexAppServer implements ChatDriver {
     const command = this.options.lockdown || hasLeadingChatReference(text, references) ? null : codexCommand(text, this.skills ?? [])
     if (command && command.kind !== 'skill') {
       if (images.length > 0) throw new Rejection('chat-command-images', `/${command.kind} takes no images`)
-      const frame = commandRequest(command, `antumi-turn-${this.turns + 1}`, this.threadId)
+      const frame = commandRequest(command, `tutulab-turn-${this.turns + 1}`, this.threadId)
       return { wire: frame, logged: frame }
     }
     const frame = this.turnStart(this.threadId, text, this.chosen.permissionMode, images, references)
@@ -734,7 +734,7 @@ export class CodexAppServer implements ChatDriver {
     if (!this.threadId || !this.turn?.turnId) throw new Rejection('chat-starting', 'the turn has not started yet')
     if (!this.canSteer()) throw new Rejection('chat-no-steer', 'this turn takes no message into it')
     const input = this.turnInput(text, images, references)
-    const frame = { id: `antumi-steer-${this.steers + 1}`, method: 'turn/steer', params: { threadId: this.threadId, input, expectedTurnId: this.turn.turnId } }
+    const frame = { id: `tutulab-steer-${this.steers + 1}`, method: 'turn/steer', params: { threadId: this.threadId, input, expectedTurnId: this.turn.turnId } }
     return { wire: frame, logged: frame, answered: true }
   }
 
@@ -754,7 +754,7 @@ export class CodexAppServer implements ChatDriver {
   private turnStart(threadId: string, text: string, permissionMode: string | undefined, images: readonly ChatImageFile[] = [], references?: readonly ChatReference[]): unknown {
     const input = this.turnInput(text, images, references)
     return {
-      id: `antumi-turn-${this.turns + 1}`,
+      id: `tutulab-turn-${this.turns + 1}`,
       method: 'turn/start',
       params: { threadId, input, ...this.turnOptions(permissionMode) }
     }
@@ -841,7 +841,7 @@ export class CodexAppServer implements ChatDriver {
       id: pending.rawId,
       result: pending.kind === 'question' ? { answers: {} } : { decision: 'cancel' }
     }))
-    const request = { id: `antumi-interrupt-${this.interrupts + 1}`, method: 'turn/interrupt', params: { threadId: this.threadId, turnId: this.turn.turnId } }
+    const request = { id: `tutulab-interrupt-${this.interrupts + 1}`, method: 'turn/interrupt', params: { threadId: this.threadId, turnId: this.turn.turnId } }
     return [...cancels, request]
   }
 
@@ -851,7 +851,7 @@ export class CodexAppServer implements ChatDriver {
     if (!this.threadId || tool?.kind !== 'tool' || !tool.background || tool.status !== 'running' || !processId) {
       throw new Rejection('chat-not-stoppable', 'that work is not running in the background')
     }
-    return [{ id: `antumi-stop-${this.stops + 1}`, method: 'thread/backgroundTerminals/terminate', params: { threadId: this.threadId, processId } }]
+    return [{ id: `tutulab-stop-${this.stops + 1}`, method: 'thread/backgroundTerminals/terminate', params: { threadId: this.threadId, processId } }]
   }
 
   logged(frame: unknown): unknown | null {
@@ -891,8 +891,8 @@ export class CodexAppServer implements ChatDriver {
     return kept.includes(method) ? stripImageBytes(this.withKeptImages(withoutDrawnBytes(parsed.data))) : null
   }
 
-  // Codex reports every server it starts, its own config's too; only the user's that Antumi handed
-  // it are Antumi's to point out, which a stage rebuilt from its log knows by the mark.
+  // Codex reports every server it starts, its own config's too; only the user's that tutuLab handed
+  // it are tutuLab's to point out, which a stage rebuilt from its log knows by the mark.
   private unreachableUserMcp(startup: z.infer<typeof McpStartup>): boolean {
     return startup.status === 'failed' && (startup.userMcp === true || (this.options.userMcp ?? []).some((server) => server.name === startup.name))
   }
@@ -1056,10 +1056,10 @@ export class CodexAppServer implements ChatDriver {
     const { cwd, resume, fork } = this.options
     const { approvalPolicy, sandbox } = this.mode()
     const common = { cwd, approvalPolicy, sandbox, ...(this.chosen.model ? { model: this.chosen.model } : {}), ...(this.options.lockdown ? { baseInstructions: this.options.instructions, developerInstructions: '' } : {}) }
-    if (resume && fork) return { id: 'antumi-thread', method: 'thread/fork', params: { threadId: resume, lastTurnId: fork, ...common, excludeTurns: true } }
+    if (resume && fork) return { id: 'tutulab-thread', method: 'thread/fork', params: { threadId: resume, lastTurnId: fork, ...common, excludeTurns: true } }
     return resume
-      ? { id: 'antumi-thread', method: 'thread/resume', params: { threadId: resume, ...common, excludeTurns: true } }
-      : { id: 'antumi-thread', method: 'thread/start', params: { ...common, ...(this.options.lockdown ? { environments: [] } : {}) } }
+      ? { id: 'tutulab-thread', method: 'thread/resume', params: { threadId: resume, ...common, excludeTurns: true } }
+      : { id: 'tutulab-thread', method: 'thread/start', params: { ...common, ...(this.options.lockdown ? { environments: [] } : {}) } }
   }
 
   private answerBody(pending: Pending, answer: ChatAnswer): unknown {
@@ -1142,7 +1142,7 @@ export class CodexAppServer implements ChatDriver {
     }
   }
 
-  // A subagent's thread streams on the connection Antumi opened: its calls and replies are not this
+  // A subagent's thread streams on the connection tutuLab opened: its calls and replies are not this
   // chat's. Whether a request it made was resolved still is, as the request shows here.
   private childThread(method: string, params: unknown): string | null {
     if (!this.threadId || method === 'serverRequest/resolved') return null
@@ -1349,7 +1349,7 @@ export class CodexAppServer implements ChatDriver {
   }
 
   private hasPendingTurnInteraction(): boolean {
-    if (this.antumi.pending > 0) return true
+    if (this.tutulab.pending > 0) return true
     for (const pending of this.pending.values()) {
       if (pending.kind !== 'plan') return true
     }
@@ -1619,7 +1619,7 @@ export class CodexAppServer implements ChatDriver {
       // An edit of a reference project is refused here, whoever would have answered it.
       const fenced = referencePathIn(this.options.references ?? [], files, this.options.cwd)
       if (fenced) {
-        this.items.put({ id: `a:${requestId}`, kind: 'approval', requestId, tool: 'fileChange', title, detail: `参考项目只读，Antumi 已拒绝修改 ${fenced}`, toolItemId: request.itemId ? `t:${request.itemId}` : null, decisions: ['allow', 'deny'], resolution: 'denied' }, at)
+        this.items.put({ id: `a:${requestId}`, kind: 'approval', requestId, tool: 'fileChange', title, detail: `参考项目只读，tutuLab 已拒绝修改 ${fenced}`, toolItemId: request.itemId ? `t:${request.itemId}` : null, decisions: ['allow', 'deny'], resolution: 'denied' }, at)
         this.refused.set(requestId, rawId)
         if (inTurn) this.settleRequestInteractions()
         return
@@ -1652,7 +1652,7 @@ export class CodexAppServer implements ChatDriver {
   }
 
   // Once, this run (where Codex offers to remember it for the session), or no. Remembering it
-  // always is left out: Codex would keep that in its own config, outside what Antumi can show.
+  // always is left out: Codex would keep that in its own config, outside what tutuLab can show.
   private mcpToolApproval(requestId: string, rawId: string | number, request: z.infer<typeof McpToolApproval>, method: string, params: unknown, at: number): void {
     const call = this.mcpCalls.get(request.serverName)
     const tool = call?.tool ?? /"([^"]+)"/.exec(request.message)?.[1] ?? null
@@ -1918,7 +1918,7 @@ export class CodexAppServer implements ChatDriver {
     for (const [requestId, pending] of [...this.pending]) {
       if (pending.kind === 'plan') this.resolve(requestId, 'cancelled', null, at)
     }
-    this.antumi.cancelAll(at)
+    this.tutulab.cancelAll(at)
     this.exited = true
     const plain = stripAnsi(stderr)
     const tail = plain.trim().split('\n').slice(-20).join('\n')

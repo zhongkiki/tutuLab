@@ -6,7 +6,7 @@ import {
   withSendBack, withoutMessageNotes,
   type AgentProfile, type AnswerQuestionBlocker, type AskCallerBlocker, type CallerQuestionAnswerer, type ChatPermissionMode, type Conversation, type Task,
   type TaskCallFacts, type TaskCallOutcome, type TaskDispatchBlocker, type TaskMessageBlocker, type TaskProfileBlocker
-} from '@antumi/protocol'
+} from '@tutulab/protocol'
 import { adapterOf } from './agents'
 import { handedOutTaskNote } from './agent-prompt'
 import { requirePickedMode, type AgentProfileService } from './agent-profile-service'
@@ -323,7 +323,7 @@ export class TaskCallService {
     setImmediate(() => {
       this.scheduled = false
       if (this.closed) return
-      void this.serially(() => this.advance()).catch((error: unknown) => console.error('[antumi-core] advancing handed-out tasks failed', error))
+      void this.serially(() => this.advance()).catch((error: unknown) => console.error('[tutulab-core] advancing handed-out tasks failed', error))
     })
   }
   reconcile(): Promise<void> { return this.serially(() => this.advance()) }
@@ -336,7 +336,7 @@ export class TaskCallService {
       const task = tasks.get(call.taskId) ?? null
       const step = taskCallStep(call, this.facts(call, task))
       try { await this.take(call, task, step) } catch (error) {
-        console.error('[antumi-core] a handed-out task\'s step failed', call.id, error)
+        console.error('[tutulab-core] a handed-out task\'s step failed', call.id, error)
       }
     }
   }
@@ -457,7 +457,7 @@ export class TaskCallService {
   }
 
   // Another go, with what the user wrote in the task's chat after it was handed back: their own
-  // message (a ref of Antumi's, such as a step or an answer, has a kind before a colon).
+  // message (a ref of tutuLab's, such as a step or an answer, has a kind before a colon).
   private sentBackInChat(call: TaskCall, task: Task | null): Partial<TaskCall> {
     const items = task?.conversationId ? this.chats.chatPage(task.conversationId).items : []
     const handed = items.findIndex((item) => item.kind === 'turn' && `${item.stageId}/${item.id}` === call.handledTurn)
@@ -532,7 +532,7 @@ const MESSAGE_BLOCKED: Record<TaskMessageBlocker, string> = {
   cancelled: '任务已取消；要接着做请重新派一个',
   accepted: '任务已经验收；要再改请派新的任务',
   'not-started': '任务还没开始，开始后再补充',
-  asking: `任务在等你回答它的问题，先用 antumi_agent_reply 回答`
+  asking: `任务在等你回答它的问题，先用 tutulab_agent_reply 回答`
 }
 const ASK_BLOCKED: Record<AskCallerBlocker, string> = {
   'not-delegated': '这个任务不是会话派出的，没有可以提问的主会话',

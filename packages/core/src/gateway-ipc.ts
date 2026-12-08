@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { MobileAccess, MobileHello } from '@antumi/protocol'
+import { MobileAccess, MobileHello } from '@tutulab/protocol'
 import { OFFLINE_BATCH_MAX } from './bridge-protocol'
 
 // What core and its gateway child say to each other over the IPC channel (gateway-main.ts). The

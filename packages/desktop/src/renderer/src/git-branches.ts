@@ -1,4 +1,4 @@
-import type { GitBranch, GitTag } from '@antumi/protocol'
+import type { GitBranch, GitTag } from '@tutulab/protocol'
 
 export type BranchNode = { kind: 'branch'; branch: GitBranch; label: string } | { kind: 'folder'; name: string; children: BranchNode[] }
 

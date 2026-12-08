@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { loginShellPath, markedPath, type ShellRun } from './login-shell-path'
 
-const marked = (path: string) => `__ANTUMI_PATH__${path}__ANTUMI_PATH__`
+const marked = (path: string) => `__TUTULAB_PATH__${path}__TUTULAB_PATH__`
 const extras = '/opt/homebrew/bin:/usr/local/bin:/Users/me/.local/bin'
 
 describe('markedPath', () => {
@@ -10,7 +10,7 @@ describe('markedPath', () => {
   })
 
   it('takes nothing a shell cut off before the closing mark', () => {
-    expect(markedPath('__ANTUMI_PATH__/a:/b')).toBeNull()
+    expect(markedPath('__TUTULAB_PATH__/a:/b')).toBeNull()
   })
 })
 

@@ -1,7 +1,7 @@
 import { t } from './i18n'
 import { useEffect } from 'react'
 import { create } from 'zustand'
-import type { Conversation, ListeningPort, PortList, RpcConnection, Task, Terminal } from '@antumi/protocol'
+import type { Conversation, ListeningPort, PortList, RpcConnection, Task, Terminal } from '@tutulab/protocol'
 import { browserPanelScope } from './browser-state'
 import { perform, showBrowserPanel, showBrowserTab, useCore } from './core-store'
 

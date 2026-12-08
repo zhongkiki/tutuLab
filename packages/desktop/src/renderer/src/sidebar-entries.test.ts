@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { SourceDescriptor } from '@antumi/protocol'
+import { SourceDescriptor } from '@tutulab/protocol'
 import { inboxLocked } from './sidebar-entries'
 
 describe('inbox entry', () => {

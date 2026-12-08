@@ -1,4 +1,4 @@
-import type { ChatItem } from '@antumi/protocol'
+import type { ChatItem } from '@tutulab/protocol'
 
 type Request = Extract<ChatItem, { kind: 'approval' } | { kind: 'question' }>
 

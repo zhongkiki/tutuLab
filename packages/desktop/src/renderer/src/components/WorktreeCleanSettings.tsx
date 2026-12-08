@@ -1,5 +1,5 @@
 import { t } from '../i18n'
-import { DEFAULT_WORKTREE_CLEAN_DAYS, WORKTREE_CLEAN_DAYS } from '@antumi/protocol'
+import { DEFAULT_WORKTREE_CLEAN_DAYS, WORKTREE_CLEAN_DAYS } from '@tutulab/protocol'
 import { setChatSettings, useCore } from '../core-store'
 import { Segmented, SettingsRow, Toggle } from './SettingsControls'
 

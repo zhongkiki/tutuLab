@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_DISCUSSION_REQUIREMENTS, MAX_DISCUSSION_REQUIREMENTS } from '@antumi/protocol'
+import { DEFAULT_DISCUSSION_REQUIREMENTS, MAX_DISCUSSION_REQUIREMENTS } from '@tutulab/protocol'
 import { DiscussionRequirements } from './DiscussionRequirements'
 import { DISCUSSION_REQUIREMENT_PRESETS } from '../discussion-requirements'
 

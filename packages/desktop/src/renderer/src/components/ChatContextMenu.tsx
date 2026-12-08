@@ -1,6 +1,6 @@
 import { t, tr } from '../i18n'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type RefObject } from 'react'
-import { canHaveHelper, LANGUAGE_NAMES, type Conversation, type ResolvedFile } from '@antumi/protocol'
+import { canHaveHelper, LANGUAGE_NAMES, type Conversation, type ResolvedFile } from '@tutulab/protocol'
 import { handToHelper } from '../helper-conversations'
 import { useCore, useTranslateSupported } from '../core-store'
 import { usePreferences } from '../preferences'
@@ -64,7 +64,7 @@ export function useChatContextMenu(list: RefObject<HTMLDivElement | null>, scope
     openMenu(event.target, { x: box.left + 12, y: box.bottom })
   }
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    const mac = window.antumi?.platform === 'darwin' || navigator.userAgent.includes('Mac')
+    const mac = window.tutulab?.platform === 'darwin' || navigator.userAgent.includes('Mac')
     if (event.button === 2 || (mac && event.ctrlKey)) event.preventDefault()
   }
   const copy = (text: string) => { close(); void copyFileText(text) }

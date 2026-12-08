@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { MAX_PLUGIN_PAGE_BYTES, PLUGIN_PAGE_SCHEME, type PluginPageFiles } from '@antumi/protocol'
+import { MAX_PLUGIN_PAGE_BYTES, PLUGIN_PAGE_SCHEME, type PluginPageFiles } from '@tutulab/protocol'
 import { PLUGIN_PAGE_POLICY } from '../shared/plugin-page-policy'
 
 export const MAX_PLUGIN_PAGE_OWNER_BYTES = 32 * 1024 * 1024

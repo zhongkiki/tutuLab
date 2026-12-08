@@ -1,4 +1,4 @@
-import type { SourceFailure, SourceProblem } from '@antumi/protocol'
+import type { SourceFailure, SourceProblem } from '@tutulab/protocol'
 import { Rejection } from './rejection'
 
 // A provider's failure, in terms every client can explain without knowing the tracker.

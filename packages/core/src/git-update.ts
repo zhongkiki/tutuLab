@@ -1,15 +1,15 @@
 import { access, unlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
-import type { GitResult, GitStatus } from '@antumi/protocol'
+import type { GitResult, GitStatus } from '@tutulab/protocol'
 import { git, gitOrNull } from './git-changes'
 import { conflictFiles, gitOperation, picking, writeGit } from './git-repository'
 import { Rejection } from './rejection'
 
 // What an update stashes the checkout's changes under, so only its own stash is ever put back.
-const stashLabel = (branch: string) => `antumi-update:${branch}`
+const stashLabel = (branch: string) => `tutulab-update:${branch}`
 
 async function rebaseOriginFile(dir: string): Promise<string> {
-  return path.resolve(dir, (await git(dir, ['rev-parse', '--git-path', 'antumi-direct-rebase'])).trim())
+  return path.resolve(dir, (await git(dir, ['rev-parse', '--git-path', 'tutulab-direct-rebase'])).trim())
 }
 
 export async function clearDirectRebase(dir: string): Promise<void> {
@@ -127,7 +127,7 @@ export async function updateBranch(dir: string, status: GitStatus, ref: string, 
     if (branch.worktree) throw new Rejection('branch-elsewhere')
     if (ahead > 0) throw new Rejection('git-update-diverged', `${branch.name} 和远端已分叉，切换到这个分支后再更新。`)
     // Moves only from the commit read here, so nothing that lands meanwhile is overwritten.
-    await writeGit(dir, ['update-ref', '-m', `antumi: update ${branch.name}`, branch.ref, await git(dir, ['rev-parse', branch.upstream]).then((sha) => sha.trim()), branch.sha])
+    await writeGit(dir, ['update-ref', '-m', `tutulab: update ${branch.name}`, branch.ref, await git(dir, ['rev-parse', branch.upstream]).then((sha) => sha.trim()), branch.sha])
     return { state: 'done', branch: branch.name, incoming: behind }
   }
   if (ahead > 0 && !method) throw new Rejection('git-update-diverged', `${branch.name} 和远端已分叉，请选择合并或变基。`)

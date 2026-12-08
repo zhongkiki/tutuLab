@@ -1,4 +1,4 @@
-import type { SourceDescriptor } from '@antumi/protocol'
+import type { SourceDescriptor } from '@tutulab/protocol'
 
 // Once a plugin brings an issue source its issues land in the inbox and nowhere else, so the inbox
 // stays. Without one there is no inbox entry; source plugins are installed from Settings.

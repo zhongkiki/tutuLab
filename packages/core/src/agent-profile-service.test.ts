@@ -6,7 +6,7 @@ import path from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CredentialStore } from './credential-store'
 import { ModelProviderStore } from './model-providers'
-import { agentUpdateMessage, delegationWritingMessage, rpcSchemas, ModelProvider, withoutDelegationWritingNote, withoutMessageNotes, type AgentKind, type AgentProfile, type AgentUsage } from '@antumi/protocol'
+import { agentUpdateMessage, delegationWritingMessage, rpcSchemas, ModelProvider, withoutDelegationWritingNote, withoutMessageNotes, type AgentKind, type AgentProfile, type AgentUsage } from '@tutulab/protocol'
 import { AgentProfileService, readyAgents, type ReadyAgent } from './agent-profile-service'
 import { AgentProfileStore } from './agent-profile-store'
 import { AgentMemoryStore } from './agent-memory-store'
@@ -30,7 +30,7 @@ describe('reusable agent roles and delegated work', () => {
   let profiles: AgentProfileService
   let delivery: DelegationDeliveryService
   const bindDelivery = () => {
-    delivery = new DelegationDeliveryService(path.join(root, 'antumi.db'), chats)
+    delivery = new DelegationDeliveryService(path.join(root, 'tutulab.db'), chats)
     delivery.register(profiles.deliverySource()); delivery.register(profiles.questionSource()); delivery.tick()
   }
   let reviewer: AgentProfile
@@ -56,8 +56,8 @@ describe('reusable agent roles and delegated work', () => {
     daemon.emit(sessionId, { type: 'system', subtype: 'task_started', task_id: `task-${id}`, tool_use_id: id, task_type: 'local_bash', is_backgrounded: true })
   }
   beforeEach(async () => {
-    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'antumi-profiles-')))
-    const db = path.join(root, 'antumi.db')
+    root = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'tutulab-profiles-')))
+    const db = path.join(root, 'tutulab.db')
     tasks = new TaskStore(db); conversations = new ConversationStore(db); projects = new ProjectRegistry(db)
     daemon = fakeChatDaemon(); daemon.reply = () => {}
     chats = new ConversationService(conversations, daemon, path.join(root, 'sessions'), (event) => {
@@ -88,7 +88,7 @@ describe('reusable agent roles and delegated work', () => {
   it('deletes an archived profile and its memory while preserving the chat snapshot and releasing the name', async () => {
     const caller = profiles.save({ name: 'Lead', agent: 'claude', callableProfiles: [reviewer.id] })
     const chat = await chats.create('claude', [], false, { deferStart: true, profile: reviewer })
-    const memories = new AgentMemoryStore(path.join(root, 'antumi.db'))
+    const memories = new AgentMemoryStore(path.join(root, 'tutulab.db'))
     try {
       memories.add({ profileId: reviewer.id, project: null, text: 'Verify the evidence', origin: 'user', status: 'active', source: null })
       memories.setEnabled(reviewer.id, false)
@@ -688,7 +688,7 @@ describe('reusable agent roles and delegated work', () => {
       expect(store.call(call.id)).toMatchObject({ state: 'awaiting', result: null, delivered: false, questions: [{ id: question.id, text: 'Which branch?', options: ['main', 'dev'], answer: null, delivered: true }] })
       const back = chats.messages(parentId).find((message) => message.eventKey.includes('agent-question:'))!
       expect(back.text).toContain('"questionId":"' + question.id + '"')
-      expect(back.text).toContain('antumi_agent_reply')
+      expect(back.text).toContain('tutulab_agent_reply')
       await expect(profiles.ask(child.id, 'Again?')).rejects.toMatchObject({ reason: 'agent-call-ask-asking' })
       complete(chats.get(parentId).sessionId!, 'answering')
       await profiles.reconcile()
@@ -873,10 +873,10 @@ describe('reusable agent roles and delegated work', () => {
         const sessionId = `pipe-${daemon.spawns.length + 1}`
         const asked = (method: string) => frames(sessionId).find((frame) => frame.includes(`"method":"${method}"`))
         while (!asked('initialize')) await settle()
-        daemon.emit(sessionId, { id: 'antumi-init', result: {} })
+        daemon.emit(sessionId, { id: 'tutulab-init', result: {} })
         while (!asked('thread/start') && !asked('thread/resume')) await settle()
         const opened = asked('thread/resume') ? 'thread/resume' : 'thread/start'
-        daemon.emit(sessionId, { id: 'antumi-thread', result: { thread: { id: thread }, model: 'gpt-x' } })
+        daemon.emit(sessionId, { id: 'tutulab-thread', result: { thread: { id: thread }, model: 'gpt-x' } })
         return { result: await starting, sessionId, opened }
       }
       const turns = (sessionId: string) => daemon.written(sessionId).flatMap((frame) => {
@@ -1029,7 +1029,7 @@ describe('reusable agent roles and delegated work', () => {
     profiles.archive(developer.id, true)
     expect(profiles.available(parentId).map((profile) => profile.id)).toEqual([reviewer.id])
     await delivery.close(); await profiles.close()
-    store = new AgentProfileStore(path.join(root, 'antumi.db'))
+    store = new AgentProfileStore(path.join(root, 'tutulab.db'))
     profiles = new AgentProfileService(store, chats, { profile: () => {}, call: () => delivery?.tick() })
     bindDelivery()
     complete(chats.get(parentId).sessionId!, 'ready')
@@ -1455,7 +1455,7 @@ describe('reusable agent roles and delegated work', () => {
       // started it goes first: two services over one record would race to start the member.
       const ran: string[] = []
       await delivery.close(); await profiles.close()
-      store = new AgentProfileStore(path.join(root, 'antumi.db'))
+      store = new AgentProfileStore(path.join(root, 'tutulab.db'))
       profiles = new AgentProfileService(store, chats, { profile: () => {}, call: () => delivery?.tick() }, undefined, undefined, { ready: () => ready, disabled: () => disabled, usage: () => usage })
       bindDelivery()
       profiles.setWorkspaces({ root: path.join(root, 'worktrees'), setup: { ...setup, setUp: async (_id: string, worktrees: readonly { dir: string }[]) => { ran.push(...worktrees.map((each) => each.dir)); return ['second run failed'] } } })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { UsageWindow } from '@antumi/protocol'
+import type { UsageWindow } from '@tutulab/protocol'
 import { mergeUsageReports } from './usage-source'
 
 const window = (kind: UsageWindow['kind'], model: string | null, usedPercent: number): UsageWindow => ({ kind, model, usedPercent, windowMinutes: kind === 'session' ? 300 : 10_080, resetsAt: null })

@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { chatItemKey, type ConversationSearchMessage } from '@antumi/protocol'
+import { chatItemKey, type ConversationSearchMessage } from '@tutulab/protocol'
 import type { FindTarget } from './chat-find'
 
 // A search outside a chat that found words in it: the chat opens its find on them when it shows,

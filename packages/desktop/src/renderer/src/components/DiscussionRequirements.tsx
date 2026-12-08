@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useId } from 'react'
-import { MAX_DISCUSSION_REQUIREMENTS } from '@antumi/protocol'
+import { MAX_DISCUSSION_REQUIREMENTS } from '@tutulab/protocol'
 import { DISCUSSION_REQUIREMENT_PRESETS } from '../discussion-requirements'
 import { ChatPicker } from './ChatPicker'
 

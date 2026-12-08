@@ -11,7 +11,7 @@ beforeEach(() => {
   useCore.setState(useCore.getInitialState(), true)
   vi.stubGlobal('location', { hash: '#panel-git' })
   vi.stubGlobal('document', { documentElement: { dataset: {} } })
-  vi.stubGlobal('window', { antumi: {
+  vi.stubGlobal('window', { tutulab: {
     onPanelCommand: (listener: (command: unknown) => void) => { receive = listener; return () => {} },
     dockPanelWindow: dock,
     hidePanelWindow: hide

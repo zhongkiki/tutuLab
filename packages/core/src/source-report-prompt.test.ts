@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EMPTY_WRITEBACK } from '@antumi/protocol'
+import { EMPTY_WRITEBACK } from '@tutulab/protocol'
 import { channelReportInstruction, condensedReport, condensePrompt, reportInstruction } from './source-report-prompt'
 
 describe('source report prompts', () => {

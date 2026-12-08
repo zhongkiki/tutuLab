@@ -31,8 +31,8 @@ describe('checkStatusText', () => {
 
   it('falls back to generic incompatibility copy if an agent has no custom outdated text', () => {
     const check = { tool: 'claude' as const, status: 'unknown' as const, problem: 'incompatible-version' as const, version: '0.1.0', path: '/usr/local/bin/claude', signedIn: null }
-    expect(checkStatusText(check)).toBe('当前版本与 Antumi 不兼容，需要更新（当前 0.1.0）')
+    expect(checkStatusText(check)).toBe('当前版本与 tutuLab 不兼容，需要更新（当前 0.1.0）')
     setLocale('en')
-    expect(checkStatusText(check)).toBe('This version is incompatible with Antumi; update it (current 0.1.0)')
+    expect(checkStatusText(check)).toBe('This version is incompatible with tutuLab; update it (current 0.1.0)')
   })
 })

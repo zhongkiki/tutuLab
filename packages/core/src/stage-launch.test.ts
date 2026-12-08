@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { foldersInUse, launchDir, launchLeftovers, onlyGrantedTo, parseWhoami, privateDir, removeLaunch, writePrivateFile } from './stage-launch'
 
 let root: string
-beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'antumi-launch-')) })
+beforeEach(() => { root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-launch-')) })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
 const stage = (stageId = 's1') => ({ sessionsRoot: root, conversationId: 'c1', stageId })

@@ -4,7 +4,7 @@ import { useOccludesBrowser } from '../browser-occlusion'
 import { useProjectTrust } from '../project-trust'
 import { CloseIcon } from './icons'
 
-// Asks before Antumi first runs a project's own commands, and again whenever they change: they
+// Asks before tutuLab first runs a project's own commands, and again whenever they change: they
 // come from the repo, which the user may not have written.
 export function ProjectTrustDialog() {
   const asking = useProjectTrust((state) => state.asking)
@@ -22,7 +22,7 @@ function TrustForm() {
   return <dialog ref={dialog} className="modal project-trust-dialog" aria-labelledby="project-trust-title" onCancel={(event) => { event.preventDefault(); answer(false) }}>
     <form className="modal-body" onSubmit={(event) => { event.preventDefault(); answer(true) }}>
       <header className="modal-header"><h2 id="project-trust-title">{t('ProjectTrustDialog.runCommandsFromProjectConfiguration')}</h2><button type="button" className="icon-button modal-close" aria-label={t('BackdropPicker.close')} onClick={() => answer(false)}><CloseIcon /></button></header>
-      <p className="project-trust-path">{info.path}/.antumi/project.json</p>
+      <p className="project-trust-path">{info.path}/.tutulab/project.json</p>
       {commands.map(([name, when, command]) => command && (
         <div key={name} className="project-trust-command">
           <span className="modal-label">{name} · {when}</span>

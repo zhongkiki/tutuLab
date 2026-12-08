@@ -9,7 +9,7 @@ import { ConversationService, type ConversationEvent } from './conversation-serv
 import { ConversationStore } from './conversation-store'
 import { investigationAnswering } from './source-investigation-service'
 import { READ_ONLY_PLAN_DENIAL } from './unattended-answer'
-import { AgentCall } from '@antumi/protocol'
+import { AgentCall } from '@tutulab/protocol'
 import { AgentProfileService } from './agent-profile-service'
 import { AgentProfileStore } from './agent-profile-store'
 import { zcode } from './agents/zcode/zcode-adapter'
@@ -38,9 +38,9 @@ import { ScheduleService } from './schedule-service'
 import { UsageLimitResumes } from './usage-limit-resume'
 import { CredentialStore } from './credential-store'
 import { ModelProviderStore } from './model-providers'
-import type { Conversation, ModelProviderInput } from '@antumi/protocol'
-import { agentDescriptor, AgentProfile, ALLOW_SITE_ALWAYS, branchSwitchMessage, ChatItem, parseProcessOwner, PROCESS_OWNER_ENV } from '@antumi/protocol'
-import { MAX_FRAME_BYTES } from '@antumi/protocol/mobile'
+import type { Conversation, ModelProviderInput } from '@tutulab/protocol'
+import { agentDescriptor, AgentProfile, ALLOW_SITE_ALWAYS, branchSwitchMessage, ChatItem, parseProcessOwner, PROCESS_OWNER_ENV } from '@tutulab/protocol'
+import { MAX_FRAME_BYTES } from '@tutulab/protocol/mobile'
 import * as chatCatalog from './chat-catalog'
 import { codex } from './agents/codex/codex-adapter'
 import { launchDir } from './stage-launch'
@@ -94,7 +94,7 @@ describe('ConversationService', () => {
 
   async function withLimits(check: (limits: UsageLimitResumes, schedules: ScheduleService) => Promise<void>) {
     const usage = { list: () => [], refresh: async () => [] }
-    const schedules = new ScheduleService(path.join(root, 'antumi.db'), {
+    const schedules = new ScheduleService(path.join(root, 'tutulab.db'), {
       tasks: { get: () => null, scheduleBlocker: () => null, start: async () => { throw Error('unexpected task') }, resumeChat: async () => { throw Error('unexpected task') } },
       conversations: service, usage, mode: () => 'acceptEdits', emit() {}, limitChanged() {},
       routines: { pass: async () => {}, get: () => null, pickAgent: () => 'codex', runChanged() {} }
@@ -112,9 +112,9 @@ describe('ConversationService', () => {
     const sessionId = `pipe-${daemon.spawns.length + 1}`
     const asked = (method: string) => daemon.written(sessionId).some((frame) => JSON.stringify(frame).includes(`"method":"${method}"`))
     while (!asked('initialize')) await settle()
-    daemon.emit(sessionId, { id: 'antumi-init', result: {} })
+    daemon.emit(sessionId, { id: 'tutulab-init', result: {} })
     while (!asked('thread/start') && !asked('thread/resume')) await settle()
-    daemon.emit(sessionId, { id: 'antumi-thread', result: { thread: { id: thread } } })
+    daemon.emit(sessionId, { id: 'tutulab-thread', result: { thread: { id: thread } } })
     return starting
   }
 
@@ -129,8 +129,8 @@ describe('ConversationService', () => {
     readFileSync(/移交文件 (\S+?)，/.exec(JSON.stringify(daemon.written(sessionId)))?.[1] ?? '', 'utf8')
 
   beforeEach(() => {
-    root = mkdtempSync(path.join(os.tmpdir(), 'antumi-conversation-'))
-    const database = path.join(root, 'antumi.db')
+    root = mkdtempSync(path.join(os.tmpdir(), 'tutulab-conversation-'))
+    const database = path.join(root, 'tutulab.db')
     tasks = new TaskStore(database)
     store = new ConversationStore(database)
     projects = new ProjectRegistry(database)
@@ -174,7 +174,7 @@ describe('ConversationService', () => {
   })
 
   it('attaches a login terminal pipe and legacy PTYs but never subscribes to an agent pipe', async () => {
-    const terminals = new TerminalService(path.join(root, 'antumi.db'), daemon, () => {})
+    const terminals = new TerminalService(path.join(root, 'tutulab.db'), daemon, () => {})
     try {
       await withLimits(async limits => {
         const attach = chatRpc(limits, undefined, terminals)['sessions.attach']
@@ -209,7 +209,7 @@ describe('ConversationService', () => {
     mkdirSync(recent)
     projects.remember([recent])
     writeFileSync(path.join(shared, 'picker.ts'), '')
-    const mobileStore = new MobileStore(path.join(root, 'antumi.db'))
+    const mobileStore = new MobileStore(path.join(root, 'tutulab.db'))
     const mobile = new MobileService(mobileStore, { dir: path.join(root, 'phone'), connections: () => [], changed() {} })
     try {
       await mobile.setProjectRoot(shared)
@@ -295,7 +295,7 @@ describe('ConversationService', () => {
     const conversation = await service.create('claude', [])
     const stage = service.stages(conversation.id).at(-1)!
     const sessionId = conversation.sessionId!
-    const lock = new DatabaseSync(path.join(root, 'antumi.db'))
+    const lock = new DatabaseSync(path.join(root, 'tutulab.db'))
     try {
       const onDisk = () => lock.prepare('SELECT chat_offset AS offset FROM conversation_stages WHERE id = ?').get(stage.id)?.offset
       const before = onDisk()
@@ -348,7 +348,7 @@ describe('ConversationService', () => {
     const previous = store.latestStage(conversation.id, 'claude')!
 
     // A database upgraded from before summaries restores its last stage without opening the chat.
-    const database = new DatabaseSync(path.join(root, 'antumi.db'))
+    const database = new DatabaseSync(path.join(root, 'tutulab.db'))
     database.prepare('UPDATE conversation_stages SET context_usage = NULL WHERE id = ?').run(previous.id)
     database.close()
     expect(service.list()[0]?.context).toBeNull()
@@ -440,7 +440,7 @@ describe('ConversationService', () => {
       { model: 'other-model', effort: 'low', expectedModel: 'other-model', expectedEffort: 'low' }
     ])('creates the reused profile through RPC without mixing model $model and effort $effort defaults', async ({ model, effort, expectedModel, expectedEffort }) => {
       accounts()
-      const profiles = new AgentProfileService(new AgentProfileStore(path.join(root, 'antumi.db')), service, { profile() {}, call() {} })
+      const profiles = new AgentProfileService(new AgentProfileStore(path.join(root, 'tutulab.db')), service, { profile() {}, call() {} })
       try {
         const profile = profiles.save({ name: 'Reviewer', agent: 'claude', capability: 'readOnly', model: 'saved-model', effort: 'high' })
         await withLimits(async (limits) => {
@@ -454,7 +454,7 @@ describe('ConversationService', () => {
     })
 
     it('starts an agent\'s conversation in the mode the user holds it to when the start picks none', async () => {
-      const profiles = new AgentProfileService(new AgentProfileStore(path.join(root, 'antumi.db')), service, { profile() {}, call() {} })
+      const profiles = new AgentProfileService(new AgentProfileStore(path.join(root, 'tutulab.db')), service, { profile() {}, call() {} })
       try {
         const allowed = profiles.save({ name: 'Allowed', agent: 'claude', capability: 'develop', permissions: { mode: 'bypass' } })
         const careful = profiles.save({ name: 'Careful', agent: 'claude', capability: 'develop', permissions: { mode: 'acceptEdits' } })
@@ -537,7 +537,7 @@ describe('ConversationService', () => {
 
   it('lets phones observe delegated work without consuming the caller’s pending result', async () => {
     const parent = store.create('claude', root, [root])
-    const records = new AgentProfileStore(path.join(root, 'antumi.db'))
+    const records = new AgentProfileStore(path.join(root, 'tutulab.db'))
     const profiles = new AgentProfileService(records, service, { profile() {}, call() {} })
     try {
       const profile = profiles.save({ name: 'Reviewer', agent: 'claude', capability: 'readOnly' })
@@ -560,7 +560,7 @@ describe('ConversationService', () => {
 
   it('lets a phone open an agent\'s home only where it has one, and answer or send back only as the user', async () => {
     const parent = store.create('claude', root, [root])
-    const records = new AgentProfileStore(path.join(root, 'antumi.db'))
+    const records = new AgentProfileStore(path.join(root, 'tutulab.db'))
     const profiles = new AgentProfileService(records, service, { profile() {}, call() {} })
     service.setProfiles((id) => profiles.saved(id))
     try {
@@ -641,7 +641,7 @@ describe('ConversationService', () => {
     expect(store.chatOptions(helper.id).allowBypass).toBe(false)
     expect(daemon.spawns).toHaveLength(0)
     expect(service.helper(parent.id)?.id).toBe(helper.id)
-    const reopened = new ConversationStore(path.join(root, 'antumi.db'))
+    const reopened = new ConversationStore(path.join(root, 'tutulab.db'))
     expect(reopened.helper(parent.id)?.id).toBe(helper.id)
     reopened.close()
     expect(() => service.rename(helper.id, 'renamed')).toThrow()
@@ -1454,9 +1454,9 @@ describe('ConversationService', () => {
     const resuming = `pipe-${daemon.spawns.length + 1}`
     const asked = (method: string) => daemon.written(resuming).some((frame) => JSON.stringify(frame).includes(`"method":"${method}"`))
     while (!asked('initialize')) await settle()
-    daemon.emit(resuming, { id: 'antumi-init', result: {} })
+    daemon.emit(resuming, { id: 'tutulab-init', result: {} })
     while (!asked('thread/resume')) await settle()
-    daemon.emit(resuming, { id: 'antumi-thread', error: { code: -32600, message: 'no rollout found for thread id unsaved' } })
+    daemon.emit(resuming, { id: 'tutulab-thread', error: { code: -32600, message: 'no rollout found for thread id unsaved' } })
     const next = await codexOpens(starting, 'saved')
     expect(daemon.written(next.sessionId!).some((frame) => JSON.stringify(frame).includes('"method":"thread/start"'))).toBe(true)
     await service.send(first.id, 'retry', [], false, false, 'retry')
@@ -1487,14 +1487,14 @@ describe('ConversationService', () => {
   it('blocks replay of a written steer until Codex confirms it', async () => {
     const first = await codexOpens(service.create('codex', []))
     await service.send(first.id, 'first')
-    daemon.emit(first.sessionId!, { id: 'antumi-turn-1', result: { turn: { id: 'turn-1' } } })
+    daemon.emit(first.sessionId!, { id: 'tutulab-turn-1', result: { turn: { id: 'turn-1' } } })
     await service.send(first.id, 'steer', [], false, true, 'steer')
     expect(service.chatPage(first.id).items.find((item) => item.id === 'u:steer')).toBeUndefined()
     expect(service.sentRef(first.id, 'steer', 0)).toBe(false)
     const writes = daemon.written(first.sessionId!).length
     await expect(service.send(first.id, 'steer', [], false, true, 'steer')).rejects.toMatchObject({ reason: 'delivery-uncertain' })
     expect(daemon.written(first.sessionId!)).toHaveLength(writes)
-    daemon.emit(first.sessionId!, { id: 'antumi-steer-1', result: { turnId: 'turn-1' } })
+    daemon.emit(first.sessionId!, { id: 'tutulab-steer-1', result: { turnId: 'turn-1' } })
     expect(service.sentRef(first.id, 'steer', 0)).toBe(true)
     await service.stop(first.id)
     service = serve()
@@ -1512,11 +1512,11 @@ describe('ConversationService', () => {
     await service.send(chat.id, 'first')
     service.recordGitChange(chat.id, path.join(root, 'repo'), 'topic')
     const prefix = branchSwitchMessage(['repo 现在在分支 topic'], '')
-    daemon.emit(sessionId, { id: 'antumi-turn-1', result: { turn: { id: 'running' } } })
+    daemon.emit(sessionId, { id: 'tutulab-turn-1', result: { turn: { id: 'running' } } })
     await withLimits(async (limits) => {
       const handlers = chatRpc(limits)
       await handlers['conversations.send']({ id: chat.id, text, images: [image.id], references, steer: true, ref, deliveryAttempt }, connection)
-      daemon.emit(sessionId, { id: 'antumi-steer-1', error: { code: -32600, message: 'no active turn' } })
+      daemon.emit(sessionId, { id: 'tutulab-steer-1', error: { code: -32600, message: 'no active turn' } })
       const state = service.chatPage(chat.id).items.findLast((item) => item.kind === 'state')
       expect(state).toMatchObject({ queue: [{ ref, text: prefix + text, images: [{ id: image.id }], references: references.map((reference) => ({ ...reference, start: reference.start + prefix.length, end: reference.end + prefix.length })), deliveryAttempt, literalSlashPrompt: true }] })
       expect(service.sendDeliveryStatus(chat.id, ref, deliveryAttempt)).toBe('queued')
@@ -1545,7 +1545,7 @@ describe('ConversationService', () => {
     const sessionId = first.sessionId!
     const id = first.id
     await service.send(id, 'first')
-    daemon.emit(sessionId, { id: 'antumi-turn-1', result: { turn: { id: 'turn-1' } } })
+    daemon.emit(sessionId, { id: 'tutulab-turn-1', result: { turn: { id: 'turn-1' } } })
     const interrupted = { id, sessionId, interruptTurnKey: '1' }
     expect(service.get(id).chat).toMatchObject({ turn: 'running', interruptTurnKey: '1' })
     await withLimits(async (limits) => {
@@ -1577,8 +1577,8 @@ describe('ConversationService', () => {
     const first = await codexOpens(service.create('codex', []))
     const sessionId = first.sessionId!
     await service.send(first.id, 'work')
-    daemon.emit(sessionId, { id: 'antumi-turn-1', result: { turn: { id: 'turn-1' } } })
-    const profiles = new AgentProfileService(new AgentProfileStore(path.join(root, 'antumi.db')), service, { profile() {}, call() {} })
+    daemon.emit(sessionId, { id: 'tutulab-turn-1', result: { turn: { id: 'turn-1' } } })
+    const profiles = new AgentProfileService(new AgentProfileStore(path.join(root, 'tutulab.db')), service, { profile() {}, call() {} })
     const cancel = vi.spyOn(profiles, 'cancelForParent')
     await withLimits(async (limits) => {
       const handlers = chatRpc(limits, profiles)
@@ -1612,7 +1612,7 @@ describe('ConversationService', () => {
     const first = await codexOpens(service.create('codex', []))
     const sessionId = first.sessionId!
     await service.send(first.id, 'work')
-    daemon.emit(sessionId, { id: 'antumi-turn-1', result: { turn: { id: 'turn-1' } } })
+    daemon.emit(sessionId, { id: 'tutulab-turn-1', result: { turn: { id: 'turn-1' } } })
     const target = { id: first.id, sessionId, interruptTurnKey: '1' }
     const request = daemon.request
     vi.spyOn(daemon, 'request').mockImplementation(async (method, params) => {
@@ -1632,7 +1632,7 @@ describe('ConversationService', () => {
   it('does not stop a replacement session when an earlier cancel fails late', async () => {
     const first = await codexOpens(service.create('codex', []))
     await service.send(first.id, 'first')
-    daemon.emit(first.sessionId!, { id: 'antumi-turn-1', result: { turn: { id: 'turn-1' } } })
+    daemon.emit(first.sessionId!, { id: 'tutulab-turn-1', result: { turn: { id: 'turn-1' } } })
     const request = daemon.request
     vi.spyOn(daemon, 'request').mockImplementation(async (method, params) => {
       if (method === 'write' && 'data' in params && params.data.includes('turn/interrupt')) {
@@ -1653,8 +1653,8 @@ describe('ConversationService', () => {
     const remote = path.join(root, 'origin.git')
     execFileSync('git', ['init', '--bare', '-q', remote])
     execFileSync('git', ['init', '-q', '-b', 'main', repo])
-    execFileSync('git', ['-C', repo, 'config', 'user.name', 'Antumi Test'])
-    execFileSync('git', ['-C', repo, 'config', 'user.email', 'antumi@example.com'])
+    execFileSync('git', ['-C', repo, 'config', 'user.name', 'tutuLab Test'])
+    execFileSync('git', ['-C', repo, 'config', 'user.email', 'tutulab@example.com'])
     execFileSync('git', ['-C', repo, 'remote', 'add', 'origin', remote])
     writeFileSync(path.join(repo, 'note.txt'), 'hello\n')
     const echo = daemon.reply
@@ -1690,9 +1690,9 @@ describe('ConversationService', () => {
     expect(ready).toBe(false)
     expect(service.get(created.id).sessionId).toBe('pipe-1')
     expect(service.get(created.id).starting).toBe(true)
-    daemon.emit('pipe-1', { id: 'antumi-init', result: {} })
+    daemon.emit('pipe-1', { id: 'tutulab-init', result: {} })
     await settle()
-    daemon.emit('pipe-1', { id: 'antumi-thread', result: { thread: { id: 'new-thread' } } })
+    daemon.emit('pipe-1', { id: 'tutulab-thread', result: { thread: { id: 'new-thread' } } })
     await expect(starting).resolves.toMatchObject({ id: created.id, sessionId: 'pipe-1', starting: false })
     expect(service.get(created.id).starting).toBe(false)
   })
@@ -1768,11 +1768,11 @@ describe('ConversationService', () => {
       if (failure === 'timeout') {
         // Reproduce the start deadline without sleeping for the adapter's real handshake timeout.
         await vi.advanceTimersByTimeAsync(120_000)
-      } else daemon.emit(old, { id: 'antumi-init', error: { code: -32603, message: 'fixture refused initialization' } })
+      } else daemon.emit(old, { id: 'tutulab-init', error: { code: -32603, message: 'fixture refused initialization' } })
       await failed
       vi.useRealTimers()
       const trace = (step: string) => {
-        if (process.env.ANTUMI_SESSION_FIXTURE_TRACE) console.info('failed start fixture', { step, live: live(), spawns: daemon.spawns.length,
+        if (process.env.TUTULAB_SESSION_FIXTURE_TRACE) console.info('failed start fixture', { step, live: live(), spawns: daemon.spawns.length,
           dispatches: dispatches(), sessionId: service.get(first.id).sessionId, stages: service.stages(first.id).map((stage) => [stage.sessionId, stage.endedAt !== null]) })
       }
       trace('force kill acknowledged')
@@ -1832,7 +1832,7 @@ describe('ConversationService', () => {
       expect(service.get(created.id).sessionId).toBeNull()
       expect(service.stages(created.id)).toHaveLength(1)
       const old = 'pipe-1'
-      const listed = (await daemon.request('list', {})).sessions.map((info) => ({ ...info, owner: daemon.spawns[0]?.env?.ANTUMI_OWNER }))
+      const listed = (await daemon.request('list', {})).sessions.map((info) => ({ ...info, owner: daemon.spawns[0]?.env?.TUTULAB_OWNER }))
       service = serve()
       await service.reconcile(listed, Date.now() + 1)
       expect(service.get(created.id).sessionId).toBe(old)
@@ -2016,16 +2016,16 @@ describe('ConversationService', () => {
     expect(service.get(codex.id).sessionId).toBe(codex.sessionId)
   })
 
-  it('allows an agent Antumi\'s own tools for the user, but a terminal command, a pull request or a skill install', async () => {
+  it('allows an agent tutuLab\'s own tools for the user, but a terminal command, a pull request or a skill install', async () => {
     const chat = await service.create('claude', [])
     const ask = (id: string, tool: string) => daemon.emit(chat.sessionId!, { type: 'control_request', request_id: id, request: { subtype: 'can_use_tool', tool_name: tool, input: {}, tool_use_id: `toolu_${id}` } })
     const answered = (id: string) => daemon.written(chat.sessionId!).some((frame) => JSON.stringify(frame).includes(`"request_id":"${id}"`) && JSON.stringify(frame).includes('"behavior":"allow"'))
-    ask('task', 'mcp__antumi__antumi_task_dispatch')
-    ask('page', 'mcp__antumi__browser_click')
+    ask('task', 'mcp__tutulab__tutulab_task_dispatch')
+    ask('page', 'mcp__tutulab__browser_click')
     await settle()
     expect(answered('task')).toBe(true)
     expect(answered('page')).toBe(true)
-    for (const [id, tool] of [['run', 'mcp__antumi__terminal_run'], ['pr', 'mcp__antumi__antumi_pull_request_create'], ['skill', 'mcp__antumi__antumi_skill_install'], ['other', 'mcp__github__create_issue']] as const) ask(id, tool)
+    for (const [id, tool] of [['run', 'mcp__tutulab__terminal_run'], ['pr', 'mcp__tutulab__tutulab_pull_request_create'], ['skill', 'mcp__tutulab__tutulab_skill_install'], ['other', 'mcp__github__create_issue']] as const) ask(id, tool)
     await settle()
     for (const id of ['run', 'pr', 'skill', 'other']) expect(answered(id), id).toBe(false)
     expect(service.awaitsApproval(chat.id)).toBe(true)
@@ -2353,7 +2353,7 @@ describe('ConversationService', () => {
     // Listed with the repository its worktree belongs to.
     expect(created.projectGroupPath).toBe(realpathSync(app))
     expect(daemon.spawns[0]).toMatchObject({ cwd: laidOut[0] })
-    expect((await service.branches(created.id)).map((head) => head.branch)).toEqual([`antumi/${shortId}`, `antumi/${shortId}`])
+    expect((await service.branches(created.id)).map((head) => head.branch)).toEqual([`tutulab/${shortId}`, `tutulab/${shortId}`])
     expect(existsSync(path.join(laidOut[0]!, 'draft.md'))).toBe(false)
     expect(execFileSync('git', ['-C', app, 'branch', '--show-current'], { encoding: 'utf8' }).trim()).toBe('main')
     // The recent list keeps the projects as picked, not their worktrees.
@@ -2361,7 +2361,7 @@ describe('ConversationService', () => {
     const configuration = service.configuration(created.id)
     const fresh = await service.create(configuration.agent, configuration.projectPaths, undefined, { deferStart: true })
     expect(fresh.projectPaths).toEqual(laidOut)
-    expect((await service.branches(fresh.id)).map((head) => head.branch)).toEqual([`antumi/${shortId}`, `antumi/${shortId}`])
+    expect((await service.branches(fresh.id)).map((head) => head.branch)).toEqual([`tutulab/${shortId}`, `tutulab/${shortId}`])
     expect(readdirSync(path.join(root, 'worktrees'))).toEqual([shortId])
   })
 
@@ -2376,7 +2376,7 @@ describe('ConversationService', () => {
     const plain = await service.create('claude', [app], undefined, { deferStart: true })
     for (const { id } of [live, cleaned, plain]) store.setProjectGroup(id, null)
     execFileSync('git', ['-C', app, 'worktree', 'remove', cleaned.workspacePath])
-    store.addCleanedWorktree(cleaned.id, { dir: cleaned.workspacePath, repo: app, branch: `antumi/${cleaned.id.slice(0, 8)}`, head: 'h' })
+    store.addCleanedWorktree(cleaned.id, { dir: cleaned.workspacePath, repo: app, branch: `tutulab/${cleaned.id.slice(0, 8)}`, head: 'h' })
     events.length = 0
     await service.backfillProjectGroups()
     const group = realpathSync(app)
@@ -2392,7 +2392,7 @@ describe('ConversationService', () => {
     const git = (...args: string[]) => execFileSync('git', ['-C', app, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { encoding: 'utf8' }).trim()
     git('commit', '-q', '--allow-empty', '-m', 'init')
     git('branch', 'feature')
-    const favorites = new GitFavoriteStore(path.join(root, 'antumi.db'))
+    const favorites = new GitFavoriteStore(path.join(root, 'tutulab.db'))
     const management = new GitService({ get: () => { throw new Error('no tasks') }, list: () => [], isLaunching: () => false }, service, favorites)
     service.setGitPreparation((dirs, run, options) => options.requireIdle ? management.withRepositories(dirs, run, options) : management.withRepositoryLock(dirs, run))
     try {
@@ -2446,7 +2446,7 @@ describe('ConversationService', () => {
     const lib = repo('lib')
     const created = await service.create('claude', [app, lib], undefined, { worktree: true, deferStart: true })
     const [appDir, libDir] = created.projectPaths
-    const branch = `antumi/${created.id.slice(0, 8)}`
+    const branch = `tutulab/${created.id.slice(0, 8)}`
     await service.setArchived(created.id, true)
     // As cleaning leaves it: the folders gone, the branches kept, and where they stood recorded.
     for (const [dir, from] of [[appDir!, app], [libDir!, lib]] as const) {
@@ -2475,7 +2475,7 @@ describe('ConversationService', () => {
 
     // In a worktree, the conversation's branch starts from the one picked; the project stays put.
     const worked = await service.create('claude', [app], undefined, { worktree: true, branch: 'refs/heads/feature' })
-    const branch = `antumi/${worked.id.slice(0, 8)}`
+    const branch = `tutulab/${worked.id.slice(0, 8)}`
     expect(git('log', '-1', '--format=%s', branch)).toBe('on feature')
     expect(git('branch', '--show-current')).toBe('main')
 
@@ -2666,7 +2666,7 @@ describe('ConversationService', () => {
     expect(service.get(own.id).taskId).toBe(owner.id)
   })
 
-  it('deletes a conversation with its agent and files, but keeps the workspace Antumi made for it', async () => {
+  it('deletes a conversation with its agent and files, but keeps the workspace tutuLab made for it', async () => {
     const created = await service.create('claude', [])
     await service.send(created.id, 'Hello')
     await settle()
@@ -2778,11 +2778,11 @@ describe('ConversationService', () => {
     await service.stop(created.id)
     const handed = await service.handoff(created.id, 'claude', 'watch the tests', false)
     const [first] = daemon.written(handed.sessionId!).filter((frame) => JSON.stringify(frame).includes('"type":"user"'))
-    expect(JSON.stringify(first)).toContain('请先阅读 Antumi 移交文件')
+    expect(JSON.stringify(first)).toContain('请先阅读 tutuLab 移交文件')
     expect(JSON.stringify(first)).toContain('watch the tests')
     await settle()
     expect(service.messages(created.id).filter((message) => message.role === 'user').map((message) => message.text)).toEqual(['watch the tests'])
-    expect(service.get(created.id).title).not.toContain('Antumi')
+    expect(service.get(created.id).title).not.toContain('tutuLab')
   })
 
   it.each(['Look at these screenshots', ''])('attaches images to the first handoff message with note %j', async (note) => {
@@ -2792,7 +2792,7 @@ describe('ConversationService', () => {
     const handed = await service.handoff(created.id, 'claude', note, true, undefined, { images: [first.id, second.id, first.id] })
     await settle()
     expect(daemon.written(handed.sessionId!).at(-1)).toMatchObject({ message: { content: [
-      { type: 'image' }, { type: 'image' }, { type: 'text', text: expect.stringContaining('请先阅读 Antumi 移交文件') }
+      { type: 'image' }, { type: 'image' }, { type: 'text', text: expect.stringContaining('请先阅读 tutuLab 移交文件') }
     ] } })
     const users = service.chatPage(handed.id).items.filter((item) => item.kind === 'user')
     expect(users).toHaveLength(1)
@@ -2887,7 +2887,7 @@ describe('ConversationService', () => {
     service.setAutomaticInvestigation({ owns: () => owned, takeover: () => {}, unattended: (candidate) => owned && candidate === id ? { mode: 'acceptEdits', permission: 'ask', reads: 'only' } : null })
     await service.openInvestigation('claude', [], false, { permissionMode: 'ask', readOnly: true }, { source, title: 'Crash', automaticId: id })
     const { sessionId } = await service.beginInvestigation(id, { title: 'Crash', brief: '# Issue', readable: [] }, 'Find the cause', undefined, [], `auto-investigate:${id}`)
-    // The command reaches Antumi first in the assistant's tool call, then in the request about it.
+    // The command reaches tutuLab first in the assistant's tool call, then in the request about it.
     const ask = (requestId: string, command: string) => {
       daemon.emit(sessionId!, { type: 'assistant', message: { id: `m-${requestId}`, model: 'claude-sonnet-5', content: [{ type: 'tool_use', id: `toolu_${requestId}`, name: 'Bash', input: { command } }] } })
       daemon.emit(sessionId!, { type: 'control_request', request_id: requestId, request: { subtype: 'can_use_tool', tool_name: 'Bash', input: { command }, tool_use_id: `toolu_${requestId}` } })
@@ -2908,7 +2908,7 @@ describe('ConversationService', () => {
     expect(approval('ask-3')).toMatchObject({ resolution: null })
   })
 
-  it('never leaves an automatic analysis with no mode picked waiting: refuses its plan, lets Antumi\'s own tools through', async () => {
+  it('never leaves an automatic analysis with no mode picked waiting: refuses its plan, lets tutuLab\'s own tools through', async () => {
     const id = randomUUID()
     const source = { provider: 'demo', instance: 'default', name: 'Demo', key: 'D-1', url: 'https://demo.test/D-1' }
     service.setAutomaticInvestigation({ owns: (candidate) => candidate === id, takeover: () => {}, unattended: (candidate) => candidate === id ? investigationAnswering('claude', undefined, 'plan') : null })
@@ -2920,8 +2920,8 @@ describe('ConversationService', () => {
     }
     const approval = (requestId: string) => service.chatPage(id).items.find((item) => item.kind === 'approval' && item.requestId === requestId)
     ask('plan', 'ExitPlanMode', { plan: '# Fix the crash' })
-    ask('task', 'mcp__antumi__source_task_create', { title: 'Fix the crash' })
-    ask('memory', 'mcp__antumi__memory_save', { text: 'The API crashes on empty input' })
+    ask('task', 'mcp__tutulab__source_task_create', { title: 'Fix the crash' })
+    ask('memory', 'mcp__tutulab__memory_save', { text: 'The API crashes on empty input' })
     ask('edit', 'Edit', { file_path: '/project/a.ts', old_string: 'a', new_string: 'b' })
     await settle()
     expect(approval('plan')).toMatchObject({ resolution: 'denied' })
@@ -2939,7 +2939,7 @@ describe('ConversationService', () => {
     const empty = await service.create('claude', [], false, { permissionMode: 'plan' }, null, id)
     // The checkpoint after spawn/attach, before the opening instruction was sent.
     store.setSource(id, source)
-    const checkpoint = new DatabaseSync(path.join(root, 'antumi.db'))
+    const checkpoint = new DatabaseSync(path.join(root, 'tutulab.db'))
     checkpoint.prepare('UPDATE conversations SET auto_investigation_id=? WHERE id=?').run(id, id)
     checkpoint.close()
     expect(daemon.spawns).toHaveLength(1)
@@ -2988,7 +2988,7 @@ describe('ConversationService', () => {
     await service.create('claude', [])
     // One whose issue no longer reads is no issue's conversation.
     const unreadable = await service.create('claude', [])
-    const database = new DatabaseSync(path.join(root, 'antumi.db'))
+    const database = new DatabaseSync(path.join(root, 'tutulab.db'))
     database.prepare('UPDATE conversations SET source=? WHERE id=?').run('{"provider":1}', unreadable.id)
     database.close()
 
@@ -3221,7 +3221,7 @@ describe('ConversationService', () => {
       return method ? [sessionId + ':' + method] : []
     })
     const trace = async (action: string, result: unknown = null) => {
-      if (!process.env.ANTUMI_SESSION_FIXTURE_TRACE) return
+      if (!process.env.TUTULAB_SESSION_FIXTURE_TRACE) return
       const snapshots = (await daemon.request('list', {})).sessions
       console.info('session fixture', JSON.stringify({
         action, result, coreSessionId: service.get(created.id).sessionId,
@@ -3235,8 +3235,8 @@ describe('ConversationService', () => {
 
     try {
       // A finished turn leaves the Codex app-server alive between messages.
-      await service.send(created.id, 'Reply only with ANTUMI_FIXTURE', [], false, false, 'before')
-      daemon.emit(old, { id: 'antumi-turn-1', result: { turn: { id: 'turn-1' } } })
+      await service.send(created.id, 'Reply only with TUTULAB_FIXTURE', [], false, false, 'before')
+      daemon.emit(old, { id: 'tutulab-turn-1', result: { turn: { id: 'turn-1' } } })
       daemon.emit(old, { method: 'turn/completed', params: { turn: { id: 'turn-1', status: 'completed' } } })
       await expect(service.continue(created.id)).resolves.toMatchObject({ sessionId: old })
       await trace('continue: idle between turns')
@@ -3275,7 +3275,7 @@ describe('ConversationService', () => {
       const replacement = resumed.sessionId!
       expect(replacement).not.toBe(old)
       expect(methods()).toContain(replacement + ':thread/resume')
-      await service.send(created.id, 'Reply only with ANTUMI_RESUMED', [], false, false, 'after')
+      await service.send(created.id, 'Reply only with TUTULAB_RESUMED', [], false, false, 'after')
       await trace('continue opens replacement then sends once')
       expect(methods().filter((method) => method.endsWith('turn/start'))).toEqual([old + ':turn/start', replacement + ':turn/start'])
     } finally {
@@ -3296,7 +3296,7 @@ describe('ConversationService', () => {
     const old = chat.sessionId!
     const dispatches = () => daemon.writes.filter(({ frame }) => JSON.stringify(frame).includes('"method":"turn/start"')).map(({ sessionId }) => sessionId)
     const trace = async (action: string, sessionId: string) => {
-      if (!process.env.ANTUMI_SESSION_FIXTURE_TRACE) return
+      if (!process.env.TUTULAB_SESSION_FIXTURE_TRACE) return
       const { exited } = await daemon.request('attach', { sessionId })
       console.info('task session fixture', JSON.stringify({
         action, coreSessionId: service.get(chat.id).sessionId, attach: { sessionId, exited }, dispatches: dispatches(), spawns: daemon.spawns.length
@@ -3328,7 +3328,7 @@ describe('ConversationService', () => {
       expect(resumed.projectPaths).toEqual([realpathSync(root), realpathSync(extra)])
       expect(daemon.written(resumed.sessionId!).some((frame) => JSON.stringify(frame).includes('"method":"thread/resume"'))).toBe(true)
       taskService.checkChatSend(task.id, resumed)
-      await service.send(chat.id, 'Reply only with ANTUMI_TASK_FIXTURE', [], false, false, 'task-send')
+      await service.send(chat.id, 'Reply only with TUTULAB_TASK_FIXTURE', [], false, false, 'task-send')
       await trace('tasks.resumeChat opens replacement and sends once', resumed.sessionId!)
       expect(dispatches()).toEqual([resumed.sessionId])
     } finally {
@@ -4000,7 +4000,7 @@ describe('ConversationService', () => {
     expect(args).not.toContain('--resume')
     expect(args).toEqual(expect.arrayContaining(['--allowedTools', expect.stringContaining('handoffs')]))
     const sessionId = service.get(moved.id).sessionId!
-    expect(JSON.stringify(daemon.written(sessionId))).toContain('请先阅读 Antumi 移交文件')
+    expect(JSON.stringify(daemon.written(sessionId))).toContain('请先阅读 tutuLab 移交文件')
     expect(service.stages(moved.id).map((each) => each.planOnly)).toEqual([true, false])
   })
 
@@ -4031,7 +4031,7 @@ describe('ConversationService', () => {
     expect(regrouped.projectPaths).toEqual([realpathSync(root), realpathSync(web)])
     expect(daemon.spawns).toHaveLength(2)
     expect(daemon.spawns.at(-1)?.args).toEqual(expect.arrayContaining(['--resume', sessionArg(first), '--add-dir', realpathSync(web)]))
-    expect(JSON.stringify(daemon.written(service.get(started.id).sessionId!))).not.toContain('请先阅读 Antumi 移交文件')
+    expect(JSON.stringify(daemon.written(service.get(started.id).sessionId!))).not.toContain('请先阅读 tutuLab 移交文件')
   })
 
   it('restarts an idle chat agent on its session to give it the additional projects, the primary kept', async () => {
@@ -4230,7 +4230,7 @@ describe('ConversationService', () => {
         name: 'Provider B', models: [{ id: 'model-b', label: null, contextWindow: null, maxOutput: null, efforts: [] }],
         defaultModel: 'model-b', smallModel: 'model-b'
       }))
-      const profiles = new AgentProfileService(new AgentProfileStore(path.join(root, 'antumi.db')), service, { profile() {}, call() {} })
+      const profiles = new AgentProfileService(new AgentProfileStore(path.join(root, 'tutulab.db')), service, { profile() {}, call() {} })
       service.setProfiles((id) => profiles.saved(id))
       try {
         const profile = profiles.save({ name: 'Reviewer', agent: 'claude', capability: 'develop', modelProvider: providerA.id, model: 'model-a', effort: 'high' })
@@ -4506,7 +4506,7 @@ describe('ConversationService', () => {
 
       it('offers the levels ZCode reported for the provider\'s model over the provider\'s efforts', async () => {
         const saved = await providers.save(glm())
-        const id = `antumi-${saved.id}/glm-5.4`
+        const id = `tutulab-${saved.id}/glm-5.4`
         // Not answered on the provider: what ZCode reported elsewhere for the model stands.
         const probe = vi.spyOn(zcode, 'providerCatalog').mockResolvedValue(null)
         const own = vi.spyOn(zcode, 'catalog').mockResolvedValueOnce(levels(id))
@@ -4520,7 +4520,7 @@ describe('ConversationService', () => {
 
       it('asks ZCode on the provider once a revision, in a launch folder removed after', async () => {
         const saved = await providers.save(glm())
-        const id = `antumi-${saved.id}/glm-5.4`
+        const id = `tutulab-${saved.id}/glm-5.4`
         const folders: string[] = []
         const probe = vi.spyOn(zcode, 'providerCatalog').mockImplementation(async (stage, provider) => {
           expect(provider).toMatchObject({ providerId: saved.id, apiKey: KEY })
@@ -4545,7 +4545,7 @@ describe('ConversationService', () => {
 
       it('offers the provider\'s efforts where ZCode could not be asked, and asks again next time', async () => {
         const saved = await providers.save(glm())
-        const id = `antumi-${saved.id}/glm-5.4`
+        const id = `tutulab-${saved.id}/glm-5.4`
         const probe = vi.spyOn(zcode, 'providerCatalog').mockRejectedValueOnce(new Rejection('zcode-cli-missing')).mockResolvedValueOnce(null).mockResolvedValueOnce(levels(id))
         expect(await efforts('zcode', saved.id)).toEqual([[id, ['high']]])
         expect(await efforts('zcode', saved.id)).toEqual([[id, ['high']]])

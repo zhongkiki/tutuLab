@@ -1,4 +1,4 @@
-import type { ChangedFile } from '@antumi/protocol'
+import type { ChangedFile } from '@tutulab/protocol'
 import { orderedChangedFiles } from './changed-file-tree'
 
 export type DiffFileNavigation = {

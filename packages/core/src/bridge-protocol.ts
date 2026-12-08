@@ -4,10 +4,10 @@
 // the bridge passes each message across unchanged. Those messages are the phone link's Noise
 // traffic, which the bridge cannot read.
 //
-// Without zod or @antumi/protocol: the bridge is bundled from this into a script pasted on a
+// Without zod or @tutulab/protocol: the bridge is bundled from this into a script pasted on a
 // server, and must stay small.
 
-// MOBILE_BRIDGE_DEFAULT_PORT in @antumi/protocol; a test keeps the two the same.
+// MOBILE_BRIDGE_DEFAULT_PORT in @tutulab/protocol; a test keeps the two the same.
 export const BRIDGE_DEFAULT_PORT = 7830
 
 export const isBridgeId = (value: unknown): value is string => typeof value === 'string' && /^[A-Za-z0-9_-]{22}$/.test(value)

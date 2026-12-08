@@ -1,5 +1,5 @@
 // Which of a release's APKs a phone installs. A release carries one per architecture,
-// Antumi-<version>-android-<abi>.apk; the phone's own come first in `abis`, the order Android lists
+// tutuLab-<version>-android-<abi>.apk; the phone's own come first in `abis`, the order Android lists
 // them in, so its first match is the one it runs best. An APK naming no architecture carries them
 // all and fits any phone.
 

@@ -1,12 +1,12 @@
 {
-  "name": "@antumi/desktop",
-  "productName": "Antumi",
+  "name": "@tutulab/desktop",
+  "productName": "tutuLab",
   "version": "0.23.1-beta.1",
   "private": true,
-  "description": "Antumi desktop client",
+  "description": "tutuLab desktop client",
   "repository": {
     "type": "git",
-    "url": "https://github.com/flyhero/antumi.git"
+    "url": "https://github.com/zhongkiki/tutuLab.git"
   },
   "main": "./out/main/index.js",
   "scripts": {
@@ -26,7 +26,7 @@
     "qrcode": "1.5.4"
   },
   "devDependencies": {
-    "@antumi/protocol": "workspace:*",
+    "@tutulab/protocol": "workspace:*",
     "@codemirror/commands": "6.11.1",
     "@codemirror/lang-markdown": "6.5.2",
     "@codemirror/language": "6.12.4",

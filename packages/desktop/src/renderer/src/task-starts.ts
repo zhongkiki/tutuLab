@@ -1,5 +1,5 @@
 import { localized, t } from './i18n'
-import { START_HEAD, type RepoStartOptions, type StartNote, type TaskRepo } from '@antumi/protocol'
+import { START_HEAD, type RepoStartOptions, type StartNote, type TaskRepo } from '@tutulab/protocol'
 
 export const START_NOTE_TEXT: Record<StartNote, string> = localized(() => ({
   'fetch-failed': t('taskStarts.couldNotFetchLatestCodeUsingTheLocal'),

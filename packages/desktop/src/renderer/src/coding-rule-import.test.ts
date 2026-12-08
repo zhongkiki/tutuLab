@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { MAX_CODING_RULE_CONTENT_CHARS, MAX_CODING_RULE_NAME_CHARS } from '@antumi/protocol'
+import { MAX_CODING_RULE_CONTENT_CHARS, MAX_CODING_RULE_NAME_CHARS } from '@tutulab/protocol'
 import {
   MAX_CODING_RULE_TEXT_BYTES,
   importCodingRulesFromBytes,

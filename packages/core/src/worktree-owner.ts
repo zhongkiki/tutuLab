@@ -1,4 +1,4 @@
-import { shortTaskId, type Conversation } from '@antumi/protocol'
+import { shortTaskId, type Conversation } from '@tutulab/protocol'
 
 // Which of the conversations working in a worktree it goes by, given the <id> its folder is named
 // after: one still in the list before an archived one, since only those can be worked in; among

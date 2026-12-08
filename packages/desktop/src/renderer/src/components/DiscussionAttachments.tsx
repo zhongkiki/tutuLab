@@ -1,5 +1,5 @@
 import { useState, type ClipboardEvent, type Dispatch, type DragEvent, type SetStateAction } from 'react'
-import { ATTACHMENT_CHUNK_BYTES, DISCUSSION_TEXT_EXTENSIONS, DiscussionTextName, IMAGE_MIME_TYPES, MAX_ATTACHMENT_BYTES, MAX_DISCUSSION_FILES, type ChatImage, type DiscussionTextFile } from '@antumi/protocol'
+import { ATTACHMENT_CHUNK_BYTES, DISCUSSION_TEXT_EXTENSIONS, DiscussionTextName, IMAGE_MIME_TYPES, MAX_ATTACHMENT_BYTES, MAX_DISCUSSION_FILES, type ChatImage, type DiscussionTextFile } from '@tutulab/protocol'
 import { uploadAttachment } from '../attachment-images'
 import { base64ToBytes } from '../base64'
 import { perform, useCore } from '../core-store'

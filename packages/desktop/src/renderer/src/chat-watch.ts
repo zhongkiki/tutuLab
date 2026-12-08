@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import type { ChatItem, RpcConnection } from '@antumi/protocol'
+import type { ChatItem, RpcConnection } from '@tutulab/protocol'
 import { dropChat, setChatPage, useChat } from './chat-state'
 import { useCore } from './core-store'
 

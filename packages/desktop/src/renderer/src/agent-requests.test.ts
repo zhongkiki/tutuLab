@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CallerQuestion } from '@antumi/protocol'
+import { CallerQuestion } from '@tutulab/protocol'
 import { waiterShows } from './agent-requests'
 
 const asked = (answer: string | null) => ({

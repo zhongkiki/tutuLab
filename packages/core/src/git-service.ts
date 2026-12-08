@@ -1,6 +1,6 @@
 import path from 'node:path'
-import type { AgentKind, GitTarget, GitAction, GitResult, GitStatus, GitHistory, GitDetail, GitComparison, GitOutgoing, GitProject, FileDiff } from '@antumi/protocol'
-import { checkGitOperation, PLAN_TOOLS } from '@antumi/protocol'
+import type { AgentKind, GitTarget, GitAction, GitResult, GitStatus, GitHistory, GitDetail, GitComparison, GitOutgoing, GitProject, FileDiff } from '@tutulab/protocol'
+import { checkGitOperation, PLAN_TOOLS } from '@tutulab/protocol'
 import type { TaskService } from './task-service'
 import type { ConversationService } from './conversation-service'
 import { git, gitOrNull } from './git-changes'
@@ -316,7 +316,7 @@ export class GitService {
   }
 
   // ownTurn: the agent of this checkout asked for it from within its turn (opening a pull request
-  // through Antumi's tools) and waits on it, so its turn running is no reason to refuse.
+  // through tutuLab's tools) and waits on it, so its turn running is no reason to refuse.
   async execute(target: GitTarget, action: GitAction, { ownTurn = false }: { ownTurn?: boolean } = {}): Promise<GitResult> {
     const dir = this.directory(target)
     const key = await repositoryKey(dir)

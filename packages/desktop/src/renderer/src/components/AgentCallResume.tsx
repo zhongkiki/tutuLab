@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import type { AgentCall, AgentCallResumeCheck, Conversation } from '@antumi/protocol'
+import type { AgentCall, AgentCallResumeCheck, Conversation } from '@tutulab/protocol'
 import { showAgentCalls } from '../agent-calls'
 import { useOccludesBrowser } from '../browser-occlusion'
 import { perform, useCore } from '../core-store'

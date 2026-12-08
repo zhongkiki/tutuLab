@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { createRpcClient } from '@antumi/protocol'
+import { createRpcClient } from '@tutulab/protocol'
 import { useChat } from './chat-state'
 import { holdChat } from './chat-watch'
 

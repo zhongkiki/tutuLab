@@ -1,6 +1,6 @@
 import { getLocale, t } from '../i18n'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react'
-import type { ProjectFileMatch, ResolvedFile } from '@antumi/protocol'
+import type { ProjectFileMatch, ResolvedFile } from '@tutulab/protocol'
 import { useCore } from '../core-store'
 import { fileScopeKey, fileScopeParams, type FileScope } from '../file-tabs'
 import { FileMenu } from './FileMenu'

@@ -1,6 +1,6 @@
 import { t } from '../i18n'
 import { useId, useState } from 'react'
-import type { TaskStatus } from '@antumi/protocol'
+import type { TaskStatus } from '@tutulab/protocol'
 import { STATUS_HINT, STATUS_LABEL } from '../labels'
 
 function Shape({ status }: { status: TaskStatus }) {

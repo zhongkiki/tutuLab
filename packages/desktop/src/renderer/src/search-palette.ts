@@ -1,4 +1,4 @@
-import { isHelper, shortTaskId, type AgentProfile, type Conversation, type Discussion, type Task } from '@antumi/protocol'
+import { isHelper, shortTaskId, type AgentProfile, type Conversation, type Discussion, type Task } from '@tutulab/protocol'
 
 // ⌘K: one box for what the user moves between. "all" shows the best of each kind at once, so a few
 // letters and Enter are enough; a kind on its own shows more of it.
